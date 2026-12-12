@@ -1585,6 +1585,10 @@ main{padding:0 10px!important;margin-top:10px!important}
 .tut-chap-btn.active{background:linear-gradient(135deg,#0284c7,#10b981);color:#ffffff;border-color:transparent}
 .btn-tut-pill{background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(14,165,233,0.22));border:1px solid rgba(52,211,153,0.55)!important;color:var(--emerald)!important;font-weight:800}
 .btn-tut-pill:hover{background:linear-gradient(135deg,#059669,#0284c7);color:#ffffff!important;border-color:transparent!important}
+
+.btn-apk-pill{background:linear-gradient(135deg,#059669,#10b981)!important;border-color:rgba(52,211,153,0.65)!important;color:#ffffff!important;font-weight:800!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:4px}
+.btn-apk-pill:hover{filter:brightness(1.1);transform:translateY(-1px)}
+body.is-native-apk .apk-dl-only{display:none!important}
 </style>
 </head>
 <body>
@@ -1646,6 +1650,7 @@ main{padding:0 10px!important;margin-top:10px!important}
 </div>
 <div class="hero-sub-right">
 <button class="btn btn-sm btn-tut-pill" style="padding:3.5px 10px;font-size:11.3px" onclick="openTutorialVideoModal(0)" title="বাংলা অডিও সহ ৭ ধাপের ভিডিও গাইড">📺 ভিডিও গাইড</button>
+<a class="btn btn-sm btn-apk-pill apk-dl-only" style="padding:3.5px 10px;font-size:11.3px" href="https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v1.0/WBSSC-SLST-2025-Portal.apk" target="_blank" rel="noopener noreferrer" title="Download Official Android App (.APK) — Auto-Updating">📲 Android App</a>
 <button class="btn btn-sm" id="hdrProProfileBtn" style="padding:3.5px 9px;font-size:11.3px;color:var(--amber);border-color:rgba(251,191,36,0.5)" onclick="openProProfileModal()" title="Paid User Cloud Profile (Sync Phone & PC)">👤 <span id="hdrProProfileLbl">Pro Profile</span></button>
 <button class="btn btn-sm" style="padding:3.5px 9px;font-size:11.3px" onclick="openDocChecklist()" title="Category-Smart Document Verification Checklist">✅ <span data-i18n="docPrepBtn">DV Checklist</span></button>
 <button class="btn btn-sm" style="padding:3.5px 9px;font-size:11.3px" onclick="openNotice()" title="Dec 2026 WBSSC Notices & Rules">📜 Notices</button>
@@ -1704,6 +1709,7 @@ main{padding:0 10px!important;margin-top:10px!important}
 </div>
 <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
 <button type="button" class="btn btn-sm btn-tut-pill" style="padding:3.5px 9px;font-size:11px" onclick="openTutorialVideoModal(0)">📺 ভিডিও গাইড</button>
+<a class="btn btn-sm btn-apk-pill apk-dl-only" style="padding:3.5px 9px;font-size:11px" href="https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v1.0/WBSSC-SLST-2025-Portal.apk" target="_blank" rel="noopener noreferrer" title="Download Official SLST 2025 Android App (.APK)">📲 App (.APK)</a>
 <button type="button" class="btn btn-sm" style="padding:3.5px 9px;font-size:11px" onclick="scrollToTimelineNotice()">📢 Notices</button>
 <button type="button" class="btn btn-sm" id="hlDeckToggleBtn" style="padding:3.5px 9px;font-size:11px" onclick="toggleHomeHighlightsDeck()">▾ Hide</button>
 </div>
@@ -3927,6 +3933,7 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <button class="btn btn-sm" onclick="closeMobileHub()">✕</button>
 </div>
 <button type="button" class="mob-hub-tile" style="width:100%;margin-bottom:8px;border-color:rgba(52,211,153,0.58);background:linear-gradient(125deg,rgba(16,185,129,0.16),rgba(14,165,233,0.16))" onclick="closeMobileHub();openTutorialVideoModal(0)"><span class="mob-hub-ico">📺</span><div style="text-align:left"><div class="strong" style="font-size:13px;color:var(--emerald)">পোর্টাল ব্যবহারের বাংলা ভিডিও গাইড (৯০ সে.)</div><div class="status-text" style="font-size:10.8px">ধাপে ধাপে অ্যানিমেটেড ভিডিও ও বাংলা অডিও — সব ফিচার বুঝুন!</div></div></button>
+<a class="mob-hub-tile apk-dl-only" style="width:100%;margin-bottom:8px;text-decoration:none;border-color:rgba(52,211,153,0.68);background:linear-gradient(125deg,rgba(5,150,105,0.22),rgba(16,185,129,0.16))" href="https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v1.0/WBSSC-SLST-2025-Portal.apk" target="_blank" rel="noopener noreferrer" onclick="closeMobileHub()"><span class="mob-hub-ico">📲</span><div style="text-align:left"><div class="strong" style="font-size:13px;color:var(--emerald)">অফিশিয়াল Android App ডাউনলোড (.APK)</div><div class="status-text" style="font-size:10.8px">ফুল-স্ক্রিন অ্যাপ · একবার ইনস্টল করলেই সব নতুন ফিচার অটো-আপডেট!</div></div></a>
 <button type="button" class="mob-hub-tile hidden" id="mobProfileTile" style="width:100%;margin-bottom:8px;border-color:rgba(168,85,247,0.55);background:linear-gradient(125deg,rgba(14,165,233,0.14),rgba(168,85,247,0.14))" onclick="closeMobileHub();openProProfileModal()"><span class="mob-hub-ico">👤</span><div style="text-align:left"><div class="strong" style="font-size:13px;color:#c084fc" id="mobProfileTileName">My Pro Cloud Profile</div><div class="status-text" style="font-size:10.8px">Sync Plan A/B/C, Home PIN, Roll &amp; Viva Sheet across devices</div></div></button>
 <div class="mob-pro-banner" id="mobProStatusCard" onclick="closeMobileHub();openAiPassModal()">
 <div style="display:flex;align-items:center;gap:9px;min-width:0">
@@ -4807,6 +4814,15 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
 </div>
 <button class="btn btn-sm" onclick="closePwaModal()">✕</button>
 </div>
+<div class="notice-box apk-dl-only" style="margin-top:12px;border-color:rgba(52,211,153,0.58);background:linear-gradient(135deg,rgba(5,150,105,0.16),rgba(14,165,233,0.14))">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+<div style="flex:1;min-width:210px">
+<div class="strong" style="color:var(--emerald);font-size:14px">📲 Official Android App (.APK) — Auto-Updating</div>
+<div class="status-text" style="font-size:11.6px;margin-top:3px">Full-screen app with zero browser bars, native GPS &amp; UPI QR support. Install once — all future portal updates load automatically!</div>
+</div>
+<a class="btn btn-apk-pill btn-sm" style="padding:8px 14px;font-size:12.5px" href="https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v1.0/WBSSC-SLST-2025-Portal.apk" target="_blank" rel="noopener noreferrer">⬇ Download .APK</a>
+</div>
+</div>
 <div class="notice-box" style="margin-top:12px">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
 <div>
@@ -4867,7 +4883,7 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
   window.__APP_BOOT__ = {
     subject: '', medium: '', roll: '', admin: false, tab: '',
     webAppUrl: cfg.portalPublicUrl || 'https://tinyurl.com/slst2025phy',
-    isNativeApk: true
+    isNativeApk: Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())
   };
 
   function invokeGasRpc_(fnName, args, okCb, errCb, userObj) {
@@ -6370,6 +6386,14 @@ toast('Profile Save Error: ' + msg);
 })
 .saveProUserProfile({ auth: getProAuthPayload_(), profile: prof });
 };
+
+
+(function detectNativeApkUi_() {
+  try {
+    var isCap = Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+    if (isCap) document.body.classList.add('is-native-apk');
+  } catch (e) {}
+})();
 
 window.openTutorialVideoModal = function(stepOpt) {
   const start = typeof stepOpt === 'number' ? stepOpt : 0;
@@ -12894,6 +12918,7 @@ right: '<span class="pill ' + (isIx ? 'p-wait' : 'p-panel') + '">' + esc(s.level
 });
 }
 const tools = [
+{ lbl: '📲 Download Official Android App (.APK) — Auto-Updating', k: 'android app apk download install mobile phone', act: () => window.open('https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v1.0/WBSSC-SLST-2025-Portal.apk', '_blank', 'noopener,noreferrer') },
 { lbl: '📺 বাংলা ভিডিও গাইড — পোর্টালের প্রতিটি ফিচার ব্যবহারের নিয়ম', k: 'video guide tutorial help how to use bangla audio steps', act: () => openTutorialVideoModal(0) },
 { lbl: '🏛️ Phase-1 Call Card & Seat Predictor (3,318 Merit Rows)', k: 'phase 1 call card roll date saltlake dk 7/2 seat predictor', act: () => openP1CommandHub('card') },
 { lbl: '🗺️ 3,460 Official Schools, Interactive Map & 5–6 km Radius', k: '3460 schools map radius 5km 6km railway highway pin pro', act: () => openP1CommandHub('schools') },
