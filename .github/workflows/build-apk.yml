@@ -1,0 +1,53 @@
+name: Build Direct-Download Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java 17 (Required by Capacitor 6 / Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Capacitor & Generate Android Project
+        run: |
+          npm install
+          npx cap add android
+          node scripts/configure-android.js
+          npx cap sync android
+
+      - name: Generate Self-Signed Release Keystore & Build Signed APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+          APK_IN="app/build/outputs/apk/release/app-release-unsigned.apk"
+          keytool -genkeypair -v -keystore release.keystore -alias slst2025 \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass slst2025key -keypass slst2025key \
+            -dname "CN=WBSSC SLST 2025 Portal, OU=Education, O=SLST2025, L=Kolkata, ST=WB, C=IN"
+          BUILD_TOOLS=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v 4 "$APK_IN" app-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks release.keystore --ks-key-alias slst2025 \
+            --ks-pass pass:slst2025key --key-pass pass:slst2025key \
+            --out WBSSC-SLST-2025-Portal-v8.9.4.apk app-aligned.apk
+
+      - name: Upload Direct-Download APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WBSSC-SLST-2025-Portal-v8.9.4-APK
+          path: android/WBSSC-SLST-2025-Portal-v8.9.4.apk
