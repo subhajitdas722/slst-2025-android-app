@@ -1425,7 +1425,8 @@ body{padding-bottom:88px!important}
 .cm-subj-pill{flex-shrink:0;padding:7px 13px;border-radius:999px;font-size:12.2px;font-weight:800;background:var(--surface-solid);border:1.2px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.16s ease;white-space:nowrap}
 .cm-subj-pill:hover{border-color:rgba(56,189,248,0.55);color:var(--text)}
 .cm-subj-pill.active{background:linear-gradient(135deg,#0284c7,#7c3aed);color:#ffffff;border-color:transparent;box-shadow:0 6px 16px rgba(14,165,233,0.32)}
-.cm-topic-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.cm-topic-pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:10px}
+@media (max-width:960px){.cm-topic-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.cm-topic-pair{grid-template-columns:1fr}}
 .cm-topic-card{padding:10px 13px;border-radius:13px;background:var(--surface-solid);border:1.5px solid var(--border);cursor:pointer;text-align:left;transition:all 0.16s ease;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cm-topic-card:hover{border-color:rgba(56,189,248,0.55);transform:translateY(-1px)}
@@ -1874,7 +1875,7 @@ body.is-native-apk .apk-dl-only{display:none!important}
 <button class="tab" id="t-compare" onclick="setTab('compare')">⚖️ <span data-i18n="tabCompare">Compare</span> (<span id="cmpBadge">0</span>)</button>
 <button class="tab" id="t-schools" onclick="setTab('schools')">🏫 <span data-i18n="tabSchools">Schools</span> <span id="schoolTabLockIco" class="pro-lock-chip">🔒 Pro</span> (<span id="schoolPrefBadge">0</span>)</button>
 <button class="tab" id="t-vacancies" onclick="setTab('vacancies')">🏛️ <span data-i18n="tabVacancies">Vacancies</span></button>
-<button class="tab tab-mock-hl" id="t-mockstudio" onclick="setTab('mockstudio')">🎬 <span>মক স্টুডিও</span><span class="cm-new-chip">14</span></button>
+<button class="tab tab-mock-hl" id="t-mockstudio" onclick="setTab('mockstudio')">🎬 <span>মক স্টুডিও</span><span class="cm-new-chip">21</span></button>
 <button class="tab tab-p1-hl" id="t-p1hub" onclick="openP1CommandHub()">🏛️ <span>Phase-1 হাব</span><span class="cm-new-chip">3,460</span></button>
 </div>
 </div>
@@ -2542,8 +2543,8 @@ WBSSC Official Phase-1 Counselling Dates &amp; Saltlake Venue (Memo 2337) are <s
 <div class="cm-hero-bar">
 <div>
 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-<span class="p1-live-badge"><span class="live-dot"></span>REDESIGNED STUDIO V6 · 14 CLASSES</span>
-<span class="pill p-panel" style="font-size:10.5px">100% FREE · CLASS IX &amp; X (2 TOPICS / SUBJECT)</span>
+<span class="p1-live-badge"><span class="live-dot"></span>HYPER-REALISTIC STUDIO V7 · 21 CLASSES</span>
+<span class="pill p-panel" style="font-size:10.5px">100% FREE · 3 DEMOS / SUBJECT (REAL BOARDS + ROUND-2)</span>
 <span class="cm-pill is-synced" id="cmVoiceSyncPill">🎙️ Scene-Synced Voices</span>
 <span class="cm-pill" id="cmPreloadBadge">⚡ 14টি মক ক্লাস প্রস্তুত</span>
 </div>
@@ -2735,14 +2736,14 @@ WBSSC Official Phase-1 Counselling Dates &amp; Saltlake Venue (Memo 2337) are <s
 <div>
 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
 <span class="pill p-both" style="font-size:10px">REAL DEC-2026 BOARD REPORTS + MODEL ANSWERS</span>
-<strong style="font-size:14.5px;color:#c084fc">📚 বাস্তব ইন্টারভিউ অভিজ্ঞতা ভিত্তিক ৪৮+ প্রশ্নোত্তর ও বোর্ড টিপস ব্যাংক (১২ ডিসে আপডেটেড)</strong>
+<strong style="font-size:14.5px;color:#c084fc">📚 বাস্তব ইন্টারভিউ অভিজ্ঞতা ভিত্তিক ৬০+ প্রশ্নোত্তর ও বোর্ড টিপস ব্যাংক (৮–১২ ডিসে সম্পূর্ণ সংকলন)</strong>
 </div>
 <div class="status-text" style="font-size:11.4px;margin-top:2px">দক্ষিণ, পশ্চিম (বাঁকুড়া), উত্তর (মালদা), পূর্ব ও দক্ষিণ-পূর্ব জোনের বাস্তব প্রশ্ন, আদর্শ সংক্ষিপ্ত উত্তর এবং <strong>🔊 বাংলা/ইংরেজি অডিও শোনার সুবিধা</strong>!</div>
 </div>
 <input id="vbSearchInp" style="min-width:210px;font-size:12.2px;padding:7px 11px;border-radius:10px" placeholder="🔍 প্রশ্ন খুঁজুন (যেমন: কারক, হিল, কন্যারত্ন, B.Ed)…" oninput="CM_PREP.renderVivaBank()">
 </div>
 <div class="vb-pills" id="vbCatPills">
-<button type="button" class="vb-pill active" data-cat="ALL" onclick="CM_PREP.setVivaCat('ALL')">🌐 সব প্রশ্ন (48)</button>
+<button type="button" class="vb-pill active" data-cat="ALL" onclick="CM_PREP.setVivaCat('ALL')">🌐 সব প্রশ্ন (60)</button>
 <button type="button" class="vb-pill" data-cat="REAL_BOARD" onclick="CM_PREP.setVivaCat('REAL_BOARD')">🔥 আসল বোর্ড প্রশ্ন (Dec 8–12)</button>
 <button type="button" class="vb-pill" data-cat="BIO" onclick="CM_PREP.setVivaCat('BIO')">🧬 জীবনবিজ্ঞান</button>
 <button type="button" class="vb-pill" data-cat="PHY" onclick="CM_PREP.setVivaCat('PHY')">⚡ ভৌতবিজ্ঞান</button>
@@ -4517,7 +4518,7 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
 </div>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
 <button type="button" class="btn btn-primary btn-sm" id="btnToggleIntExpForm" onclick="toggleIntExpForm()">✍️ অভিজ্ঞতা দিন</button>
-<button type="button" class="btn btn-sm" style="color:#c084fc;border-color:rgba(168,85,247,0.48)" onclick="closeIntExpModal();openCartoonMockModal('biology');setTimeout(()=>{var e=document.getElementById('cmVivaBankCard');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth'});},180)">📚 ৪৮+ প্রশ্নোত্তর</button>
+<button type="button" class="btn btn-sm" style="color:#c084fc;border-color:rgba(168,85,247,0.48)" onclick="closeIntExpModal();openCartoonMockModal('biology');setTimeout(()=>{var e=document.getElementById('cmVivaBankCard');if(e&&e.scrollIntoView)e.scrollIntoView({behavior:'smooth'});},180)">📚 ৬০+ প্রশ্নোত্তর</button>
 <button type="button" class="btn btn-sm" style="color:var(--accent);border-color:rgba(129,140,248,0.48)" onclick="scrollToCandidateQueryBox_()">❓ প্রশ্ন করুন</button>
 <button type="button" class="btn btn-sm" onclick="closeIntExpModal()">✕</button>
 </div>
@@ -4574,6 +4575,25 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
 • নাটকীয় B.Ed. অভিনয় (<em>"আমরা কি আপনার ছাত্র?"</em>) বাদ দিন, <b>১ মিনিটে মূল বিষয়ে</b> ঢুকুন এবং <b>৪–৫টি ব্যাকআপ টপিক</b> রাখুন!
 </div>
 </div>
+<details class="p1h-card" style="margin-top:9px;margin-bottom:9px;padding:9px 11px;border-color:rgba(56,189,248,0.45)">
+<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<strong style="font-size:12.6px;color:var(--accent)">🗓️ ৮–১২ ডিসেম্বর ২০২৬ · তারিখ, জোন ও বোর্ড-ভিত্তিক সংক্ষিপ্ত সারণি (৭টি মূল কেস)</strong>
+<span class="btn btn-sm" style="padding:2px 8px;font-size:10.8px">▾ দেখুন / লুকান</span>
+</summary>
+<div style="overflow-x:auto;margin-top:8px">
+<table class="tbl">
+<thead><tr><th>তারিখ</th><th>জোন / অঞ্চল</th><th>বিষয়</th><th>প্যানেল ও ডেমো ধরন</th></tr></thead>
+<tbody>
+<tr><td class="mono strong">৮ ডিসে</td><td>পশ্চিম জোন (বাঁকুড়া)</td><td>বাংলা</td><td>৩ সদস্য (বোর্ড নং ৬) · ১.৫–২ মি. কারক ডেমো</td></tr>
+<tr><td class="mono strong">৮ ডিসে</td><td>মাল্টি-জোন (পূর্ব জোন সহ)</td><td>বাংলা</td><td>৪ সদস্য · ২–৫ মি. কবিতা / সমাস / কারক</td></tr>
+<tr><td class="mono strong">৮–৯ ডিসে</td><td>পশ্চিম জোন (২য় শিফট)</td><td>বাংলা</td><td>৪ সদস্য (টেবিল ৭ মুচলেকা) · ৪–৪.৫ মি. সমাস</td></tr>
+<tr><td class="mono strong">৯ ডিসে</td><td>দক্ষিণ-পূর্ব জোন (বারাসাত)</td><td>বাংলা</td><td>৩ সদস্য (বোর্ড নং ২) · ১.৫ মি. অভিষেক · B.Ed. মেথড</td></tr>
+<tr><td class="mono strong">৮–৯ ডিসে</td><td>উত্তর ও পশ্চিম জোন</td><td>বাংলা ও জীবনবিজ্ঞান</td><td>৪–৫ সদস্য (উত্তরে ৫) · ৩–৪ মি. ডেমো + জেলা জিকে</td></tr>
+<tr><td class="mono strong" style="color:var(--emerald)">১১ ডিসে</td><td>দক্ষিণ জোন (কলকাতা)</td><td>জীবনবিজ্ঞান</td><td>৩ মহিলা সদস্য · ৪-মি. অ্যালার্ম টাইমার (আলোক দশা/চলন/নিউরন)</td></tr>
+<tr><td class="mono strong" style="color:var(--amber)">১১ ডিসে</td><td>পশ্চিম জোন (বাঁকুড়া)</td><td>বাংলা</td><td>১০–১২ মি. সেশন · ১০ দিনের মুচলেকা · শঙ্খ ঘোষ ও লোকসাহিত্য</td></tr>
+</tbody></table>
+</div>
+</details>
 </div>
 <div class="ix-exp-form-box hidden" id="intExpFormWrap">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
@@ -17530,18 +17550,19 @@ else initProIxUI_();
 })();
 } catch (errPrep) { console.error('[CM_PREP]', errPrep); }
 </script>
-<script id="cmMockScript">try {
+<script id="cmMockScript">
+try {
 (function initRealisticMockStudioV2_() {
-let CM_EPISODES = {"biology":{"subjGrp":"bio","cls":"নবম শ্রেণি (Class IX)","subjBn":"জীবনবিজ্ঞান","shortTitle":"সালোকসংশ্লেষ (Loading 14 Classes…)","title":"⏳ Loading all 14 Class IX–X Studio Demos…","headerLeft":["শ্রেণি : নবম","বিষয় : জীবনবিজ্ঞান"],"headerRight":"তারিখ : ১১/১২/২০২৬","topicTitle":"আজকের পাঠ : সালোকসংশ্লেষ","outroTips":["লোড হচ্ছে…"],"cues":[{"id":"LOAD_1","stage":"intro","action":"DOOR_KNOCK","speaker":"Candidate","cam":"WIDE","boardLayer":0,"dur":3.0,"badge":"Loading 14 Classes…","text":"স্টুডিওর ১৪টি ক্লাস লোড হচ্ছে…"}]}};
+let CM_EPISODES = {"biology":{"subjGrp":"bio","cls":"নবম শ্রেণি (Class IX)","subjBn":"জীবনবিজ্ঞান","shortTitle":"সালোকসংশ্লেষ (Loading 21 Classes…)","title":"⏳ Loading all 14 Class IX–X Studio Demos…","headerLeft":["শ্রেণি : নবম","বিষয় : জীবনবিজ্ঞান"],"headerRight":"তারিখ : ১১/১২/২০২৬","topicTitle":"আজকের পাঠ : সালোকসংশ্লেষ","outroTips":["লোড হচ্ছে…"],"cues":[{"id":"LOAD_1","stage":"intro","action":"DOOR_KNOCK","speaker":"Candidate","cam":"WIDE","boardLayer":0,"dur":3.0,"badge":"Loading 21 Classes…","text":"স্টুডিওর ১৪টি ক্লাস লোড হচ্ছে…"}]}};
 let cmDataReady = false, cmDataLoading = false;
 const CM_SUBJ_GROUPS = {
-bio:  { label: 'জীবনবিজ্ঞান', eps: ['biology', 'bio_x'] },
-phy:  { label: 'ভৌতবিজ্ঞান', eps: ['phy_ix', 'physics'] },
-ben:  { label: 'বাংলা', eps: ['ben_ix', 'bengali'] },
-math: { label: 'গণিত', eps: ['math_ix', 'math'] },
-eng:  { label: 'English', eps: ['english', 'eng_x'] },
-his:  { label: 'ইতিহাস', eps: ['his_ix', 'history'] },
-geo:  { label: 'ভূগোল', eps: ['geo_ix', 'geography'] }
+bio:  { label: 'জীবনবিজ্ঞান', eps: ['biology', 'bio_x', 'bio_light'] },
+phy:  { label: 'ভৌতবিজ্ঞান', eps: ['phy_ix', 'physics', 'phy_refrac'] },
+ben:  { label: 'বাংলা', eps: ['ben_ix', 'bengali', 'ben_abhishek'] },
+math: { label: 'গণিত', eps: ['math_ix', 'math', 'math_circle'] },
+eng:  { label: 'English', eps: ['english', 'eng_x', 'eng_prep'] },
+his:  { label: 'ইতিহাস', eps: ['his_ix', 'history', 'his_ren'] },
+geo:  { label: 'ভূগোল', eps: ['geo_ix', 'geography', 'geo_atmo'] }
 };
 const SPEAKER_META = {
 Chairman:  { bn: '👨‍🏫 চেয়ারম্যান স্যার', col: '#fbbf24' },
@@ -17672,7 +17693,7 @@ const p = el('cmPreloadBadge');
 if (!p) return;
 const tot = cmTimeline.length || CM_EPISODES[cmEp].cues.length;
 if (cmPreloadedCnt > 0) { p.textContent = '⚡ ' + cmPreloadedCnt + '/' + tot + ' দৃশ্য ক্যাশড'; p.className = 'cm-pill is-synced'; }
-else { p.textContent = '⚡ ১৪টি ক্লাস প্রস্তুত (Zero-Skip)'; p.className = 'cm-pill is-synced'; }
+else { p.textContent = '⚡ ২১টি ক্লাস প্রস্তুত · Studio V7'; p.className = 'cm-pill is-synced'; }
 }
 function ensureMockDataLoaded_(cb) {
 if (cmDataReady) { if (cb) cb(); return; }
@@ -17692,7 +17713,7 @@ window.__CM_LAZY_BUNDLE__ = res;
 if (!CM_EPISODES[cmEp]) cmEp = 'biology';
 buildTimeline(cmEp);
 if (window.CM_PREP && window.CM_PREP.hydrateLazyBundle) window.CM_PREP.hydrateLazyBundle(res);
-if (ai) ai.textContent = '✅ ১৪টি ক্লাস, ৩৬+ আসল প্রশ্নোত্তর ও ৩৫টি লেসন প্ল্যান প্রস্তুত! Play চাপুন।';
+if (ai) ai.textContent = '✅ ২১টি ক্লাস, ৬০+ আসল প্রশ্নোত্তর ও ৩৫টি লেসন প্ল্যান প্রস্তুত! Play চাপুন।';
 const q = window.__cmPendingCbs.splice(0);
 q.forEach(fn => { try { fn(); } catch (e) {} });
 }
@@ -18268,7 +18289,12 @@ ctx.bezierCurveTo(fw * 0.55, -47, fw + 1, -43, fw, -19);
 ctx.bezierCurveTo(fw - 0.5, -2, fw * 0.72, 9, 8.4, 14.8);
 ctx.quadraticCurveTo(0, 19 + p.mouth * 1.9, -8.4, 14.8);
 ctx.bezierCurveTo(-fw * 0.72, 9, -fw + 0.5, -2, -fw, -19); ctx.closePath(); ctx.fill();
-if (p.stubble) { ctx.fillStyle = 'rgba(30, 41, 59, 0.08)'; ctx.beginPath(); ctx.arc(faceYaw * 0.45, 3, 14.8, 0.12 * Math.PI, 0.88 * Math.PI); ctx.fill(); }
+if (p.stubble) { ctx.fillStyle = 'rgba(30, 41, 59, 0.09)'; ctx.beginPath(); ctx.arc(faceYaw * 0.45, 3, 14.8, 0.12 * Math.PI, 0.88 * Math.PI); ctx.fill(); }
+ctx.fillStyle = p.saree ? 'rgba(244, 114, 182, 0.13)' : 'rgba(180, 83, 9, 0.07)';
+ctx.beginPath(); ctx.ellipse(-11.5 + faceYaw * 0.6, -7.5, 5.2, 3.0, 0, 0, Math.PI * 2); ctx.fill();
+if (spm <= 0.45) { ctx.beginPath(); ctx.ellipse(11.5 + faceYaw * 0.6, -7.5, 5.2, 3.0, 0, 0, Math.PI * 2); ctx.fill(); }
+ctx.strokeStyle = 'rgba(120, 53, 15, 0.14)'; ctx.lineWidth = 0.9;
+ctx.beginPath(); ctx.arc(faceYaw * 0.6, 12.2, 6.2, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
 
 ctx.fillStyle = p.hair;
 ctx.beginPath();
@@ -18943,6 +18969,198 @@ if (layer === 5 && p5 < 0.99) { activeNib = n5; markerColor = '#15803d'; }
 }
 drawSummaryFooter('মনে রাখো: উচ্চগতি = ক্ষয় | মধ্যগতি = বহন | নিম্নগতি = সঞ্চয় (বদ্বীপ)', '#ecfdf5', '#10b981', '#065f46');
 }
+else if (epKey === 'bio_light') {
+if (layer >= 3 && p3 > 0.01) {
+['১. আলোক শোষণ (গ্রানা)', '২. জলের ফোটোলাইসিস', '৩. ATP ও NADPH গঠন'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p3 - i * 0.3) * 3.5));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 18, by + 124 + i * 32, lp, { font: HW_BN, color: i === 1 ? '#0369a1' : '#1e293b' }); if (layer === 3 && p3 < 0.99 && lp < 1) { activeNib = n; markerColor = '#0369a1'; } }
+});
+}
+if (layer >= 4 && p4 > 0.01) {
+const gx = bx + 264, gy = by + 178;
+// Animated photon wave hitting PS-II -> e- chain -> PS-I
+ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.beginPath();
+for (let w = 0; w <= 50 * Math.min(1, p4 * 2); w += 4) {
+const wx = gx - 24 + w, wy = gy - 54 + w * 0.72 + Math.sin(w * 0.45 - nowSec * 10) * 4;
+if (w === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+} ctx.stroke();
+rRect(ctx, gx + 16, gy - 22, 92, 46, 10, '#dcfce7', '#15803d', 2.2);
+writeHandText(ctx, 'PS-II (P680)', gx + 62, gy + 5, p4, { font: HW_SM, color: '#14532d', align: 'center' });
+arrow(ctx, gx + 110, gy, gx + 166, gy - 22, '#0284c7', Math.max(0, (p4 - 0.3) * 2));
+rRect(ctx, gx + 168, gy - 44, 92, 46, 10, '#e0f2fe', '#0284c7', 2.2);
+writeHandText(ctx, 'PS-I (P700)', gx + 214, gy - 17, Math.max(0, (p4 - 0.4) * 2), { font: HW_SM, color: '#0c4a6e', align: 'center' });
+rRect(ctx, gx + 14, gy + 34, 114, 28, 7, '#fef3c7', '#d97706', 1.6);
+writeHandText(ctx, 'Mn²⁺ + Cl⁻ (OEC)', gx + 71, gy + 53, Math.max(0, (p4 - 0.5) * 2), { font: HW_SM, color: '#92400e', align: 'center' });
+if (layer === 4 && p4 < 0.99) { activeNib = { nibX: gx + 120 + Math.cos(p4 * 8) * 60, nibY: gy + Math.sin(p4 * 8) * 20 }; markerColor = '#15803d'; }
+}
+if (layer >= 5 && p5 > 0.01) {
+rRect(ctx, bx + 16, by + 256, bw - 32, 44, 8, '#f0fdf4', '#16a34a', 1.8);
+const neq = writeHandText(ctx, '2H₂O ─(Mn–Cl / আলোক)─► 4H⁺ + 4e⁻ + O₂↑  |  ATP + NADPH', bx + bw / 2, by + 284, p5, { font: HW_SM, color: '#14532d', align: 'center' });
+if (layer === 5 && p5 < 0.99) { activeNib = neq; markerColor = '#15803d'; }
+}
+drawSummaryFooter('কলকাতা ১১ ডিসে টিপ: নীল-লাল শোষণ বর্ণালি · এমারসন প্রভাব · Mn–Cl কমপ্লেক্স!', '#ecfdf5', '#10b981', '#065f46');
+} else if (epKey === 'ben_abhishek') {
+if (layer >= 3 && p3 > 0.01) {
+['• কাব্য: মেঘনাদবধ কাব্য (প্রথম সর্গ)', '• অম্বুরাশিসুতা = দেবী লক্ষ্মী (প্রভাষার ছদ্মবেশ)', '• রচয়িতা: মাইকেল মধুসূদন দত্ত (১৮৬১)'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p3 - i * 0.28) * 3.5));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 20, by + 118 + i * 32, lp, { font: HW_BN, color: i === 1 ? '#9333ea' : '#1e293b' }); if (layer === 3 && p3 < 0.99 && lp < 1) { activeNib = n; markerColor = '#7e22ce'; } }
+});
+}
+if (layer >= 4 && p4 > 0.01) {
+rRect(ctx, bx + 20, by + 204, 252, 92, 10, '#f5f3ff', '#7c3aed', 1.8);
+writeHandText(ctx, 'অমিত্রাক্ষর ছন্দ (১৪ মাত্রা)', bx + 146, by + 228, p4, { font: HW_BN, color: '#5b21b6', align: 'center' });
+writeHandText(ctx, '৮ + ৬ মাত্রা · অন্ত্যমিলহীন প্রবহমান', bx + 146, by + 258, Math.max(0, (p4 - 0.3) * 2), { font: HW_SM, color: '#1e293b', align: 'center' });
+writeHandText(ctx, 'বীরবাহু মৃত্যু → মেঘনাদ সেনাপতি', bx + 146, by + 282, Math.max(0, (p4 - 0.5) * 2), { font: HW_SM, color: '#0369a1', align: 'center' });
+if (layer === 4 && p4 < 0.99) { activeNib = { nibX: bx + 146, nibY: by + 258 }; markerColor = '#7c3aed'; }
+}
+if (layer >= 5 && p5 > 0.01) {
+rRect(ctx, bx + 286, by + 204, 256, 92, 10, '#fff7ed', '#ea580c', 1.8);
+writeHandText(ctx, 'মধুসূদন (১৮৬১) + B.Ed.', bx + 414, by + 228, p5, { font: HW_BN, color: '#9a3412', align: 'center' });
+writeHandText(ctx, 'নাটক: কৃষ্ণকুমারী | প্রহসন: ২টি', bx + 414, by + 256, Math.max(0, (p5 - 0.3) * 2), { font: HW_SM, color: '#1e293b', align: 'center' });
+const n5 = writeHandText(ctx, 'আরোহী পদ্ধতি · স্কিমা · শঙ্খ ঘোষ', bx + 414, by + 282, Math.max(0, (p5 - 0.55) * 2.5), { font: HW_SM, color: '#0f766e', align: 'center' });
+if (layer === 5 && p5 < 0.99) { activeNib = n5; markerColor = '#ea580c'; }
+}
+drawSummaryFooter('বারাসাত ও বাঁকুড়া টিপ: সরাসরি বিষয়ে ঢুকুন · ৪–৫টি ব্যাকআপ টপিক রাখুন!', '#fef3c7', '#d97706', '#92400e');
+} else if (epKey === 'phy_refrac') {
+if (layer >= 3 && p3 > 0.01) {
+['• লঘু (বায়ু) → ঘন (কাচ): অভিলম্বের দিকে', '• ঘন → লঘু: অভিলম্ব থেকে দূরে', '• উদাহরণ: জলের গ্লাসে বাঁকা পেনসিল'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p3 - i * 0.28) * 3.5));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 18, by + 118 + i * 30, lp, { font: HW_SM, color: '#1e293b' }); if (layer === 3 && p3 < 0.99 && lp < 1) { activeNib = n; markerColor = '#0284c7'; } }
+});
+}
+if (layer >= 4 && p4 > 0.01) {
+const rx = bx + 412, ry = by + 178;
+rRect(ctx, rx - 108, ry, 216, 62, 5, 'rgba(186,230,253,0.75)', '#0284c7', 2);
+ctx.strokeStyle = '#64748b'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(rx, ry - 54); ctx.lineTo(rx, ry + 72); ctx.stroke(); ctx.setLineDash([]);
+arrow(ctx, rx - 66, ry - 48, rx, ry, '#ef4444', Math.min(1, p4 * 2));
+arrow(ctx, rx, ry, rx + 34, ry + 62, '#dc2626', Math.max(0, (p4 - 0.45) * 2));
+writeHandText(ctx, 'i', rx - 18, ry - 20, p4, { font: HW_EQ, color: '#dc2626' });
+writeHandText(ctx, 'r (i > r)', rx + 14, ry + 42, Math.max(0, (p4 - 0.5) * 2), { font: HW_SM, color: '#0369a1' });
+if (layer === 4 && p4 < 0.99) { activeNib = { nibX: rx + 20, nibY: ry + 32 }; markerColor = '#dc2626'; }
+}
+if (layer >= 5 && p5 > 0.01) {
+rRect(ctx, bx + 18, by + 256, bw - 36, 44, 8, '#eff6ff', '#2563eb', 1.8);
+const neq = writeHandText(ctx, 'স্নেলের সূত্র:  sin i / sin r = μ  (প্রতিসরাঙ্ক)  |  মরীচিকা = অভ্যন্তরীণ পূর্ণ প্রতিফলন', bx + bw / 2, by + 284, p5, { font: HW_SM, color: '#1e3a8a', align: 'center' });
+if (layer === 5 && p5 < 0.99) { activeNib = neq; markerColor = '#2563eb'; }
+}
+drawSummaryFooter('মনে রাখো: i = 0° (লম্ব আপতন)-এ আলোর দিক পরিবর্তন হয় না!', '#eff6ff', '#0284c7', '#0c4a6e');
+} else if (epKey === 'math_circle') {
+if (layer >= 3 && p3 > 0.01) {
+const n3 = writeHandText(ctx, 'উপপাদ্য: একই চাপ AB-র ওপর কেন্দ্রস্থ ∠AOB = 2 × বৃত্তস্থ ∠ACB', bx + 18, by + 118, p3, { font: HW_BN, color: '#0c4a6e' });
+if (layer === 3 && p3 < 0.99) { activeNib = n3; markerColor = '#0284c7'; }
+}
+if (layer >= 4 && p4 > 0.01) {
+const cx = bx + 146, cy = by + 216, r = 68;
+ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2 * Math.min(1, p4 * 1.8)); ctx.stroke();
+const ax = cx - 50, ay = cy + 46, bpx = cx + 50, bpy = cy + 46, cpx = cx - 10, cpy = cy - 66;
+if (p4 > 0.35) {
+ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(cx, cy); ctx.lineTo(bpx, bpy); ctx.stroke();
+ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(cpx, cpy); ctx.lineTo(bpx, bpy); ctx.stroke();
+ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(cx, cy, 3.5, 0, Math.PI * 2); ctx.fill();
+writeHandText(ctx, 'O (2θ)', cx + 8, cy - 2, p4, { font: HW_SM, color: '#dc2626' });
+writeHandText(ctx, 'C (θ)', cpx + 8, cpy + 6, p4, { font: HW_SM, color: '#0284c7' });
+writeHandText(ctx, 'A', ax - 14, ay + 6, p4, { font: HW_SM, color: '#0f172a' });
+writeHandText(ctx, 'B', bpx + 6, bpy + 6, p4, { font: HW_SM, color: '#0f172a' });
+}
+if (layer === 4 && p4 < 0.99) { activeNib = { nibX: cx + Math.cos(p4 * 6.28) * r, nibY: cy + Math.sin(p4 * 6.28) * r }; markerColor = '#0284c7'; }
+}
+if (layer >= 5 && p5 > 0.01) {
+rRect(ctx, bx + 242, by + 148, 300, 146, 10, '#f8fafc', '#0284c7', 1.8);
+['প্রমাণ (C, O যুক্ত করে D পর্যন্ত):', '• OA = OC ⇒ ∠OAC = ∠OCA', '• বহিঃস্থ ∠AOD = 2∠OCA', '• যোগ করে: ∠AOB = 2∠ACB ✓', '⇒ অর্ধবৃত্তস্থ কোণ = ১৮০°/২ = ৯০°'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p5 - i * 0.18) * 4));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 254, by + 174 + i * 26, lp, { font: HW_SM, color: i >= 3 ? '#15803d' : '#1e293b' }); if (layer === 5 && p5 < 0.99 && lp < 1) { activeNib = n; markerColor = '#15803d'; } }
+});
+}
+drawSummaryFooter('ভাইভা টিপ: 5/0 অসংজ্ঞাত (∞ নয়) · শূন্য জোড় (0 = 2×0) · বৃত্তস্থ চতুর্ভুজ = ১৮০°', '#ecfdf5', '#10b981', '#065f46');
+} else if (epKey === 'eng_prep') {
+if (layer >= 3 && p3 > 0.01) {
+const n3 = writeHandText(ctx, 'Rule: Broadest (TOP) ──► Specific Surface (MID) ──► Exact Point (TIP)', bx + 18, by + 114, p3, { font: HW_SM, color: '#0c4a6e' });
+if (layer === 3 && p3 < 0.99) { activeNib = n3; markerColor = '#0284c7'; }
+}
+if (layer >= 4 && p4 > 0.01) {
+const px = bx + 170, py = by + 132;
+// Inverted 3-tier Pyramid: IN -> ON -> AT
+ctx.fillStyle = '#dbeafe'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(px - 130, py); ctx.lineTo(px + 130, py); ctx.lineTo(px + 86, py + 52); ctx.lineTo(px - 86, py + 52); ctx.closePath(); ctx.fill(); ctx.stroke();
+writeHandText(ctx, 'IN — Months · Years · Cities', px, py + 32, p4, { font: HW_SM, color: '#1e3a8a', align: 'center' });
+if (p4 > 0.35) {
+ctx.fillStyle = '#dcfce7'; ctx.strokeStyle = '#16a34a';
+ctx.beginPath(); ctx.moveTo(px - 86, py + 54); ctx.lineTo(px + 86, py + 54); ctx.lineTo(px + 44, py + 106); ctx.lineTo(px - 44, py + 106); ctx.closePath(); ctx.fill(); ctx.stroke();
+writeHandText(ctx, 'ON — Days · Dates · Surfaces', px, py + 86, Math.min(1, (p4 - 0.35) * 2.5), { font: HW_SM, color: '#14532d', align: 'center' });
+}
+if (p4 > 0.65) {
+ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#d97706';
+ctx.beginPath(); ctx.moveTo(px - 44, py + 108); ctx.lineTo(px + 44, py + 108); ctx.lineTo(px, py + 158); ctx.closePath(); ctx.fill(); ctx.stroke();
+writeHandText(ctx, 'AT (Exact!)', px, py + 132, Math.min(1, (p4 - 0.65) * 3), { font: HW_SM, color: '#92400e', align: 'center' });
+}
+if (layer === 4 && p4 < 0.99) { activeNib = { nibX: px, nibY: py + p4 * 140 }; markerColor = '#16a34a'; }
+}
+if (layer >= 5 && p5 > 0.01) {
+rRect(ctx, bx + 318, by + 144, 226, 146, 10, '#f8fafc', '#6366f1', 1.8);
+['Live Classroom Drill:', '"I reached Kolkata', ' IN December,', ' ON Monday,', ' AT 10:00 AM."'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p5 - i * 0.18) * 4));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 332, by + 170 + i * 26, lp, { font: HW_SM, color: i === 0 ? '#4338ca' : '#0f172a' }); if (layer === 5 && p5 < 0.99 && lp < 1) { activeNib = n; markerColor = '#4338ca'; } }
+});
+}
+drawSummaryFooter('BETWEEN = 2 distinct items  |  AMONG = group of 3+  |  ESL Bilingual Scaffolding!', '#f5f3ff', '#7c3aed', '#4c1d95');
+} else if (epKey === 'his_ren') {
+if (layer >= 3 && p3 > 0.01) {
+rRect(ctx, bx + 18, by + 108, 256, 130, 10, '#eff6ff', '#2563eb', 1.8);
+['রাজা রামমোহন রায়', '• একেশ্বরবাদ ও যুক্তিবাদ', '• ১৮২৮: ব্রাহ্মসভা প্রতিষ্ঠা', '• ১৮২৯: সতীদাহ রদ (বেন্টিঙ্ক)'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p3 - i * 0.22) * 4));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 30, by + 134 + i * 28, lp, { font: i === 0 ? HW_BN : HW_SM, color: i === 0 ? '#1d4ed8' : '#1e293b' }); if (layer === 3 && p3 < 0.99 && lp < 1) { activeNib = n; markerColor = '#1d4ed8'; } }
+});
+}
+if (layer >= 4 && p4 > 0.01) {
+rRect(ctx, bx + 288, by + 108, 256, 130, 10, '#f0fdf4', '#16a34a', 1.8);
+['ঈশ্বরচন্দ্র বিদ্যাসাগর', '• মানবতাবাদ ও বর্ণপরিচয়', '• ১৮৪৯: বেথুন স্কুল ও ৩৫ বালিকা স্কুল', '• ১৮৫৬: বিধবাবিবাহ আইন'].forEach((ln, i) => {
+const lp = Math.max(0, Math.min(1, (p4 - i * 0.22) * 4));
+if (lp > 0) { const n = writeHandText(ctx, ln, bx + 300, by + 134 + i * 28, lp, { font: i === 0 ? HW_BN : HW_SM, color: i === 0 ? '#15803d' : '#1e293b' }); if (layer === 4 && p4 < 0.99 && lp < 1) { activeNib = n; markerColor = '#15803d'; } }
+});
+}
+if (layer >= 5 && p5 > 0.01) {
+arrow(ctx, bx + 32, by + 274, bx + 528, by + 274, '#d97706', p5);
+[['১৮১৭', 'হিন্দু কলেজ', 82], ['১৮২৯', 'সতীদাহ রদ', 208], ['১৮৪৯', 'বেথুন স্কুল', 340], ['১৮৫৬', 'বিধবাবিবাহ', 474]].forEach(([yr, lbl, dx], i) => {
+if (p5 > i * 0.22) {
+ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(bx + dx, by + 274, 5, 0, Math.PI * 2); ctx.fill();
+writeHandText(ctx, yr + ' · ' + lbl, bx + dx, by + 262, 1, { font: HW_SM, color: '#92400e', align: 'center' });
+}
+});
+if (layer === 5 && p5 < 0.99) { activeNib = { nibX: bx + 32 + 496 * p5, nibY: by + 274 }; markerColor = '#d97706'; }
+}
+drawSummaryFooter('ভাইভা টিপ: ১৭৬৪ বক্সার (দেওয়ানি ১৭৬৫) পলাশীর চেয়ে বেশি নির্ণায়ক ছিল!', '#fef3c7', '#d97706', '#92400e');
+} else if (epKey === 'geo_atmo') {
+const layers = [
+[248, 52, '#bae6fd', '#0284c7', 'ট্রপোস্ফিয়ার (০–১৮ কিমি) · ক্ষুব্ধমণ্ডল (ঝড়-বৃষ্টি)'],
+[196, 50, '#dcfce7', '#16a34a', 'স্ট্র্যাটোস্ফিয়ার (১৮–৫০ কিমি) · ওজোন (O₃) + জেট বিমান'],
+[146, 48, '#e0e7ff', '#4f46e5', 'মেসোস্ফিয়ার (৫০–৮০ কিমি) · শীতলতম · উল্কা ধ্বংস'],
+[102, 42, '#fae8ff', '#9333ea', 'থার্মোস্ফিয়ার (৮০+ কিমি) · বেতার তরঙ্গ প্রতিফলন']
+];
+if (layer >= 3 && p3 > 0.01) {
+rRect(ctx, bx + 20, by + layers[0][0], bw - 40, layers[0][1], 7, layers[0][2], layers[0][3], 1.8);
+const n3 = writeHandText(ctx, layers[0][4], bx + 34, by + layers[0][0] + 32, p3, { font: HW_SM, color: '#0c4a6e' });
+if (layer === 3 && p3 < 0.99) { activeNib = n3; markerColor = '#0284c7'; }
+}
+if (layer >= 4 && p4 > 0.01) {
+rRect(ctx, bx + 20, by + layers[1][0], bw - 40, layers[1][1], 7, layers[1][2], layers[1][3], 1.8);
+const n4 = writeHandText(ctx, layers[1][4], bx + 34, by + layers[1][0] + 30, p4, { font: HW_SM, color: '#14532d' });
+// Animated mini jet plane gliding across Stratosphere!
+const jx = bx + 390 + ((nowSec * 36) % 130);
+ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(jx, by + 216); ctx.lineTo(jx + 22, by + 221); ctx.lineTo(jx, by + 226); ctx.lineTo(jx + 5, by + 221); ctx.closePath(); ctx.fill();
+if (layer === 4 && p4 < 0.99) { activeNib = n4; markerColor = '#16a34a'; }
+}
+if (layer >= 5 && p5 > 0.01) {
+[2, 3].forEach((li, k) => {
+const lp = Math.max(0, Math.min(1, (p5 - k * 0.45) * 2.5));
+if (lp > 0) {
+rRect(ctx, bx + 20, by + layers[li][0], bw - 40, layers[li][1], 7, layers[li][2], layers[li][3], 1.8);
+const n = writeHandText(ctx, layers[li][4], bx + 34, by + layers[li][0] + 28, lp, { font: HW_SM, color: '#312e81' });
+if (layer === 5 && p5 < 0.99 && lp < 1) { activeNib = n; markerColor = '#4f46e5'; }
+}
+});
+}
+drawSummaryFooter('পশ্চিমবঙ্গ জিকে: কর্কটক্রান্তি (৫ জেলা) · রাঢ় বাংলা · ওজোন ক্ষয়ে CFC দায়ী!', '#ecfdf5', '#10b981', '#065f46');
+}
 return activeNib ? { x: activeNib.nibX, y: activeNib.nibY, color: markerColor } : null;
 }
 function drawPanelistReactionPiP(ctx, nowSec, bC, bM, approving) {
@@ -19023,8 +19241,9 @@ if (cue.cam === 'PANEL')     { tZ = 1.22; tX = -42;  tY = -28; }
 if (cue.cam === 'CAND_SEAT') { tZ = 1.26; tX = -388; tY = -88; }
 const cb = el('cmCamBadge'); if (cb) cb.textContent = 'CAM: ' + cue.cam;
 }
-const camAlpha = Math.min(1, dt * 4.8);
+const camAlpha = Math.min(1, dt * 4.5);
 cmZoom += (tZ - cmZoom) * camAlpha; cmX += (tX - cmX) * camAlpha; cmY += (tY - cmY) * camAlpha;
+const camBreathX = Math.sin(nowSec * 0.65) * 1.8, camBreathY = Math.cos(nowSec * 0.52) * 1.2;
 const act = cue ? cue.action : 'SEATED';
 let targetX = 856, targetY = 322, targetDoor = 0, targetSit = 0;
 if (act === 'DOOR_KNOCK') { targetX = 112; targetY = 318; targetDoor = 0.22; }
@@ -19053,7 +19272,7 @@ cmWalkBlend += ((isWalking ? 1 : 0) - cmWalkBlend) * Math.min(1, dt * 8.5);
 cmSitFactor += (((isWalking ? 0 : targetSit) - cmSitFactor) * Math.min(1, dt * 5.5));
 cmDoorOpen += (targetDoor - cmDoorOpen) * Math.min(1, dt * 5.0);
 ctx.clearRect(0, 0, 1280, 720);
-ctx.save(); ctx.translate(cmX, cmY); ctx.scale(cmZoom, cmZoom);
+ctx.save(); ctx.translate(cmX + camBreathX, cmY + camBreathY); ctx.scale(cmZoom, cmZoom);
 
 const wg = ctx.createLinearGradient(0, 0, 0, 495); wg.addColorStop(0, '#f8fafc'); wg.addColorStop(0.6, '#f1f5f9'); wg.addColorStop(1, '#e2e8f0');
 ctx.fillStyle = wg; ctx.fillRect(0, 0, 1280, 495);
@@ -19074,9 +19293,31 @@ ctx.fillStyle = 'rgba(255,255,255,0.82)'; const clX = 178 + ((nowSec * 5) % 62);
 ctx.beginPath(); ctx.arc(clX, 192, 11, 0, Math.PI * 2); ctx.arc(clX + 12, 190, 9, 0, Math.PI * 2); ctx.fill();
 ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.2;
 ctx.beginPath(); ctx.moveTo(216, 162); ctx.lineTo(216, 260); ctx.moveTo(162, 211); ctx.lineTo(270, 211); ctx.stroke();
-rRect(ctx, 165, 96, 480, 38, 8, '#1e3a8a', '#3b82f6', 1.8);
-ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14.8px "Noto Sans Bengali", sans-serif'; ctx.textAlign = 'center';
-ctx.fillText('পশ্চিমবঙ্গ স্কুল সার্ভিস কমিশন · 2nd SLST (IX–X) ইন্টারভিউ বোর্ড', 405, 120);
+// Volumetric sunlight shaft from window + gentle dust motes
+const sunShaft = ctx.createLinearGradient(165, 165, 420, 560);
+sunShaft.addColorStop(0, 'rgba(254, 249, 195, 0.24)'); sunShaft.addColorStop(1, 'rgba(254, 249, 195, 0)');
+ctx.fillStyle = sunShaft; ctx.beginPath(); ctx.moveTo(162, 162); ctx.lineTo(270, 162); ctx.lineTo(485, 580); ctx.lineTo(260, 580); ctx.closePath(); ctx.fill();
+for (let dm = 0; dm < 7; dm++) {
+const dmx = 215 + ((dm * 43 + nowSec * 9) % 210), dmy = 195 + ((dm * 59 + Math.sin(nowSec + dm) * 18) % 290);
+ctx.fillStyle = 'rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(dmx, dmy, 1.5, 0, Math.PI * 2); ctx.fill();
+}
+// Subtle spinning overhead ceiling fan (classic WBSSC hall realism!)
+ctx.save(); ctx.translate(405, 36);
+ctx.fillStyle = '#475569'; ctx.fillRect(-3, -36, 6, 36);
+for (let fb = 0; fb < 3; fb++) {
+const fa = nowSec * 5.2 + fb * (Math.PI * 2 / 3);
+const bxF = Math.cos(fa) * 68;
+ctx.fillStyle = 'rgba(100,116,139,0.55)'; ctx.beginPath(); ctx.ellipse(bxF * 0.5, 2, Math.abs(bxF) * 0.52 + 6, 4.2, 0, 0, Math.PI * 2); ctx.fill();
+}
+ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.ellipse(0, 2, 13, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+// Dynamic Regional SSC Zone & Board Banner
+const epMeta = CM_EPISODES[cmEp] || {};
+rRect(ctx, 160, 88, 490, 44, 8, '#1e3a8a', '#3b82f6', 1.8);
+ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13.8px "Noto Sans Bengali", sans-serif'; ctx.textAlign = 'center';
+ctx.fillText('পশ্চিমবঙ্গ স্কুল সার্ভিস কমিশন · 2nd SLST (IX–X) ইন্টারভিউ বোর্ড', 405, 107);
+ctx.fillStyle = '#fde047'; ctx.font = 'bold 11.4px "Noto Sans Bengali", sans-serif';
+ctx.fillText('📍 ' + (epMeta.zoneLabel || 'পশ্চিমবঙ্গ আঞ্চলিক SSC বোর্ড · ডিসেম্বর ২০২৬'), 405, 124);
 const ckX = 632, ckY = 178;
 ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.6;
 ctx.beginPath(); ctx.arc(ckX, ckY, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -19098,9 +19339,14 @@ const liveNib = drawHandwrittenBoard(ctx, cmEp, curLayer, nowSec);
 const bM = calcSmoothBlink(nowMs, 4200, 400), bC = calcSmoothBlink(nowMs, 4800, 1900), bE = calcSmoothBlink(nowMs, 4500, 3100), bCand = calcSmoothBlink(nowMs, 3900, 950);
 const sp = cue ? cue.speaker : '', lookDir = (cue && cue.cam === 'BOARD') ? 1 : (cmCandX < 400 ? -0.9 : 0.72);
 const panelApprove = (sp === 'Candidate' && (cue.stage === 'viva' || cue.stage === 'demo'));
+const isAllFemBoard = Boolean((CM_EPISODES[cmEp] || {}).panelMode === 'ALL_FEMALE');
 const pMadam = { x: 235, y: 294, s: 0.96, t: nowSec, phase: 0.5, deskSeated: true, skin: '#eab676', skinLight: '#f4ce9c', skinShade: '#c68b59', hair: '#1e293b', outfit: '#be185d', outfitLight: '#db2777', outfitDark: '#831843', saree: true, sareeBorder: '#fde047', speaking: (sp === 'Madam' || sp === 'PanelAll'), mouth: (sp === 'Madam' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bM, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.cam === 'BOARD'), approvingNod: panelApprove };
-const pChair = { x: 395, y: 288, s: 1.02, t: nowSec, phase: 1.8, deskSeated: true, senior: true, skin: '#e0ac69', skinLight: '#ecc088', skinShade: '#b88247', hair: '#64748b', outfit: '#1e293b', outfitLight: '#334155', outfitDark: '#0f172a', tie: '#dc2626', glasses: true, mustache: true, speaking: (sp === 'Chairman' || sp === 'PanelAll'), mouth: (sp === 'Chairman' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bC, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.stage === 'viva'), approvingNod: panelApprove };
-const pMember = { x: 552, y: 294, s: 0.96, t: nowSec, phase: 3.1, deskSeated: true, stubble: true, skin: '#d99b66', skinLight: '#e8b382', skinShade: '#ad7241', hair: '#334155', outfit: '#0f766e', outfitLight: '#14b8a6', outfitDark: '#134e4a', shirt: '#e0f2fe', tie: '#1e3a8a', speaking: (sp === 'Member' || sp === 'PanelAll'), mouth: (sp === 'Member' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bE, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.cam === 'BOARD'), approvingNod: panelApprove };
+const pChair = isAllFemBoard
+  ? { x: 395, y: 288, s: 1.01, t: nowSec, phase: 1.8, deskSeated: true, senior: true, skin: '#e5b278', skinLight: '#f2ca9b', skinShade: '#bf8952', hair: '#475569', outfit: '#0f766e', outfitLight: '#14b8a6', outfitDark: '#115e59', saree: true, sareeBorder: '#f59e0b', glasses: true, speaking: (sp === 'Chairman' || sp === 'PanelAll'), mouth: (sp === 'Chairman' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bC, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.stage === 'viva'), approvingNod: panelApprove }
+  : { x: 395, y: 288, s: 1.02, t: nowSec, phase: 1.8, deskSeated: true, senior: true, skin: '#e0ac69', skinLight: '#ecc088', skinShade: '#b88247', hair: '#64748b', outfit: '#1e293b', outfitLight: '#334155', outfitDark: '#0f172a', tie: '#dc2626', glasses: true, mustache: true, speaking: (sp === 'Chairman' || sp === 'PanelAll'), mouth: (sp === 'Chairman' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bC, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.stage === 'viva'), approvingNod: panelApprove };
+const pMember = isAllFemBoard
+  ? { x: 552, y: 294, s: 0.96, t: nowSec, phase: 3.1, deskSeated: true, skin: '#dfa86e', skinLight: '#edc08e', skinShade: '#b87f47', hair: '#1e293b', outfit: '#6d28d9', outfitLight: '#8b5cf6', outfitDark: '#4c1d95', saree: true, sareeBorder: '#fde047', speaking: (sp === 'Member' || sp === 'PanelAll'), mouth: (sp === 'Member' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bE, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.cam === 'BOARD'), approvingNod: panelApprove }
+  : { x: 552, y: 294, s: 0.96, t: nowSec, phase: 3.1, deskSeated: true, stubble: true, skin: '#d99b66', skinLight: '#e8b382', skinShade: '#ad7241', hair: '#334155', outfit: '#0f766e', outfitLight: '#14b8a6', outfitDark: '#134e4a', shirt: '#e0f2fe', tie: '#1e3a8a', speaking: (sp === 'Member' || sp === 'PanelAll'), mouth: (sp === 'Member' || sp === 'PanelAll') ? mouth : 0, blinkAmt: bE, lookX: lookDir, takingNotes: (sp === 'Candidate' && cue.cam === 'BOARD'), approvingNod: panelApprove };
 
 drawHyperRealisticPerson(ctx, pMadam); drawHyperRealisticPerson(ctx, pChair); drawHyperRealisticPerson(ctx, pMember);
 
@@ -19118,7 +19364,22 @@ rRect(ctx, 472, 376, 12, 21, 3, 'rgba(186, 230, 253, 0.85)', '#0284c7', 1);
 drawPanelistSeamlessArms(ctx, pMadam, 398);
 drawPanelistSeamlessArms(ctx, pChair, 398);
 drawPanelistSeamlessArms(ctx, pMember, 398);
-[['ম্যাডাম (বিশেষজ্ঞ)', 235, pMadam.speaking], ['চেয়ারম্যান স্যার', 395, pChair.speaking], ['সদস্য স্যার', 552, pMember.speaking]].forEach(np => {
+// Desk wood-grain sheen & candidate dossier folder
+ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(166, 458, 456, 3); ctx.fillRect(166, 486, 456, 2);
+rRect(ctx, 274, 391, 34, 7, 2, '#1d4ed8', '#93c5fd', 0.9);
+// Real 4-Minute Alarm Timer on Desk (Kolkata 11 Dec Life Science / Round-2 Boards!)
+if ((CM_EPISODES[cmEp] || {}).hasTimer) {
+const demoLeft = Math.max(0, 240 - Math.floor(cmTime * 2.2));
+const dmm = Math.floor(demoLeft / 60), dss = String(demoLeft % 60).padStart(2, '0');
+const warnT = demoLeft <= 45;
+rRect(ctx, 412, 376, 50, 21, 4, warnT ? '#7f1d1d' : '#0f172a', warnT ? '#f87171' : '#38bdf8', 1.4);
+ctx.fillStyle = warnT ? '#fca5a5' : '#34d399'; ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center';
+ctx.fillText(dmm + ':' + dss, 437, 390);
+}
+const npList = isAllFemBoard
+  ? [['বিশেষজ্ঞ ম্যাডাম', 235, pMadam.speaking], ['চেয়ারপার্সন ম্যাডাম', 395, pChair.speaking], ['সদস্য ম্যাডাম', 552, pMember.speaking]]
+  : [['ম্যাডাম (বিশেষজ্ঞ)', 235, pMadam.speaking], ['চেয়ারম্যান স্যার', 395, pChair.speaking], ['সদস্য স্যার', 552, pMember.speaking]];
+npList.forEach(np => {
 rRect(ctx, np[1] - 58, 424, 116, 22, 5, np[2] ? '#0284c7' : '#d97706', np[2] ? '#bae6fd' : '#fef3c7', 1.3);
 ctx.fillStyle = np[2] ? '#ffffff' : '#0f172a'; ctx.font = 'bold 10.5px "Noto Sans Bengali", sans-serif'; ctx.textAlign = 'center';
 ctx.fillText(np[0], np[1], 439);
@@ -19161,6 +19422,17 @@ rRect(ctx, 504, 432, 82, 14, 4, '#92400e', '#451a03', 1.5);
 rRect(ctx, 522, 424, 42, 8, 2, '#f8fafc', '#94a3b8', 1);
 }
 ctx.restore();
+if (activelyWritingNow && writeTargetPt) {
+ctx.save(); ctx.translate(cmX + camBreathX, cmY + camBreathY); ctx.scale(cmZoom, cmZoom);
+const ng = ctx.createRadialGradient(writeTargetPt.x, writeTargetPt.y, 1, writeTargetPt.x, writeTargetPt.y, 14);
+ng.addColorStop(0, 'rgba(56,189,248,0.55)'); ng.addColorStop(1, 'rgba(56,189,248,0)');
+ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(writeTargetPt.x, writeTargetPt.y, 14, 0, Math.PI * 2); ctx.fill();
+ctx.restore();
+}
+// Subtle cinematic corner depth vignette for authentic studio broadcast look
+const vig = ctx.createRadialGradient(640, 340, 380, 640, 360, 760);
+vig.addColorStop(0, 'rgba(2,6,23,0)'); vig.addColorStop(1, 'rgba(2,6,23,0.22)');
+ctx.fillStyle = vig; ctx.fillRect(0, 0, 1280, 720);
 if (cue && cue.cam === 'BOARD') drawPanelistReactionPiP(ctx, nowSec, bC, bM, panelApprove);
 
 ctx.fillStyle = 'rgba(10, 18, 36, 0.9)'; ctx.fillRect(0, 0, 1280, 44);
@@ -19373,7 +19645,8 @@ setTab('mockstudio');
 };
 window.closeCartoonMockModal = function() { if (activeTab === 'mockstudio') setTab('unique'); };
 })();
-} catch (errMock) { console.error('[MOCK_STUDIO]', errMock); }</script>
+} catch (errMock) { console.error('[MOCK_STUDIO]', errMock); }
+</script>
 <script id="tutVidScript">try {
 (function initBengaliTutorialVideo_() {
   const STEPS = [
