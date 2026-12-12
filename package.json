@@ -1,0 +1,18 @@
+{
+  "name": "wbssc-slst-2025-portal",
+  "version": "8.9.4",
+  "description": "WBSSC 2nd SLST 2025 Official Counselling, School Map & Mock Interview Android App",
+  "scripts": {
+    "setup:android": "npx cap add android && node scripts/configure-android.js && npx cap sync android",
+    "sync:android": "node scripts/configure-android.js && npx cap sync android",
+    "open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
