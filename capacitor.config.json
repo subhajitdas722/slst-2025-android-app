@@ -3,8 +3,10 @@
   "appName": "SLST 2025 Portal",
   "webDir": "www",
   "server": {
-    "androidScheme": "https",
+    "url": "https://subhajitdas722.github.io/slst-2025-android-app/",
+    "cleartext": false,
     "allowNavigation": [
+      "subhajitdas722.github.io",
       "script.google.com",
       "script.googleusercontent.com",
       "*.openstreetmap.org",
