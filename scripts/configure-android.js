@@ -55,10 +55,16 @@ const javaRoot = path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'ja
 if (fs.existsSync(javaRoot)) {
   const customMain = `package com.slst2025.wbsscportal;
 
+import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
@@ -69,13 +75,33 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
     }
 
+    private boolean isNetworkAvailable() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return true;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                Network net = cm.getActiveNetwork();
+                if (net == null) return false;
+                NetworkCapabilities caps = cm.getNetworkCapabilities(net);
+                return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+            }
+            return true;
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
     @Override
     public void onStart() {
         super.onStart();
         if (this.bridge != null && this.bridge.getWebView() != null) {
             WebView wv = this.bridge.getWebView();
-            wv.getSettings().setGeolocationEnabled(true);
-            wv.getSettings().setMediaPlaybackRequiresUserGesture(false);
+            WebSettings ws = wv.getSettings();
+            ws.setGeolocationEnabled(true);
+            ws.setDomStorageEnabled(true);
+            ws.setMediaPlaybackRequiresUserGesture(false);
+            ws.setCacheMode(isNetworkAvailable() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+
             this.bridge.setWebViewClient(new BridgeWebViewClient(this.bridge) {
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
@@ -96,5 +122,5 @@ public class MainActivity extends BridgeActivity {
 }
 `;
   fs.writeFileSync(javaRoot, customMain, 'utf8');
-  console.log('✅ Patched MainActivity.java using BridgeWebViewClient!');
+  console.log('✅ Patched MainActivity.java (Live-Hosted + Offline Cache Fallback)!');
 }
