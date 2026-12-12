@@ -24,7 +24,6 @@ perms.forEach(p => {
   }
 });
 
-// Add Android 11+ <queries> so UPI apps (GPay/PhonePe/Paytm), WhatsApp, Maps & Dialer open seamlessly!
 if (!xml.includes('<queries>')) {
   const queriesBlock = `    <queries>
         <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="upi" /></intent>
@@ -38,7 +37,6 @@ if (!xml.includes('<queries>')) {
 fs.writeFileSync(manifestPath, xml, 'utf8');
 console.log('✅ Patched AndroidManifest.xml with GPS, Mic & UPI/WhatsApp intents!');
 
-// Copy our custom 512px / 192px app icon into Android mipmap launcher folders!
 const iconSrc = path.join(__dirname, '..', 'www', 'icon-512.png');
 const resDir = path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'res');
 if (fs.existsSync(iconSrc) && fs.existsSync(resDir)) {
@@ -53,7 +51,6 @@ if (fs.existsSync(iconSrc) && fs.existsSync(resDir)) {
   console.log('✅ Applied custom SLST 2025 App Icon to Android mipmap folders!');
 }
 
-// Patch MainActivity.java so WebView auto-grants GPS & Microphone permissions when user allows them!
 const javaRoot = path.join(__dirname, '..', 'android', 'app', 'src', 'main', 'java', 'com', 'slst2025', 'wbsscportal', 'MainActivity.java');
 if (fs.existsSync(javaRoot)) {
   const customMain = `package com.slst2025.wbsscportal;
@@ -61,13 +58,10 @@ if (fs.existsSync(javaRoot)) {
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.webkit.GeolocationPermissions;
-import android.webkit.PermissionRequest;
-import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.BridgeWebViewClient;
 
 public class MainActivity extends BridgeActivity {
     @Override
@@ -82,18 +76,7 @@ public class MainActivity extends BridgeActivity {
             WebView wv = this.bridge.getWebView();
             wv.getSettings().setGeolocationEnabled(true);
             wv.getSettings().setMediaPlaybackRequiresUserGesture(false);
-            wv.setWebChromeClient(new WebChromeClient() {
-                @Override
-                public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback) {
-                    callback.invoke(origin, true, false);
-                }
-                @Override
-                public void onPermissionRequest(final PermissionRequest request) {
-                    runOnUiThread(() -> request.grant(request.getResources()));
-                }
-            });
-            final WebViewClient orig = wv.getWebViewClient();
-            wv.setWebViewClient(new WebViewClient() {
+            this.bridge.setWebViewClient(new BridgeWebViewClient(this.bridge) {
                 @Override
                 public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                     String url = req.getUrl().toString();
@@ -105,7 +88,7 @@ public class MainActivity extends BridgeActivity {
                             return true;
                         } catch (Exception ignored) {}
                     }
-                    return orig != null && orig.shouldOverrideUrlLoading(view, req);
+                    return super.shouldOverrideUrlLoading(view, req);
                 }
             });
         }
@@ -113,5 +96,5 @@ public class MainActivity extends BridgeActivity {
 }
 `;
   fs.writeFileSync(javaRoot, customMain, 'utf8');
-  console.log('✅ Patched MainActivity.java for Native UPI, WhatsApp, Maps, GPS & Mic support!');
+  console.log('✅ Patched MainActivity.java using BridgeWebViewClient!');
 }
