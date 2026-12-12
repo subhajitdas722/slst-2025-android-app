@@ -2582,6 +2582,13 @@ WBSSC Official Phase-1 Counselling Dates &amp; Saltlake Venue (Memo 2337) are <s
 <option value="history">ইতিহাস (দশম) — ১৮৫৭-র মহাবিদ্রোহ</option>
 <option value="geo_ix">ভূগোল (নবম) — আবহবিকার ও ক্ষয়ীভবন</option>
 <option value="geography">ভূগোল (দশম) — নদীর তিন গতি ও সুন্দরবন বদ্বীপ</option>
+<option value="bio_light">🔥 জীবনবিজ্ঞান (কলকাতা ১১ ডিসে) — আলোক দশা</option>
+<option value="ben_abhishek">🔥 বাংলা (বারাসাত ৯ ডিসে + বাঁকুড়া) — অভিষেক ও শঙ্খ ঘোষ</option>
+<option value="phy_refrac">🔥 ভৌতবিজ্ঞান (রাউন্ড-২) — আলোর প্রতিসরণ ও স্নেলের সূত্র</option>
+<option value="math_circle">🔥 গণিত (রাউন্ড-২) — বৃত্তস্থ ও কেন্দ্রস্থ কোণ</option>
+<option value="eng_prep">🔥 English (Round-2) — Prepositions IN/ON/AT Pyramid</option>
+<option value="his_ren">🔥 ইতিহাস (রাউন্ড-২) — বাংলার নবজাগরণ (রামমোহন ও বিদ্যাসাগর)</option>
+<option value="geo_atmo">🔥 ভূগোল (রাউন্ড-২) — বায়ুমণ্ডলের স্তরবিন্যাস ও ওজোন স্তর</option>
 </select>
 <select id="cmAvatarSel" onchange="CM_STUDIO.onAvatarChange()">
 <option value="MALE">প্রার্থী: অনির্বাণ (Male)</option>
@@ -3722,6 +3729,13 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <option value="history">History (X) — Revolt of 1857 (22 Scenes)</option>
 <option value="geo_ix">Geography (IX) — Weathering &amp; Erosion (22 Scenes)</option>
 <option value="geography">Geography (X) — Fluvial Landforms &amp; Delta (22 Scenes)</option>
+<option value="bio_light">Bio (Kolkata 11 Dec) — Light Phase &amp; 4-Min Timer (24 Scenes)</option>
+<option value="ben_abhishek">Bengali (Barasat 9 Dec) — Abhishek &amp; Shankha Ghosh (24 Scenes)</option>
+<option value="phy_refrac">Phy (Round-2) — Refraction &amp; Snell's Law (21 Scenes)</option>
+<option value="math_circle">Math (Round-2) — Circle Angle Theorem (18 Scenes)</option>
+<option value="eng_prep">English (Round-2) — Prepositions Pyramid (18 Scenes)</option>
+<option value="his_ren">History (Round-2) — Bengal Renaissance (18 Scenes)</option>
+<option value="geo_atmo">Geography (Round-2) — Layers of Atmosphere (18 Scenes)</option>
 </select>
 <select id="adminMockAvSel" style="padding:5px 8px;font-size:11.8px">
 <option value="MALE">Male Candidate (Anirban)</option>
@@ -17701,7 +17715,7 @@ window.__cmPendingCbs = window.__cmPendingCbs || [];
 if (cb) window.__cmPendingCbs.push(cb);
 if (cmDataLoading) return;
 cmDataLoading = true;
-const ai = el('cmAudioInfo'); if (ai) ai.textContent = '⏳ Loading all 14 Class IX–X Mock Demos, 36 Real Viva Q&As & 35 Lesson Plans…';
+const ai = el('cmAudioInfo'); if (ai) ai.textContent = '⏳ Loading all 21 Class IX–X Studio V7 Demos, 60 Real Viva Q&As & 35 Lesson Plans…';
 if (typeof google === 'undefined' || !google.script || !google.script.run) { cmDataLoading = false; return; }
 google.script.run
 .withSuccessHandler(res => {
@@ -18267,7 +18281,7 @@ const fw = (p.senior ? 22.0 : (p.saree ? 20.0 : 20.8)) * (1 - spm * 0.14);
 
 const neckGrad = ctx.createLinearGradient(-8, 6, 8, 28);
 neckGrad.addColorStop(0, p.skinShade || '#c68b59'); neckGrad.addColorStop(0.55, p.skin); neckGrad.addColorStop(1, p.skinLight || p.skin);
-ctx.fillStyle = neckGrad; ctx.beginPath(); ctx.roundRect(-7.8, 6, 15.6, 22, 5); ctx.fill();
+ctx.fillStyle = neckGrad; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-7.8, 6, 15.6, 22, 5); else ctx.rect(-7.8, 6, 15.6, 22); ctx.fill();
 ctx.fillStyle = 'rgba(85, 38, 12, 0.22)'; ctx.beginPath(); ctx.ellipse(0, 12, 10, 4.5, 0, 0, Math.PI * 2); ctx.fill();
 
 const ears = spm > 0.45 ? [[-fw + 1, 0]] : [[-fw - 0.5, 0], [fw + 0.5, 1]];
@@ -18349,7 +18363,7 @@ const mx = faceYaw * 0.72 + spm * 2.5, lipCol = p.saree ? '#b91c48' : '#8c4239';
 if (p.mouth > 0.05) {
 const mh = 1.3 + p.mouth * 6.2, mw = 4.6 + p.mouth * 2.6;
 ctx.fillStyle = '#5c1118'; ctx.beginPath(); ctx.ellipse(mx, 3.8, mw, mh, 0, 0, Math.PI * 2); ctx.fill();
-if (p.mouth > 0.22) { ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.roundRect(mx - mw * 0.55, 3.8 - mh * 0.72, mw * 1.1, 1.9, 1); ctx.fill(); }
+if (p.mouth > 0.22) { ctx.fillStyle = '#f8fafc'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(mx - mw * 0.55, 3.8 - mh * 0.72, mw * 1.1, 1.9, 1); else ctx.rect(mx - mw * 0.55, 3.8 - mh * 0.72, mw * 1.1, 1.9); ctx.fill(); }
 ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(mx, 3.8 + mh * 0.52, mw * 0.44, mh * 0.25, 0, 0, Math.PI * 2); ctx.fill();
 ctx.strokeStyle = lipCol; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.ellipse(mx, 3.8, mw, mh, 0, 0, Math.PI * 2); ctx.stroke();
 } else {
@@ -18942,7 +18956,7 @@ const n5 = writeHandText(ctx, 'আবহবিকার → রেগোলি�
 if (layer === 5 && p5 < 0.99) { activeNib = n5; markerColor = '#059669'; }
 }
 drawSummaryFooter('প্রশ্ন: রাঢ় বাংলার লালমাটির কারণ কী? [লোহার জারণ / Oxidation ✓]', '#fef2f2', '#dc2626', '#991b1b');
-} else {
+} else if (epKey === 'geography') {
 
 if (layer >= 3 && p3 > 0.01) {
 ctx.fillStyle = '#d6d3d1'; ctx.strokeStyle = '#57534e'; ctx.lineWidth = 2;
@@ -19167,7 +19181,7 @@ function drawPanelistReactionPiP(ctx, nowSec, bC, bM, approving) {
 const px = 20, py = 56, pw = 236, ph = 132;
 ctx.save();
 rRect(ctx, px, py, pw, ph, 12, 'rgba(15, 23, 42, 0.9)', 'rgba(56, 189, 248, 0.55)', 2);
-ctx.beginPath(); ctx.roundRect(px + 2, py + 2, pw - 4, ph - 4, 10); ctx.clip();
+ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(px + 2, py + 2, pw - 4, ph - 4, 10); else ctx.rect(px + 2, py + 2, pw - 4, ph - 4); ctx.clip();
 const bg = ctx.createLinearGradient(px, py, px, py + ph); bg.addColorStop(0, '#f8fafc'); bg.addColorStop(1, '#dbe4ee');
 ctx.fillStyle = bg; ctx.fillRect(px, py, pw, ph);
 const pm = { x: px + 72, y: py + 84, s: 0.54, t: nowSec, phase: 0.5, deskSeated: true, skin: '#eab676', skinLight: '#f4ce9c', skinShade: '#c68b59', hair: '#1e293b', outfit: '#be185d', outfitLight: '#db2777', outfitDark: '#831843', saree: true, sareeBorder: '#fde047', speaking: false, mouth: 0, blinkAmt: bM, lookX: 0.85, approvingNod: approving };
@@ -19438,7 +19452,7 @@ if (cue && cue.cam === 'BOARD') drawPanelistReactionPiP(ctx, nowSec, bC, bM, pan
 ctx.fillStyle = 'rgba(10, 18, 36, 0.9)'; ctx.fillRect(0, 0, 1280, 44);
 ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'; ctx.fillRect(0, 43, 1280, 1.5);
 ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13.5px "Noto Sans Bengali", sans-serif'; ctx.textAlign = 'left';
-ctx.fillText('● ' + CM_EPISODES[cmEp].title, 20, 27);
+ctx.fillText('● ' + ((CM_EPISODES[cmEp] || CM_EPISODES.biology || {}).title || 'WBSSC SLST Mock Studio'), 20, 27);
 let rightChipTxt = '', rightChipBg = 'rgba(16, 185, 129, 0.94)', rightChipFg = '#022c22';
 if (cmPauseBannerTxt) {
 rightChipTxt = cmPauseBannerTxt; rightChipBg = 'rgba(245, 158, 11, 0.96)'; rightChipFg = '#0f172a';
