@@ -242,6 +242,23 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   box-shadow:0 10px 30px rgba(0,0,0,0.45);
 }
 #appToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+#miniVoiceBar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));
+  z-index:260;width:calc(100% - 20px);max-width:520px;
+  display:flex;align-items:center;justify-content:space-between;gap:9px;
+  padding:8px 12px;border-radius:14px;
+  background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#f8fafc;
+  border:1.4px solid rgba(56,189,248,0.65);box-shadow:0 10px 28px rgba(2,6,23,0.65);
+}
+.mv-wave{display:inline-flex;align-items:flex-end;gap:2.5px;height:15px;flex-shrink:0}
+.mv-wave i{display:block;width:3px;border-radius:3px;background:#38bdf8;animation:mvBar 0.85s ease-in-out infinite alternate}
+.mv-wave i:nth-child(2){animation-delay:0.2s;background:#818cf8}
+.mv-wave i:nth-child(3){animation-delay:0.4s;background:#34d399}
+@keyframes mvBar{from{height:4px}to{height:15px}}
+.chat-b-acts{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:5px;border-top:1px dashed var(--border)}
+.studio-audio-el{width:100%;height:42px;border-radius:12px;outline:none;margin-bottom:9px}
+
 </style>
 </head>
 <body>
@@ -252,7 +269,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.0.1 Native Mobile Edition</div>
+    <div class="sp-ver">v10.1.0 Neural Voice Edition</div>
   </div>
 
   <main id="homeView"></main>
@@ -284,6 +301,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   </div>
 </div>
 
+<div id="miniVoiceBar" class="hidden"><div style="display:flex;align-items:center;gap:9px;min-width:0"><span class="mv-wave"><i></i><i></i><i></i></span><div style="min-width:0"><div id="mvTitle" class="strong" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🎙️ Studio Human Voice</div><div id="mvSub" style="font-size:10.3px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Gemini Neural TTS</div></div></div><button class="btn btn-sm" style="background:rgba(244,63,94,0.22);border-color:rgba(251,113,133,0.5);color:#fda4af;min-height:32px;padding:4px 10px" onclick="APP.stopVoice()">⏹ Stop</button></div>
 <div id="appToast"></div>
 
 <script src="apk-config.js"></script>
@@ -402,6 +420,19 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   const DEFAULT_AUDIO_CH    = [{"id":"ch1","num":"১","short":"১. ৮–১৩ ডিসে চিত্র","title":"অধ্যায় ১: ৮–১৩ ডিসেম্বর সার্বিক চিত্র ও ১৬ ডিসেম্বরের রাউন্ড-২ প্রস্তুতি","text":"নমস্কার, WBSSC দ্বিতীয় SLST ২০২৫ নবম-দশম স্তরের ১৩ই ডিসেম্বর পর্যন্ত সম্পূর্ণ আপডেটেড বাংলা অডিও স্টোরিতে আপনাকে স্বাগত। ৮ই ডিসেম্বর থেকে বাংলা এবং ১১ ও ১২ই ডিসেম্বর থেকে জীবনবিজ্ঞানের প্রথম রাউন্ড ভেরিফিকেশন ও ইন্টারভিউ রাজ্যের পাঁচটি আঞ্চলিক কমিশনে পুরোদমে চলছে। আর ১৬ই ডিসেম্বর থেকে ৬ই ফেব্রুয়ারি ২০২৭ পর্যন্ত হিন্দি, ভৌতবিজ্ঞান, ভূগোল, ইতিহাস, গণিত, ইংরেজি ও নেপালি — এই বাকি সাতটি বিষয়ের দ্বিতীয় রাউন্ড শুরু হচ্ছে। এখনও পর্যন্ত সংকলিত চোদ্দোটি যাচাইকৃত অভিজ্ঞতা অনুযায়ী প্রতিটি বোর্ডে তিন থেকে পাঁচজন সদস্য থাকছেন, যাঁদের মাঝখানে বিষয় বিশেষজ্ঞ মূল প্রশ্ন করছেন। বোর্ডের সামগ্রিক পরিবেশ অত্যন্ত আন্তরিক ও সহযোগিতাপূর্ণ। গড় ইন্টারভিউ চলছে ছয় থেকে আট মিনিট, যদিও কোনো কোনো বোর্ডে পনেরো থেকে কুড়ি মিনিটও লাগছে। মনে রাখবেন, ইন্টারভিউয়ের সময় কম মানেই খারাপ নম্বর নয় — ১২ই ডিসেম্বর কলকাতা সাউদার্ন জোনে এক প্রার্থী সাতটি প্রশ্নের নির্ভুল উত্তর দেওয়ায় বোর্ড মাত্র সাত-আট মিনিটেই সন্তুষ্ট হয়ে সেশন শেষ করেছে।"},{"id":"ch2","num":"২","short":"২. ভেরিফিকেশন ও মুচলেকা","title":"অধ্যায় ২: ১২ ডিসেম্বরের নতুন ভেরিফিকেশন নিয়ম, OBC, B.Ed. NCTE ও মুচলেকা","text":"এবার ভেরিফিকেশন টেবিলের সবচেয়ে গুরুত্বপূর্ণ নিয়মগুলো মন দিয়ে শুনুন। ১২ই ডিসেম্বর কলকাতা ও বারাসাত জোনে প্রবেশ ও যাচাইয়ের জন্য ইন্টিমেশন লেটারের অন্তত দুটি কপি এবং নির্দিষ্ট ক্রমে সাজানো স্ব-প্রত্যয়িত ফটোকপির সেট চাওয়া হয়েছে — তাই সবসময় তিন-চার কপি ইন্টিমেশন লেটার সঙ্গে রাখুন। আধার কার্ড, মাধ্যমিক অ্যাডমিট ও স্নাতকের তিন বছরের মার্কশিট-সার্টিফিকেট খুঁটিয়ে মিলিয়ে দেখা হচ্ছে। ২০২৫-২৬ অর্থবর্ষের EWS সার্টিফিকেট ১লা এপ্রিল থেকে ১২ই আগস্ট ২০২৫-এর মধ্যে ইস্যু হতে হবে; আর OBC-NCL প্রার্থীদের ক্ষেত্রে ১৮ই মে ২০২৬ বা তার পরের পুনর্নবীকৃত সার্টিফিকেটের পাশাপাশি আগের সমস্ত পুরোনো OBC সার্টিফিকেটও সঙ্গে নিয়ে যাওয়া নিরাপদ। ৪ঠা ডিসেম্বরের নির্দেশিকা অনুযায়ী নাগরিকত্ব হলফনামাও রাখুন। ভিনরাজ্য ও বেসরকারি কলেজের B.Ed. প্রার্থীদের পাসের বছরের NCTE অনুমোদন চাওয়া হচ্ছে। পূর্ব জোন বর্ধমানে বিশ্ববিদ্যালয়ের অ্যাফিলিয়েশন কন্টিনিউয়েশন লেটার গৃহীত হয়েছে, আর ১২ই ডিসেম্বর বারাসাত জোনে কোনো বাড়তি ঝামেলা ছাড়াই NCTE কপি মসৃণভাবে মেনে নেওয়া হয়েছে। সবচেয়ে বড় আশ্বাসের কথা হলো, কোনো নথি বাকি থাকলেও কাউকে বাদ দেওয়া হচ্ছে না — পশ্চিমাঞ্চল বাঁকুড়ায় দশ দিন বা কুড়িই ডিসেম্বর পর্যন্ত সময় দিয়ে লিখিত মুচলেকা নিয়ে নিশ্চিন্তে ইন্টারভিউ দেওয়ার সুযোগ মিলছে।"},{"id":"ch3","num":"৩","short":"৩. ৪-মি. টাইমার ও ব্যাকআপ","title":"অধ্যায় ৩: হোয়াইটবোর্ড, ৪-মিনিটের কড়া টাইমার ও ব্যাকআপ টপিকের জরুরি সতর্কতা","text":"ডেমো ক্লাস বা লেকচার ডেমোনস্ট্রেশনের ক্ষেত্রে গত কয়েকদিনে দারুণ কিছু বাস্তব ট্রেন্ড দেখা গেছে। প্রথমত, রাজ্যের প্রতিটি কেন্দ্রে চক-ডাস্টারের বদলে হোয়াইটবোর্ড ও মার্কার পেন ব্যবহার করা হচ্ছে। কলকাতা সাউদার্ন জোনের একাধিক জীবনবিজ্ঞান বোর্ডে ১১ ও ১২ই ডিসেম্বর ঠিক চার মিনিটের অ্যালার্ম টাইমার চালু ছিল — সময় শেষ হলেই চিত্র আঁকার মাঝপথেও থামিয়ে সরাসরি ভাইভায় চলে যাচ্ছেন। দ্বিতীয়ত, বেশিরভাগ বোর্ড তারিখ, শ্রেণি বা কবির নাম লেখার আনুষ্ঠানিকতা বাদ দিয়ে এক মিনিটের মধ্যে সরাসরি মূল পাঠদানে ঢুকতে বলছেন। বাঁকুড়ার একাধিক বোর্ড প্যানেল সদস্যদের ছাত্র ভেবে নাটকীয় B.Ed. অভিনয় করা অপছন্দ করেছে এবং অনেকেই একই কবিতা 'আয় আরো বেঁধে বেঁধে থাকি' বলার ফলে টপিক বদলাতে বলেছে। আর ১২ই ডিসেম্বর বারাসাত জোনে এক চমকপ্রদ ঘটনা ঘটেছে — এক জীবনবিজ্ঞান প্রার্থীকে তাঁর প্রস্তুত জীববৈচিত্র্য টপিকের বদলে আগের প্রার্থীর হোয়াইটবোর্ডে এঁকে যাওয়া মানব হৃৎপিণ্ডের ছবি দেখিয়ে সংবহন তন্ত্র পড়াতে বলা হয়। তাই সবার জন্য সেরা কৌশল হলো আলাদা অধ্যায় থেকে অন্তত চার-পাঁচটি ব্যাকআপ টপিক — বিশেষত জীবনবিজ্ঞানে উদ্ভিদবিদ্যা, প্রাণিবিদ্যা ও শারীরবিদ্যা তিন শাখা থেকেই একটি করে — ভালোভাবে তৈরি রাখা।"},{"id":"ch4","num":"৪","short":"৪. বাংলা ও B.Ed. প্রশ্ন","title":"অধ্যায় ৪: বাংলা (সব জোন) ও B.Ed. মেথড পেপারের হুবহু প্রশ্নোত্তর","text":"বাংলা বিষয়ের পাঁচটি জোনের অভিজ্ঞতায় দেখা গেছে, ডেমোর পাশাপাশি ব্যাকরণ, স্পেশাল পেপার ও পাঠ্যবইয়ের বাইরের সাহিত্য থেকে দ্রুত ক্রস-প্রশ্ন করা হচ্ছে। ব্যাকরণ থেকে ধরা হয়েছে অধিকরণ ও অপাদান কারকের পার্থক্য, কর্তৃ-কর্ম বাচ্য, প্রযোজক ও প্রযোজ্য কর্তা, মুখ্য ও গৌণ কর্ম, অপিনিহিতি বনাম অভিশ্রুতি, 'মৌমাছি' ও 'রাজর্ষি'-র সমাস এবং 'সংক্ষেপ' শব্দের সঠিক বানান। মধ্যযুগ ও আধুনিক সাহিত্য থেকে এসেছে বৈষ্ণব ও শাক্ত পদাবলী, পূর্বরাগের পর্যায়, ভাবসম্মেলনের দশটি দশা, মাথুর, প্রেমবৈচিত্র্য ও আক্ষেপানুরাগ এবং মঙ্গলকাব্যের ধাঁচে লেখা 'সারদামঙ্গল'। রবীন্দ্রসাহিত্য থেকে গোরার ধর্ম, গীতাঞ্জলির প্রকাশকাল ও গান সংখ্যা, প্রথম সার্থক ছোটগল্প 'ভিখারিণী', 'রক্তকরবী'-র অপ্রধান চরিত্র ও 'রবীন্দ্রজীবনী' জিজ্ঞাসা করা হয়েছে। বারাসাত জোনে 'অভিষেক' ডেমো থেকে মধুসূদনের 'কৃষ্ণকুমারী', 'বুড়ো শালিকের ঘাড়ে রোঁ' ও 'একেই কি বলে সভ্যতা' প্রহসনের শ্রেষ্ঠত্ব, আর B.Ed. মেথড থেকে আরোহী পদ্ধতি, স্কিমা ও বৌদ্ধিক বিকাশ ধরা হয়েছে। এছাড়াও 'বন্দে মাতরম্', 'নীলকণ্ঠ পাখির খোঁজে', 'সেই সময়', 'তুঙ্গভদ্রার তীরে', শঙ্খ ঘোষের 'কবিতার মুহূর্ত', লোকসাহিত্য এবং সমসাময়িক সাহিত্য পত্রিকার নাম জানতে চাওয়া হয়েছে।"},{"id":"ch5","num":"৫","short":"৫. জীবনবিজ্ঞান (১১–১২ ডিসে)","title":"অধ্যায় ৫: ১১–১২ ডিসেম্বর জীবনবিজ্ঞান (কলকাতা-বারাসাত) আসল প্রশ্ন ও শেষ টিপস","text":"১১ ও ১২ই ডিসেম্বর কলকাতা সাউদার্ন ও বারাসাত জোনের জীবনবিজ্ঞান বোর্ডগুলোতে ছিল গভীর কনসেপচুয়াল প্রশ্নের ছড়াছড়ি। সালোকসংশ্লেষের আলোক দশা ডেমো থেকে ধরা হয়েছে জলের আলোক-বিশ্লেষণে ম্যাঙ্গানিজ-ক্লোরাইড কমপ্লেক্স, লাল ও নীল আলোয় শোষণ বর্ণালি, এমারসন প্রভাব, কলা পাতা ও গাঢ় সবুজ পাতার রঙের পার্থক্য, অ্যান্টিবডির গঠন, চলন-গমনে আমাজনের ওয়াকিং পাম গাছ এবং নিউরনের সল্টেটরি কন্ডাকশন ও মেমোরি সেল। ১২ই ডিসেম্বর কলকাতা বোর্ড ওয়ানে কোষচক্র থেকে G0 দশা, মেটাফেজ ও চোখের অন্ধবিন্দু; অসম্পূর্ণ প্রকটতা থেকে মেন্ডেলের সূত্র, ইমাস্কুলেশন ও যকৃতের ফ্যাগোসাইটিক কুফার কোষ; এবং প্রতিবর্ত পথ থেকে পঞ্চম করোটিক স্নায়ু ট্রাইজেমিনাল ও সমবেদী বনাম পরাসমবেদী স্নায়ু জিজ্ঞাসা করা হয়েছে। একাধিক প্রার্থীকে ভিটামিনের শ্রেণিবিভাগ ও প্রতিটি ভিটামিনের রাসায়নিক নাম ধরা হয়েছে। আর রেচন তন্ত্র ও নেফ্রন ডেমো থেকে এসেছে পোডোসাইট, জাক্সটাগ্লোমেরুলার অ্যাপারেটাস বা JGA, ইন-সিটু বনাম এক্স-সিটু সংরক্ষণ, সাইন্যাপস বনাম সাইন্যাপসিস, রেনিন বনাম রেন্নিন, ভ্যাসোপ্রেসিন বা ADH এবং সোডিয়াম পুনঃশোষণে অ্যালডোস্টেরনের ভূমিকা। শেষে সবার জন্য একটাই মূলমন্ত্র — নিজের সিলেবাসের মৌলিক ধারণা, নিজ জেলার নদী-মনীষী-বিজ্ঞানী ও সরকারি প্রকল্পগুলো ঝালিয়ে নিন; কোনো উত্তর না জানলে বিনয়ের সাথে বলুন, স্যার এই মুহূর্তে জানা নেই। ১৬ই ডিসেম্বরের দ্বিতীয় রাউন্ডসহ সকল পরীক্ষার্থীর জন্য রইল অসংখ্য শুভকামনা!"}];
   const DEFAULT_IX_REPORTS  = [["IX-001","2026-12-08","IX-X","Bengali","Southern Zone (Kolkata)","দ্বিতীয়ার্ধ · ভেরিফিকেশন টেবিল নং ৫ · আন্তরিক প্যানেল","অভিষেক (মেঘনাদবধ কাব্য — সরাসরি পাঠদান)","Yes","৪–৫ মিনিট (প্রথমে ২ মি. বলেও পুরো সময় দেন)","১৩–১৪ মিনিট","টেবিল নং ৫-এ কর্মীরা অত্যন্ত সহযোগিতাপূর্ণ। প্রার্থীরা বাইরে সারিবদ্ধ হয়ে টেবিল অনুযায়ী ভেতরে ঢুকেছেন। একবার লাইনে ঢুকলে জেরক্সের জন্য বাইরে বেরোনো যায় না — অভিভাবক বাইরে থেকে কপি দিতে পারেন অথবা একা এলে ইন্টারভিউ শেষে জমা দেওয়া যায়।","পরিচিতি: নাম, এম.এ পাসের বছর, বিশ্ববিদ্যালয়, বর্তমান কাজ, স্পেশাল পেপার (মধ্যযুগ) | ডেমো (অভিষেক): ধাত্রী/ধাত্রীমাতার অর্থ কী; 'ছদ্মবেশে অম্বুরাশিসুতা'-য় দেবী লক্ষ্মী ছদ্মবেশ নিলেন কেন; মেঘনাদবধ কাব্যের নায়ক কে | ছন্দ ও বোর্ড-ওয়ার্ক: কবিতাটির ছন্দের নাম ও বৈশিষ্ট্য, বোর্ডে ২ লাইন লিখে হাতে-কলমে মাত্রা ও পর্বভাগ করে দেখানো; সনেটের বৈশিষ্ট্য ও বাংলা সনেট রচয়িতা | স্পেশাল পেপার (মধ্যযুগ): মধ্যযুগের প্রধান ছন্দ; মধ্যযুগের সময়সীমা; ভারতচন্দ্রের মৃত্যু (১৭৬০) দিয়েই কি মধ্যযুগের শেষ — সরাসরি 'হ্যাঁ বা না' বলে যুক্তি দিন; অষ্টাদশ শতকের সাহিত্যিক গুরুত্ব ও রচনা | বিশেষ প্রশ্ন: শাক্ত পদাবলী ও মঙ্গলকাব্য রচয়িতা মুসলিম কবিদের নাম | ব্যাকরণ: কোনো প্রশ্ন হয়নি।","ভদ্র ও মনোযোগী — আনুষ্ঠানিক B.Ed. ভূমিকা বাদ দিয়ে সরাসরি বিষয়ে ঢোকার পরামর্শ দিয়েছেন","BNGSAHITYA SIR (দক্ষিণ জোন কলকাতা — ৮ ডিসে বাস্তব অডিও)","http://www.youtube.com/watch?v=sBMjgaWHu1k","LIVE"],["IX-002","2026-12-08","IX-X","Bengali","Western Zone (Bankura)","৩ জন সদস্য · বোর্ড নং ৬ (শেষ প্রার্থী)","কারক (নিজ পছন্দের ডেমো)","Yes","১.৫–২ মিনিট","~৬–৮ মিনিট","ইন্টিমেশন লেটার, আধার কার্ড, মাধ্যমিক অ্যাডমিট ও স্নাতকের তিন বছরের মার্কশিট-সার্টিফিকেট খুঁটিয়ে পুনঃযাচাইয়ের পর বোর্ড রুমের বাইরে বসানো হয়েছে।","পরিচিতি: সংক্ষিপ্ত পরিচয় — স্নাতক ও স্নাতকোত্তর প্রতিষ্ঠান এবং বর্তমানে কী করছেন (কোনো জেলা প্রশ্ন হয়নি) | ব্যাকরণ: অধিকরণ কারক ও অপাদান কারকের পার্থক্য; কর্তৃ-কর্ম বাচ্য কী | মধ্যযুগের সাহিত্য: বৈষ্ণব পদাবলী কাকে বলে, প্রাক্-চৈতন্য ও উত্তর-চৈতন্য কবিদের নাম; শাক্ত পদাবলীর উদ্ভব কেন হলো | আধুনিক ও পাঠ্যবই-বহির্ভূত উপন্যাস: 'নীলকণ্ঠ পাখির খোঁজে' কার লেখা (অতীন বন্দ্যোপাধ্যায়); 'সেই সময়' উপন্যাসের লেখক কে (সুনীল গঙ্গোপাধ্যায়); রবীন্দ্রনাথের ৩টি উপন্যাসের নাম (গোরা, চতুরঙ্গ, ঘরে বাইরে) ও তাদের শ্রেণিবিভাগ (সামাজিক বনাম রাজনৈতিক) | সহপাঠী প্রশ্ন: পাঠ্যসূচির বাইরে কোনো উপন্যাস পড়েছেন কি?","সহযোগিতাপূর্ণ ও বন্ধুত্বপূর্ণ, তবে উপস্থিত বুদ্ধি ও স্থিরতা যাচাইয়ে একাধিক সদস্য দ্রুত ফলো-আপ প্রশ্ন করেছেন","BNGSAHITYA SIR (পশ্চিম জোন বাঁকুড়া বোর্ড ৬ — ৮ ডিসে)","http://www.youtube.com/watch?v=ZZcJDrMXEQc","LIVE"],["IX-003","2026-12-08","IX-X","Bengali & Life Science","Northern & Western Zones","৪–৫ জন সদস্য (উত্তর জোনে ৫ জন · মাঝখানের সদস্য বিষয় বিশেষজ্ঞ)","সমাস, সন্ধি, সাহিত্য ও জীববিজ্ঞানের মূল অধ্যায়","Yes","৩–৪ মিনিট (কখনো ২–৩টি শব্দ লেখার পর থামিয়ে প্রশ্ন)","৫–৬ মি. থেকে ১২–১৩ মি.","OBC-NCL ও EWS সার্টিফিকেটের বৈধ বছর এবং B.Ed.-এর পাসের বছরের NCTE অনুমোদন (বিশেষত ভিনরাজ্যের কলেজের ক্ষেত্রে) কড়াভাবে যাচাই হয়েছে। কাগজ না থাকলেও রিজেক্ট করা হয়নি — জমা দেওয়ার জন্য নির্দিষ্ট দিন সময় মিলেছে।","ডেমোর বাইরেও মূল বিষয়ের গভীর প্রশ্ন: সমাস পড়ালে কারক বা সন্ধি থেকে এবং জীবনবিজ্ঞানে একটি অধ্যায় পড়ালে সিলেবাসের অন্য মূল অধ্যায় থেকে কনসেপচুয়াল ক্রস-প্রশ্ন | নিজ জেলা পরিচিতি (বিশেষত উত্তর জোন/মুর্শিদাবাদ ও উত্তরবঙ্গ): জেলার ঐতিহাসিক/ভৌগোলিক স্থান, জেলার ২টি প্রধান নদীর নাম, বিজ্ঞান প্রার্থীদের জেলার খ্যাতনামা বিজ্ঞানী ও বাংলা প্রার্থীদের জেলার সাহিত্যিকদের নাম | সাম্প্রতিক ঘটনাবলি ও সরকারি শিক্ষামূলক প্রকল্প থেকেও মাঝেমধ্যে প্রশ্ন।","চমকের চেয়ে স্বাভাবিক বোঝানোর দক্ষতাকেই গুরুত্ব দিচ্ছেন; ১–২টি উত্তর না পারলেও বোর্ড বিরক্ত হয় না","SD BIO ও Pran Sir (উত্তর ও পশ্চিম জোন — ৮–৯ ডিসে সংকলন)","http://www.youtube.com/watch?v=bD2J5AU6fiE","LIVE"],["IX-004","2026-12-08","IX-X","Bengali","Multi-Zone (incl. Eastern Zone)","৪ জন সদস্য · ৪–৫ জন প্রথম দিনের প্রার্থীর প্রত্যক্ষ অভিজ্ঞতা","আয় আরো বেঁধে বেঁধে থাকি / সমাস / কারক (পূর্ব জোনে ব্যাকরণ)","Yes","২–৫ মিনিট","~৬–১২ মিনিট","বোর্ড ভেদে ডেমো রীতি ভিন্ন: কোথাও শ্রেণি/তারিখ না লিখে সরাসরি কবিতা পড়াতে বলা হয়েছে, আবার কোথাও B.Ed. ফরম্যাটে বোর্ড এন্ট্রি দেখে 'আজকের পাঠ' লেখার পরই থামিয়ে প্রশ্ন শুরু হয়েছে।","বন্দে মাতরম্: ৪ লাইন আবৃত্তি, কোন উপন্যাসের অন্তর্ভুক্ত (আনন্দমঠ) এবং গানটি আগে না উপন্যাসটি আগে লেখা | রবীন্দ্রসাহিত্য (স্পেশাল পেপার): রবীন্দ্রনাথের কোন উপন্যাস পড়েছেন, 'গোরা'-য় গোরার ধর্ম ও সংক্ষিপ্ত কাহিনি; কোন ছোটগল্প পড়েছেন; প্রথম প্রকাশিত কাব্যগ্রন্থ কী; গীতাঞ্জলির নোবেল, প্রকাশকাল ও গান/কবিতা সংখ্যা; প্রথম সার্থক ছোটগল্প কী ('ভিখারিণী' উত্তরে আত্মবিশ্বাস যাচাইয়ে পাল্টা প্রশ্ন); 'রবীন্দ্রজীবনী' কার লেখা | আধুনিক ও সমসাময়িক: 'সেই সময়' কার লেখা; বর্তমান সময়ের বাংলা সাহিত্যিক, সমসাময়িক নাট্যকার ও তাঁদের নাটক এবং বর্তমানে প্রকাশিত সাহিত্য পত্রিকার নাম; শরৎচন্দ্রের 'বড়দিদি' কোন ধরনের উপন্যাস ও বৈশিষ্ট্য | জেলা জিকে: নিজ জেলার বিখ্যাত নদী ও স্থান এবং তা কেন্দ্র করে রচিত সাহিত্য/উপন্যাস | ডেমো ও ব্যাকরণ ফলো-আপ: 'আয় আরো বেঁধে বেঁধে থাকি'-র প্রেক্ষাপট ও গভীর অর্থ; সমাস কয় প্রকার ও কারা শ্রেণিবিভাগ করেছেন; 'মৌমাছি' কোন সমাস ও কেন; অপাদান বনাম অধিকরণ কারক; প্রযোজক বনাম প্রযোজ্য কর্তা; মুখ্য বনাম গৌণ কর্ম।","বন্ধুত্বপূর্ণ পরিবেশ — তবে ৪ জন সদস্য পালা করে দ্রুত প্রশ্ন করে মানসিক স্থিরতা যাচাই করেছেন","শব্দসোপান – সুমন স্যার (৮ ডিসে মাল্টি-জোন ও পূর্ব জোন অভিজ্ঞতা)","http://www.youtube.com/watch?v=PqCmIjQniaE","LIVE"],["IX-005","2026-12-08","IX-X","Bengali","Bankura, Malda & South-Eastern Zones","বিশ্ববিদ্যালয়ের বিভাগীয় প্রধান/অধ্যাপক (CU, BU, গৌড়বঙ্গ, SKBU) ও কলেজ শিক্ষক","বেশিরভাগই নিজ পছন্দ (খুব বিরল ক্ষেত্রে স্পেশাল পেপার অনুযায়ী পরিবর্তন)","Mostly Yes","~৩ মিনিট (বাঁকুড়ায় স্পষ্ট ৩ মি. বলা হয়েছে)","~৭–১২ মিনিট","টোকেন/রোল অনুযায়ী ধীরে ও নিখুঁত ভেরিফিকেশন। OBC-NCL ও EWS তারিখ মিলিয়ে দেখা হয়েছে। বাঁকুড়া, মালদা ও বারাসাতে পাসের বছরের B.Ed. অ্যাফিলিয়েশন/বোনাফাইড চাওয়া হয়েছে; বাকি থাকলে ৭–৮ দিন সময় মিলেছে। ইন্টিমেশন লেটারের ৩–৪ কপি জেরক্স অবশ্যই রাখুন।","বিরল টপিক পরিবর্তন: রবীন্দ্রসাহিত্য/কথাসাহিত্য স্পেশাল পেপার নিয়ে সমাস ডেমো দিতে গেলে গল্প বা কবিতা পড়াতে বলা হয়েছে | ডেমো ক্রস-প্রশ্ন: কারক পড়াতে গিয়ে 'কৃ+অক' বলায় প্রত্যয়, নামপদ, ক্রিয়াপদ; কবিতা ডেমোতে নির্দিষ্ট শব্দের ব্যুৎপত্তি ('আবহমান'-এ উঠোনে ও মাচা; 'আফ্রিকা' ব্যাখ্যা; বিভূতিভূষণ বলতেই 'পথের পাঁচালী') | ব্যক্তিগত: প্রার্থীর নিজের নামের অর্থ (প্রায়ই জিজ্ঞাসা করা হচ্ছে), নিজ জেলা এবং কর্মরত শিক্ষকদের তুলনামূলক গভীর ব্যাখ্যামূলক প্রশ্ন।","অভিভাবকসুলভ ও আন্তরিক অধ্যাপক প্যানেল — মুখস্থের চেয়ে ব্যাখ্যামূলক গভীরতা দেখেন","Success Sutra Bangla (৮ ডিসে আন্তঃঅঞ্চল পর্যালোচনা)","http://www.youtube.com/watch?v=52eKTvE3bRs","LIVE"],["IX-006","2026-12-08","IX-X","Bengali","Eastern (Burdwan), Western & Northern Zones","আন্তঃঅঞ্চল রিপোর্ট (পশ্চিমাঞ্চলে প্রথম দিন রাত পর্যন্ত ইন্টারভিউ; উত্তরাঞ্চল মসৃণ)","বিষয়ভিত্তিক ডেমো + সরকারি প্রকল্প ও সাম্প্রতিক প্রশ্ন","Yes","বোর্ড অনুযায়ী ২–৫ মিনিট","গড় ৫–৭ মি. (কোথাও ১৭–২০ মি.)","পূর্ব জোন (বর্ধমান)-এ B.Ed. মার্কশিট/সার্টিফিকেট, বোনাফাইড ও NCTE কপির পাশাপাশি University Affiliation Continuation Letter-ও গৃহীত হয়েছে। বেসরকারি/ভিনরাজ্যের B.Ed. ও PG-তে কড়া নজর থাকলেও কাউকে বাতিল করা হয়নি — ১৬/১৮/২০ ডিসেম্বর পর্যন্ত সময় দেওয়া হয়েছে।","সময়কাল: বেশিরভাগ বোর্ডে ৫–৭ মিনিট, তবে কিছু বোর্ডে ১৭–২০ মিনিট দীর্ঘ প্রশ্নোত্তর চলেছে | পাঠ্যবইয়ের বাইরে ও সাম্প্রতিক: পশ্চিমবঙ্গ ও কেন্দ্রীয় সরকারি প্রকল্প (সারথি, কন্যারত্ন, অন্নপূর্ণা যোজনা, ভগিনী নিবেদিতা, ভরসা) ও সাম্প্রতিক ঘটনাবলি থেকে একাধিক প্রশ্ন | বর্ধমানে অ্যাফিলিয়েশন প্রমাণে ইউনিভার্সিটির কন্টিনিউয়েশন লেটার গ্রহণযোগ্য হয়েছে।","ন্যায্য ও ইতিবাচক — নথি বাকি থাকার কারণে ইন্টারভিউ বা ডেমোতে কোনো বিরূপ প্রভাব পড়েনি","Pran Sir (বর্ধমান, পশ্চিম ও উত্তর জোন — ভেরিফিকেশন ও ইন্টারভিউ আপডেট)","http://www.youtube.com/watch?v=QIJFryZoTDY","LIVE"],["IX-007","2026-12-08","IX-X","Bengali","Northern Zone (Malda)","৫ জন সদস্য · প্রথমার্ধ (সিরিয়াল নং ৩ · মাঝখানের চেয়ারম্যান মূল প্রশ্ন করেন)","সমাস (B.Ed. লেসন ফরম্যাট অনুযায়ী)","Yes","ভূমিকা ও বোর্ড উদাহরণের পরই থামানো (~১.৫–২ মি.)","৩–৪ মি. (আগের প্রার্থীর ~১৫ মি.)","বাইরে অত্যন্ত কড়া ভেরিফিকেশন (OBC-NCL ও EWS খুঁটিয়ে দেখা হয়েছে)। বোর্ড রুমের ভেতরে কোনো নথি দেখতে চাওয়া হয়নি।","পরিচিতি: নিজের পরিচয়, বাড়ি (তুফানগঞ্জ, কোচবিহার) ও বর্তমান কাজ | ডেমো (B.Ed. ফরম্যাট): ভূমিকা → আজকের পাঠ → বোর্ডে সমাসের উদাহরণ দেখেই থামানো হয়েছে | ব্যাকরণ: ডেমো থেকে মাত্র ১টি প্রশ্ন ('রাজর্ষি' কোন সমাস), এরপর ধ্বনিপরিবর্তন থেকে অপিনিহিতি বনাম অভিশ্রুতি | জেলা জিকে ও ঐতিহ্য: কোচবিহারের রাজসভার সাহিত্য/সাহিত্যিক ও কোচবিহারের বৃহত্তম নদী | পাঠাভ্যাস ও কাউন্টার প্রশ্ন: প্রিয় ধারা (নাটক ও ছোটগল্প) → রবীন্দ্রনাথ ও শরৎচন্দ্রের গল্প বলতেই রবীন্দ্র-ছোটগল্পের সমালোচনামূলক গ্রন্থের লেখকদের নাম জিজ্ঞাসা।","অত্যন্ত মিষ্টভাষী ও স্নেহশীল — ৩–৪ মিনিটেই চেয়ারম্যান বলেছেন 'আপনার পড়ানোর মান আমরা বুঝে গেছি'; বিনীতভাবে 'জানা নেই স্যার' বলায় ইতিবাচক সাড়া মিলেছে","BNGSAHITYA SIR (উত্তর জোন মালদা — ফ্রেশার প্রার্থীর অডিও)","http://www.youtube.com/watch?v=_FgZeWKLg7k","LIVE"],["IX-008","2026-12-11","IX-X","Life Science","All 5 Regional Zones","৩–৫ জন সদস্য · জীবনবিজ্ঞান প্রথম রাউন্ড শুরু (১১–২৩ ডিসেম্বর)","সালোকসংশ্লেষ / মাইটোসিস / ব্যাপন-অভিস্রবণ / নিউরন","Yes","২–৫ মিনিট (হোয়াইটবোর্ড ও মার্কার পেন)","৭–১২ মিনিট","ইন্টিমেশন, আধার, মাধ্যমিক অ্যাডমিট, স্নাতকের ৩ বছরের মার্কশিট, ০৪ ডিসেম্বরের নাগরিকত্ব হলফনামা, EWS (০১.০৪–১২.০৮.২০২৫), OBC-NCL (১৮.০৫.২০২৬+) এবং পাসের বছরের B.Ed. NCTE ও বোনাফাইড যাচাই চলছে।","মূল জীববিজ্ঞান ও চিত্র: হোয়াইটবোর্ডে পরিষ্কার চিহ্নিত চিত্র (ক্লোরোপ্লাস্ট/মাইটোসিস/নিউরন); ফোটোলাইসিস ও হিল বিক্রিয়া; উদ্ভিদ ও প্রাণী সাইটোকাইনেসিস; ব্যাপন বনাম অভিস্রবণ; ফুসফুসীয় শিরার ব্যতিক্রম; উজ্জ্বল আলো থেকে অন্ধকারে চোখে না দেখার কারণ (আইরিস ও রোডোপসিন); কচুরিপানার অঙ্গজ জনন (অফসেট); মেসেলসন-স্টাল 5'→3' DNA প্রতিলিপিকরণ | ডিসেম্বর ২০২৬ সরকারি প্রকল্প ও গ্রামীণ ছাত্রছাত্রীদের পড়ানোর কৌশল।","কনসেপ্ট-কেন্দ্রিক ও আন্তরিক — ৪৫° কোণে দাঁড়িয়ে নীরবে বোর্ডে এঁকে তারপর সহজ উদাহরণে বোঝানোয় ভালো নম্বর মিলছে","WBSSC SLST ১২ ডিসে মাল্টি-জোন জীবনবিজ্ঞান সংকলন","https://westbengalssc.com","LIVE"],["IX-009","2026-12-09","IX-X","Bengali","Western Zone (2nd Shift)","৪ জন সদস্য · অত্যন্ত ঘরোয়া ও আন্তরিক পরিবেশ · ভেরিফিকেশন টেবিল নং ৭","সমাস (সরাসরি হোয়াইটবোর্ডে)","Yes","৪–৪.৫ মিনিট","~৮–১০ মিনিট","ভেরিফিকেশন টেবিল নং ৭-এ পাসের বছরের B.Ed. NCTE ও অ্যাফিলিয়েশন প্রমাণ না থাকায় কোনো বাধা দেওয়া হয়নি — ২০শে ডিসেম্বরের মধ্যে জমা দেওয়ার শর্তে লিখিত মুচলেকা (Undertaking) নিয়ে নিশ্চিন্তে ইন্টারভিউ দেওয়ার সুযোগ দেওয়া হয়েছে।","পরিচিতি: বাড়ি কোথায় (মেদিনীপুর নিয়ে ঘরোয়া আলাপ ও প্রার্থীর নামের অর্থ সংক্রান্ত প্রশ্ন) | স্পেশাল পেপার (মধ্যযুগ): পূর্বরাগের কয়টি পর্যায় ও আনুষঙ্গিক প্রশ্ন; মঙ্গলকাব্যের নামকরণ-রীতি বহনকারী আধুনিক কাব্য কী ('সারদামঙ্গল'); ভাবসম্মেলনের ১০টি দশা; মাথুর কী; প্রেমবৈচিত্র্য ও আক্ষেপানুরাগের পার্থক্য | সমাস ডেমো ফলো-আপ: বোর্ডে সমাসের অর্থ 'সংক্ষেপ' লেখায় তার সঠিক বানান জিজ্ঞাসা | রবীন্দ্র-নাটক ও উপন্যাস: রবীন্দ্রনাথের কোন কোন নাটক পড়েছেন ('রক্তকরবী', 'মুক্তধারা'); 'রক্তকরবী'-র ২টি অপ্রধান চরিত্রের নাম; রবীন্দ্রনাথের আরও কয়েকটি নাটকের নাম; 'তুঙ্গভদ্রার তীরে' উপন্যাসের লেখক কে (শরদিন্দু বন্দ্যোপাধ্যায়)।","খুবই উষ্ণ ও ঘরোয়া — সরাসরি হোয়াইটবোর্ডে সহজভাবে বোঝানোকেই প্রশংসা করেছেন","BNGSAHITYA SIR (পশ্চিম জোন ২য় শিফট — ৮–৯ ডিসে)","https://westbengalssc.com","LIVE"],["IX-010","2026-12-09","IX-X","Bengali","South-Eastern Zone (Barasat)","৩ জন সদস্য (২ পুরুষ, ১ মহিলা) · বোর্ড নং ২ (প্রথমার্ধ)","অভিষেক (বোর্ডে হেডার ছাড়াই সরাসরি পাঠদান)","Yes","~১.৫ মিনিট","৬–৭ মিনিট","বারাসাত জোনে ভেরিফিকেশনে পাসের বছরের B.Ed. NCTE অনুমোদনের পাশাপাশি B.Ed. College Leaving / Bonafide Certificate-ও কড়াভাবে চাওয়া হয়েছে।","পরিচিতি ও প্রস্তুতি: নাম, কোন কোন ডেমো টপিক তৈরি করেছেন ('অভিষেক', 'অস্ত্রের বিরুদ্ধে গান', 'আবহমান' ও ব্যাকরণ); কোন কলেজ থেকে B.Ed. করেছেন; বাড়ি কোথায় ও রেগুলার ছাত্র হিসেবে M.A. করেছেন কিনা | B.Ed. মেথড ও শিক্ষাবিজ্ঞান: মাধ্যমিক থেকে স্নাতক পর্যন্ত যা পড়েননি, B.Ed. মেথড পেপার থেকে নতুন কী শিখেছেন (আরোহী, অবরোহী ও সূত্র পদ্ধতি); ব্যাকরণের উদাহরণসহ আরোহী পদ্ধতি (Inductive Method) ব্যাখ্যা; স্কিমা (Schema) কী; বৌদ্ধিক বিকাশ (Cognitive Development) বলতে কী বোঝেন | অভিষেক / মেঘনাদবধ ফলো-আপ: মেঘনাদবধ কাব্যের একই বছরে (১৮৬১) প্রকাশিত মধুসূদনের বিখ্যাত নাটক কী ('কৃষ্ণকুমারী'); তাঁর শেষ/অসম্পূর্ণ নাটক ('মায়াকানন'); দুটি প্রহসন ('বুড়ো শালিকের ঘাড়ে রোঁ' ও 'একেই কি বলে সভ্যতা') এবং এগুলি অন্যান্য বাংলা প্রহসনের চেয়ে শ্রেষ্ঠ কেন — স্বতন্ত্র বৈশিষ্ট্য ব্যাখ্যা।","পেশাদার ও মার্জিত — অল্প সময়ে B.Ed. প্রয়োগজ্ঞান ও সাহিত্য-বিশ্লেষণ ক্ষমতা যাচাই করেছেন","BNGSAHITYA SIR (দক্ষিণ-পূর্ব জোন বারাসাত বোর্ড ২ — ৯ ডিসে)","https://westbengalssc.com","LIVE"],["IX-011","2026-12-11","IX-X","Life Science","Southern Zone (Kolkata)","৩ জন মহিলা সদস্য · হোয়াইটবোর্ড ও মার্কার · ৪-মিনিটের কড়া অ্যালার্ম টাইমার","সালোকসংশ্লেষের আলোক দশা (সহপাঠী: চলন-গমন, নিউরন, জীববৈচিত্র্য)","Yes","২–৫ মিনিট (৪-মি. অ্যালার্ম টাইমার)","<১০ মিনিট","কলকাতা সাউদার্ন জোনে লাইফ সায়েন্স ১ম দিনের (১১ ডিসে) ভেরিফিকেশন মসৃণ। প্রতিটি কেন্দ্রে চকের বদলে হোয়াইটবোর্ড ও মার্কার পেন। এক সদস্য বোটানি ডিগ্রি দেখে সালোকসংশ্লেষ বললেও আরেকজন নিজস্ব প্রস্তুত টপিক ('আলোক দশা') পড়াতে দেন। দু-একটি বোর্ডে 'জীববৈচিত্র্য' (Biodiversity)-এর মতো অধ্যায়ও নির্ধারণ করে দেওয়া হয়েছে।","মৌমিতা (M.Sc. বোটানি, B.Ed., শিক্ষিকা): কোনো দীর্ঘ ভূমিকা নয় — সংক্ষেপে নাম, শিক্ষাগত যোগ্যতা ও বর্তমান কাজ | আলোক দশা ডেমো ফলো-আপ: 'রান্নাঘর' উপমায় সালোকসংশ্লেষকে ছাত্রদের কাছে কীভাবে আকর্ষণীয় করবেন; জলের আলোক-বিশ্লেষণে (Photolysis) কোন মৌল যুক্ত (Mn–Cl কমপ্লেক্স); লাল ও নীল আলোয় রঞ্জকের শোষণ বর্ণালি; এমারসন প্রভাব (Emerson Effect); সব সবুজ গাছে ক্লোরোফিল থাকা সত্ত্বেও কলা পাতা ও গাঢ় সবুজ পাতার রঙের পার্থক্য হয় কেন | শারীরবিদ্যা: অ্যান্টিবডির গঠন; ADH হরমোনের উৎস, কাজ ও অপর নাম (ভ্যাসোপ্রেসিন) | একই দিনের সহপাঠীদের প্রশ্ন: চলন-গমন ডেমোতে গমনশীল উচ্চতর উদ্ভিদের উদাহরণ (আমাজনের 'ওয়াকিং পাম' / Socratea exorrhiza); নিউরন ডেমোতে সল্টেটরি কন্ডাকশন, একমেরু/দ্বিমেরু/বহুমেরু নিউরনের পার্থক্য ও মানব স্মৃতি/মেমোরি সেল কীভাবে কাজ করে।","সময়নিষ্ঠ ও কনসেপ্ট-কেন্দ্রিক — চিত্র আঁকার মাঝপথেও থামিয়ে গভীর কনসেপচুয়াল প্রশ্ন করেছেন","PREPARATIONSP (দক্ষিণ জোন কলকাতা — ১১ ডিসে লাইফ সায়েন্স ১ম দিন)","https://westbengalssc.com","LIVE"],["IX-012","2026-12-11","IX-X","Bengali","Western Zone (Bankura)","সহযোগিতাপূর্ণ প্যানেল · রিপোর্টিং সকাল ১০টা, ভেরিফিকেশন ১১টা","আয় আরো বেঁধে বেঁধে থাকি (সতর্কতা: অতিরিক্ত ব্যবহৃত বলে কিছু বোর্ড বদলেছে)","Mostly Yes (৪–৫টি ব্যাকআপ রাখুন)","৩–৪ মিনিট","১০–১২ মিনিট","B.Ed. কলেজের একটি নথি বাকি থাকায় ১০ দিনের লিখিত মুচলেকা (Undertaking) নিয়ে ইন্টারভিউ নেওয়া হয়েছে।","সংক্ষিপ্ত পরিচিতি | কবিতা ডেমো ফলো-আপ: কবি শঙ্খ ঘোষের পেশা কী ছিল ও কোন বিষয় পড়াতেন; কবিরা ছাড়া আর কারা সামাজিক প্রতিবাদ করেন; শঙ্খ ঘোষের কাব্যতত্ত্ব/কবিতা-বিষয়ক গ্রন্থের নাম; 'কবিতার মুহূর্ত' কার লেখা (শঙ্খ ঘোষ) | স্পেশাল পেপার (লোকসাহিত্য): বিষয় বিশেষজ্ঞ ও মহিলা সদস্য মিলে লোকসাহিত্য থেকে ৪–৫টি গভীর প্রশ্ন | সাম্প্রতিক বিষয় থেকে ১টি প্রশ্ন | বাঁকুড়ার সহপাঠীদের জরুরি সতর্কতা: কিছু বোর্ড নাটকীয় B.Ed. অভিনয় ('আমরা কি আপনার ছাত্র?') অপছন্দ করেছে এবং অনেকেই একই কবিতা বলায় 'আয় আরো বেঁধে বেঁধে থাকি' বদলে অন্য টপিক দিতে বলেছে।","অত্যন্ত মনোযোগী ও সহায়ক — প্রার্থী একটু থেমে গেলে নিজেরাই ক্লু দিয়ে সাহায্য করেছেন, তবে স্বাভাবিক বাচনভঙ্গি পছন্দ করেন","শব্দসোপান – সুমন স্যার (পশ্চিম জোন বাঁকুড়া — ১১ ডিসে)","https://westbengalssc.com","LIVE"],["IX-013","2026-12-12","IX-X","Life Science","Southern Zone (Kolkata) & South-Eastern Zone (Barasat)","৪ জন সদস্য (সাউদার্ন বোর্ড ১: ১ পুরুষ, ৩ মহিলা) ও বারাসাত দ্বিতীয়ার্ধ · ৪-মিনিট কড়া টাইমার","কোষচক্র / অসম্পূর্ণ প্রকটতা / প্রতিবর্ত পথ / মানব হৃৎপিণ্ড (আগের প্রার্থীর আঁকা ছবি থেকে!)","Mostly Yes (বারাসাতে আগের প্রার্থীর বোর্ড-চিত্র)","৪ মিনিট (কড়া অ্যালার্ম টাইমার · হেডার ছাড়া সরাসরি পাঠদান)","~৭–১৫ মিনিট","১২ ডিসেম্বরে সাউদার্ন (সাউদার্ন অ্যাভিনিউ, কলকাতা) ও বারাসাত জোনে ইন্টিমেশন লেটারের ২ কপি (১টি এন্ট্রি/ভেরিফিকেশনে জমা), নির্দিষ্ট ক্রমে স্ব-প্রত্যয়িত নথির সেট এবং প্রযোজ্য ক্ষেত্রে পুরোনো ও নতুন পুনর্নবীকৃত (Revalidated) সব OBC সার্টিফিকেট চাওয়া হয়েছে। বারাসাতে B.Ed. NCTE কপি কোনো বাড়তি বোনাফাইড/অ্যাফিলিয়েশন জটিলতা ছাড়াই মসৃণভাবে গৃহীত হয়েছে।","সাউদার্ন বোর্ড ১ (প্রার্থী ১ · ডেমো: কোষচক্র): G0 দশা কী; মেটাফেজ ও মাইটোসিস ব্যাখ্যা; সিলেবাসের বাইরে থেকে অন্ধবিন্দু (Blind Spot) প্রশ্ন | প্রার্থী ২ (ডেমো: অসম্পূর্ণ প্রকটতা): মেন্ডেলের পৃথকীভবন সূত্র ও স্বাধীন বিন্যাস সূত্র; ৮–৯টি দ্রুত ক্রস-প্রশ্ন — ইমাস্কুলেশন (Emasculation), যকৃতের ফ্যাগোসাইটিক কোষের নাম (কুফার কোষ / Kupffer cells) ও তার কাজ | সহপাঠী (ডেমো: প্রতিবর্ত পথ): ৫ম করোটিক স্নায়ুর নাম (ট্রাইজেমিনাল স্নায়ু); কেন্দ্রীয় বনাম প্রান্তীয় স্নায়ুতন্ত্র, সমবেদী বনাম পরাসমবেদী স্নায়ু এবং প্রতিবর্ত ক্রিয়া বনাম প্রতিবর্ত পথের পার্থক্য | ১২ ডিসে একাধিক প্রার্থীকে পুনরাবৃত্তি প্রশ্ন: ভিটামিনের শ্রেণিবিভাগ ও প্রতিটি ভিটামিনের রাসায়নিক নাম | বারাসাত ২য় অর্ধ (গুরুত্বপূর্ণ অভিজ্ঞতা): নিজস্ব প্রস্তুত টপিক (জীববৈচিত্র্য/পরাগযোগ)-এর বদলে আগের প্রার্থীর হোয়াইটবোর্ডে এঁকে যাওয়া মানব হৃৎপিণ্ডের ছবি দেখিয়ে সংবহন তন্ত্র পড়াতে বলা হয় (তাই উদ্ভিদবিদ্যা, প্রাণিবিদ্যা ও শারীরবিদ্যা — তিন শাখা থেকেই অন্তত ১টি করে ব্যাকআপ রাখুন)।","সহযোগিতাপূর্ণ ও সরাসরি — আনুষ্ঠানিক আত্মপরিচয় বাদ দিয়ে শুধু PG/B.Ed. পাসের বছর জেনে সরাসরি ডেমোতে গেছেন","PREPARATIONSP (দক্ষিণ জোন কলকাতা ও বারাসাত — ১২ ডিসে লাইফ সায়েন্স)","https://westbengalssc.com","LIVE"],["IX-014","2026-12-12","IX-X","Life Science","Southern Zone (Kolkata)","৪ জন সদস্য (৩ মহিলা, ১ পুরুষ) · টেবিলে পাঠ্যবই · সকাল ৯টায় এন্ট্রি, দুপুর ১২টায় ইন্টারভিউ","রেচন তন্ত্র ও নেফ্রন (বৃক্ক, গবিনী, মূত্রাশয়, মূত্রনালী, বোম্যানস ক্যাপসুল, গ্লোমেরুলাস)","Yes","৪ মিনিট (কড়া অ্যালার্ম টাইমার)","৭–৮ মিনিট (আগের প্রার্থীদের ১৫–২০ মি.)","সকাল ৯টায় প্রবেশ এবং দুপুর ১২টার দিকে ইন্টারভিউ। কোনো পেডাগজি বা শর্তসাপেক্ষ (Conditional) প্রশ্ন করা হয়নি; শুধুমাত্র ৭টি সুনির্দিষ্ট বিষয়ভিত্তিক প্রশ্নের নির্ভুল উত্তর দেওয়ায় ৭–৮ মিনিটেই বোর্ড সন্তুষ্ট হয়ে ইন্টারভিউ শেষ করে।","পরিচিতি: সংক্ষিপ্ত আত্মপরিচয়, শিক্ষাগত যোগ্যতা এবং বর্তমান কাজ (প্রাইভেট টিউশন) | নেফ্রন ডেমো ফলো-আপ: (১) পোডোসাইট (Podocyte) কী; (২) JGA-এর কথা শুনেছেন কি — এর পূর্ণরূপ (Juxtaglomerular Apparatus) ও বিস্তারিত ব্যাখ্যা | মূল জীববিজ্ঞান থেকে ৫টি দ্রুত প্রশ্ন: (৩) ইন-সিটু (In-situ) ও এক্স-সিটু (Ex-situ) সংরক্ষণের পার্থক্য; (৪) সাইন্যাপস (Synapse) ও সাইন্যাপসিস (Synapsis)-এর পার্থক্য; (৫) রেনিন (Renin) ও রেন্নিন (Rennin)-এর পার্থক্য; (৬) ভ্যাসোপ্রেসিন (ADH) হরমোনের কাজ কী; (৭) রেচন প্রক্রিয়ায় অ্যালডোস্টেরন (Aldosterone)-এর কোনো ভূমিকা আছে কি (বৃক্কীয় নালিকা থেকে সোডিয়াম আয়ন পুনঃশোষণ)।","পেশাদার, সুনির্দিষ্ট ও বিষয়-কেন্দ্রিক — ৭টি প্রশ্নের স্পষ্ট ও নির্ভুল উত্তরে দ্রুত ইন্টারভিউ সমাপ্ত (সময় কম মানেই খারাপ নয়)","JOYDEEP'S BIOLOGY (দক্ষিণ জোন কলকাতা — ১২ ডিসে প্রত্যক্ষ অভিজ্ঞতা)","https://westbengalssc.com","LIVE"]];
 
+
+  const VOICE_PERSONAS = [
+    { id: 'Kore',       label: '👩 Kore · Warm Female (Studio)' },
+    { id: 'Aoede',      label: '👩 Aoede · Expressive Female' },
+    { id: 'Leda',       label: '👩 Leda · Calm Academic Female' },
+    { id: 'Sulafat',    label: '👩 Sulafat · Clear Warm Female' },
+    { id: 'Puck',       label: '👨 Puck · Friendly Young Male' },
+    { id: 'Charon',     label: '👨 Charon · Deep Anchor Male' },
+    { id: 'Fenrir',     label: '👨 Fenrir · Energetic Male' },
+    { id: 'Zephyr',     label: '✨ Zephyr · Bright Neutral' },
+    { id: 'browser',    label: '📱 Device Offline Voice' }
+  ];
+
   const ZONE_MAP = {
     '1': { name: 'Eastern', hq: 'Burdwan' },
     '2': { name: 'Northern', hq: 'Malda' },
@@ -446,8 +477,18 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     audioChapters: DEFAULT_AUDIO_CH,
     audioIdx: 0,
     audioPlaying: false,
+    audioLoading: false,
+    audioAutoNext: true,
     audioSpeed: 1,
     audioEl: null,
+    audioSourceLabel: '',
+    audioChapterCache: {},
+    voicePersona: localStorage.getItem('slst_app_voice_v10') || 'Kore',
+    aiAutoSpeak: localStorage.getItem('slst_app_autospeak_v10') !== '0',
+    neuralCache: {},
+    voiceReqId: 0,
+    activeVoiceAudio: null,
+    speakingChatIdx: -1,
     pinned: (function() { try { return JSON.parse(localStorage.getItem('slst_app_pinned_v10') || 'null'); } catch (e) { return null; } })(),
     top15: (function() { try { return JSON.parse(localStorage.getItem('slst_v960_top15_schools') || '[]'); } catch (e) { return []; } })(),
     ntsPrepTab: 'typing',
@@ -470,6 +511,205 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     toastT = setTimeout(() => t.classList.remove('show'), 2600);
   }
   function saveTop15() { try { localStorage.setItem('slst_v960_top15_schools', JSON.stringify(S.top15.slice(0, 15))); } catch (e) {} }
+
+  function pcmBase64ToWavUrl_(base64Str, mimeType) {
+    const bin = atob(base64Str);
+    const len = bin.length;
+    const rawBytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) rawBytes[i] = bin.charCodeAt(i);
+    if (mimeType && !/pcm|L16/i.test(mimeType)) {
+      return URL.createObjectURL(new Blob([rawBytes], { type: mimeType }));
+    }
+    const rateMatch = String(mimeType || '').match(/rate=(\d+)/i);
+    const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+    const wavBuf = new ArrayBuffer(44 + len);
+    const view = new DataView(wavBuf);
+    const wrStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+    wrStr(0, 'RIFF');
+    view.setUint32(4, 36 + len, true);
+    wrStr(8, 'WAVE');
+    wrStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    wrStr(36, 'data');
+    view.setUint32(40, len, true);
+    new Uint8Array(wavBuf, 44).set(rawBytes);
+    return URL.createObjectURL(new Blob([wavBuf], { type: 'audio/wav' }));
+  }
+
+  function cleanSpokenText_(raw) {
+    return String(raw || '')
+      .replace(/https?:\/\/\S+/g, 'westbengalssc dot com')
+      .replace(/^#{1,4}\s*/gm, '')
+      .replace(/[*_`#~|•→↔️✓✕✅⚠️🎙️🔊🤖📌🎯🏆📊🏛️💼🏫⌨️]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function setMiniVoiceBar_(visible, title, sub) {
+    const bar = $('miniVoiceBar');
+    if (!bar) return;
+    if (!visible) { bar.classList.add('hidden'); return; }
+    if ($('mvTitle') && title) $('mvTitle').textContent = title;
+    if ($('mvSub') && sub) $('mvSub').textContent = sub;
+    bar.classList.remove('hidden');
+  }
+
+  function pickBestBrowserVoice_(text) {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    const isBn = /[\u0980-\u09FF]/.test(text);
+    let best = null, bestSc = -1;
+    voices.forEach(v => {
+      const n = String(v.name || '').toLowerCase();
+      const l = String(v.lang || '').toLowerCase();
+      let sc = 0;
+      if (isBn) {
+        if (/^bn[-_]in$/.test(l)) sc += 70;
+        else if (/^bn[-_]bd$/.test(l)) sc += 60;
+        else if (/^bn/.test(l) || /bengali|bangla/.test(n)) sc += 50;
+        else return;
+      } else {
+        if (/^en[-_]in$/.test(l)) sc += 70;
+        else if (/^en[-_](gb|us)$/.test(l)) sc += 45;
+        else if (/^en/.test(l)) sc += 30;
+        else return;
+      }
+      if (/natural|neural|online|google/.test(n)) sc += 35;
+      if (sc > bestSc) { bestSc = sc; best = v; }
+    });
+    return best;
+  }
+
+  function stopAllVoice() {
+    S.voiceReqId++;
+    S.audioPlaying = false;
+    S.audioLoading = false;
+    S.speakingChatIdx = -1;
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try {
+      if (S.activeVoiceAudio) {
+        S.activeVoiceAudio.pause();
+        S.activeVoiceAudio.currentTime = 0;
+        S.activeVoiceAudio = null;
+      }
+    } catch (e) {}
+    try {
+      if (S.audioEl) {
+        S.audioEl.pause();
+      }
+    } catch (e) {}
+    setMiniVoiceBar_(false);
+    if ($('aiChatFeed')) $('aiChatFeed').innerHTML = renderChatFeedHtml();
+  }
+
+  function playNeuralVoice(rawText, opts) {
+    const o = opts || {};
+    const cleaned = cleanSpokenText_(rawText).slice(0, 720);
+    if (!cleaned) return;
+    if (o.chatIdx != null && S.speakingChatIdx === o.chatIdx) {
+      stopAllVoice();
+      return;
+    }
+    stopAllVoice();
+    const reqId = ++S.voiceReqId;
+    S.speakingChatIdx = (o.chatIdx != null) ? o.chatIdx : -99;
+    if ($('aiChatFeed')) $('aiChatFeed').innerHTML = renderChatFeedHtml();
+
+    const persona = S.voicePersona || 'Kore';
+    const label = o.label || ('Human Voice · ' + persona);
+    const cloudOk = persona !== 'browser' && (!S.aiStatus || S.aiStatus.cloudReady !== false);
+
+    if (!cloudOk) {
+      speakFallback(cleaned, label, reqId);
+      return;
+    }
+
+    const cacheKey = persona + '|' + cleaned;
+    const playUrl = (wavUrl, modelTag) => {
+      if (reqId !== S.voiceReqId) return;
+      try {
+        const audio = new Audio(wavUrl);
+        audio.playbackRate = Number(o.rate || 1);
+        S.activeVoiceAudio = audio;
+        setMiniVoiceBar_(true, '🔊 ' + label, 'Studio Human Neural Voice · ' + (modelTag || persona));
+        audio.onended = () => { if (reqId === S.voiceReqId) stopAllVoice(); };
+        audio.onerror = () => { if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId); };
+        audio.play().catch(() => {
+          if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId);
+        });
+      } catch (e) {
+        if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId);
+      }
+    };
+
+    if (S.neuralCache[cacheKey]) {
+      playUrl(S.neuralCache[cacheKey], persona + ' (Instant Cache)');
+      return;
+    }
+
+    setMiniVoiceBar_(true, '🎙️ Generating Human Voice…', persona + ' · Gemini Studio Neural TTS');
+    const langHint = /[\u0980-\u09FF]/.test(cleaned) ? 'bn-IN' : 'en-IN';
+    rpc('generateSubhaNeuralVoice', [{
+      text: cleaned,
+      voiceName: persona,
+      langHint: langHint,
+      adminPass: '',
+      aiPass: S.aiPass || '',
+      deviceId: S.devId
+    }]).then(res => {
+      if (reqId !== S.voiceReqId) return;
+      if (res && res.ok && res.audioBase64) {
+        const wavUrl = pcmBase64ToWavUrl_(res.audioBase64, res.mimeType);
+        S.neuralCache[cacheKey] = wavUrl;
+        playUrl(wavUrl, (res.voiceName || persona) + (res.cached ? ' · Cached' : ' · Studio'));
+      } else {
+        speakFallback(cleaned, label, reqId);
+      }
+    }).catch(() => {
+      if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId);
+    });
+  }
+
+  function fetchStudioChapterAudio_(chId) {
+    if (S.audioChapterCache[chId]) return Promise.resolve(S.audioChapterCache[chId]);
+    return rpc('getInterviewAudioStream', [chId]).then(res => {
+      if (res && res.ok && res.audioBase64) {
+        const url = pcmBase64ToWavUrl_(res.audioBase64, res.mimeType || 'audio/wav');
+        const entry = { ok: true, url: url, dl: res.downloadUrl || url, label: (res.model || 'Gemini Neural WAV') + (res.sizeKb ? (' · ' + res.sizeKb + ' KB') : '') };
+        S.audioChapterCache[chId] = entry;
+        return entry;
+      }
+      if (res && res.ok && res.url) {
+        const entry = { ok: true, url: res.url, dl: res.url, label: 'Studio Custom Audio' };
+        S.audioChapterCache[chId] = entry;
+        return entry;
+      }
+      return { ok: false, reason: (res && res.reason) || 'Studio audio unavailable' };
+    }).catch(e => ({ ok: false, reason: e && e.message ? e.message : 'Network error' }));
+  }
+
+  function updateMediaSession_(ch) {
+    try {
+      if (!('mediaSession' in navigator) || !ch) return;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: ch.title || 'WBSSC IX–X Audio Story',
+        artist: 'WBSSC SLST 2025 · Studio Human Voice',
+        album: 'নবম-দশম বাংলা অডিও স্টোরি (14 Reports)'
+      });
+      navigator.mediaSession.setActionHandler('play', () => { if (S.audioEl) S.audioEl.play(); });
+      navigator.mediaSession.setActionHandler('pause', () => { if (S.audioEl) S.audioEl.pause(); });
+      navigator.mediaSession.setActionHandler('nexttrack', () => { APP.nextAudioCh(1); });
+      navigator.mediaSession.setActionHandler('previoustrack', () => { APP.nextAudioCh(-1); });
+    } catch (e) {}
+  }
+
 
   function rpc(fnName, args) {
     return new Promise((resolve, reject) => {
@@ -735,7 +975,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.0.1</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.1.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1231,33 +1471,56 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   }
 
   function stopAudio() {
-    S.audioPlaying = false;
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-    try { if (S.audioEl) { S.audioEl.pause(); S.audioEl.currentTime = 0; } } catch (e) {}
+    stopAllVoice();
   }
 
   function renderIxAudioTab(body) {
     const ch = S.audioChapters[S.audioIdx] || S.audioChapters[0];
+    const cached = S.audioChapterCache[ch.id];
+    const btnTxt = S.audioLoading ? '⏳ স্টুডিও হিউম্যান ভয়েস লোড হচ্ছে…' : (S.audioPlaying ? '⏹ থামান (Stop)' : '▶ রিয়েল হিউম্যান ভয়েসে শুনুন (Play)');
+    const srcBadge = cached ? ('🟢 Studio Human Voice · ' + cached.label) : '🎙️ Gemini Studio Human Bengali WAV';
+
     body.innerHTML = `
       <div class="card" style="border-color:rgba(52,211,153,0.55);background:linear-gradient(145deg,rgba(16,185,129,0.16),var(--card) 60%)">
-        <span class="pill p-em">🎧 UPDATED 13 DEC 2026 · 14 REPORTS</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="pill p-em">🎧 UPDATED 13 DEC · 14 REPORTS</span>
+          <span class="pill p-cyan" style="font-size:10px">${esc(srcBadge)}</span>
+        </div>
         <div class="strong" style="font-size:17px;margin:7px 0 3px">নবম-দশম (IX–X) বাংলা অডিও স্টোরি</div>
-        <div class="muted" style="font-size:12px;margin-bottom:12px">৮–১৩ ডিসেম্বরের সম্পূর্ণ অভিজ্ঞতা, ১২ ডিসে নিয়ম ও বাংলা-জীবনবিজ্ঞানের আসল প্রশ্ন শুনুন!</div>
-        <div class="rail" style="margin-bottom:12px">
+        <div class="muted" style="font-size:12px;margin-bottom:10px">ওয়েবপেজের মতোই একদম আসল মানুষের কণ্ঠে (Studio WAV) শুনুন — লক-স্ক্রিন কন্ট্রোল ও অটো-নেক্সট অধ্যায়সহ!</div>
+
+        <div class="rail" style="margin-bottom:11px">
           ${S.audioChapters.map((c, i) => `<button class="rpill em ${i === S.audioIdx ? 'active' : ''}" onclick="APP.selectAudioCh(${i})">${esc(c.short)}</button>`).join('')}
         </div>
-        <div class="card" style="background:var(--card2);margin-bottom:12px">
+
+        <div id="studioAudioWrap" class="${cached ? '' : 'hidden'}">
+          <audio id="studioAudioEl" class="studio-audio-el" controls controlsList="nodownload" src="${cached ? esc(cached.url) : ''}"></audio>
+        </div>
+
+        <div style="display:flex;gap:7px;align-items:center;margin-bottom:9px">
+          <button class="btn btn-sm" onclick="APP.nextAudioCh(-1)" title="Prev">⏮</button>
+          <button class="btn ${S.audioPlaying ? 'btn-amb' : 'btn-em'}" style="flex:1" onclick="APP.toggleAudioPlay()">${btnTxt}</button>
+          <button class="btn btn-sm" onclick="APP.nextAudioCh(1)" title="Next">⏭</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px;flex-wrap:wrap">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.8px;color:var(--muted);cursor:pointer">
+            <input type="checkbox" ${S.audioAutoNext ? 'checked' : ''} onchange="APP.toggleAudioAutoNext(this.checked)" style="width:16px;height:16px;min-height:16px"> অটো-নেক্সট অধ্যায়
+          </label>
+          <div style="display:flex;gap:6px;align-items:center">
+            <select style="width:86px;min-height:34px;padding:4px 8px;font-size:12px" onchange="APP.setAudioSpeed(this.value)">
+              <option value="0.85" ${S.audioSpeed===0.85?'selected':''}>0.85×</option>
+              <option value="1" ${S.audioSpeed===1?'selected':''}>1.0×</option>
+              <option value="1.15" ${S.audioSpeed===1.15?'selected':''}>1.15×</option>
+              <option value="1.3" ${S.audioSpeed===1.3?'selected':''}>1.3×</option>
+            </select>
+            ${cached && cached.dl ? `<a class="btn btn-sm" href="${esc(cached.dl)}" target="_blank" download="WBSSC_IX_X_${esc(ch.id)}.wav">⬇ WAV</a>` : ''}
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--card2)">
           <div class="strong" style="font-size:14px;color:var(--em);margin-bottom:6px">${esc(ch.title)}</div>
           <div style="font-size:13px;line-height:1.68">${esc(ch.text)}</div>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button class="btn ${S.audioPlaying ? 'btn-amb' : 'btn-em'}" style="flex:1" onclick="APP.toggleAudioPlay()">${S.audioPlaying ? '⏹ থামান (Stop)' : '▶ অডিও শুনুন (Play)'}</button>
-          <select style="width:96px" onchange="APP.setAudioSpeed(this.value)">
-            <option value="0.85" ${S.audioSpeed===0.85?'selected':''}>0.85×</option>
-            <option value="1" ${S.audioSpeed===1?'selected':''}>1.0×</option>
-            <option value="1.15" ${S.audioSpeed===1.15?'selected':''}>1.15×</option>
-            <option value="1.3" ${S.audioSpeed===1.3?'selected':''}>1.3×</option>
-          </select>
         </div>
       </div>
       <div class="card">
@@ -1269,6 +1532,25 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         </div>
       </div>
     `;
+
+    const el = $('studioAudioEl');
+    if (el && cached) {
+      S.audioEl = el;
+      el.playbackRate = S.audioSpeed || 1;
+      el.onplay = () => { S.audioPlaying = true; updateMediaSession_(ch); setMiniVoiceBar_(true, '🎧 ' + ch.short, 'IX–X Studio Human Voice'); };
+      el.onpause = () => { if (!el.ended) { S.audioPlaying = false; setMiniVoiceBar_(false); } };
+      el.onended = () => {
+        S.audioPlaying = false;
+        setMiniVoiceBar_(false);
+        if (S.audioAutoNext && S.audioIdx + 1 < S.audioChapters.length) {
+          S.audioIdx++;
+          renderSectionView();
+          setTimeout(() => APP.toggleAudioPlay(), 150);
+        } else {
+          renderSectionView();
+        }
+      };
+    }
   }
 
   function renderNtsCutoffsTab(body) {
@@ -1413,7 +1695,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       ).join('');
       S._curVivaList = vList.slice(0, 35);
       inner = '<div class="card" style="border-color:rgba(56,189,248,0.45)">' +
-        '<div class="strong" style="font-size:14.2px;color:var(--accent);margin-bottom:6px">🗺️ নিজের জেলা স্পেশাল ভাইভা (All 23 WB Districts)</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap"><div class="strong" style="font-size:14.2px;color:var(--accent)">🗺️ নিজের জেলা স্পেশাল ভাইভা (23 Districts)</div><select style="width:auto;max-width:170px;min-height:32px;padding:3px 7px;font-size:11px" onchange="APP.setVoicePersona(this.value)">' + VOICE_PERSONAS.map(v => '<option value="' + v.id + '"' + (v.id===S.voicePersona?' selected':'') + '>' + esc(v.label) + '</option>').join('') + '</select></div>' +
         '<div style="display:flex;gap:7px;margin-bottom:8px"><select onchange="APP.setDist(this.value)">' + dOpts + '</select><button class="btn btn-em btn-sm" onclick="APP.speakDist()">🔊 শুনুন</button></div>' +
         '<div style="font-size:12.2px;line-height:1.55;background:var(--card2);padding:10px;border-radius:11px">' +
         '<div><strong>সদর:</strong> ' + esc(dd.hq) + ' · <strong>নদী:</strong> ' + esc(dd.rivers) + '</div>' +
@@ -1506,10 +1788,15 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   }
 
   function openAiSheet(presetPrompt) {
+    const vOpts = VOICE_PERSONAS.map(v => '<option value="' + v.id + '"' + (v.id===S.voicePersona?' selected':'') + '>' + esc(v.label) + '</option>').join('');
     openSheet(`
       <div class="sheet-head">
-        <div><div class="strong" style="font-size:16px;color:var(--vio)">🤖 SUBHA AI Assistant</div><div class="muted" style="font-size:11px">Live WBSSC All-Sheets + Bilingual Bengali/EN Voice</div></div>
+        <div><div class="strong" style="font-size:16px;color:var(--vio)">🤖 SUBHA AI Assistant</div><div class="muted" style="font-size:11px">Live WBSSC All-Sheets + Real Human Neural Voice</div></div>
         <button class="btn btn-sm" onclick="APP.closeSheet()">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;margin-bottom:9px">
+        <select style="flex:1;min-height:36px;padding:5px 9px;font-size:12px" onchange="APP.setVoicePersona(this.value)">${vOpts}</select>
+        <button class="btn btn-sm ${S.aiAutoSpeak ? 'btn-em' : ''}" id="aiAutoSpkBtn" onclick="APP.toggleAiAutoSpeak()" title="Auto-read AI replies in human voice">${S.aiAutoSpeak ? '🔊 Auto ON' : '🔇 Auto OFF'}</button>
       </div>
       <div class="rail" style="margin-bottom:9px">
         <button class="rpill" onclick="APP.sendAi('আমার জোন ও ক্যাটাগরি অনুযায়ী ফাইনাল সিলেকশন স্ট্র্যাটেজি বলো')">🎯 Strategy</button>
@@ -1527,8 +1814,15 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   }
 
   function renderChatFeedHtml() {
-    if (!S.chatMsgs.length) return '<div class="chat-b a">নমস্কার! আমি SUBHA AI। আপনার রোল নম্বর, কাট-অফ, স্কুল চয়েস বা ইন্টারভিউ প্রশ্ন সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন।</div>';
-    return S.chatMsgs.map(m => '<div class="chat-b ' + m.role + '">' + esc(m.text) + '</div>').join('');
+    if (!S.chatMsgs.length) return '<div class="chat-b a">নমস্কার! আমি SUBHA AI। আপনার রোল নম্বর, কাট-অফ, স্কুল চয়েস বা ইন্টারভিউ প্রশ্ন সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন — আমি আসল মানুষের কণ্ঠে (Studio Neural Voice) উত্তর শুনিয়ে দেব!</div>';
+    return S.chatMsgs.map((m, idx) => {
+      if (m.role === 'u') return '<div class="chat-b u">' + esc(m.text) + '</div>';
+      const isSpk = S.speakingChatIdx === idx;
+      const acts = (m.text && m.text.indexOf('⏳') !== 0 && m.text.indexOf('⚠️') !== 0)
+        ? '<div class="chat-b-acts"><button class="btn btn-sm ' + (isSpk ? 'btn-amb' : '') + '" style="min-height:28px;padding:2px 9px;font-size:11px" onclick="APP.speakAiMsg(' + idx + ')">' + (isSpk ? '⏹ Stop Voice' : '🔊 Listen (Human Voice)') + '</button></div>'
+        : '';
+      return '<div class="chat-b a">' + esc(m.text) + acts + '</div>';
+    }).join('');
   }
 
   function openProPassSheet(focusTab) {
@@ -1802,22 +2096,70 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         toast('✅ Experience submitted!'); closeSheet();
       }).catch(e => toast('Error: ' + e.message));
     },
-    selectAudioCh(i) { stopAudio(); S.audioIdx = i; renderSectionView(); },
+    stopVoice() { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); },
+    setVoicePersona(v) {
+      S.voicePersona = v || 'Kore';
+      try { localStorage.setItem('slst_app_voice_v10', S.voicePersona); } catch (e) {}
+      toast('🎙️ Voice set to ' + S.voicePersona);
+    },
+    toggleAiAutoSpeak() {
+      S.aiAutoSpeak = !S.aiAutoSpeak;
+      try { localStorage.setItem('slst_app_autospeak_v10', S.aiAutoSpeak ? '1' : '0'); } catch (e) {}
+      const b = $('aiAutoSpkBtn');
+      if (b) { b.textContent = S.aiAutoSpeak ? '🔊 Auto ON' : '🔇 Auto OFF'; b.classList.toggle('btn-em', S.aiAutoSpeak); }
+      toast(S.aiAutoSpeak ? '🔊 SUBHA AI Auto-Speak ON (Human Voice)' : '🔇 Auto-Speak OFF');
+    },
+    speakAiMsg(idx) {
+      const m = S.chatMsgs[idx];
+      if (!m || !m.text) return;
+      playNeuralVoice(m.text, { chatIdx: idx, label: 'SUBHA AI · ' + S.voicePersona });
+    },
+    selectAudioCh(i) { stopAllVoice(); S.audioIdx = i; renderSectionView(); },
+    nextAudioCh(delta) {
+      const nxt = (S.audioIdx + delta + S.audioChapters.length) % S.audioChapters.length;
+      stopAllVoice();
+      S.audioIdx = nxt;
+      renderSectionView();
+      setTimeout(() => APP.toggleAudioPlay(), 100);
+    },
+    toggleAudioAutoNext(v) { S.audioAutoNext = Boolean(v); },
     setAudioSpeed(v) { S.audioSpeed = Number(v) || 1; if (S.audioEl) S.audioEl.playbackRate = S.audioSpeed; },
     toggleAudioPlay() {
-      if (S.audioPlaying) { stopAudio(); renderSectionView(); return; }
+      if (S.audioPlaying || S.audioLoading) { stopAllVoice(); renderSectionView(); return; }
       const ch = S.audioChapters[S.audioIdx] || S.audioChapters[0];
-      S.audioPlaying = true;
+      const reqId = ++S.voiceReqId;
+      S.audioLoading = true;
       renderSectionView();
-      rpc('getInterviewAudioStream', [ch.id]).then(res => {
-        if (!S.audioPlaying) return;
-        if (res && res.ok && res.base64) {
-          S.audioEl = new Audio('data:' + (res.mimeType || 'audio/wav') + ';base64,' + res.base64);
-          S.audioEl.playbackRate = S.audioSpeed;
-          S.audioEl.onended = () => { S.audioPlaying = false; renderSectionView(); };
-          S.audioEl.play().catch(() => speakFallback(ch.text));
-        } else speakFallback(ch.text);
-      }).catch(() => speakFallback(ch.text));
+      setMiniVoiceBar_(true, '⏳ স্টুডিও হিউম্যান ভয়েস লোড হচ্ছে…', ch.short + ' · Gemini Neural WAV');
+      fetchStudioChapterAudio_(ch.id).then(res => {
+        if (reqId !== S.voiceReqId) return;
+        S.audioLoading = false;
+        if (res && res.ok && res.url) {
+          S.audioPlaying = true;
+          renderSectionView();
+          const el = $('studioAudioEl');
+          if (el) {
+            S.audioEl = el;
+            el.src = res.url;
+            el.playbackRate = S.audioSpeed || 1;
+            el.play().then(() => {
+              updateMediaSession_(ch);
+              setMiniVoiceBar_(true, '🎧 ' + ch.short, 'Studio Human Voice · ' + res.label);
+              // Silently preload next chapter for gapless auto-next!
+              if (S.audioIdx + 1 < S.audioChapters.length) {
+                fetchStudioChapterAudio_(S.audioChapters[S.audioIdx + 1].id);
+              }
+            }).catch(() => {
+              S.audioPlaying = false;
+              playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed });
+            });
+          } else {
+            playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed });
+          }
+        } else {
+          playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed });
+        }
+      });
     },
     setNtsCutF(k, v) { if (k==='p') S.ntsCutP = v; else if (k==='r') S.ntsCutR = v; else S.ntsCutQ = v; renderSectionView(); },
     runNtsSim() {
@@ -1906,11 +2248,15 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     pickMcq(qi, oi) { S.mcqAns[qi] = oi; renderSectionView(); },
     setDist(d) { S.selDist = d; renderSectionView(); },
     speakDist() {
-      const d = WB_23_DISTRICTS[S.selDist || 'Bankura'];
-      if (d) speakFallback((S.selDist || 'Bankura') + ' জেলার সদর ' + d.hq + '। প্রধান নদী ' + d.rivers + '। বিখ্যাত স্থান ' + d.famous + '।');
+      const dn = S.selDist || 'Bankura';
+      const d = WB_23_DISTRICTS[dn];
+      if (d) playNeuralVoice(dn + ' জেলার সদর শহর ' + d.hq + '। প্রধান নদীগুলি হলো ' + d.rivers + '। বিখ্যাত স্থান: ' + d.famous + '। মনীষী ও পরিচিতি: ' + d.icons + '।', { label: dn + ' জেলা ভাইভা' });
     },
     setVivaQ(v) { S.vivaQ = v; renderSectionView(); },
-    speakVivaIdx(vi) { const v = (S._curVivaList || [])[vi]; if (v) speakFallback(v.q + '। ' + v.a); },
+    speakVivaIdx(vi) {
+      const v = (S._curVivaList || [])[vi];
+      if (v) playNeuralVoice(v.q + '। উত্তর: ' + v.a, { label: 'ভাইভা উত্তর · ' + S.voicePersona });
+    },
     calcSal() {
       const isC = (($('mSalP')||{}).value||'C') === 'C';
       const b = isC ? 22700 : 17000, da = Number(($('mSalDa')||{}).value)||18, hra = Number(($('mSalHra')||{}).value)||12, gpf = Math.max(6, Number(($('mSalGpf')||{}).value)||6);
@@ -1927,8 +2273,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       S.chatMsgs.push({ role: 'a', text: '⏳ Thinking…' });
       if ($('aiChatFeed')) { $('aiChatFeed').innerHTML = renderChatFeedHtml(); $('aiChatFeed').scrollTop = 99999; }
       rpc('askHybridAI', [{ question: q, aiPass: S.aiPass, deviceId: S.devId, subjectKey: S.activeSubject ? S.activeSubject.key : 'physics_pg', medium: S.activeMedium, lang: S.lang }]).then(res => {
-        S.chatMsgs[S.chatMsgs.length - 1] = { role: 'a', text: (res && (res.answer || res.text || res.reason)) || 'No response.' };
+        const ansTxt = (res && (res.answer || res.text || res.reason)) || 'No response.';
+        const idx = S.chatMsgs.length - 1;
+        S.chatMsgs[idx] = { role: 'a', text: ansTxt };
         if ($('aiChatFeed')) { $('aiChatFeed').innerHTML = renderChatFeedHtml(); $('aiChatFeed').scrollTop = 99999; }
+        if (S.aiAutoSpeak && res && (res.answer || res.text)) {
+          playNeuralVoice(ansTxt, { chatIdx: idx, label: 'SUBHA AI · ' + S.voicePersona });
+        }
       }).catch(e => {
         S.chatMsgs[S.chatMsgs.length - 1] = { role: 'a', text: '⚠️ ' + e.message };
         if ($('aiChatFeed')) $('aiChatFeed').innerHTML = renderChatFeedHtml();
@@ -1989,12 +2340,17 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     }
   };
 
-  function speakFallback(text) {
-    if (!window.speechSynthesis) { S.audioPlaying = false; if (S.tab === 'audio') renderSectionView(); toast('Audio unavailable'); return; }
+  function speakFallback(text, label, reqId) {
+    if (!window.speechSynthesis) { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); toast('Audio unavailable'); return; }
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'bn-IN'; u.rate = S.audioSpeed || 1;
-    u.onend = () => { S.audioPlaying = false; if (S.tab === 'audio') renderSectionView(); };
+    const bestV = pickBestBrowserVoice_(text);
+    if (bestV) { u.voice = bestV; u.lang = bestV.lang; }
+    else { u.lang = /[ঀ-৿]/.test(text) ? 'bn-IN' : 'en-IN'; }
+    u.rate = S.audioSpeed || 1;
+    setMiniVoiceBar_(true, '🔊 ' + (label || 'Speaking'), bestV ? ('Device Voice · ' + bestV.name.slice(0, 26)) : 'Device Offline Voice');
+    u.onend = () => { if (!reqId || reqId === S.voiceReqId) { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); } };
+    u.onerror = () => { if (!reqId || reqId === S.voiceReqId) { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); } };
     window.speechSynthesis.speak(u);
   }
 })();
