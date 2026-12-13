@@ -1810,6 +1810,7 @@ tbody tr:hover td{background:var(--row-hover)!important}
 <button class="btn btn-sm" style="color:var(--emerald)" onclick="closeHeaderToolsMenu();openFeedbackModal()">📝 Send Feedback / Report</button>
 </div>
 </div>
+<button class="btn btn-sm" id="proSuiteTopBtn" onclick="PRO_SUITE.open('xi')" title="Unified Pro Suite (XI–XII + IX–X + Group C &amp; D + 1 Free Trial + Referral Rewards)" style="border-color:rgba(251,191,36,0.55);color:var(--amber)">👑 Pro Suite</button>
 <button class="btn btn-sm" id="uxQuickJumpBtn" onclick="UX_SUITE.open('jump')" title="Smart Toolkit, Top-15 Schools, Pin Map, 4-Exam Radar &amp; Quick Jump (Ctrl+K)" style="border-color:rgba(56,189,248,0.5);color:var(--accent)">⚡ Tools</button>
 <button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()" title="Switch Dark / Light / Outdoor Sunlight Theme">🌙</button>
 <button class="btn btn-sm btn-ai mob-only hidden" id="mobAiBtn" onclick="openAiModal()" title="SUBHA AI · Voice & All-Sheets Assistant">✨ SUBHA</button>
@@ -24385,6 +24386,673 @@ ${s.km != null ? ('<span class="pill p-panel mono" style="font-size:10px;flex-sh
   setTimeout(renderMyJourneyBar_, 400);
 })();
 } catch (errUx) { console.error('[UX_SUITE]', errUx); }
+
+</script>
+<script id="proSuiteScript">
+try {
+(function initProSuiteV970_() {
+  const _esc = (typeof esc === 'function') ? esc : (v => String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])));
+  const _toast = (typeof toast === 'function') ? toast : (m => { try { console.log('[PRO_SUITE]', m); } catch (e) {} });
+  const el = id => document.getElementById(id);
+
+  const TRIAL_KEY = 'slst_v970_free_trial_used';
+  const MY_REF_KEY = 'slst_v970_my_ref_code';
+
+  function isProLive_() {
+    return (typeof isCounsellingProUnlocked_ === 'function') && Boolean(isCounsellingProUnlocked_());
+  }
+  function hasFreeTrial_() {
+    try { return localStorage.getItem(TRIAL_KEY) !== '1'; } catch (e) { return false; }
+  }
+  function getProAuthObj_(consumeTrialIfNeeded) {
+    const base = (typeof getCounsellingAuth_ === 'function') ? getCounsellingAuth_() : { adminPass: '', aiPass: '', deviceId: 'web' };
+    if (isProLive_()) return base;
+    if (consumeTrialIfNeeded && hasFreeTrial_()) {
+      try { localStorage.setItem(TRIAL_KEY, '1'); } catch (e) {}
+      _toast('🎁 Used your 1 Free Pro Trial Token! Upgrade via Direct UPI (₹25+) for unlimited access.');
+      updateProBanner_();
+      return Object.assign({}, base, { useFreeTrial: true });
+    }
+    return null;
+  }
+  function requireProOrTrial_(featName) {
+    const auth = getProAuthObj_(true);
+    if (auth) return auth;
+    _toast('🔒 ' + featName + ' requires Unified Pro Pass (₹25 / ₹49 / ₹99 UPI)!');
+    if (typeof openAiPassModal === 'function') openAiPassModal('buy');
+    return null;
+  }
+
+  function getOrMakeMyRefCode_() {
+    let c = '';
+    try { c = localStorage.getItem(MY_REF_KEY) || ''; } catch (e) {}
+    if (!c) {
+      const pr = (typeof pinnedRoll !== 'undefined' && pinnedRoll) ? String(pinnedRoll).slice(-6) : Math.random().toString(36).slice(2, 8).toUpperCase();
+      c = 'SLST' + pr;
+      try { localStorage.setItem(MY_REF_KEY, c); } catch (e) {}
+    }
+    return c;
+  }
+
+  // Register incoming ?ref=... silently on page load!
+  (function trackIncomingRef_() {
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      const incRef = sp.get('ref');
+      if (incRef && !localStorage.getItem('slst_v970_ref_sent_' + incRef)) {
+        const dev = (typeof getOrCreateDeviceId_ === 'function') ? getOrCreateDeviceId_() : ('dev_' + Math.random().toString(36).slice(2, 10));
+        localStorage.setItem('slst_v970_ref_sent_' + incRef, '1');
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.registerProReferral(incRef, dev);
+        }
+      }
+    } catch (e) {}
+  })();
+
+  // 25 PRO SCHOOL-OFFICE TYPING PASSAGES (10-MINUTE OFFICIAL CLERK EXAM SIMULATOR)
+  const PRO_TYPING_PASSAGES = [
+    'Vide Memo No 2037/7052/CSSC/ESTT/2026 dated 05.11.2026, the West Bengal Central School Service Commission hereby notifies the Preliminary Interview List for Clerk posts in government aided secondary schools across all five regional zones.',
+    'The Headmaster shall verify the monthly OSMS salary requisition statement before the 10th of every month, ensuring accurate Basic Pay under ROPA 2019 Pay Level 6, Dearness Allowance, House Rent Allowance at 12 percent, and GPF subscription.',
+    'Under the Right to Information Act 2005, every Public Information Officer must maintain a chronological receipt and dispatch register and furnish certified copies of school managing committee resolutions within thirty calendar days.',
+    'The Mid Day Meal (PM-POSHAN) stock register must reflect daily opening balance of rice, student headcount from Class V to Class VIII, allotment received from the Block Development Office, and signed cook-cum-helper honorarium vouchers.',
+    'Every confirmed school employee is entitled to fourteen days of Casual Leave in a calendar year, fifteen days of Medical Leave on full average pay subject to a cumulative ceiling of 365 days, and Maternity or Paternity Leave as per WBBSE norms.',
+    'During annual statutory audit of school accounts, the dealing clerk must place the General Cash Book, Ledger, Passbook Reconciliation Statement, Voucher Guard File, and Utilization Certificates for Kanyashree and Sabooj Sathi grants.',
+    'A newly appointed Assistant Teacher or Non-Teaching Staff must submit a Medical Fitness Certificate from a registered government medical officer, joining report endorsed by the Headmaster, and verified academic testimonials to the District Inspector of Schools.',
+    'The School Managing Committee convenes quarterly meetings with a minimum seven-day notice to review laboratory equipment purchases, library cataloguing, electricity bill payments, and annual sports day budget allocations.',
+    'On the Banglar Shiksha portal, the school clerk updates student transfer certificates, Aadhaar verification flags, scholarship bank IFSC details, and Madhyamik registration checklists accurately before board deadlines.',
+    'Service Books of all teaching and non-teaching staff must be kept in safe custody by the Headmaster with annual increment endorsements on 1st July, Career Advancement Scheme fixation memos, and GPF nomination forms properly attested.',
+    'Under the Death-cum-Retirement Benefit Scheme of West Bengal, pension papers along with No-Liability Certificate and Last Pay Certificate should be forwarded to the District Inspector office at least twelve months before superannuation.',
+    'When preparing the UDISE Plus annual school profile, the clerk compiles classroom count, drinking water and sanitation facilities, computer lab inventory, teacher qualification codes, and category-wise student enrollment tables.',
+    'The Acquittance Roll records every staff member signature against monthly net salary disbursement, professional tax deduction, group insurance contribution, and income tax TDS challan references in neat sequential order.',
+    'In accordance with WBBSE examination guidelines, confidential question paper packets received from the venue supervisor must be checked for intact seals, logged with exact timestamps, and stored inside a double-lock steel almirah.',
+    'The school clerk prepares quarterly electricity, telephone, and contingency expenditure statements under the composite school grant and uploads digitally signed utilization certificates onto the PFMS government portal.',
+    'Whenever a student applies for a Duplicate Marksheet or Migration Certificate, the clerk verifies the original admission register entry, enters the date of birth in words and figures, and forwards the attested form to the Regional Council.',
+    'Under the Sabooj Sathi bicycle distribution scheme, the clerk maintains beneficiary lists for Class IX students, records frame serial numbers against student names, and collects guardian acknowledgments during distribution camps.',
+    'For Career Advancement Scheme benefits after completing ten and twenty years of continuous satisfactory service, the clerk compiles the option form, pay fixation proforma, and managing committee approval resolution.',
+    'In the Kanyashree Prakalpa portal, K1 annual scholarship and K2 one-time grant applications require careful verification of unmarried status declarations, bank passbook front pages, and birth certificate dates.',
+    'Every incoming official memo from the District Inspector of Schools, Directorate of School Education, or WBSSC must be stamped with a serial docketing number in the Receipt Register and placed before the Headmaster the same day.',
+    'When drafting a formal notice for Guardian-Teacher Meeting, the clerk uses clear concise language specifying date, time, agenda items, Madhyamik test schedule, and attendance expectations for parents of Classes IX and X.',
+    'Bank reconciliation between the school Savings Account Passbook and the Cash Book should be completed on the last working day of every month to detect uncleared cheques, credited grants, or bank charges immediately.',
+    'For Group Insurance and Provident Fund final withdrawal claims, the clerk verifies ledger opening balances, interest calculation sheets for each financial year, and forwards the duly countersigned application to the Treasury.',
+    'During District Inspector inspection visits, the clerk keeps the Attendance Register, Movement Register, Stock Register, Fee Collection Book, and Contingency Bill Book updated and neatly indexed on the office table.',
+    'Accurate English typing at a minimum speed of twenty net words per minute with high precision ensures smooth preparation of official school correspondence, salary bills, court compliance affidavits, and government statistical returns.'
+  ];
+
+  // 25 PRO MS EXCEL & MS WORD SCHOOL-OFFICE PRACTICAL TASKS (GROUP C CLERK)
+  const PRO_OFFICE_TASKS = [
+    { id:'p1', cat:'Excel', q:'1. VLOOKUP: Find Basic Pay of Roll in A2 from table F2:H50 (column 3, exact match):', ok:['=vlookup(a2,f2:h50,3,false)','=vlookup(a2,f2:h50,3,0)'], sol:'=VLOOKUP(A2,F2:H50,3,FALSE)', hint:'=VLOOKUP(lookup_value, table_array, col_index, FALSE)' },
+    { id:'p2', cat:'Excel', q:'2. SUMIF: Total Mid-Day Meal expense in C2:C30 where Category in B2:B30 is "Rice":', ok:['=sumif(b2:b30,"rice",c2:c30)',"=sumif(b2:b30,'rice',c2:c30)"], sol:'=SUMIF(B2:B30,"Rice",C2:C30)', hint:'=SUMIF(range, criteria, sum_range)' },
+    { id:'p3', cat:'Excel', q:'3. RANK: Rank student marks in B2 among B2:B60 (highest score = Rank 1):', ok:['=rank(b2,$b$2:$b$60)','=rank(b2,b2:b60)','=rank(b2,$b$2:$b$60,0)','=rank(b2,b2:b60,0)'], sol:'=RANK(B2,$B$2:$B$60,0)', hint:'=RANK(number, ref, 0)' },
+    { id:'p4', cat:'Excel', q:'4. COUNTIFS: Count SC Female students where Cat=B2:B100 ("SC") & Gender=C2:C100 ("F"):', ok:['=countifs(b2:b100,"sc",c2:c100,"f")'], sol:'=COUNTIFS(B2:B100,"SC",C2:C100,"F")', hint:'=COUNTIFS(range1,"SC",range2,"F")' },
+    { id:'p5', cat:'Excel', q:'5. DA Calc: Calculate 18% DA on Basic Pay in cell B2:', ok:['=b2*18%','=b2*0.18','=0.18*b2','=b2*18/100'], sol:'=B2*18%', hint:'Basic Pay × 18% -> =B2*18% বা =B2*0.18' },
+    { id:'p6', cat:'Excel', q:'6. HRA Calc: Calculate 12% HRA on Basic Pay in B2:', ok:['=b2*12%','=b2*0.12','=0.12*b2','=b2*12/100'], sol:'=B2*12%', hint:'=B2*12%' },
+    { id:'p7', cat:'Excel', q:'7. Gross Salary: Sum Basic (B2), DA (C2), HRA (D2), Medical (E2):', ok:['=sum(b2:e2)','=b2+c2+d2+e2'], sol:'=SUM(B2:E2)', hint:'=SUM(B2:E2)' },
+    { id:'p8', cat:'Excel', q:'8. Net Pay: Gross in F2 minus GPF in G2 and PTax in H2:', ok:['=f2-g2-h2','=f2-(g2+h2)','=f2-sum(g2:h2)'], sol:'=F2-G2-H2', hint:'=F2-G2-H2' },
+    { id:'p9', cat:'Excel', q:'9. Percentage: Student obtained B2 out of 700 in Madhyamik:', ok:['=(b2/700)*100','=b2/700*100','=b2/7'], sol:'=(B2/700)*100', hint:'=(B2/700)*100' },
+    { id:'p10', cat:'Excel', q:'10. ROUND: Round value in C2 to 2 decimal places:', ok:['=round(c2,2)'], sol:'=ROUND(C2,2)', hint:'=ROUND(cell, digits)' },
+    { id:'p11', cat:'Excel', q:'11. MIN: Find lowest score in D2:D50:', ok:['=min(d2:d50)'], sol:'=MIN(D2:D50)', hint:'=MIN(D2:D50)' },
+    { id:'p12', cat:'Excel', q:'12. COUNTA: Count non-empty student names in A2:A80:', ok:['=counta(a2:a80)'], sol:'=COUNTA(A2:A80)', hint:'টেক্সট সেল গুনতে COUNTA ব্যবহৃত হয়।' },
+    { id:'p13', cat:'Excel', q:'13. COUNTBLANK: Count missing Aadhaar entries in E2:E80:', ok:['=countblank(e2:e80)'], sol:'=COUNTBLANK(E2:E80)', hint:'ফাঁকা ঘর গুনতে =COUNTBLANK(E2:E80)' },
+    { id:'p14', cat:'Excel', q:'14. UPPER: Convert student name in A2 to ALL CAPS:', ok:['=upper(a2)'], sol:'=UPPER(A2)', hint:'=UPPER(A2)' },
+    { id:'p15', cat:'Excel', q:'15. TRIM: Remove extra spaces from Roll/Name in A2:', ok:['=trim(a2)'], sol:'=TRIM(A2)', hint:'=TRIM(A2)' },
+    { id:'p16', cat:'Excel', q:'16. CONCAT / Join First Name (A2) & Last Name (B2) with a space:', ok:['=concat(a2," ",b2)','=concatenate(a2," ",b2)','=a2&" "&b2'], sol:'=A2&" "&B2', hint:'=A2&" "&B2 বা =CONCAT(A2," ",B2)' },
+    { id:'p17', cat:'Excel', q:'17. TODAY: Insert today\'s auto-updating date in a Cash Book header:', ok:['=today()'], sol:'=TODAY()', hint:'=TODAY()' },
+    { id:'p18', cat:'Excel', q:'18. IFERROR: Show 0 instead of #DIV/0! for A2/B2:', ok:['=iferror(a2/b2,0)'], sol:'=IFERROR(A2/B2,0)', hint:'=IFERROR(expression, 0)' },
+    { id:'p19', cat:'Excel', q:'19. LEFT: Extract 1-digit Regional Zone code from 12-digit Roll in A2:', ok:['=left(a2,1)'], sol:'=LEFT(A2,1)', hint:'=LEFT(A2,1)' },
+    { id:'p20', cat:'Excel', q:'20. LEN: Verify Roll No in A2 has exact 12 digits:', ok:['=len(a2)'], sol:'=LEN(A2)', hint:'=LEN(A2)' },
+    { id:'p21', cat:'Word',  q:'21. MS Word Shortcut to Justify an official Headmaster notice paragraph:', ok:['ctrl+j','ctrl + j'], sol:'Ctrl+J', hint:'Justify Alignment = Ctrl+J' },
+    { id:'p22', cat:'Word',  q:'22. MS Word Shortcut to insert a Page Break before Annexure-A:', ok:['ctrl+enter','ctrl+return'], sol:'Ctrl+Enter', hint:'Page Break = Ctrl+Enter' },
+    { id:'p23', cat:'Word',  q:'23. MS Word Tab used to create Mail Merge Guardian Notices for 200 students:', ok:['mailings','mailingstab','mailings tab'], sol:'Mailings', hint:'Mailings ট্যাব -> Start Mail Merge' },
+    { id:'p24', cat:'Word',  q:'24. MS Word Shortcut for Print Preview / Print Official Memo:', ok:['ctrl+p','ctrl+f2'], sol:'Ctrl+P', hint:'Print / Preview = Ctrl+P' },
+    { id:'p25', cat:'Word',  q:'25. MS Word Shortcut to Find & Replace a Memo Number across 10 pages:', ok:['ctrl+h'], sol:'Ctrl+H', hint:'Find & Replace = Ctrl+H' }
+  ];
+  let proTaskSolved = {};
+
+  // 10-MINUTE TYPING PRO STATE
+  let proTypTimer = null, proTypLeft = 600, proTypRunning = false, proTypIdx = 0, proTypSamples = [], proTypWeakChars = {};
+
+  function updateProBanner_() {
+    const b = el('proSuiteStatusPill');
+    if (!b) return;
+    if (isProLive_()) { b.textContent = '👑 UNIFIED PRO ACTIVE (ALL 4 EXAMS)'; b.className = 'pill p-panel mono'; }
+    else if (hasFreeTrial_()) { b.textContent = '🎁 1 FREE PRO TRIAL READY'; b.className = 'pill p-both mono'; }
+    else { b.textContent = '🔒 PRO PASS REQUIRED (₹25+ UPI)'; b.className = 'pill p-wait mono'; }
+  }
+
+  // Upgrade `#aiPassBackdrop` header text to emphasize Unified All-4-Exams Pro Value!
+  try {
+    const pm = el('aiPassBackdrop');
+    if (pm) {
+      pm.innerHTML = pm.innerHTML.replace(
+        'Direct UPI QR (₹0 Extra Fee) · Merit Lists, Cut-Offs &amp; Phase-1 Schedules stay 100% Free',
+        'One Unified Direct UPI Pass (₹25 / ₹49 / ₹99) Unlocks XI–XII, IX–X, Group C &amp; Group D Pro Together!'
+      );
+    }
+  } catch (e) {}
+
+  function ensureProModal_() {
+    if (el('proSuiteBackdrop')) return;
+    const bd = document.createElement('div');
+    bd.id = 'proSuiteBackdrop';
+    bd.className = 'ux-cmd-backdrop hidden';
+    bd.onclick = e => { if (e.target === bd) PRO_SUITE.close(); };
+    bd.innerHTML = `<div class="ux-cmd-box" style="max-width:920px;border-color:rgba(251,191,36,0.55)" onclick="event.stopPropagation()">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<div>
+<div class="strong" style="font-size:17.5px;color:var(--amber)">👑 WBSSC Unified Pro Suite (v9.7.0 — All 4 Exams)</div>
+<div class="status-text" style="font-size:11.4px">One Direct UPI Pass (₹25 / ₹49 / ₹99) unlocks XI–XII Counselling Pro + IX–X Interview Pro + Group C &amp; D Pro!</div>
+</div>
+<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+<span id="proSuiteStatusPill" class="pill p-both mono" style="font-size:10.5px">🎁 1 FREE PRO TRIAL READY</span>
+<button type="button" class="btn btn-amber btn-sm" onclick="PRO_SUITE.close();if(typeof openAiPassModal==='function')openAiPassModal('buy')">🔑 Get Pro Pass</button>
+<button type="button" class="btn btn-sm" onclick="PRO_SUITE.close()">✕ Close</button>
+</div>
+</div>
+<div class="ux-tabs" id="proSuiteTabs">
+<button type="button" class="ux-tab-btn active" id="proTab_xi" onclick="PRO_SUITE.setTab('xi')">🏛️ XI–XII Counselling Pro</button>
+<button type="button" class="ux-tab-btn" id="proTab_ix" onclick="PRO_SUITE.setTab('ix')">🎤 IX–X Interview Pro</button>
+<button type="button" class="ux-tab-btn" id="proTab_nts" onclick="PRO_SUITE.setTab('nts')">💼 Group C &amp; D Pro</button>
+<button type="button" class="ux-tab-btn" id="proTab_ref" onclick="PRO_SUITE.setTab('ref')">🎁 Invite 3 → 7 Days Free Pro</button>
+</div>
+<div id="proPane_xi"></div>
+<div id="proPane_ix" class="hidden"></div>
+<div id="proPane_nts" class="hidden"></div>
+<div id="proPane_ref" class="hidden"></div>
+</div>`;
+    document.body.appendChild(bd);
+    updateProBanner_();
+  }
+
+  // ---------------- TAB 1: XI–XII COUNSELLING PRO ----------------
+  function renderXiPro_() {
+    const pane = el('proPane_xi');
+    if (!pane || el('proXiSubj')) return;
+    const dists = ['ALIPURDUAR','BANKURA','BIRBHUM','COOCH BEHAR','DAKSHIN DINAJPUR','DARJEELING','HOOGHLY','HOWRAH','JALPAIGURI','JHARGRAM','KALIMPONG','KOLKATA','MALDA','MURSHIDABAD','NADIA','NORTH 24 PARGANAS','PASCHIM BARDHAMAN','PASCHIM MEDINIPUR','PURBA BARDHAMAN','PURBA MEDINIPUR','PURULIA','SOUTH 24 PARGANAS','UTTAR DINAJPUR'];
+    const dOpts = dists.map(d => `<option value="${d}">${d}</option>`).join('');
+    pane.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px">
+<div class="stat-tile" style="border-color:rgba(56,189,248,0.45)">
+<div class="strong" style="font-size:13.8px;color:var(--accent);margin-bottom:5px">🎯 District Demand &amp; Home-District Seat Survival % Radar</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Estimates how many candidates ahead of your rank are competing for your exact Home District!</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px">
+<input id="proXiSubj" placeholder="Subject (e.g. PHYSICS)" value="${_esc((typeof activeSubject!=='undefined'&&activeSubject)?activeSubject.name.split(' ')[0].toUpperCase():'PHYSICS')}">
+<select id="proXiDist">${dOpts}</select>
+</div>
+<div style="display:flex;gap:6px;margin-bottom:7px">
+<input id="proXiRank" type="number" min="1" value="35" style="width:120px" placeholder="Your Rank">
+<button type="button" class="btn btn-primary btn-sm" style="flex:1;justify-content:center" onclick="PRO_SUITE.runDistrictDemand()">🎯 Calculate Survival %</button>
+</div>
+<div id="proXiDemandOut" style="font-size:11.8px"></div>
+</div>
+
+<div class="stat-tile" style="border-color:rgba(52,211,153,0.45)">
+<div class="strong" style="font-size:13.8px;color:var(--emerald);margin-bottom:5px">🔄 Live Hall Auto-Backup Shifter (DK-7/2)</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Scans your saved Top-15 schools against live Taken Hall reports &amp; promotes nearest OPEN backups!</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+<input id="proBkPin" style="flex:1;min-width:130px" placeholder="Home Pin (e.g. 713101) / Stn">
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.runAutoBackup()">🔄 Scan &amp; Find Backups</button>
+</div>
+<div id="proBkOut" style="font-size:11.6px;max-height:200px;overflow-y:auto"></div>
+</div>
+
+<div class="stat-tile" style="border-color:rgba(168,85,247,0.45)">
+<div class="strong" style="font-size:13.8px;color:#c084fc;margin-bottom:5px">⚖️ Side-by-Side 3-School Comparison Matrix</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Enter up to 3 School Codes or Names to compare Station km, Highway km, Co-ed &amp; local notes!</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:7px">
+<input id="proSc1" placeholder="School 1 / Code">
+<input id="proSc2" placeholder="School 2 / Code">
+<input id="proSc3" placeholder="School 3 (opt)">
+</div>
+<button type="button" class="btn btn-ai btn-sm" style="width:100%;justify-content:center" onclick="PRO_SUITE.runCompare3Schools()">⚖️ Compare 3 Schools</button>
+<div id="proScCmpOut" style="margin-top:7px;overflow-x:auto;font-size:11.3px"></div>
+</div>
+
+<div class="stat-tile" style="border-color:rgba(251,191,36,0.45)">
+<div class="strong" style="font-size:13.8px;color:var(--amber);margin-bottom:5px">📑 Post-Recommendation Joining &amp; OSMS Paperwork Kit</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Ready-to-print Medical Fitness format, Bengali/English Joining Letter draft, Police Verification tracker &amp; Mutual Transfer timeline!</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px">
+<input id="proJoinName" placeholder="Candidate Name">
+<input id="proJoinSchool" placeholder="Recommended School Name">
+</div>
+<button type="button" class="btn btn-amber btn-sm" style="width:100%;justify-content:center" onclick="PRO_SUITE.printJoiningKit()">🖨️ Generate Printable Joining &amp; OSMS Kit (PDF)</button>
+</div>
+</div>`;
+  }
+
+  // ---------------- TAB 2: IX–X INTERVIEW PRO ----------------
+  function renderIxPro_() {
+    const pane = el('proPane_ix');
+    if (!pane || el('proIxTopic')) return;
+    pane.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px">
+<div class="stat-tile" style="border-color:rgba(168,85,247,0.45)">
+<div class="strong" style="font-size:13.8px;color:#c084fc;margin-bottom:5px">🤖 AI Micro-Teaching Demo Evaluator (/10 Rubric + 5 Cross-Q)</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Enter your 3-minute classroom demo outline -> scored out of /10 on Opening, Blackboard, Examples &amp; Timing!</div>
+<div style="display:grid;grid-template-columns:1fr 1.3fr;gap:6px;margin-bottom:6px">
+<input id="proIxSubjIn" placeholder="Subject (e.g. Physical Science)" value="Physical Science">
+<input id="proIxTopic" placeholder="Demo Topic (e.g. Ohm's Law / Photosynthesis)">
+</div>
+<textarea id="proIxOutline" rows="3" style="width:100%;padding:7px;font-size:12px;margin-bottom:6px" placeholder="Write how you will start, draw on blackboard, give a real-life example, and conclude in 3 minutes…"></textarea>
+<button type="button" class="btn btn-ai btn-sm" style="width:100%;justify-content:center" onclick="PRO_SUITE.runDemoEval()">✨ Grade My Demo (/10) + 5 Cross-Questions</button>
+<div id="proIxEvalOut" style="margin-top:7px;font-size:11.8px;white-space:pre-wrap;line-height:1.55;max-height:220px;overflow-y:auto"></div>
+</div>
+
+<div class="stat-tile" style="border-color:rgba(56,189,248,0.45)">
+<div class="strong" style="font-size:13.8px;color:var(--accent);margin-bottom:5px">🏛️ Regional Board Strictness &amp; Question Intelligence</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Aggregated peer reports per Regional SSC Board: Avg Demo Mins, Own-Topic %, Repeated Questions &amp; Doc Flags!</div>
+<div style="display:flex;gap:6px;margin-bottom:7px">
+<select id="proIxZoneF" style="flex:1"><option value="ALL">All 5 Regional SSC Boards</option><option>Eastern</option><option>Northern</option><option>Southern</option><option>Western</option><option>South Eastern</option></select>
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.runBoardIntel()">📊 Load Board Intel</button>
+</div>
+<div id="proIxBoardOut" style="font-size:11.5px;max-height:230px;overflow-y:auto"></div>
+</div>
+
+<div class="stat-tile" style="grid-column:1/-1;border-color:rgba(52,211,153,0.45)">
+<div class="strong" style="font-size:13.8px;color:var(--emerald);margin-bottom:5px">📉 "XI–XII Attrition" Adjusted Cutoff &amp; Target Simulator</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Counts how many candidates ahead of you in IX–X already hold a confirmed XI–XII PG Panel seat — calculating your true post-attrition rank!</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+<input id="proAttrSubj" style="width:180px" placeholder="IX–X Subject Key" value="${_esc((typeof activeSubject!=='undefined'&&activeSubject)?activeSubject.key:'physics_pg')}">
+<input id="proAttrRoll" style="flex:1;min-width:170px" placeholder="Your IX–X Roll No OR Pre-Int Score (e.g. 68)">
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.runAttritionSim()">📉 Calculate Attrition Relief</button>
+</div>
+<div id="proAttrOut" style="font-size:12px"></div>
+</div>
+</div>`;
+  }
+
+  // ---------------- TAB 3: GROUP C & D PRO ----------------
+  function renderNtsPro_() {
+    const pane = el('proPane_nts');
+    if (!pane || el('proNtsRoll')) return;
+    const pOpts = PRO_TYPING_PASSAGES.map((t, i) => `<option value="${i}">Pro Passage #${i+1}: ${t.slice(0,44)}…</option>`).join('');
+    pane.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px">
+<div class="stat-tile" style="border-color:rgba(56,189,248,0.45)">
+<div class="strong" style="font-size:13.8px;color:var(--accent);margin-bottom:5px">🎂 Exact Pool-Level DOB Tie-Breaker &amp; Overlap Audit</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:7px">Computes your EXACT DOB rank inside your specific Region × Medium × Category pool + counts how many ahead hold Clerk/XI–XII seats!</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+<select id="proNtsPost" style="width:130px"><option value="GROUP_C">Group C (Clerk)</option><option value="GROUP_D">Group D (NTS)</option></select>
+<input id="proNtsRoll" style="flex:1;min-width:140px" placeholder="12-digit Roll No or Name…">
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.runPoolDobAudit()">🔍 Run Audit</button>
+</div>
+<div id="proNtsDobOut" style="font-size:11.8px"></div>
+</div>
+
+<div class="stat-tile" style="border-color:rgba(168,85,247,0.45)">
+<div class="strong" style="font-size:13.8px;color:#c084fc;margin-bottom:5px">📄 Personalized Bengali Viva Cheat-Sheet PDF + 📷 Photo Doc Auditor</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px">
+<input id="proVivaDist" placeholder="Home District (e.g. Bankura)">
+<input id="proVivaQual" placeholder="Qualification (e.g. M.Sc / B.A)">
+<input id="proVivaGap" placeholder="Gap Years (e.g. 2 yrs / None)">
+<input id="proVivaExp" placeholder="Prior Work / Experience">
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+<button type="button" class="btn btn-ai btn-sm" style="flex:1;justify-content:center" onclick="PRO_SUITE.genVivaPdf()">🖨️ Generate 2-Page Bengali Viva PDF</button>
+</div>
+<div style="padding-top:7px;border-top:1px dashed var(--border)">
+<div class="strong" style="font-size:12px;color:var(--amber);margin-bottom:4px">📷 AI Certificate &amp; Document Photo Auditor (OBC-NCL / EWS / Marksheet)</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+<select id="proDocType" style="padding:4px 7px;font-size:11.5px"><option>OBC-NCL Certificate</option><option>EWS Certificate (2025-26)</option><option>Madhyamik / Class VIII Marksheet</option><option>Experience Certificate</option></select>
+<input id="proDocFile" type="file" accept="image/*" style="font-size:11px;max-width:190px">
+<button type="button" class="btn btn-amber btn-sm" onclick="PRO_SUITE.runPhotoAudit()">📷 Audit Photo</button>
+</div>
+<div id="proDocAuditOut" style="margin-top:6px;font-size:11.5px"></div>
+</div>
+</div>
+
+<div class="stat-tile" style="grid-column:1/-1;border-color:rgba(52,211,153,0.45)">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+<div class="strong" style="font-size:14px;color:var(--emerald)">⌨️ Group C Full 10-Minute Official Exam Simulator (25 Passages + Speed-Drop &amp; Weak-Key Chart)</div>
+<span class="pill p-panel mono" id="proTypClock">10:00</span>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+<select id="proTypSel" style="flex:1;min-width:210px;font-size:11.8px" onchange="PRO_SUITE.resetProTyp()">${pOpts}</select>
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.startProTyp()">▶ Start 10-Min Exam</button>
+<button type="button" class="btn btn-sm" onclick="PRO_SUITE.finishProTyp()">⏹ Finish &amp; Chart</button>
+<button type="button" class="btn btn-ai btn-sm" onclick="if(window.UX_SUITE)UX_SUITE.downloadStory('typing')">📲 9:16 Cert PNG</button>
+</div>
+<div id="proTypPassageBox" style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.55;margin-bottom:7px;user-select:none"></div>
+<textarea id="proTypInput" rows="3" disabled style="width:100%;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:8px" placeholder="Click ▶ Start 10-Min Exam and type the official school-office passage above…" oninput="PRO_SUITE.onProTypInput()"></textarea>
+<div id="proTypReport" style="margin-top:7px;font-size:11.8px"></div>
+</div>
+
+<div class="stat-tile" style="grid-column:1/-1;border-color:rgba(251,191,36,0.45)">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px">
+<div class="strong" style="font-size:14px;color:var(--amber)">📊 Pro MS Excel &amp; MS Word Practical Mastery (25 Clerk Office Tasks)</div>
+<span class="pill p-both mono" id="proOfficeScorePill">0 / 25 Mastered</span>
+</div>
+<div id="proOfficeTasksWrap" style="max-height:280px;overflow-y:auto;padding-right:4px"></div>
+</div>
+</div>`;
+    renderProTypingBox_();
+    renderProOfficeTasks_();
+  }
+
+  function renderProTypingBox_() {
+    const idx = Number((el('proTypSel') || {}).value) || 0;
+    proTypIdx = idx;
+    const box = el('proTypPassageBox');
+    if (box) box.textContent = PRO_TYPING_PASSAGES[idx] || PRO_TYPING_PASSAGES[0];
+  }
+
+  function renderProOfficeTasks_() {
+    const wrap = el('proOfficeTasksWrap');
+    if (!wrap) return;
+    let cnt = 0;
+    wrap.innerHTML = PRO_OFFICE_TASKS.map((t, i) => {
+      const done = proTaskSolved[t.id] === true;
+      if (done) cnt++;
+      return `<div style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:6px">
+<div style="font-size:12px;margin-bottom:5px"><span class="pill ${t.cat==='Excel'?'p-panel':'p-both'}" style="font-size:9.5px;margin-right:5px">${t.cat}</span><strong>${_esc(t.q)}</strong></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<input id="proOffInp_${i}" style="flex:1;min-width:180px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:4px 8px" placeholder="Type Excel formula or Word shortcut…" onkeydown="if(event.key==='Enter')PRO_SUITE.checkProTask(${i})">
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.checkProTask(${i})">✓ Check</button>
+<button type="button" class="btn btn-sm" onclick="PRO_SUITE.showProTask(${i})">💡 Answer</button>
+</div>
+<div id="proOffMsg_${i}" style="font-size:11px;margin-top:3px">${done ? '<span style="color:var(--emerald)">✅ Mastered! (' + _esc(t.sol) + ')</span>' : ''}</div>
+</div>`;
+    }).join('');
+    if (el('proOfficeScorePill')) el('proOfficeScorePill').textContent = cnt + ' / ' + PRO_OFFICE_TASKS.length + ' Mastered';
+  }
+
+  // ---------------- TAB 4: INVITE 3 FRIENDS -> 7 DAYS FREE PRO ----------------
+  function renderRefPane_() {
+    const pane = el('proPane_ref');
+    if (!pane) return;
+    const myCode = getOrMakeMyRefCode_();
+    const refUrl = 'https://tinyurl.com/slst2025phy?ref=' + encodeURIComponent(myCode);
+    pane.innerHTML = `<div class="stat-tile" style="border-color:rgba(52,211,153,0.5)">
+<div class="strong" style="font-size:15.5px;color:var(--emerald);margin-bottom:5px">🎁 Invite 3 WBSSC Friends → Unlock 7 Days FREE Unified Pro Pass!</div>
+<div class="status-text" style="font-size:12px;margin-bottom:10px">Share your personal invite link in WBSSC WhatsApp/Telegram groups. As soon as <strong>3 friends</strong> open the portal using your link, the server automatically generates a <strong>7-Day Active Pro Pass Code</strong> for you!</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<input id="proRefLinkInp" readonly value="${_esc(refUrl)}" style="flex:1;min-width:210px;font-family:'JetBrains Mono',monospace;font-size:12px">
+<button type="button" class="btn btn-primary btn-sm" onclick="PRO_SUITE.copyRefLink()">📋 Copy Invite Link</button>
+<a class="btn btn-sm" style="color:var(--emerald)" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('WBSSC SLST 2025 (XI-XII, IX-X, Group C & D) Live Rank, 20 WPM Typing, 3,460 Schools Map & Counselling Portal — Check yours here: ' + refUrl)}">💬 Share on WhatsApp</a>
+</div>
+<div id="proRefStatusBox" style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:12.2px">⏳ Checking your referral progress…</div>
+</div>`;
+    google.script.run
+      .withSuccessHandler(res => {
+        const bx = el('proRefStatusBox');
+        if (!bx || !res || !res.ok) return;
+        const pct = Math.min(100, Math.round(100 * res.invitedCount / res.target));
+        bx.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+<span><strong>Your Referral Progress:</strong> <span class="mono strong" style="color:var(--accent)">${res.invitedCount} / ${res.target} Friends Joined</span></span>
+<span class="pill p-gen mono">Code: ${_esc(res.refCode)}</span>
+</div>
+<div style="height:10px;border-radius:6px;background:rgba(148,163,184,0.2);overflow:hidden;margin-bottom:8px"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#10b981,#38bdf8)"></div></div>
+${res.rewardPass ? `<div style="padding:9px 11px;border-radius:10px;background:rgba(16,185,129,0.16);border:1.5px solid #34d399;color:var(--emerald)">🎉 <strong>7-Day Free Pro Unlocked!</strong> Your Pass Code: <code class="mono strong" style="font-size:14px">${_esc(res.rewardPass)}</code> — Enter this code in <strong>🔑 Pro Pass → Enter Pass Code</strong>!</div>` : '<div class="status-text" style="font-size:11.4px">Share with ' + Math.max(1, res.target - res.invitedCount) + ' more friend(s) to unlock your instant 7-Day Pro Pass!</div>'}`;
+      })
+      .getProReferralStatus(myCode);
+  }
+
+  // ---------------- PUBLIC `PRO_SUITE` CONTROLLER ----------------
+  window.PRO_SUITE = {
+    open(tabOpt) {
+      ensureProModal_();
+      updateProBanner_();
+      el('proSuiteBackdrop').classList.remove('hidden');
+      this.setTab(tabOpt || 'xi');
+    },
+    close() { const bd = el('proSuiteBackdrop'); if (bd) bd.classList.add('hidden'); },
+    setTab(t) {
+      ['xi', 'ix', 'nts', 'ref'].forEach(k => {
+        const b = el('proTab_' + k), p = el('proPane_' + k);
+        if (b) b.classList.toggle('active', k === t);
+        if (p) p.classList.toggle('hidden', k !== t);
+      });
+      if (t === 'xi') renderXiPro_();
+      if (t === 'ix') renderIxPro_();
+      if (t === 'nts') renderNtsPro_();
+      if (t === 'ref') renderRefPane_();
+    },
+    runDistrictDemand() {
+      const auth = requireProOrTrial_('District Demand Radar');
+      if (!auth) return;
+      const out = el('proXiDemandOut');
+      if (out) out.innerHTML = '<div class="status-text">⏳ Analyzing District Vacancies, Zone Density &amp; Taken Seats…</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok) { out.innerHTML = '<span style="color:var(--rose)">' + _esc((res && res.error) || 'Failed') + '</span>'; return; }
+        const col = res.survivalPct >= 75 ? 'var(--emerald)' : (res.survivalPct >= 45 ? 'var(--amber)' : 'var(--rose)');
+        out.innerHTML = `<div style="padding:9px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+<strong style="color:${col};font-size:14px">Seat Survival: ${res.survivalPct}%</strong>
+<span class="pill p-panel mono">${res.openSeats} / ${res.distSeats} Open</span>
+</div>
+<div style="font-size:11.6px;margin-bottom:5px">${_esc(res.verdict)}</div>
+<div class="status-text" style="font-size:11px">Est. Ahead Home-District Seekers: <strong>${res.estAheadHomeSeekers}</strong> (Zone Ahead: ${res.aheadSameZone} · Pro Pins: ${res.aheadPinnedSameDist}) · Taken: ${res.distTaken}</div>
+</div>`;
+      }).getXiXiiDistrictDemandPro((el('proXiSubj') || {}).value, (el('proXiDist') || {}).value, (el('proXiRank') || {}).value, auth);
+    },
+    runAutoBackup() {
+      const auth = requireProOrTrial_('Live Hall Auto-Backup Shifter');
+      if (!auth) return;
+      let codes = [];
+      try { codes = JSON.parse(localStorage.getItem('slst_v960_top15_schools') || '[]').map(x => x.code).filter(Boolean); } catch (e) {}
+      const out = el('proBkOut');
+      if (out) out.innerHTML = '<div class="status-text">⏳ Scanning live Hall Taken reports &amp; nearest OPEN backups…</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok) { out.innerHTML = '<span style="color:var(--rose)">' + _esc((res && res.error) || 'Error') + '</span>'; return; }
+        const tkHtml = res.takenInTop15.length
+          ? ('<div style="padding:6px 8px;border-radius:8px;background:rgba(244,63,94,0.14);border:1px solid var(--rose);margin-bottom:6px;color:var(--rose)">⚠️ <strong>' + res.takenInTop15.length + ' of your Top-15 schools reported TAKEN!</strong> Codes: ' + res.takenInTop15.map(x => x.code).join(', ') + '</div>')
+          : '<div style="padding:6px 8px;border-radius:8px;background:rgba(16,185,129,0.12);color:var(--emerald);margin-bottom:6px">✅ All ' + res.checkedCount + ' Top-15 codes checked are still OPEN!</div>';
+        out.innerHTML = tkHtml + '<div class="strong" style="font-size:11.5px;margin-bottom:4px">Nearest OPEN Backup Schools (' + _esc(res.originLabel) + '):</div>' +
+          (res.recommendedBackups || []).map(b => `<div style="padding:5px 7px;border-radius:7px;background:var(--surface-2);margin-bottom:4px;display:flex;justify-content:space-between;gap:6px"><span><strong>${_esc(b.name)}</strong> <span class="status-text">(${_esc(b.dist)}${b.km!=null?(' · '+b.km+'km'):''})</span></span><button type="button" class="btn btn-primary btn-sm" style="padding:1px 7px;font-size:10px" onclick="if(window.UX_SUITE)UX_SUITE.addToTop15(${_esc(JSON.stringify(b))})">+ Top-15</button></div>`).join('');
+      }).getAutoBackupShifterPro(codes, (el('proBkPin') || {}).value, (el('proXiSubj') || {}).value || 'ALL', auth);
+    },
+    runCompare3Schools() {
+      const auth = requireProOrTrial_('3-School Comparison Matrix');
+      if (!auth) return;
+      const qs = [(el('proSc1') || {}).value, (el('proSc2') || {}).value, (el('proSc3') || {}).value].filter(Boolean);
+      const out = el('proScCmpOut');
+      if (!qs.length) { _toast('Enter at least 1 school code or name'); return; }
+      if (out) out.innerHTML = '<div class="status-text">⏳ Building comparison matrix…</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok || !res.schools.length) { out.innerHTML = '<span style="color:var(--amber)">No matching schools found.</span>'; return; }
+        const sc = res.schools;
+        out.innerHTML = `<table class="mini-tbl" style="width:100%"><thead><tr><th>Factor</th>${sc.map(s => '<th>' + _esc(s.name.slice(0,22)) + '</th>').join('')}</tr></thead><tbody>
+<tr><td>Status</td>${sc.map(s => '<td><strong>' + s.takenStatus + '</strong></td>').join('')}</tr>
+<tr><td>District</td>${sc.map(s => '<td>' + _esc(s.dist) + '</td>').join('')}</tr>
+<tr><td>Nearest Rail</td>${sc.map(s => '<td>' + _esc(s.stn) + ' (' + _esc(s.stnKm) + ')</td>').join('')}</tr>
+<tr><td>Highway</td>${sc.map(s => '<td>' + _esc(s.hw) + ' (' + _esc(s.hwKm) + ')</td>').join('')}</tr>
+<tr><td>Commute Type</td>${sc.map(s => '<td>' + _esc(s.urbanTag) + '</td>').join('')}</tr>
+<tr><td>Gender</td>${sc.map(s => '<td>' + _esc(s.gen) + '</td>').join('')}</tr>
+<tr><td>Peer Notes</td>${sc.map(s => '<td>' + _esc(s.notesPreview || 'None yet') + '</td>').join('')}</tr>
+</tbody></table>`;
+      }).compareThreeSchoolsPro(qs, auth);
+    },
+    printJoiningKit() {
+      const auth = requireProOrTrial_('Joining & OSMS Paperwork Kit');
+      if (!auth) return;
+      const nm = String((el('proJoinName') || {}).value || 'Candidate Name').trim();
+      const sc = String((el('proJoinSchool') || {}).value || '[Recommended School Name]').trim();
+      const w = window.open('', '_blank');
+      if (!w) { _toast('Allow popup to print Joining Kit'); return; }
+      w.document.write('<html><head><title>WBSSC Joining & OSMS Paperwork Kit</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#111;line-height:1.65;max-width:820px;margin:auto}h2,h3{color:#0369a1;border-bottom:1px solid #cbd5e1;padding-bottom:4px}.box{border:1px solid #334155;padding:14px;border-radius:8px;margin-bottom:16px}<\/style><\/head><body><h2>WBSSC 2nd SLST 2025 — Post-Recommendation Joining &amp; OSMS Paperwork Kit</h2><div class="box"><h3>1. Joining Letter Draft (English)</h3><p>To,<br>The Headmaster / Teacher-in-Charge,<br><strong>' + _esc(sc) + '</strong></p><p><strong>Sub:</strong> Prayer for joining as Assistant Teacher (XI–XII) as per WBSSC Recommendation Memo.</p><p>Respected Sir/Madam,<br>With reference to WBSSC Recommendation Memo No. ________ dated ________ and Appointment Letter issued by WBBSE, I, <strong>' + _esc(nm) + '</strong>, hereby join my duties on ________ (Forenoon) as Assistant Teacher. Kindly accept my joining report and forward my approval &amp; OSMS salary requisition to the DI (SE) Office.</p><p>Yours faithfully,<br><strong>' + _esc(nm) + '</strong></p></div><div class="box"><h3>2. Mandatory Post-Joining Checklist (OSMS &amp; Approval)</h3><ul><li>☐ WBSSC Recommendation Letter + WBBSE Appointment Letter (Original + 3 copies)</li><li>☐ Medical Fitness Certificate from Govt Medical Officer / BMOH (with Blood Group &amp; Vision)</li><li>☐ Police Verification Roll (VR) submission receipt</li><li>☐ Managing Committee (MC) Joining Resolution copy &amp; DI Approval File</li><li>☐ SBI Salary Bank Account + PAN + Aadhaar for OSMS Payroll Onboarding</li><li>☐ Mutual / General Transfer Eligibility: Track service confirmation &amp; 5-year Utsashree rule</li></ul></div><script>window.print();<\/script><\/body><\/html>');
+      w.document.close();
+    },
+    runDemoEval() {
+      const auth = requireProOrTrial_('AI Micro-Teaching Demo Evaluator');
+      if (!auth) return;
+      const out = el('proIxEvalOut');
+      if (out) out.textContent = '⏳ Evaluating your 3-minute classroom demo on WBSSC /10 rubric…';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok) { out.textContent = '⚠️ ' + ((res && res.error) || 'Failed'); return; }
+        out.innerHTML = '<div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)"><div class="pill p-both" style="margin-bottom:6px;font-size:10px">' + _esc(res.engine) + '</div><div>' + _esc(res.feedback) + '</div></div>';
+      }).evaluateIxXDemoAI({ subject: (el('proIxSubjIn') || {}).value, topic: (el('proIxTopic') || {}).value, outline: (el('proIxOutline') || {}).value, auth: auth });
+    },
+    runBoardIntel() {
+      const auth = requireProOrTrial_('Regional Board Strictness Intelligence');
+      if (!auth) return;
+      const out = el('proIxBoardOut');
+      if (out) out.innerHTML = '<div class="status-text">⏳ Aggregating verified peer board reports…</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok) { out.innerHTML = '<span style="color:var(--rose)">' + _esc((res && res.error) || 'Error') + '</span>'; return; }
+        out.innerHTML = (res.boards || []).map(b => `<div style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+<strong style="color:var(--accent)">${_esc(b.zone)} (${b.reports} reports)</strong>
+<span class="pill p-panel mono" style="font-size:10px">Avg Demo ${b.avgDemoMin}m · Own Topic ${b.ownTopicPct}%</span>
+</div>
+<div class="status-text" style="font-size:11px"><strong>Questions:</strong> ${_esc((b.sampleQuestions || []).slice(0,2).join(' | ') || 'Standard subject + pedagogy')}</div>
+${b.docFlags.length ? ('<div style="font-size:10.8px;color:var(--amber);margin-top:2px"><strong>Doc Flags:</strong> ' + _esc(b.docFlags[0]) + '</div>') : ''}
+</div>`).join('') || '<div class="status-text">No reports matched this filter.</div>';
+      }).getIxXRegionalBoardIntelPro((el('proIxZoneF') || {}).value, 'ALL', auth);
+    },
+    runAttritionSim() {
+      const auth = requireProOrTrial_('XI-XII Attrition Adjusted Simulator');
+      if (!auth) return;
+      const out = el('proAttrOut');
+      if (out) out.innerHTML = '<div class="status-text">⏳ Cross-matching IX–X ahead candidates against XI–XII Final Panel…</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok) { out.innerHTML = '<span style="color:var(--rose)">' + _esc((res && res.error) || 'Error') + '</span>'; return; }
+        out.innerHTML = `<div style="padding:9px 11px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid var(--emerald)">
+<div class="strong" style="margin-bottom:4px">${_esc(res.subject)} · ${_esc(res.candidate)} (Score ${res.preIntScore}/80)</div>
+<div>${_esc(res.summary)}</div>
+</div>`;
+      }).getIxXAttritionAdjustedPro((el('proAttrSubj') || {}).value, (el('proAttrRoll') || {}).value, auth);
+    },
+    runPoolDobAudit() {
+      const auth = requireProOrTrial_('Exact Pool DOB Tie-Breaker Audit');
+      if (!auth) return;
+      const out = el('proNtsDobOut');
+      if (out) out.innerHTML = '<div class="status-text">⏳ Computing exact pool DOB rank &amp; 3,003 cross-post overlap…</div>';
+      google.script.run.withSuccessHandler(res => {
+        if (!out) return;
+        if (!res || !res.ok) { out.innerHTML = '<span style="color:var(--rose)">' + _esc((res && res.error) || 'Error') + '</span>'; return; }
+        out.innerHTML = `<div style="padding:9px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);line-height:1.55">
+<div class="strong" style="color:var(--accent)">${_esc(res.name)} (${_esc(res.roll)}) · ${_esc(res.post)}</div>
+<div class="status-text" style="font-size:11px">${_esc(res.poolLabel)} · Official Rank ${_esc(res.officialRank)} · DOB ${_esc(res.dob)}</div>
+<div style="margin-top:5px">🎂 <strong>Exact DOB Rank in Pool:</strong> <span class="mono strong" style="color:var(--emerald)">#${res.exactDobRank} / ${res.poolCalled}</span> (Vac: ${res.vacancies})</div>
+<div style="font-size:11.3px">• Strictly Higher Score: <strong>${res.strictlyHigher}</strong> · Older DOB Tied: <strong>${res.olderTied}</strong> · Younger DOB Behind You: <strong>${res.youngerTied}</strong> (Beats <strong>${res.dobBeatPctInPool}%</strong> tied peers!)</div>
+<div style="font-size:11.3px;color:#c084fc;margin-top:3px">🏆 Overlap Ahead in Your Pool: <strong>${res.aheadAlsoInOtherNts}</strong> also in Other NTS Post · <strong>${res.aheadAlsoInXiXii}</strong> also in XI–XII Panel!</div>
+</div>`;
+      }).getNtsExactPoolDobPro((el('proNtsPost') || {}).value, (el('proNtsRoll') || {}).value, auth);
+    },
+    genVivaPdf() {
+      const auth = requireProOrTrial_('Personalized Bengali Viva PDF');
+      if (!auth) return;
+      const dist = String((el('proVivaDist') || {}).value || 'পশ্চিমবঙ্গ').trim();
+      const qual = String((el('proVivaQual') || {}).value || 'স্নাতক (Graduate)').trim();
+      const gap  = String((el('proVivaGap') || {}).value || 'নেই').trim();
+      const exp  = String((el('proVivaExp') || {}).value || 'ফ্রেশার').trim();
+      const w = window.open('', '_blank');
+      if (!w) { _toast('Allow popup to open Printable Viva PDF'); return; }
+      w.document.write('<html><head><meta charset="UTF-8"><title>WBSSC Personal Bengali Viva Cheat Sheet</title><style>body{font-family:sans-serif;padding:26px;color:#111;line-height:1.65;max-width:820px;margin:auto}h2,h3{color:#0369a1;border-bottom:1px solid #cbd5e1;padding-bottom:4px}.q{margin-bottom:12px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc}<\/style><\/head><body><h2>WBSSC গ্রুপ C ও গ্রুপ D — পার্সোনালাইজড বাংলা ভাইভা শিট</h2><p><strong>নিজের জেলা:</strong> ' + _esc(dist) + ' | <strong>শিক্ষাগত যোগ্যতা:</strong> ' + _esc(qual) + ' | <strong>গ্যাপ ইয়ার:</strong> ' + _esc(gap) + ' | <strong>অভিজ্ঞতা:</strong> ' + _esc(exp) + '</p><div class="q"><strong>প্রশ্ন ১: আপনার শিক্ষাগত যোগ্যতা (' + _esc(qual) + ') এত উচ্চ হয়েও কেন ক্লার্ক / গ্রুপ D পদে আসতে চান?</strong><br><strong>উত্তর:</strong> স্যার/ম্যাডাম, কোনো সরকারি কাজই ছোট নয়। বিদ্যালয়ের প্রশাসনিক কাজে নিষ্ঠা ও সততার সাথে যুক্ত থেকে ছাত্রছাত্রী ও শিক্ষকদের সাহায্য করা আমার কাছে গর্বের। আমার উচ্চশিক্ষা আমাকে OSMS, বাংলার শিক্ষা ও কম্পিউটারের কাজ আরও দ্রুত ও নির্ভুলভাবে করতে সাহায্য করবে।</div><div class="q"><strong>প্রশ্ন ২: পড়াশোনার পর গ্যাপ ইয়ার (' + _esc(gap) + ') ও বর্তমান কাজ (' + _esc(exp) + ') সম্পর্কে বলুন।</strong><br><strong>উত্তর:</strong> স্যার, এই সময়ে আমি নিয়মিত সরকারি চাকরির প্রস্তুতি নিয়েছি, কম্পিউটার ও টাইপিং দক্ষতা বাড়িয়েছি এবং নিজেকে মানসিকভাবে স্থির ও দায়িত্বশীল করে তুলেছি।</div><div class="q"><strong>প্রশ্ন ৩: আপনার জেলা (' + _esc(dist) + ') সম্পর্কে প্রধান ৩টি বৈশিষ্ট্য বলুন।</strong><br><strong>উত্তর:</strong> ' + _esc(dist) + ' জেলার সদর শহর, প্রধান নদী, ঐতিহাসিক স্থান, বিশিষ্ট মনীষী এবং কৃষি/শিল্প পরিচিতি ৩০ সেকেন্ডে পরিষ্কার বাংলায় উপস্থাপন করুন (পোর্টালের ২৩-জেলা অডিও শিট থেকে রিভাইজ করুন)।</div><div class="q"><strong>প্রশ্ন ৪: স্কুল অফিসে সার্ভিস বুক, ক্যাশ বুক, OSMS ও RTI 2005 কী?</strong><br><strong>উত্তর:</strong> সার্ভিস বুকে কর্মীর চাকরির সম্পূর্ণ নথি ও ইনক্রিমেন্ট থাকে; ক্যাশ বুকে প্রতিদিনের আয়-ব্যয়ের হিসাব; OSMS-এ মাসিক বেতনের বিল হয়; এবং RTI 2005-এ ৩০ দিনের মধ্যে তথ্য দিতে হয়।</div><div class="q"><strong>প্রশ্ন ৫: প্রধান শিক্ষক জরুরি কাজে ছুটির দিনে ডাকলে বা চাপের মধ্যে কাজ করতে হলে কী করবেন?</strong><br><strong>উত্তর:</strong> বিদ্যালয়ের স্বার্থ ও সরকারি ডেডলাইন সবার আগে। আমি হাসিমুখে দায়িত্ব পালন করব ও সময়মতো নির্ভুল রিপোর্ট জমা দেব।</div><script>window.print();<\/script><\/body><\/html>');
+      w.document.close();
+    },
+    runPhotoAudit() {
+      const auth = requireProOrTrial_('AI Certificate Photo Auditor');
+      if (!auth) return;
+      const fInp = el('proDocFile'), out = el('proDocAuditOut');
+      if (!fInp || !fInp.files || !fInp.files[0]) { _toast('Select a photo of your certificate first!'); return; }
+      const file = fInp.files[0];
+      if (out) out.textContent = '⏳ Uploading & scanning certificate photo via SUBHA Vision AI…';
+      const reader = new FileReader();
+      reader.onload = function() {
+        const b64 = String(reader.result || '').split(',')[1] || '';
+        google.script.run
+          .withSuccessHandler(res => {
+            if (!out) return;
+            if (!res || !res.ok) { out.innerHTML = '<span style="color:var(--amber)">⚠️ ' + _esc((res && res.error) || 'AI Vision unavailable right now.') + '</span>'; return; }
+            out.innerHTML = '<div style="padding:8px;border-radius:8px;background:var(--surface-2);border:1px solid var(--emerald);white-space:pre-wrap">' + _esc(res.analysis || res.text || 'Verified!') + '</div>';
+          })
+          .withFailureHandler(err => { if (out) out.textContent = 'Error: ' + (err && err.message ? err.message : err); })
+          .analyzeDocumentPhotoAI({ imageBase64: b64, mimeType: file.type || 'image/jpeg', docType: (el('proDocType') || {}).value, adminPass: auth.adminPass, aiPass: auth.aiPass, deviceId: auth.deviceId });
+      };
+      reader.readAsDataURL(file);
+    },
+    resetProTyp() {
+      if (proTypTimer) { clearInterval(proTypTimer); proTypTimer = null; }
+      proTypRunning = false; proTypLeft = 600; proTypSamples = []; proTypWeakChars = {};
+      if (el('proTypClock')) el('proTypClock').textContent = '10:00';
+      if (el('proTypInput')) { el('proTypInput').value = ''; el('proTypInput').disabled = true; }
+      if (el('proTypReport')) el('proTypReport').innerHTML = '';
+      renderProTypingBox_();
+    },
+    startProTyp() {
+      const auth = requireProOrTrial_('10-Minute Official Typing Exam');
+      if (!auth) return;
+      this.resetProTyp();
+      proTypRunning = true;
+      const inp = el('proTypInput'); if (inp) { inp.disabled = false; inp.focus(); }
+      proTypTimer = setInterval(() => {
+        proTypLeft--;
+        const mm = String(Math.floor(proTypLeft / 60)).padStart(2, '0');
+        const ss = String(proTypLeft % 60).padStart(2, '0');
+        if (el('proTypClock')) el('proTypClock').textContent = mm + ':' + ss;
+        if (proTypLeft % 30 === 0) {
+          const elapMin = Math.max(0.5, (600 - proTypLeft) / 60);
+          const chars = ((el('proTypInput') || {}).value || '').length;
+          proTypSamples.push(+((chars / 5) / elapMin).toFixed(1));
+        }
+        if (proTypLeft <= 0) PRO_SUITE.finishProTyp();
+      }, 1000);
+    },
+    onProTypInput() {
+      if (!proTypRunning) return;
+      const target = PRO_TYPING_PASSAGES[proTypIdx] || '';
+      const val = (el('proTypInput') || {}).value || '';
+      const i = val.length - 1;
+      if (i >= 0 && i < target.length && val[i] !== target[i]) {
+        const ch = target[i].toUpperCase();
+        if (/[A-Z0-9]/.test(ch)) proTypWeakChars[ch] = (proTypWeakChars[ch] || 0) + 1;
+      }
+    },
+    finishProTyp() {
+      if (proTypTimer) { clearInterval(proTypTimer); proTypTimer = null; }
+      proTypRunning = false;
+      const inp = el('proTypInput'); if (inp) inp.disabled = true;
+      const elapMin = Math.max(0.25, (600 - proTypLeft) / 60);
+      const target = (PRO_TYPING_PASSAGES[proTypIdx] || '').trim().split(/\s+/);
+      const typed = ((inp && inp.value) || '').trim().split(/\s+/).filter(Boolean);
+      let errs = 0;
+      typed.forEach((w, i) => { if (i < target.length && w !== target[i]) errs++; });
+      const gross = +((((inp && inp.value) || '').length / 5) / elapMin).toFixed(1);
+      const net = +Math.max(0, gross - (errs / elapMin)).toFixed(1);
+      const acc = typed.length ? Math.round(100 * Math.max(0, typed.length - errs) / typed.length) : 100;
+      const weakTop = Object.entries(proTypWeakChars).sort((a,b) => b[1] - a[1]).slice(0, 6);
+      const rep = el('proTypReport');
+      if (rep) {
+        rep.innerHTML = `<div style="padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid ${net>=20?'var(--emerald)':'var(--amber)'}">
+<div class="strong" style="font-size:13.5px;color:${net>=20?'var(--emerald)':'var(--amber)'}">${net>=20?'✅ PASSED WBSSC 10-MIN BENCHMARK!':'⚠️ KEEP PRACTICING (TARGET ≥ 20 NET WPM)'} — Net ${net} WPM · Gross ${gross} WPM · Acc ${acc}% · Errors ${errs}</div>
+<div class="status-text" style="font-size:11.3px;margin-top:4px">📉 <strong>Speed Trend (30s intervals):</strong> ${proTypSamples.length ? proTypSamples.map(x => x + ' WPM').join(' → ') : (net + ' WPM')}</div>
+<div class="status-text" style="font-size:11.3px;margin-top:3px">🖐️ <strong>Weakest Keys to Drill:</strong> ${weakTop.length ? weakTop.map(([k,c]) => '<span class="pill p-st" style="font-size:10px;margin:2px">' + _esc(k) + ' (' + c + ' miss)</span>').join('') : '<span style="color:var(--emerald)">Zero keystroke misses!</span>'}</div>
+</div>`;
+      }
+      if (net >= 20 && typeof window.fireSlstConfetti === 'function') window.fireSlstConfetti();
+    },
+    checkProTask(i) {
+      const auth = requireProOrTrial_('Pro Excel & Word Mastery Lab');
+      if (!auth) return;
+      const t = PRO_OFFICE_TASKS[i];
+      const inp = el('proOffInp_' + i), msg = el('proOffMsg_' + i);
+      if (!t || !inp || !msg) return;
+      const norm = String(inp.value || '').replace(/\s+/g, '').toLowerCase();
+      if (t.ok.indexOf(norm) >= 0) {
+        proTaskSolved[t.id] = true;
+        msg.innerHTML = '<span style="color:var(--emerald)">✅ Correct! (' + _esc(t.sol) + ')</span>';
+        const cnt = Object.values(proTaskSolved).filter(Boolean).length;
+        if (el('proOfficeScorePill')) el('proOfficeScorePill').textContent = cnt + ' / ' + PRO_OFFICE_TASKS.length + ' Mastered';
+      } else {
+        msg.innerHTML = '<span style="color:var(--amber)">⚠️ Hint: ' + _esc(t.hint) + '</span>';
+      }
+    },
+    showProTask(i) {
+      const t = PRO_OFFICE_TASKS[i], inp = el('proOffInp_' + i);
+      if (t && inp) { inp.value = t.sol; this.checkProTask(i); }
+    },
+    copyRefLink() {
+      const inp = el('proRefLinkInp');
+      if (!inp) return;
+      try { navigator.clipboard.writeText(inp.value); _toast('🎁 Invite link copied! Share with 3 WBSSC friends!'); }
+      catch (e) { inp.select(); document.execCommand('copy'); _toast('🎁 Invite link copied!'); }
+    }
+  };
+})();
+} catch (errPro) { console.error('[PRO_SUITE]', errPro); }
 
 </script>
 </body>
