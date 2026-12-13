@@ -1689,6 +1689,48 @@ tbody tr:hover td{background:var(--row-hover)!important}
 .dock-btn{border-radius:12px!important;font-weight:700!important}
 .dock-btn.active{background:linear-gradient(135deg,rgba(14,165,233,0.22),rgba(99,102,241,0.2))!important;box-shadow:inset 0 0 0 1px rgba(56,189,248,0.38)}
 
+
+
+/* ============================================================================
+   v9.2.0 SUBHA AI v8.0 — PER-USER MULTI-CHAT WORKSPACE & INLINE CHARTS CSS
+   ============================================================================ */
+.ai-modal{max-width:980px!important;width:96vw!important;padding:16px 18px!important}
+.ai-workspace-shell{display:grid;grid-template-columns:238px minmax(0,1fr);gap:12px;align-items:stretch;min-height:0;flex:1}
+.ai-sidebar{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:rgba(4,9,20,0.48);border:1px solid var(--border);min-height:360px;max-height:62vh}
+[data-theme="light"] .ai-sidebar{background:#f1f5fb}
+.ai-ws-badge{font-size:11px;font-weight:800;color:var(--accent);padding:5px 8px;border-radius:9px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-th-search{width:100%;padding:6px 9px!important;font-size:11.5px!important;border-radius:9px!important}
+.ai-th-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:2px}
+.ai-th-item{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 8px;border-radius:10px;background:var(--surface-solid);border:1px solid var(--border);cursor:pointer;transition:all 0.15s ease}
+.ai-th-item:hover{border-color:var(--border-glow)}
+.ai-th-item.active{border-color:var(--accent);background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(99,102,241,0.16));box-shadow:0 4px 12px rgba(14,165,233,0.18)}
+.ai-th-main{min-width:0;flex:1}
+.ai-th-title{font-size:11.8px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-th-meta{font-size:10px;color:var(--muted);margin-top:1px}
+.ai-th-acts{display:flex;gap:3px;flex-shrink:0}
+.ai-th-btn{border:0;background:transparent;padding:2px 4px;border-radius:6px;cursor:pointer;font-size:11px;opacity:0.75}
+.ai-th-btn:hover{opacity:1;background:rgba(148,163,184,0.18)}
+.ai-th-btn.is-del:hover{background:rgba(244,63,94,0.22)}
+.ai-cloud-box{padding:8px 9px;border-radius:10px;background:var(--surface-solid);border:1px solid rgba(52,211,153,0.34);font-size:11px}
+.ai-sb-foot{display:flex;gap:5px}
+.ai-sb-foot .btn{flex:1;padding:5px 7px;font-size:10.8px}
+.ai-main-pane{display:flex;flex-direction:column;min-width:0}
+.ai-mob-sb-btn{display:none}
+.ai-chart-card{margin:9px 0 6px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.55);border:1px solid rgba(56,189,248,0.32)}
+[data-theme="light"] .ai-chart-card{background:#f8fafc;border-color:rgba(2,132,199,0.28)}
+.ai-chart-title{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:7px}
+.ai-chart-row{margin-bottom:6px}
+.ai-chart-row:last-child{margin-bottom:0}
+.ai-chart-lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.3px;margin-bottom:3px}
+.ai-chart-track{height:8px;border-radius:999px;background:rgba(148,163,184,0.18);overflow:hidden}
+.ai-chart-fill{height:100%;border-radius:999px;transition:width 0.35s ease}
+@media (max-width:780px){
+  .ai-workspace-shell{grid-template-columns:1fr;position:relative}
+  .ai-mob-sb-btn{display:inline-flex!important}
+  .ai-sidebar{display:none;position:absolute;left:0;top:0;bottom:0;width:255px;max-width:85%;z-index:20;max-height:none;box-shadow:0 20px 50px rgba(2,6,23,0.85);background:var(--surface-solid)!important}
+  .ai-sidebar.open{display:flex}
+}
+
 </style>
 </head>
 <body>
@@ -4190,18 +4232,43 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <div class="modal-head">
 <div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-<h2 style="margin:0;font-size:18.5px">✨ SUBHA AI <span class="pill p-both" style="font-size:10px;vertical-align:middle">v7.0 Agent</span></h2>
+<h2 style="margin:0;font-size:18.5px">✨ SUBHA AI <span class="pill p-both" style="font-size:10px;vertical-align:middle">v8.0 Full-Portal Agent</span></h2>
 <span class="pill p-both" id="aiEnginePill">🌐 Online Gemini Agent</span>
+<span class="mono" id="aiSyncStatusBadge" style="font-size:10.5px;color:var(--muted)">📱 Local</span>
 </div>
-<div class="status-text" id="aiModalSub">Admin-Only Online AI · Multi-Turn Memory · Live Function Calling Across All XI–XII &amp; IX–X Sheets</div>
+<div class="status-text" id="aiModalSub">Per-User Multi-Chat Portal · Auto-Zone Ahead · Candidate Card Predictions · All 44 Sheets &amp; 3,460 Schools</div>
 </div>
-<div style="display:flex;gap:6px">
-<button class="btn btn-sm" onclick="clearAiChat()" title="Start a fresh chat session">＋ New Chat</button>
-<button class="btn btn-sm" onclick="closeAiModal()">✕</button>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="btn btn-sm ai-mob-sb-btn" id="aiMobSidebarBtn" onclick="toggleAiSidebarMob()" title="Open My Chats">☰ Chats</button>
+<button type="button" class="btn btn-primary btn-sm" onclick="createNewSubhaChat()" title="Start a new chat thread">＋ New Chat</button>
+<button type="button" class="btn btn-sm" onclick="closeAiModal()">✕</button>
 </div>
 </div>
-<div class="ai-status-bar">
-<span id="aiModeNote">100% Online Gemini Agent · Remembers chat history &amp; queries all live Google Sheets</span>
+<div class="ai-workspace-shell">
+<aside class="ai-sidebar" id="aiSidebar">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+<div class="ai-ws-badge" id="aiWorkspacePill" style="flex:1">📱 Private Space</div>
+<button type="button" class="btn btn-sm ai-mob-sb-btn" style="padding:2px 7px;font-size:11px" onclick="toggleAiSidebarMob()">✕</button>
+</div>
+<button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="createNewSubhaChat()">＋ New Chat Thread</button>
+<input id="aiChatSearchInp" class="ai-th-search" placeholder="🔍 Search my chats…" oninput="renderSubhaSidebar_()">
+<div class="ai-th-list" id="aiThreadList"></div>
+<div class="ai-cloud-box" id="aiCloudSyncBox">
+<label style="display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;font-weight:700">
+<span>☁️ Pro Cloud Sync</span>
+<input type="checkbox" id="aiCloudSyncChk" onchange="toggleSubhaCloudSyncMode()">
+</label>
+<div class="status-text" id="aiCloudSyncHint" style="font-size:10px;margin-top:3px">Auto-syncs Phone ↔ PC for Pro Pass</div>
+<button type="button" class="btn btn-sm hidden" id="aiCloudSyncNowBtn" style="width:100%;margin-top:5px;padding:4px 6px;font-size:10.5px;color:var(--emerald)" onclick="syncSubhaCloudNowBtn()">🔄 Sync Cloud Now</button>
+</div>
+<div class="ai-sb-foot">
+<button type="button" class="btn btn-sm" onclick="exportActiveSubhaChatTxt()" title="Download current chat as .txt">⬇ Export</button>
+<button type="button" class="btn btn-sm" style="color:var(--rose)" onclick="clearAllSubhaChats()" title="Delete all chats in this workspace">🗑️ Clear All</button>
+</div>
+</aside>
+<div class="ai-main-pane">
+<div class="ai-status-bar" style="margin-top:0">
+<span id="aiModeNote">100% Online Gemini v8.0 · Auto-Zone, Candidate Card Predictions &amp; Full Portal Data</span>
 <span class="mono" id="aiQuotaBadge" style="color:var(--accent);font-weight:700">Admin Unlimited</span>
 </div>
 <div class="ai-ctx-strip" id="aiContextStrip">
@@ -4224,7 +4291,7 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 </select>
 </div>
 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-<label class="ur-toggle-lbl" style="font-size:11.5px" title="Enable Deep Reasoning for complex counselling strategies, demo lesson plans & comparisons">
+<label class="ur-toggle-lbl" style="font-size:11.5px" title="Enable Deep Reasoning for complex counselling strategies, demo lesson plans &amp; comparisons">
 <input type="checkbox" id="aiTurboModeChk" onchange="toggleSubhaTurboMode()">
 <span>🧠 Deep Think</span>
 </label>
@@ -4240,18 +4307,19 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <button type="button" class="btn btn-sm" style="padding:2px 8px;font-size:11px;color:var(--rose)" onclick="stopSubhaVoiceInput()">Stop</button>
 </div>
 <div class="ai-prompt-chips" id="aiQuickChipsRow">
-<button class="ai-chip" onclick="sendAiQuickPrompt('Analyze my pinned standing, competition ahead & counselling strategy')">🎯 My Standing</button>
-<button class="ai-chip" onclick="sendAiQuickPrompt('Compare XI-XII vs IX-X expected cutoffs for Physics / Physical Science in Bengali medium')">📊 XI–XII vs IX–X</button>
+<button class="ai-chip" onclick="sendAiQuickPrompt('How many candidates are in front of me overall and in my zone? Auto-detect my zone and show 5-zone breakdown with chart.')">🧭 Ahead in My Zone</button>
+<button class="ai-chip" onclick="sendAiQuickPrompt('Based on my Candidate Card prediction, how many marks out of 20 do I need in the interview to get selected?')">🎯 Marks Needed (/20)</button>
+<button class="ai-chip" onclick="sendAiQuickPrompt('Analyze Phase-1 school vacancies in my zone and explain ROPA 2019 salary + Dec 2026 WB schemes.')">🏫 Schools &amp; Salary</button>
 <button class="ai-chip" onclick="sendAiQuickPrompt('Show official Phase-1 IX-X interview dates and all 5 Regional SSC venues')">📅 IX–X Dates &amp; Venues</button>
-<button class="ai-chip" onclick="sendAiQuickPrompt('Prepare a 5-minute Class IX-X Lecture Demonstration plan and expected viva questions')">🎤 Demo Coach</button>
-<button class="ai-chip" onclick="sendAiQuickPrompt('Give me a personalized XI-XII school-choice strategy using live School Vacancies')">🏫 School Advisor</button>
-<button class="ai-chip" onclick="sendAiQuickPrompt('আমার বর্তমান রেজাল্ট ও কাট-অফ বাংলায় সহজভাবে বুঝিয়ে দাও')">🇮🇳 বাংলায় বলো</button>
+<button class="ai-chip" onclick="sendAiQuickPrompt('আমার বর্তমান র‍্যাঙ্ক, সামনে কতজন আছে এবং ইন্টারভিউ টার্গেট বাংলায় সহজভাবে বুঝিয়ে দাও')">🇮🇳 বাংলায় বলো</button>
 </div>
 <div class="ai-chat-feed" id="aiChatFeed"></div>
 <div class="ai-input-row">
 <button type="button" class="btn-mic" id="aiMicBtn" onclick="toggleSubhaVoiceInput()" title="Speak in English or Bengali">🎙️</button>
-<input id="aiQueryInput" maxlength="700" placeholder="Ask Online SUBHA AI anything across all XI–XII & IX–X sheets, What-Ifs, or follow-ups…" onkeydown="if(event.key==='Enter')sendAiPrompt()">
+<input id="aiQueryInput" maxlength="700" placeholder="Ask SUBHA AI v8.0: 'How many ahead of [Name]?', 'Marks needed in interview?', 'Schools in Bankura?'…" onkeydown="if(event.key==='Enter')sendAiPrompt()">
 <button class="btn btn-ai" id="aiSendBtn" onclick="sendAiPrompt()">Send ✨</button>
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -11201,7 +11269,15 @@ const zoneTxt = liveU ? (liveU.Zone_Name + ' (' + liveU.Zone_HQ + ')') : (c.zone
 const pRanks = liveU ? (panelByRoll[c.roll] || []).map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' (' + a.Vacancy_Rank + ')') : (c.panelRanks || []);
 const wRanks = liveU ? (waitingByRoll[c.roll] || []).map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' (' + a.Vacancy_Rank + (a.Net_Wait_Rank ? (' · Net #' + a.Net_Wait_Rank) : '') + ')') : (c.waitingRanks || []);
 const rows = [];
-if (pRanks.length) rows.push(['🟢 Final Panel', pRanks.join(', ')]);
+if (pRanks.length) rows.push([isCardIx ? '📋 1.6× Interview List' : '🟢 Final Panel', pRanks.join(', ')]);
+if (c.competitionAhead) {
+const ca = c.competitionAhead;
+rows.push(['🧭 Ahead of You', ca.totalAhead + ' total · ' + ca.sameZoneAhead + ' in ' + (ca.sameZoneName || zoneTxt) + (ca.multiRankedAhead ? (' · Eff #' + ca.effectiveRank) : '')]);
+}
+if (c.candidateCardPrediction && c.candidateCardPrediction.type === 'IX_X_INTERVIEW_TARGET') {
+const cp = c.candidateCardPrediction;
+rows.push(['🎯 Interview Target (/20)', (cp.realisticWbsscBoard_17_5 ? cp.realisticWbsscBoard_17_5.marksNeededOutOf20.toFixed(1) : '—') + '/20 (17.5 avg) · ' + (cp.zoneTier || '')]);
+}
 if (wRanks.length) rows.push(['🟡 Waiting List', wRanks.join(', ')]);
 if (rk) {
 if (isWl) {
@@ -11433,17 +11509,52 @@ const rk = ranksByRoll[u.Roll_No];
 const pApps = (panelByRoll[u.Roll_No] || []).filter(a => a.Medium === u.Medium);
 const wApps = (waitingByRoll[u.Roll_No] || []).filter(a => a.Medium === u.Medium);
 const ch = computeCounsellingChance_(u);
+const prim = pApps[0] || wApps[0] || null;
 let ahead = null;
-if (pApps.length) {
-const prim = pApps[0];
+if (prim) {
 const pk = prim.Medium + '|||' + prim.Vacancy_Category + '|||' + prim.Vacancy_Gender;
-const aRows = (panelGroups[pk] || []).filter(r => r.SL_No < prim.SL_No);
+const grp = combinedGroups.find(g => g.key === pk);
+const pPool = (panelGroups[pk] || []).slice().sort((a, b) => a.SL_No - b.SL_No);
+let aRows = [], offPos = prim.SL_No || 1;
+if (pApps.length) {
+aRows = pPool.filter(r => r.SL_No < prim.SL_No);
+offPos = prim.SL_No || (aRows.length + 1);
+} else {
+const wAhead = (grp ? grp.wNetRows : []).filter(w => w.SL_No < prim.SL_No);
+aRows = pPool.concat(wAhead);
+offPos = pPool.length + (prim.Net_Wait_Rank || wAhead.length + 1);
+}
+const zBreak = { 'Eastern (Burdwan)': 0, 'Northern (Malda)': 0, 'Southern (Kolkata)': 0, 'Western (Bankura)': 0, 'South-Eastern (Barasat)': 0 };
+const zNms = { '1': 'Eastern (Burdwan)', '2': 'Northern (Malda)', '3': 'Southern (Kolkata)', '4': 'Western (Bankura)', '5': 'South-Eastern (Barasat)' };
+aRows.forEach(r => { const zn = zNms[String(r.Zone_Code || '')]; if (zn) zBreak[zn]++; });
+const multiCnt = aRows.filter(r => (panelByRoll[r.Roll_No] || []).filter(a => a.Medium === u.Medium).length > 1).length;
 ahead = {
+poolLabel: prim.Vacancy_Category + ' ' + prim.Vacancy_Gender,
+listType: pApps.length ? 'PANEL' : 'WAITING',
+officialPos: offPos,
 totalAhead: aRows.length,
-multiAhead: aRows.filter(r => (panelByRoll[r.Roll_No] || []).filter(a => a.Medium === u.Medium).length > 1).length,
 sameZoneAhead: aRows.filter(r => r.Zone_Code === u.Zone_Code).length,
-expAhead: aRows.filter(r => r.Experience_Score > 0).length
+sameZoneName: u.Zone_Name + ' (' + u.Zone_HQ + ')',
+multiRankedAhead: multiCnt,
+effectiveRank: Math.max(1, offPos - multiCnt),
+expAhead: aRows.filter(r => r.Experience_Score > 0).length,
+zoneBreakdown: zBreak
 };
+}
+let ixTarget = null;
+if (isInterviewStage_() && typeof computeIxXInterviewTarget_ === 'function') {
+try {
+const t = computeIxXInterviewTarget_(prim || u);
+ixTarget = {
+vacancies: t.vac, called: t.called, safe1xScore80: t.safe1xScore, cutoff80: t.cutoff80,
+cushionVsSafe1x: t.cushion, positionRatio: Number((t.ratio || 0).toFixed(2)),
+zoneTier: t.zoneShort, selShift: t.selShift,
+moderateBoard_16_0: { marksNeededOutOf20: t.nStrict, predFinalCutoff100: t.predCutMod },
+realisticWbsscBoard_17_5: { marksNeededOutOf20: t.nReal, predFinalCutoff100: t.predCutReal },
+highScoringBoard_18_5: { marksNeededOutOf20: t.nLenient, predFinalCutoff100: t.predCutHigh },
+needLabel: t.needLabel
+};
+} catch (eT) {}
 }
 return {
 subject: activeSubject ? activeSubject.name : 'Physics (PG)',
@@ -11460,6 +11571,7 @@ netWaitRank: rk.bestNetWait || null
 panelListings: pApps.map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' ' + a.Vacancy_Rank),
 waitingListings: wApps.map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' ' + a.Vacancy_Rank + (a.Net_Wait_Rank ? (' [Net #' + a.Net_Wait_Rank + ']') : '')),
 competitionAhead: ahead,
+ixXInterviewTarget: ixTarget,
 counsellingChance: ch ? (ch.pct + '% ' + ch.tier) : null
 };
 }
@@ -11522,36 +11634,19 @@ const u = candOverride || (pinnedRoll ? masterByRoll[pinnedRoll] : null);
 const rk = u ? (ranksByRoll[u.Roll_No] || {}) : null;
 const pApps = u ? (panelByRoll[u.Roll_No] || []).filter(a => a.Medium === u.Medium) : [];
 const wApps = u ? (waitingByRoll[u.Roll_No] || []).filter(a => a.Medium === u.Medium) : [];
-let candCtx = null;
-if (u && rk) {
-const prim = pApps[0] || wApps[0] || null;
-let aheadTotal = 0, aheadMulti = 0, aheadSameZone = 0, aheadExp = 0;
-if (prim && pApps.length) {
-const pk = prim.Medium + '|||' + prim.Vacancy_Category + '|||' + prim.Vacancy_Gender;
-const ahead = (panelGroups[pk] || []).filter(r => r.SL_No < prim.SL_No);
-aheadTotal = ahead.length;
-aheadMulti = ahead.filter(r => (panelByRoll[r.Roll_No] || []).filter(a => a.Medium === u.Medium).length > 1).length;
-aheadSameZone = ahead.filter(r => r.Zone_Code === u.Zone_Code).length;
-aheadExp = ahead.filter(r => r.Experience_Score > 0).length;
-}
-const ch = computeCounsellingChance_(u);
-candCtx = {
-name: u.Name, roll: u.Roll_No, status: u.Status,
-category: u.Candidate_Category, gender: u.Candidate_Gender,
-zone: u.Zone_Name + ' (Zone ' + u.Zone_Code + ')',
-scores: { edu: u.Educational_Qualification, exp: u.Experience_Score, omr: u.OMR, int: u.Interview, total: u.Total },
-ranks: {
-masterCmr: rk.masterCmr, medPanel: rk.medPanelCmr,
-rosterCat: rk.truePanelCatRank || rk.trueMasterCatRank,
-effCat: rk.effPanelCatRank || rk.effMasterCatRank,
-netWL: rk.bestNetWait || null
-},
-panel: pApps.map(a => a.Vacancy_Category + ' ' + a.Vacancy_Rank),
-wl: wApps.map(a => a.Vacancy_Category + ' ' + a.Vacancy_Rank + (a.Net_Wait_Rank ? ('[#' + a.Net_Wait_Rank + ']') : '')),
-ahead: pApps.length ? { tot: aheadTotal, multi: aheadMulti, zone: aheadSameZone, exp: aheadExp } : null,
-chance: ch ? (ch.pct + '% ' + ch.tier) : null
-};
-}
+const candCtx = (u && rk) ? formatCandidateForAi_(u, true) : null;
+const proCloudCtx = (typeof activeProProfile !== 'undefined' && activeProProfile) ? {
+fullName: activeProProfile.fullName || '',
+rollNo: activeProProfile.rollNo || '',
+subject: activeProProfile.subject || '',
+medium: activeProProfile.medium || '',
+category: activeProProfile.category || '',
+gender: activeProProfile.gender || '',
+homeDistrict: activeProProfile.homeDistrict || '',
+homePin: activeProProfile.homePin || '',
+specialPaper: activeProProfile.specialPaper || '',
+expType: activeProProfile.expType || ''
+} : null;
 const cutoffs = combinedGroups.filter(g => g.med === activeMedium).slice(0, 14).map(g => ({
 cat: g.cat, gen: g.gen === 'FEMALE' ? 'F' : 'MF', vac: g.vacancies, fil: g.pCount,
 pMin: g.pLow, wlNet: g.wNetCount
@@ -11572,6 +11667,7 @@ openModalCandidate: openModalCand,
 pool: { pU: stats.pUnique, wU: stats.wUnique, offVac: stats.offVacTotal, top: stats.high, mean: Number((stats.pMean || 0).toFixed(2)) },
 cutoffs: cutoffs,
 candidate: candCtx,
+proCloudProfile: proCloudCtx,
 candidateSearch: candSearchOpt ? {
 roll: candSearchOpt.roll,
 queryName: candSearchOpt.queryName,
@@ -11907,21 +12003,430 @@ lines.push('4) Action Plan: Track multiranking cascade releases in Cutoffs & Spi
 lines.push('Note: Analytical estimate by SUBHA AI — verify official updates at westbengalssc.com & WPA 12434/2025.');
 return lines.join('\n');
 }
+// ============================================================================
+// SUBHA AI v8.0 — PER-USER MULTI-CHAT WORKSPACE + PRO CLOUD SYNC ENGINE
+// ============================================================================
+let subhaThreads_ = [];
+let subhaActiveThreadId_ = '';
+let subhaLastWsId_ = '';
+let subhaCloudSyncLoadedFor_ = '';
+let subhaCloudSaveTimer_ = null;
+let subhaCloudSyncBusy_ = false;
+
+function getSubhaWorkspaceMeta_() {
+  const isAdm = Boolean(adminPass);
+  const isPro = Boolean(activeAiPassCode && activeAiPassInfo && activeAiPassInfo.ok);
+  if (isAdm) return { id: 'ADMIN', label: '🛡️ Admin Workspace', canCloud: true, short: 'Admin' };
+  if (isPro) return { id: 'PASS_' + String(activeAiPassCode).toUpperCase(), label: '🔑 Pro: ' + String(activeAiPassInfo.name || activeAiPassCode).slice(0, 22), canCloud: true, short: 'Pro Pass' };
+  if (pinnedRoll) {
+    const pu = masterByRoll[pinnedRoll];
+    return { id: 'ROLL_' + String(pinnedRoll), label: '👤 ' + String(pu ? pu.Name : pinnedRoll).slice(0, 22), canCloud: false, short: 'Pinned User' };
+  }
+  return { id: 'DEV_' + getOrCreateDeviceId_().slice(0, 12), label: '📱 Local Guest Space', canCloud: false, short: 'Guest' };
+}
+
+function isSubhaCloudSyncEnabled_() {
+  const ws = getSubhaWorkspaceMeta_();
+  if (!ws.canCloud) return false;
+  const pref = store.get('subha_cloud_sync_' + ws.id, 'on');
+  return pref !== 'off';
+}
+
+function setSubhaSyncBadge_(txt, isGood) {
+  const el = document.getElementById('aiSyncStatusBadge');
+  if (!el) return;
+  el.textContent = txt;
+  el.style.color = isGood ? 'var(--emerald)' : 'var(--muted)';
+}
+
+function makeSubhaWelcomeMsg_() {
+  const ws = getSubhaWorkspaceMeta_();
+  return {
+    role: 'bot',
+    source: '🌐 SUBHA AI v8.0 · Full-Portal Agent',
+    speedMs: 1,
+    text: '### Namaskar! I am SUBHA AI (v8.0 Full-Portal Agent)\nPrivate workspace active: **' + ws.label + '**.\n\n' +
+      '- **Auto-Zone & Competition Ahead:** Ask *"How many candidates are in front of me?"* (or give any Name/Roll) — I auto-detect your WBSSC Zone (1–5), count **Total & Same-Zone Ahead**, show the **5-Zone Breakdown**, and compute your **Effective Rank**.\n' +
+      '- **Exact Candidate Card Prediction:** Ask *"How many marks should I get in interview?"* — I calculate your exact **/20 Interview Target** across Moderate (16.0), Realistic WBSSC (17.5), and High-Scoring (18.5) boards.\n' +
+      '- **Full Portal Analysis:** Live access to all **44 Subjects**, **3,460 Phase-1 Schools**, **ROPA 2019 Salary**, **Dec 2026 WB Schemes**, & **12 Verified Board Reports** — in English, **বাংলা**, or Banglish!',
+    followUps: [
+      isInterviewStage_() ? '🎯 How many marks do I need in interview?' : '🧭 How many candidates are in front of me?',
+      '🏫 Best Phase-1 schools in my zone & ROPA salary',
+      '🇮🇳 আমার রেজাল্ট ও জোন-ভিত্তিক অবস্থান বাংলায় বলো'
+    ]
+  };
+}
+
+function createSubhaThreadObj_(titleOpt) {
+  return {
+    id: 'chat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    title: titleOpt || 'New Chat',
+    updatedAt: Date.now(),
+    focus: null,
+    messages: [makeSubhaWelcomeMsg_()]
+  };
+}
+
+function deriveSubhaThreadTitle_(msgs) {
+  const firstU = (msgs || []).find(m => m && m.role === 'user' && m.text);
+  if (!firstU) return 'New Chat';
+  const clean = String(firstU.text || '').replace(/\s+/g, ' ').trim();
+  return clean.length > 34 ? (clean.slice(0, 34) + '…') : clean;
+}
+
+function syncActiveThreadFromLive_() {
+  if (!subhaActiveThreadId_) return;
+  const th = subhaThreads_.find(t => t.id === subhaActiveThreadId_);
+  if (!th) return;
+  th.messages = aiChatHistory.filter(m => !m.isLoading).slice(-28);
+  th.focus = subhaActiveFocus || null;
+  th.updatedAt = Date.now();
+  if (!th.title || th.title === 'New Chat') th.title = deriveSubhaThreadTitle_(th.messages);
+  subhaThreads_.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+}
+
+function persistLocalSubhaWorkspace_() {
+  const ws = getSubhaWorkspaceMeta_();
+  try {
+    store.set('subha_v8_ws_' + ws.id, JSON.stringify({
+      activeId: subhaActiveThreadId_,
+      threads: subhaThreads_.slice(0, 15)
+    }));
+  } catch (e) {}
+}
+
+function scheduleSubhaCloudPush_() {
+  const ws = getSubhaWorkspaceMeta_();
+  if (!ws.canCloud || !isSubhaCloudSyncEnabled_()) {
+    setSubhaSyncBadge_(ws.canCloud ? '📱 Device-Local Only' : '📱 Local Only (Pro = Cloud Sync)', false);
+    return;
+  }
+  if (subhaCloudSaveTimer_) clearTimeout(subhaCloudSaveTimer_);
+  setSubhaSyncBadge_('⏳ Syncing to Cloud…', false);
+  subhaCloudSaveTimer_ = setTimeout(() => {
+    subhaCloudSaveTimer_ = null;
+    pushSubhaCloudChatsNow_(true);
+  }, 1600);
+}
+
+function pushSubhaCloudChatsNow_(silent) {
+  const ws = getSubhaWorkspaceMeta_();
+  if (!ws.canCloud || !isSubhaCloudSyncEnabled_() || subhaCloudSyncBusy_) return;
+  subhaCloudSyncBusy_ = true;
+  setSubhaSyncBadge_('☁️ Saving…', false);
+  google.script.run
+    .withSuccessHandler(res => {
+      subhaCloudSyncBusy_ = false;
+      if (res && res.ok) {
+        setSubhaSyncBadge_('☁️ Synced (' + (res.threadCount || 0) + ')', true);
+        if (!silent) toast('☁️ Chats synced across Phone & PC!');
+      } else {
+        setSubhaSyncBadge_('⚠️ Sync paused', false);
+      }
+    })
+    .withFailureHandler(() => {
+      subhaCloudSyncBusy_ = false;
+      setSubhaSyncBadge_('⚠️ Offline (Saved Locally)', false);
+    })
+    .saveSubhaCloudChats({
+      auth: getProAuthPayload_(),
+      threads: subhaThreads_.slice(0, 15)
+    });
+}
+
+function pullSubhaCloudChatsNow_(silent) {
+  const ws = getSubhaWorkspaceMeta_();
+  if (!ws.canCloud || !isSubhaCloudSyncEnabled_()) return;
+  setSubhaSyncBadge_('☁️ Loading Cloud…', false);
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.ok && Array.isArray(res.threads)) {
+        subhaCloudSyncLoadedFor_ = ws.id;
+        // Merge cloud & local threads by thread id (keeping newest updatedAt!)
+        const byId = {};
+        subhaThreads_.forEach(t => { if (t && t.id) byId[t.id] = t; });
+        res.threads.forEach(ct => {
+          if (!ct || !ct.id) return;
+          const loc = byId[ct.id];
+          if (!loc || (Number(ct.updatedAt) || 0) > (Number(loc.updatedAt) || 0)) {
+            if (!Array.isArray(ct.messages) || !ct.messages.length) ct.messages = [makeSubhaWelcomeMsg_()];
+            byId[ct.id] = ct;
+          }
+        });
+        const merged = Object.keys(byId).map(k => byId[k]).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0)).slice(0, 15);
+        if (merged.length) {
+          subhaThreads_ = merged;
+          const cur = subhaThreads_.find(t => t.id === subhaActiveThreadId_) || subhaThreads_[0];
+          subhaActiveThreadId_ = cur.id;
+          aiChatHistory = (cur.messages && cur.messages.length) ? cur.messages.slice() : [makeSubhaWelcomeMsg_()];
+          subhaActiveFocus = cur.focus || null;
+          persistLocalSubhaWorkspace_();
+          renderSubhaSidebar_();
+          renderAiChatFeed_();
+        }
+        setSubhaSyncBadge_('☁️ Synced (' + subhaThreads_.length + ')', true);
+        if (!silent) toast('☁️ Synced latest chats from Cloud!');
+      } else {
+        setSubhaSyncBadge_('📱 Local Cache', false);
+      }
+    })
+    .withFailureHandler(() => {
+      setSubhaSyncBadge_('⚠️ Offline (Local)', false);
+    })
+    .getSubhaCloudChats(getProAuthPayload_());
+}
+
+function toggleSubhaCloudSyncMode() {
+  const ws = getSubhaWorkspaceMeta_();
+  const chk = document.getElementById('aiCloudSyncChk');
+  if (!ws.canCloud) {
+    if (chk) chk.checked = false;
+    toast('Activate a Pro Pass to sync chats across Phone & PC! 🔑');
+    return;
+  }
+  const on = Boolean(chk && chk.checked);
+  store.set('subha_cloud_sync_' + ws.id, on ? 'on' : 'off');
+  renderSubhaSidebar_();
+  if (on) {
+    toast('☁️ Cloud Sync ON — syncing chats across Phone & PC!');
+    pullSubhaCloudChatsNow_(true);
+    scheduleSubhaCloudPush_();
+  } else {
+    setSubhaSyncBadge_('📱 Device-Local Only', false);
+    toast('📱 Switched to Device-Local Only mode (private on this device)');
+  }
+}
+
+function syncSubhaCloudNowBtn() {
+  const ws = getSubhaWorkspaceMeta_();
+  if (!ws.canCloud) { toast('Cloud Sync requires an active Pro Pass 🔑'); return; }
+  if (!isSubhaCloudSyncEnabled_()) { toast('Enable the Cloud Sync switch first ☁️'); return; }
+  syncActiveThreadFromLive_();
+  persistLocalSubhaWorkspace_();
+  pullSubhaCloudChatsNow_(false);
+  setTimeout(() => pushSubhaCloudChatsNow_(true), 900);
+}
+
+function ensureSubhaWorkspaceLoaded_() {
+  const ws = getSubhaWorkspaceMeta_();
+  if (subhaLastWsId_ === ws.id && subhaThreads_.length) {
+    renderSubhaSidebar_();
+    return;
+  }
+  subhaLastWsId_ = ws.id;
+  subhaThreads_ = [];
+  subhaActiveThreadId_ = '';
+  try {
+    const raw = store.get('subha_v8_ws_' + ws.id, '');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.threads) && parsed.threads.length) {
+        subhaThreads_ = parsed.threads;
+        subhaActiveThreadId_ = parsed.activeId || subhaThreads_[0].id;
+      }
+    }
+    // Migrate legacy v7 chat once if workspace is brand new
+    if (!subhaThreads_.length) {
+      const legacy = store.get('subha_v7_chat', '');
+      if (legacy) {
+        const lArr = JSON.parse(legacy);
+        if (Array.isArray(lArr) && lArr.length > 1) {
+          const mt = createSubhaThreadObj_(deriveSubhaThreadTitle_(lArr));
+          mt.messages = lArr;
+          subhaThreads_ = [mt];
+          subhaActiveThreadId_ = mt.id;
+        }
+      }
+    }
+  } catch (e) {}
+  if (!subhaThreads_.length) {
+    const first = createSubhaThreadObj_('New Chat');
+    subhaThreads_ = [first];
+    subhaActiveThreadId_ = first.id;
+  }
+  const active = subhaThreads_.find(t => t.id === subhaActiveThreadId_) || subhaThreads_[0];
+  subhaActiveThreadId_ = active.id;
+  aiChatHistory = (active.messages && active.messages.length) ? active.messages.slice() : [makeSubhaWelcomeMsg_()];
+  subhaActiveFocus = active.focus || null;
+  renderSubhaSidebar_();
+  if (ws.canCloud && isSubhaCloudSyncEnabled_() && subhaCloudSyncLoadedFor_ !== ws.id) {
+    pullSubhaCloudChatsNow_(true);
+  }
+}
+
+function renderSubhaSidebar_() {
+  const ws = getSubhaWorkspaceMeta_();
+  const wsPill = document.getElementById('aiWorkspacePill');
+  if (wsPill) wsPill.textContent = ws.label;
+  const chk = document.getElementById('aiCloudSyncChk');
+  const syncBtn = document.getElementById('aiCloudSyncNowBtn');
+  const syncHint = document.getElementById('aiCloudSyncHint');
+  if (chk) {
+    chk.disabled = !ws.canCloud;
+    chk.checked = isSubhaCloudSyncEnabled_();
+  }
+  if (syncBtn) syncBtn.classList.toggle('hidden', !ws.canCloud || !isSubhaCloudSyncEnabled_());
+  if (syncHint) {
+    syncHint.textContent = ws.canCloud
+      ? (isSubhaCloudSyncEnabled_() ? 'Auto-syncs Phone ↔ PC' : 'Kept strictly on this device')
+      : 'Local only · Unlock Pro Pass for Phone ↔ PC Sync';
+  }
+  if (!ws.canCloud) setSubhaSyncBadge_('📱 Local Only', false);
+  else if (!isSubhaCloudSyncEnabled_()) setSubhaSyncBadge_('📱 Device-Local Only', false);
+
+  const listEl = document.getElementById('aiThreadList');
+  if (!listEl) return;
+  const q = String((document.getElementById('aiChatSearchInp') || {}).value || '').trim().toLowerCase();
+  const filtered = subhaThreads_.filter(t => {
+    if (!q) return true;
+    if (String(t.title || '').toLowerCase().includes(q)) return true;
+    return (t.messages || []).some(m => String(m.text || '').toLowerCase().includes(q));
+  });
+  if (!filtered.length) {
+    listEl.innerHTML = '<div class="status-text" style="font-size:11px;padding:10px 6px;text-align:center">No matching chats</div>';
+    return;
+  }
+  listEl.innerHTML = filtered.map(t => {
+    const isAct = t.id === subhaActiveThreadId_;
+    const uCnt = (t.messages || []).filter(m => m.role === 'user').length;
+    const dtStr = t.updatedAt ? new Date(t.updatedAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) : '';
+    return `<div class="ai-th-item ${isAct ? 'active' : ''}" onclick="selectSubhaThread('${esc(t.id)}')">
+<div class="ai-th-main">
+<div class="ai-th-title">${esc(t.title || 'New Chat')}</div>
+<div class="ai-th-meta">${uCnt} Q&amp;A · ${esc(dtStr)}</div>
+</div>
+<div class="ai-th-acts" onclick="event.stopPropagation()">
+<button type="button" class="ai-th-btn" title="Rename chat" onclick="renameSubhaThread('${esc(t.id)}')">✏️</button>
+<button type="button" class="ai-th-btn is-del" title="Delete chat" onclick="deleteSubhaThread('${esc(t.id)}')">🗑️</button>
+</div>
+</div>`;
+  }).join('');
+}
+
+function toggleAiSidebarMob() {
+  const sb = document.getElementById('aiSidebar');
+  if (sb) sb.classList.toggle('open');
+}
+
+function createNewSubhaChat() {
+  stopSubhaSpeech();
+  syncActiveThreadFromLive_();
+  const nt = createSubhaThreadObj_('New Chat');
+  subhaThreads_.unshift(nt);
+  if (subhaThreads_.length > 15) subhaThreads_ = subhaThreads_.slice(0, 15);
+  subhaActiveThreadId_ = nt.id;
+  aiChatHistory = nt.messages.slice();
+  subhaActiveFocus = null;
+  persistLocalSubhaWorkspace_();
+  scheduleSubhaCloudPush_();
+  renderSubhaSidebar_();
+  renderAiChatFeed_();
+  const sb = document.getElementById('aiSidebar'); if (sb) sb.classList.remove('open');
+  const inp = document.getElementById('aiQueryInput'); if (inp) inp.focus();
+  toast('Started a fresh chat ✨');
+}
+
+function selectSubhaThread(tid) {
+  if (!tid || tid === subhaActiveThreadId_) {
+    const sb = document.getElementById('aiSidebar'); if (sb) sb.classList.remove('open');
+    return;
+  }
+  stopSubhaSpeech();
+  syncActiveThreadFromLive_();
+  const target = subhaThreads_.find(t => t.id === tid);
+  if (!target) return;
+  subhaActiveThreadId_ = target.id;
+  aiChatHistory = (target.messages && target.messages.length) ? target.messages.slice() : [makeSubhaWelcomeMsg_()];
+  subhaActiveFocus = target.focus || null;
+  persistLocalSubhaWorkspace_();
+  renderSubhaSidebar_();
+  renderAiChatFeed_();
+  const sb = document.getElementById('aiSidebar'); if (sb) sb.classList.remove('open');
+}
+
+function renameSubhaThread(tid) {
+  const th = subhaThreads_.find(t => t.id === tid);
+  if (!th) return;
+  const nxt = prompt('Rename chat title:', th.title || 'New Chat');
+  if (nxt === null) return;
+  const clean = String(nxt || '').trim().slice(0, 60);
+  if (!clean) return;
+  th.title = clean;
+  th.updatedAt = Date.now();
+  persistLocalSubhaWorkspace_();
+  scheduleSubhaCloudPush_();
+  renderSubhaSidebar_();
+  toast('Chat renamed ✏️');
+}
+
+function deleteSubhaThread(tid) {
+  const idx = subhaThreads_.findIndex(t => t.id === tid);
+  if (idx < 0) return;
+  subhaThreads_.splice(idx, 1);
+  if (!subhaThreads_.length) {
+    const fresh = createSubhaThreadObj_('New Chat');
+    subhaThreads_ = [fresh];
+    subhaActiveThreadId_ = fresh.id;
+    aiChatHistory = fresh.messages.slice();
+    subhaActiveFocus = null;
+  } else if (tid === subhaActiveThreadId_) {
+    const nxt = subhaThreads_[0];
+    subhaActiveThreadId_ = nxt.id;
+    aiChatHistory = (nxt.messages && nxt.messages.length) ? nxt.messages.slice() : [makeSubhaWelcomeMsg_()];
+    subhaActiveFocus = nxt.focus || null;
+  }
+  persistLocalSubhaWorkspace_();
+  scheduleSubhaCloudPush_();
+  renderSubhaSidebar_();
+  renderAiChatFeed_();
+  toast('Chat removed 🗑️');
+}
+
+function clearAllSubhaChats() {
+  if (!confirm('Delete ALL saved chats in your current workspace?')) return;
+  stopSubhaSpeech();
+  const fresh = createSubhaThreadObj_('New Chat');
+  subhaThreads_ = [fresh];
+  subhaActiveThreadId_ = fresh.id;
+  aiChatHistory = fresh.messages.slice();
+  subhaActiveFocus = null;
+  persistLocalSubhaWorkspace_();
+  scheduleSubhaCloudPush_();
+  renderSubhaSidebar_();
+  renderAiChatFeed_();
+  toast('All chats cleared 🗑️');
+}
+
+function exportActiveSubhaChatTxt() {
+  const th = subhaThreads_.find(t => t.id === subhaActiveThreadId_);
+  const title = (th && th.title) ? th.title : 'SUBHA_AI_Chat';
+  const lines = [
+    'WBSSC 2nd SLST 2025 — SUBHA AI v8.0 Transcript',
+    'Chat: ' + title,
+    'Exported: ' + new Date().toLocaleString('en-IN'),
+    '============================================================',
+    ''
+  ];
+  aiChatHistory.forEach(m => {
+    if (!m || m.isLoading || !m.text) return;
+    lines.push((m.role === 'user' ? '[YOU]' : '[SUBHA AI]') + '\n' + m.text + '\n');
+  });
+  const fname = 'SUBHA_AI_' + title.replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32) + '.txt';
+  downloadTextBlob_(lines.join('\n'), 'text/plain;charset=utf-8', fname);
+  toast('⬇ Chat exported as ' + fname);
+}
+
 function saveSubhaSession_() {
-try {
-const compact = aiChatHistory.filter(m => !m.isLoading).slice(-24);
-store.set('subha_v7_chat', JSON.stringify(compact));
-store.set('subha_v7_focus', JSON.stringify(subhaActiveFocus));
-} catch (e) {}
+  try {
+    syncActiveThreadFromLive_();
+    persistLocalSubhaWorkspace_();
+    renderSubhaSidebar_();
+    scheduleSubhaCloudPush_();
+  } catch (e) {}
 }
+
 function loadSubhaSession_() {
-try {
-const raw = store.get('subha_v7_chat', '');
-if (raw) {
-const parsed = JSON.parse(raw);
-if (Array.isArray(parsed) && parsed.length) aiChatHistory = parsed;
-}
-} catch (e) {}
+  ensureSubhaWorkspaceLoaded_();
 }
 function updateSubhaContextStrip_() {
 const strip = document.getElementById('aiContextStrip');
@@ -11938,7 +12443,8 @@ strip.innerHTML = '<span>👁 <strong>' + esc(activeSubject.name) + '</strong> (
 if (chipsRow) {
 const chips = isInt
 ? [
-['🎯 My Interview Target', 'Analyze my pinned IX-X candidate score, 1.0x safety zone & exact interview marks needed out of 20'],
+['🎯 Marks Needed (/20)', 'Based on my Candidate Card prediction, how many marks out of 20 do I need in the interview to get selected? Show Moderate, Realistic WBSSC & High-Scoring boards with chart.'],
+['🧭 Ahead in My Zone', 'How many candidates are in front of me overall and in my zone? Auto-detect my zone and show the 5-zone breakdown with chart.'],
 ['📅 Phase-1 Dates & Venues', 'Show official WBSSC Class IX-X Phase-1 interview dates (Memo 2177) and all 5 Regional SSC venues'],
 ['🎭 Voice Mock Board', 'Start a realistic 5-question WBSSC Regional SSC Mock Interview for ' + activeSubject.name + ' (IX-X). Ask Question 1 first and wait for my reply!'],
 ['🧑‍🏫 5-Min Blackboard Plan', 'Build a timed 5-minute WBBSE Class IX-X Lecture Demonstration script with a 3-column Blackboard Layout & 3 trap questions for ' + activeSubject.name],
@@ -11947,7 +12453,8 @@ const chips = isInt
 ['🇮🇳 বাংলায় বলো', 'এই ' + activeSubject.name + ' বিষয়ের সম্ভাব্য ফাইনাল কাট-অফ এবং ইন্টারভিউ প্রস্তুতি বাংলায় সহজভাবে বুঝিয়ে দাও']
 ]
 : [
-['🎯 Analyze My Standing', 'Analyze my pinned candidate standing, official Roster vs Effective rank, same-zone competition ahead & counselling chance'],
+['🧭 Ahead in My Zone', 'How many candidates are in front of me overall and in my zone? Auto-detect my zone, show 5-zone breakdown, effective rank & counselling chance with chart.'],
+['🏫 Phase-1 Schools & Salary', 'Analyze Phase-1 school vacancies in my zone and explain ROPA 2019 PG vs GRAD teacher salary + Dec 2026 WB schemes.'],
 ['🏫 School Choice Strategy', 'Build a personalized XI-XII school-choice strategy (Safe/Target/Backup counts & districts) using live School Vacancies'],
 ['📊 XI–XII vs IX–X Cutoffs', 'Compare actual XI-XII Final Panel cutoffs with expected IX-X cutoffs in Bengali medium'],
 ['📅 IX–X Schedule', 'Show the official WBSSC Class IX-X Phase-1 interview schedule and regional venues'],
@@ -12035,7 +12542,7 @@ if (!isSubhaAiAllowed_()) {
 toast('SUBHA AI is currently restricted to Admin Mode 🛡️');
 return;
 }
-if (!aiChatHistory.length) loadSubhaSession_();
+ensureSubhaWorkspaceLoaded_();
 updateAiStatusBadges_();
 if (!subhaServerWarmed) {
 subhaServerWarmed = true;
@@ -12045,19 +12552,7 @@ if (r && r.aiStatus) { aiPublicStatus = r.aiStatus; updateAiStatusBadges_(); }
 }).warmSubhaAiServer(adminPass || '', activeAiPassCode || '', getOrCreateDeviceId_());
 } catch (e) {}
 }
-if (!aiChatHistory.length) {
-aiChatHistory.push({
-role: 'bot',
-source: '🌐 SUBHA AI v7.0 · Online Agent',
-speedMs: 1,
-text: '### Namaskar! I am SUBHA AI (v7.0 Online Agent)\nCreated by **Subhajit Das** (M.Sc. Physics, B.Ed. · PGT Physics, Barasat).\n\n- **100% Online Gemini Intelligence:** Remembers our full conversation & follow-up questions.\n- **Live All-Sheets Tools:** Searches all **XI–XII** & **IX–X** sheets, cutoffs, Phase-1 dates/venues, What-If scores, cross-level overlaps & school vacancies.\n- **Bilingual Voice & Coaching:** Ask or tap **🎙️** in English, **বাংলা**, or Banglish for Lecture Demo coaching, School Choice advice, or comparisons!',
-followUps: [
-isInterviewStage_() ? '📅 Show IX–X Phase-1 dates & venues' : '🎯 Analyze my pinned standing',
-'📊 Compare XI–XII vs IX–X cutoffs',
-'🎤 5-min IX–X Lecture Demo plan'
-]
-});
-}
+renderSubhaSidebar_();
 renderAiChatFeed_();
 document.getElementById('aiBackdrop').classList.add('open');
 document.body.classList.add('modal-open');
@@ -12073,12 +12568,7 @@ document.body.classList.remove('modal-open');
 }
 }
 function clearAiChat() {
-stopSubhaSpeech();
-aiChatHistory = [];
-subhaActiveFocus = null;
-try { store.set('subha_v7_chat', ''); store.set('subha_v7_focus', 'null'); } catch (e) {}
-toast('Started a fresh SUBHA AI chat session ✨');
-openAiModal();
+createNewSubhaChat();
 }
 let subhaStarterPrompts = [];
 function sendAiStarterChip(ci) {
@@ -12107,6 +12597,29 @@ subhaSpokeLastQuery = false;
 setTimeout(() => speakSubhaText(text, msgIdx), 80);
 }
 }
+function buildSubhaChartsHtml_(charts) {
+if (!Array.isArray(charts) || !charts.length) return '';
+const barCols = ['#38bdf8', '#34d399', '#fbbf24', '#a78bfa', '#fb7185', '#22d3ee'];
+return charts.map(ch => {
+const items = Array.isArray(ch.items) ? ch.items : [];
+if (!items.length) return '';
+const autoMax = Math.max(1, ...items.map(it => Math.max(Number(it.max) || 0, Number(it.value) || 0)));
+return `<div class="ai-chart-card">
+<div class="ai-chart-title">📊 ${esc(ch.title || 'Analytics Breakdown')}</div>
+${items.map((it, i) => {
+const v = Number(it.value) || 0;
+const m = Number(it.max) > 0 ? Number(it.max) : autoMax;
+const pct = Math.max(4, Math.min(100, Math.round((v / m) * 100)));
+const col = it.highlight ? '#34d399' : barCols[i % barCols.length];
+return `<div class="ai-chart-row">
+<div class="ai-chart-lbl"><span>${esc(it.label)}</span><span class="mono strong" style="color:${col}">${esc(String(v))}${ch.unit ? esc(ch.unit) : ''}${it.note ? ' <span class="status-text" style="font-weight:500">(' + esc(it.note) + ')</span>' : ''}</span></div>
+<div class="ai-chart-track"><div class="ai-chart-fill" style="width:${pct}%;background:${col}"></div></div>
+</div>`;
+}).join('')}
+</div>`;
+}).join('');
+}
+
 function renderAiChatFeed_() {
 const feed = document.getElementById('aiChatFeed');
 if (!feed) return;
@@ -12135,6 +12648,7 @@ const isSpk = subhaSpeakingMsgIdx === idx;
 const speakBtn = `<button type="button" class="btn-speak-mini ${isSpk ? 'is-speaking' : ''}" onclick="speakSubhaText(aiChatHistory[${idx}].speechText || aiChatHistory[${idx}].text, ${idx})">${isSpk ? '⏹ Stop' : '🔊 Listen'}</button>`;
 const speedBadge = m.speedMs != null ? `<span class="ai-speed-pill">⚡ ${fmtElapsed_(m.speedMs)}</span>` : '';
 const cardsHtml = (m.structuredCards && m.structuredCards.length) ? m.structuredCards.map(buildCandidateCardHtml_).join('') : '';
+const chartsHtml = buildSubhaChartsHtml_(m.charts || []);
 const bodyHtml = formatSubhaRichHtml_(m.text);
 const toolsHtml = (m.toolsUsed && m.toolsUsed.length)
 ? `<div class="ai-tools-row">${m.toolsUsed.map(t => `<span class="ai-tool-pill">🔧 ${esc(t.replace(/_/g, ' '))}</span>`).join('')}</div>` : '';
@@ -12145,7 +12659,7 @@ const actsHtml = (m.actions && m.actions.length)
 const isLastBot = idx === aiChatHistory.length - 1;
 const fuHtml = (isLastBot && m.followUps && m.followUps.length)
 ? `<div class="ai-followups-row">${m.followUps.map((f, fi) => `<button type="button" class="ai-fu-chip" onclick="sendAiFollowUp(${idx},${fi})">${esc(f)}</button>`).join('')}</div>` : '';
-return `<div class="ai-msg is-bot">${cardsHtml}${bodyHtml}${actsHtml}${toolsHtml}${sheetsHtml}<div class="ai-msg-meta"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>${esc(m.source || '🌐 SUBHA AI')}</span>${speedBadge}</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">${speakBtn}</div></div>${fuHtml}</div>`;
+return `<div class="ai-msg is-bot">${cardsHtml}${bodyHtml}${chartsHtml}${actsHtml}${toolsHtml}${sheetsHtml}<div class="ai-msg-meta"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span>${esc(m.source || '🌐 SUBHA AI')}</span>${speedBadge}</div><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">${speakBtn}</div></div>${fuHtml}</div>`;
 }).join('');
 feed.scrollTop = feed.scrollHeight;
 }
@@ -12219,6 +12733,7 @@ source: '🌐 SUBHA AI · ' + (res.model || 'Gemini') + (res.deepThink ? ' (Deep
 toolsUsed: res.toolsUsed || [],
 sheetsConsulted: res.sheetsConsulted || [],
 structuredCards: cards,
+charts: res.charts || [],
 actions: res.actions || [],
 followUps: (res.followUps && res.followUps.length) ? res.followUps : [],
 speedMs: elapsed,
@@ -13305,6 +13820,7 @@ activeAiPassCode = res.code;
 activeAiPassInfo = res;
 aiRemainingClient = res.remainingToday;
 store.set('subha_ai_pass_code', res.code);
+subhaLastWsId_ = ''; subhaCloudSyncLoadedFor_ = '';
 if (res.aiStatus) aiPublicStatus = res.aiStatus;
 updateAiStatusBadges_();
 syncCounsellingProUI_();
@@ -13326,6 +13842,7 @@ activeAiPassCode = '';
 activeAiPassInfo = null;
 schoolVacanciesRaw = [];
 store.set('subha_ai_pass_code', '');
+subhaLastWsId_ = ''; subhaCloudSyncLoadedFor_ = ''; subhaThreads_ = []; aiChatHistory = [];
 updateAiStatusBadges_();
 syncCounsellingProUI_();
 closeAiPassModal();
@@ -16144,7 +16661,6 @@ toast('Part-II Error: ' + m);
 .adminInitPart2Tabs(pass);
 };
 loadData();
-
 </script>
 <script id="p1HubScript">
 try {
