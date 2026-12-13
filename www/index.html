@@ -11270,6 +11270,12 @@ const pRanks = liveU ? (panelByRoll[c.roll] || []).map(a => a.Vacancy_Category +
 const wRanks = liveU ? (waitingByRoll[c.roll] || []).map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' (' + a.Vacancy_Rank + (a.Net_Wait_Rank ? (' · Net #' + a.Net_Wait_Rank) : '') + ')') : (c.waitingRanks || []);
 const rows = [];
 if (pRanks.length) rows.push([isCardIx ? '📋 1.6× Interview List' : '🟢 Final Panel', pRanks.join(', ')]);
+if (c.overallZoneStanding && c.overallZoneStanding.zonePanelRank) {
+const oz = c.overallZoneStanding;
+rows.push(['📍 ' + (oz.zoneName || zoneTxt) + (isCardIx ? ' Interview Rank' : ' Panel Rank'), '#' + oz.zonePanelRank + ' / ' + oz.zonePanelTotal + ' (' + oz.zonePanelAhead + ' ahead in zone overall)']);
+} else if (rk && rk.zonePanelRank) {
+rows.push(['📍 ' + zoneTxt + (isCardIx ? ' Interview Rank' : ' Panel Rank'), '#' + rk.zonePanelRank + ' / ' + rk.zonePanelTotal + ' (' + (rk.zonePanelRank - 1) + ' ahead in zone overall)']);
+}
 if (c.competitionAhead) {
 const ca = c.competitionAhead;
 rows.push(['🧭 Ahead of You', ca.totalAhead + ' total · ' + ca.sameZoneAhead + ' in ' + (ca.sameZoneName || zoneTxt) + (ca.multiRankedAhead ? (' · Eff #' + ca.effectiveRank) : '')]);
@@ -11556,6 +11562,31 @@ needLabel: t.needLabel
 };
 } catch (eT) {}
 }
+const medPanelArr = panelUnique.filter(r => r.Medium === u.Medium);
+const medMasterArr = masterUnique.filter(r => r.Medium === u.Medium);
+const medPIdx = medPanelArr.findIndex(r => r.Roll_No === u.Roll_No);
+const medMIdx = medMasterArr.findIndex(r => r.Roll_No === u.Roll_No);
+const medAheadAll = medPIdx >= 0 ? medPanelArr.slice(0, medPIdx) : (medMIdx >= 0 ? medMasterArr.slice(0, medMIdx) : []);
+const medZoneBreak = { 'Eastern (Burdwan)': 0, 'Northern (Malda)': 0, 'Southern (Kolkata)': 0, 'Western (Bankura)': 0, 'South-Eastern (Barasat)': 0 };
+const zNmsAll = { '1': 'Eastern (Burdwan)', '2': 'Northern (Malda)', '3': 'Southern (Kolkata)', '4': 'Western (Bankura)', '5': 'South-Eastern (Barasat)' };
+medAheadAll.forEach(r => { const zn = zNmsAll[String(r.Zone_Code || '')]; if (zn) medZoneBreak[zn]++; });
+const overallZoneStanding = {
+masterCmr: rk.masterCmr,
+masterTotal: masterUnique.length,
+medium: u.Medium,
+mediumPanelRank: rk.medPanelCmr || (medPIdx >= 0 ? (medPIdx + 1) : null),
+mediumPanelTotal: medPanelArr.length,
+mediumPanelTotalAhead: medAheadAll.length,
+zoneName: u.Zone_Name + ' (' + u.Zone_HQ + ')',
+zoneCode: u.Zone_Code,
+zonePanelRank: rk.zonePanelRank || null,
+zonePanelTotal: rk.zonePanelTotal || 0,
+zonePanelAhead: rk.zonePanelRank ? (rk.zonePanelRank - 1) : null,
+zoneMasterRank: rk.zoneMasterRank || null,
+zoneMasterTotal: rk.zoneMasterTotal || 0,
+zoneMasterAhead: rk.zoneMasterRank ? (rk.zoneMasterRank - 1) : null,
+mediumAheadByAll5Zones: medZoneBreak
+};
 return {
 subject: activeSubject ? activeSubject.name : 'Physics (PG)',
 medium: u.Medium, name: u.Name, roll: u.Roll_No, status: u.Status,
@@ -11566,8 +11597,13 @@ ranks: {
 masterCmr: rk.masterCmr, medPanelRank: rk.medPanelCmr,
 rosterCatRank: rk.truePanelCatRank || rk.trueMasterCatRank,
 effCatRank: rk.effPanelCatRank || rk.effMasterCatRank,
+zonePanelRank: rk.zonePanelRank || null,
+zonePanelTotal: rk.zonePanelTotal || 0,
+zoneMasterRank: rk.zoneMasterRank || null,
+zoneMasterTotal: rk.zoneMasterTotal || 0,
 netWaitRank: rk.bestNetWait || null
 },
+overallZoneStanding: overallZoneStanding,
 panelListings: pApps.map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' ' + a.Vacancy_Rank),
 waitingListings: wApps.map(a => a.Vacancy_Category + ' ' + a.Vacancy_Gender + ' ' + a.Vacancy_Rank + (a.Net_Wait_Rank ? (' [Net #' + a.Net_Wait_Rank + ']') : '')),
 competitionAhead: ahead,
