@@ -5407,6 +5407,7 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
 <button class="med-btn active" data-lvl="ALL" onclick="setSubjDirLevel('ALL')">All</button>
 <button class="med-btn" data-lvl="XI–XII" onclick="setSubjDirLevel('XI–XII')">XI–XII (PG)</button>
 <button class="med-btn" data-lvl="IX–X" onclick="setSubjDirLevel('IX–X')">IX–X (GRAD)</button>
+<button class="med-btn" data-lvl="NTS" onclick="setSubjDirLevel('NTS')">Gr C &amp; D (NTS)</button>
 </div>
 </div>
 <div id="subjDirGrid" class="subj-grid"></div>
@@ -5523,7 +5524,19 @@ const APP_BOOT = window.__APP_BOOT__ || { subject: '', medium: '', roll: '', adm
 let portalBaseUrl = APP_BOOT.webAppUrl || '';
 let adminData = null, adminRangeDays = 14, adminPass = '';
 const DEFAULT_SUBJ = { key: 'physics_pg', name: 'Physics (PG)', nameBn: 'পদার্থবিদ্যা (PG)', level: 'XI–XII', icon: 'Φ', degreeLabel: 'M.Sc. in Physics', status: 'LIVE', sortOrder: 1 };
-let subjectRegistry = [DEFAULT_SUBJ];
+const NTS_BUILTIN_SUBJECTS_ = [
+{ key: 'group_c_nts', name: 'Group C (Clerk)', nameBn: 'গ্রুপ C (ক্লার্ক)', level: 'NTS', stage: 'INTERVIEW_LIST', icon: '💼', degreeLabel: 'Madhyamik (Class 10) · 1st SLST (NTS) 2025', status: 'LIVE', sortOrder: 901 },
+{ key: 'group_d_nts', name: 'Group D (NTS)', nameBn: 'গ্রুপ D (শিক্ষাকর্মী)', level: 'NTS', stage: 'INTERVIEW_LIST', icon: '🏫', degreeLabel: 'Class VIII Pass · 1st SLST (NTS) 2025', status: 'LIVE', sortOrder: 902 }
+];
+function ensureNtsInClientRegistry_() {
+if (!Array.isArray(subjectRegistry)) subjectRegistry = [DEFAULT_SUBJ];
+NTS_BUILTIN_SUBJECTS_.forEach(n => {
+const idx = subjectRegistry.findIndex(s => s && s.key === n.key);
+if (idx === -1) subjectRegistry.push({ ...n });
+else { subjectRegistry[idx].status = 'LIVE'; subjectRegistry[idx].level = 'NTS'; subjectRegistry[idx].stage = 'INTERVIEW_LIST'; }
+});
+}
+let subjectRegistry = [DEFAULT_SUBJ, ...NTS_BUILTIN_SUBJECTS_.map(x => ({ ...x }))];
 let activeSubject = { ...DEFAULT_SUBJ };
 let activeMedium = 'Bengali';
 let rawPanelUnique = [], rawPanelEntries = [], rawWaitingEntries = [];
@@ -5953,6 +5966,7 @@ store.set(SWR_INDEX_KEY, JSON.stringify(idx));
 } catch (e) {}
 }
 function renderSubjectBar() {
+ensureNtsInClientRegistry_();
 const wrap = document.getElementById('liveSubjectPills');
 const meta = document.getElementById('subjCountMeta');
 if (!wrap) return;
@@ -6021,6 +6035,7 @@ b.classList.toggle('active', b.getAttribute('data-lvl') === lvl);
 renderSubjectDirectory();
 }
 function renderSubjectDirectory() {
+ensureNtsInClientRegistry_();
 const grid = document.getElementById('subjDirGrid');
 if (!grid) return;
 const q = ((document.getElementById('subjSearchInput') && document.getElementById('subjSearchInput').value) || '').trim().toLowerCase();
@@ -6175,6 +6190,7 @@ return '';
 }
 function hydratePortalData_(res, isFromCache, isSubjectSwitch) {
 if (res.subjects && res.subjects.length) subjectRegistry = res.subjects;
+ensureNtsInClientRegistry_();
 if (res.activeSubject && res.activeSubject.key) {
 activeSubject = res.activeSubject;
 window.__ntsNeedsImport = Boolean(res.ntsNeedsImport);
@@ -10935,6 +10951,7 @@ const lines = [
 copyText(lines.join('\n'), 'Affidavit pre-check copied! 📋');
 }
 function switchExamLevel(lvl) {
+ensureNtsInClientRegistry_();
 activeExamLevel = lvl;
 const bXi = document.getElementById('lvlBtnXi');
 const bIx = document.getElementById('lvlBtnIx');
@@ -10945,7 +10962,7 @@ if (bNt) bNt.classList.toggle('active', lvl === 'NTS');
 if (activeTab === 'ntshub' || activeTab === 'p1hub' || activeTab === 'mockstudio' || activeTab === 'vacancies') {
 setTab('unique');
 }
-const liveInLvl = subjectRegistry.filter(s => s.status === 'LIVE' && String(s.level || 'XI–XII') === lvl);
+const liveInLvl = subjectRegistry.filter(s => s.status === 'LIVE' && String(s.level || 'XI–XII').toUpperCase() === String(lvl || '').toUpperCase());
 renderSubjectBar();
 if (lvl === 'IX–X' && !liveInLvl.length) {
 vacTabLevel = 'IX–X';
