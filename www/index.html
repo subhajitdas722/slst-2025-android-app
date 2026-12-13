@@ -3462,11 +3462,13 @@ WBSSC Official Phase-1 Counselling Dates &amp; Saltlake Venue (Memo 2337) are <s
 <div class="stat-tile"><div class="kpi-label">In-Hand Salary (ROPA 19)</div><div class="strong mono" style="font-size:16px;color:var(--amber)">₹26.4k–30k / ₹20k</div><div class="status-text" style="font-size:11px">Gr-C Level 6 · Gr-D Level 1 · DV Awaited</div></div>
 </div>
 <div class="nts-sub-pills">
-<button type="button" class="nts-sub-btn active" id="ntsSubBtn_search" onclick="NTS_HUB.setSub('search')">🔍 Result &amp; 1:2 Calculator</button>
-<button type="button" class="nts-sub-btn" id="ntsSubBtn_typing" onclick="NTS_HUB.setSub('typing')">⌨️ Group C 20 WPM Typing &amp; Comp</button>
-<button type="button" class="nts-sub-btn" id="ntsSubBtn_checklist" onclick="NTS_HUB.setSub('checklist')">✅ NTS Doc Checklist</button>
-<button type="button" class="nts-sub-btn" id="ntsSubBtn_viva" onclick="NTS_HUB.setSub('viva')">📚 30+ Bengali Office Viva</button>
-<button type="button" class="nts-sub-btn" id="ntsSubBtn_coach" onclick="NTS_HUB.setSub('coach')">🤖 SUBHA AI NTS Coach</button>
+<button type="button" class="nts-sub-btn active" id="ntsSubBtn_search" onclick="NTS_HUB.setSub('search')">🔍 Result, Sim &amp; Compare</button>
+<button type="button" class="nts-sub-btn" id="ntsSubBtn_analytics" onclick="NTS_HUB.setSub('analytics')">📊 38,374 Analytics</button>
+<button type="button" class="nts-sub-btn" id="ntsSubBtn_typing" onclick="NTS_HUB.setSub('typing')">⌨️ Typing &amp; Excel Lab</button>
+<button type="button" class="nts-sub-btn" id="ntsSubBtn_checklist" onclick="NTS_HUB.setSub('checklist')">✅ NTS Checklist</button>
+<button type="button" class="nts-sub-btn" id="ntsSubBtn_viva" onclick="NTS_HUB.setSub('viva')">📚 Viva &amp; 23 Districts</button>
+<button type="button" class="nts-sub-btn" id="ntsSubBtn_salary" onclick="NTS_HUB.setSub('salary')">💰 ROPA 19 Salary</button>
+<button type="button" class="nts-sub-btn" id="ntsSubBtn_coach" onclick="NTS_HUB.setSub('coach')">🤖 AI Coach</button>
 </div>
 <div id="ntsPane_search">
 <div class="stat-tile" style="margin-bottom:12px;border-color:rgba(56,189,248,0.42)">
@@ -3605,6 +3607,8 @@ WBSSC Official Phase-1 Counselling Dates &amp; Saltlake Venue (Memo 2337) are <s
 <div id="ntsVivaList"></div>
 </div>
 </div>
+<div id="ntsPane_analytics" class="hidden"></div>
+<div id="ntsPane_salary" class="hidden"></div>
 <div id="ntsPane_coach" class="hidden">
 <div class="nts-grid-2">
 <div class="stat-tile" style="border-color:rgba(168,85,247,0.45)">
@@ -22268,6 +22272,14 @@ try {
     {
       title: '4. West Bengal Welfare Schemes & Digital Citizen Services',
       text: 'The Government of West Bengal has introduced several landmark welfare schemes to empower students and families across rural and urban districts. Programs like Sarathi for free bicycles, Kanyaratna for continuing education of girls, Bhagini Nivedita grants for higher studies, and Rishi Bankim preparation assistance require timely verification at the school level. Dedicated clerks who combine computer proficiency with polite behaviour help every eligible student receive government benefits without unnecessary hurdles.'
+    },
+    {
+      title: '5. Cash Book, Memo Numbers & Pay Fixation Numbers Drill',
+      text: 'Vide Memo No 2037/7052/CSSC/ESTT/2026 dated 05.11.2026, the revised vacancy statement Admin/2384 of 14.10.2026 notifies 2,989 Clerk posts under ROPA 2019 Pay Level 6 (Basic Rs 22,700) and 5,488 Group D posts under Pay Level 1 (Basic Rs 17,000). Every school clerk must verify monthly OSMS bills, GPF deductions of 6 percent, HRA at 12 percent, and medical allowance of Rs 500 before forwarding vouchers to the DI office by the 10th of each month.'
+    },
+    {
+      title: '6. RTI Act 2005, Audit Reply & School Managing Committee Minutes',
+      text: 'The Managing Committee of a government aided high school convenes periodic meetings to approve annual budgets, infrastructure grants, and student welfare distributions. A punctual school clerk records resolution numbers neatly in the minutes book, maintains receipt and dispatch registers for every RTI 2005 application within the 30 day statutory window, and preserves audited utilization certificates for Mid Day Meal and Sarathi bicycle inventories.'
     }
   ];
 
@@ -22383,6 +22395,12 @@ try {
     typRunning = false;
     const inp = el('ntsTypInput'); if (inp) inp.disabled = true;
     const m = computeTypingMetrics_();
+    try {
+      const hist = JSON.parse(localStorage.getItem('slst_nts_wpm_hist_v1') || '[]');
+      hist.unshift({ net: +m.netWpm.toFixed(1), gross: +m.grossWpm.toFixed(1), acc: m.acc, err: m.mistakes, dt: new Date().toLocaleDateString('en-IN') });
+      localStorage.setItem('slst_nts_wpm_hist_v1', JSON.stringify(hist.slice(0, 6)));
+      renderWpmHistory_();
+    } catch (e) {}
     const resEl = el('ntsTypResult');
     if (resEl) {
       const passed = m.netWpm >= 20;
@@ -22532,16 +22550,491 @@ ${chosen !== undefined ? `<div class="status-text" style="font-size:11.2px;margi
   }
 
   function renderNtsSubTab_() {
-    ['search', 'typing', 'checklist', 'viva', 'coach'].forEach(t => {
+    ['search', 'analytics', 'typing', 'checklist', 'viva', 'salary', 'coach'].forEach(t => {
       const p = el('ntsPane_' + t);
       const b = el('ntsSubBtn_' + t);
       if (p) p.classList.toggle('hidden', t !== ntsSubTab);
       if (b) b.classList.toggle('active', t === ntsSubTab);
     });
-    if (ntsSubTab === 'search') { runSafetyCalc_(); renderNtsCutoffExplorer_(); }
-    if (ntsSubTab === 'typing') { renderTypingBox_(); computeTypingMetrics_(); renderMcqQuiz_(); }
+    if (ntsSubTab === 'search') { mountSearchExtras_(); runSafetyCalc_(); renderNtsCutoffExplorer_(); }
+    if (ntsSubTab === 'analytics') renderNtsAnalytics_();
+    if (ntsSubTab === 'typing') { mountTypingExtras_(); renderTypingBox_(); computeTypingMetrics_(); renderWpmHistory_(); renderExcelLab_(); renderMcqQuiz_(); }
     if (ntsSubTab === 'checklist') renderNtsChecklist_();
-    if (ntsSubTab === 'viva') renderNtsViva_();
+    if (ntsSubTab === 'viva') { mountDistrictVivaBox_(); renderNtsViva_(); }
+    if (ntsSubTab === 'salary') renderNtsSalary_();
+  }
+
+
+  // ==========================================================================
+  // v9.4.2 POWER SUITE: ANALYTICS, DOB TIE-BREAKER, TARGET SIM, EXCEL LAB,
+  // 23 WB DISTRICTS VIVA, ROPA 2019 SALARY, 2-ROLL COMPARE & PNG RANK CARD
+  // ==========================================================================
+  const NTS_REG_STATS = [{"reg":"Eastern","cVac":716,"cList":2326,"cTied":1696,"cExp":205,"dVac":994,"dList":3112,"dTied":2583,"dExp":286,"both":441},{"reg":"Northern","cVac":614,"cList":2835,"cTied":2222,"cExp":134,"dVac":1607,"dList":11632,"dTied":10916,"dExp":337,"both":929},{"reg":"South Eastern","cVac":443,"cList":1801,"cTied":1382,"cExp":115,"dVac":531,"dList":4049,"dTied":3825,"dExp":125,"both":405},{"reg":"Southern","cVac":490,"cList":1546,"cTied":1141,"cExp":80,"dVac":679,"dList":2607,"dTied":2032,"dExp":106,"both":448},{"reg":"Western","cVac":720,"cList":2813,"cTied":2133,"cExp":198,"dVac":1670,"dList":5653,"dTied":4698,"dExp":319,"both":780}];
+  const NTS_DOB_HIST  = {"C":{"1972":1,"1975":2,"1976":2,"1978":2,"1979":1,"1980":2,"1981":5,"1982":8,"1983":14,"1984":11,"1985":41,"1986":55,"1987":70,"1988":94,"1989":131,"1990":219,"1991":266,"1992":332,"1993":443,"1994":508,"1995":665,"1996":720,"1997":808,"1998":853,"1999":833,"2000":774,"2001":638,"2002":503,"2003":264,"2004":155,"2005":101,"2006":52,"2007":1},"D":{"1973":1,"1974":2,"1975":2,"1976":1,"1977":5,"1978":6,"1979":5,"1980":22,"1981":30,"1982":43,"1983":57,"1984":83,"1985":106,"1986":176,"1987":266,"1988":333,"1989":457,"1990":607,"1991":736,"1992":972,"1993":1120,"1994":1374,"1995":1586,"1996":1737,"1997":1789,"1998":1954,"1999":2004,"2000":2010,"2001":1838,"2002":1580,"2003":1232,"2004":877,"2005":631,"2006":409,"2007":3}};
+  const NTS_GEN_MIX   = {
+    C: { total: 5790, items: [['GEN', 2837, '#38bdf8'], ['SC', 1436, '#34d399'], ['OBC', 1130, '#fbbf24'], ['EWS', 308, '#a78bfa'], ['ST/PH', 79, '#fb7185']] },
+    D: { total: 14311, items: [['SC', 5413, '#34d399'], ['GEN', 5205, '#38bdf8'], ['OBC', 2805, '#fbbf24'], ['EWS', 492, '#a78bfa'], ['ST/PH', 396, '#fb7185']] }
+  };
+
+  // 5 HANDS-ON MS EXCEL SCHOOL OFFICE PRACTICAL CHALLENGES (GROUP C CLERK)
+  const EXCEL_TASKS = [
+    { id: 'sum', title: '1. Mid-Day Meal (PM-POSHAN) 5-Day Rice Consumption Total', tbl: 'B2=18, B3=21, B4=19, B5=22, B6=20 (kg)', prompt: 'Write the Excel formula in B7 to calculate the Total Rice (B2 to B6):', normOk: ['=sum(b2:b6)'], sol: '=SUM(B2:B6)', hint: 'Excel যোগফলের ফর্মুলা =SUM(প্রথম সেল:শেষ সেল) দিয়ে লেখা হয়।' },
+    { id: 'avg', title: '2. Class X Section-A Madhyamik Mock Average Marks', tbl: 'C2=78, C3=84, C4=91, C5=67, C6=80', prompt: 'Write the Excel formula to find the Average marks from C2 to C6:', normOk: ['=average(c2:c6)'], sol: '=AVERAGE(C2:C6)', hint: 'গড় বের করার জন্য =AVERAGE(C2:C6) ব্যবহার করুন।' },
+    { id: 'max', title: '3. Find Highest Score in School Merit Register', tbl: 'D2=62, D3=88, D4=94, D5=73, D6=81', prompt: 'Write the Excel formula to find the Maximum value in D2:D6:', normOk: ['=max(d2:d6)'], sol: '=MAX(D2:D6)', hint: 'সর্বোচ্চ নম্বর বের করতে =MAX(D2:D6) লিখুন।' },
+    { id: 'if',  title: '4. Auto Pass / Fail Tag (Pass Mark >= 34)', tbl: 'Cell B2 holds Student Marks (e.g., 42)', prompt: 'Write an IF formula returning "PASS" if B2>=34 else "FAIL":', normOk: ['=if(b2>=34,"pass","fail")', "=if(b2>=34,'pass','fail')", '=if(b2>33,"pass","fail")'], sol: '=IF(B2>=34,"PASS","FAIL")', hint: 'শর্তসাপেক্ষ ফলাফল: =IF(B2>=34,"PASS","FAIL")।' },
+    { id: 'cnt', title: '5. Count Present Students ("P") in Daily Attendance Sheet', tbl: 'Cells E2:E40 contain "P" or "A"', prompt: 'Write the COUNTIF formula to count how many "P" entries are in E2:E40:', normOk: ['=countif(e2:e40,"p")', "=countif(e2:e40,'p')"], sol: '=COUNTIF(E2:E40,"P")', hint: 'নির্দিষ্ট টেক্সট গুনতে =COUNTIF(E2:E40,"P") ব্যবহার হয়।' }
+  ];
+  let excelSolved = {};
+
+  // ALL 23 WEST BENGAL DISTRICTS HOME-DISTRICT INTERVIEW CHEAT DATA
+  const WB_23_DISTRICTS = {
+    'Alipurduar': { hq: 'আলিপুরদুয়ার', rivers: 'কালজানি, তোর্ষা, রায়ডাক, সঙ্কোশ', famous: 'বক্সা ব্যাঘ্র প্রকল্প (Buxa Tiger Reserve), জলদাপাড়া জাতীয় উদ্যান, জয়ন্তী', icons: 'রাজবংশী ও আদিবাসী লোকসংস্কৃতি, চা-বাগান ঐতিহ্য', econ: 'চা শিল্প, পর্যটন, কমলালেবু ও বনজ সম্পদ' },
+    'Bankura': { hq: 'বাঁকুড়া', rivers: 'দামোদর, দ্বারকেশ্বর, কংসাবতী, শিলাবতী', famous: 'বিষ্ণুপুর টেরাকোটা মন্দির, শুশুনিয়া ও বিহারীনাথ পাহাড়, মুকুটমণিপুর বাঁধ', icons: 'রামকিঙ্কর বেইজ, যামিনী রায়, সারদা দেবী (জয়রামবাটী)', econ: 'বালুচরী শাড়ি, বাঁকুড়ার ঘোড়া (টেরাকোটা), ধান ও ডোকরা শিল্প' },
+    'Birbhum': { hq: 'সিউড়ি', rivers: 'অজয়, ময়ূরাক্ষী, কোপাই, বক্রেশ্বর', famous: 'শান্তিনিকেতন (বিশ্বভারতী — UNESCO World Heritage), তারাপীঠ, বক্রেশ্বর উষ্ণ প্রস্রবণ, জয়দেব-কেন্দুলি', icons: 'রবীন্দ্রনাথ ঠাকুর (কর্মভূমি), তারাশঙ্কর বন্দ্যোপাধ্যায়, প্রণব মুখোপাধ্যায়', econ: 'কৃষি, বাউল সংস্কৃতি, শান্তিনিকেতন চামড়া ও হস্তশিল্প' },
+    'Cooch Behar': { hq: 'কোচবিহার', rivers: 'তোর্ষা, কালজানি, জলঢাকা, মানসাই', famous: 'কোচবিহার রাজবাড়ি, মদনমোহন মন্দির, রসিকবিল, বাণেশ্বর শিব মন্দির', icons: 'মহারাজা নৃপেন্দ্র নারায়ণ, পঞ্চানন বর্মা', econ: 'তামাক, পাট, ধান ও শীতলপাটি হস্তশিল্প' },
+    'Dakshin Dinajpur': { hq: 'বালুরঘাট', rivers: 'আত্রেয়ী, পুনর্ভবা, টাঙ্গন', famous: 'বানগড় প্রত্নতাত্ত্বিক ক্ষেত্র, তপন দিঘি, কল্যাণী ঘাট', icons: 'নাট্যআন্দোলন ও তেভাগা আন্দোলনের ইতিহাস', econ: 'ধান (তুলাইপাঞ্জি/কাটারিভোগ), পাট ও তাঁত' },
+    'Darjeeling': { hq: 'দার্জিলিং', rivers: 'তিস্তা, মহানন্দা, বালাসন, রঙ্গিত', famous: 'দার্জিলিং হিমালয়ান রেলওয়ে (UNESCO), টাইগার হিল, সান্দাকফু, পদ্মজা নাইডু চিড়িয়াখানা', icons: 'তেনজিং নোরগে, ভানুভক্ত আচার্য (নেপালি সাহিত্য)', econ: 'বিশ্বখ্যাত দার্জিলিং চা (প্রথম GI ট্যাগ), পর্যটন ও সিঙ্কোনা' },
+    'Hooghly': { hq: 'চুঁচুড়া', rivers: 'হুগলি (ভাগীরথী), দামোদর, দ্বারকেশ্বর, সরস্বতী', famous: 'হুগলি ইমামবাড়া, ব্যান্ডেল চার্চ, তারকেশ্বর, কামারপুকুর, শ্রীরামপুর কলেজ', icons: 'রাজা রামমোহন রায়, শ্রীরামকৃষ্ণ, বঙ্কিমচন্দ্র (কর্মক্ষেত্র), শরৎচন্দ্র (দেবানন্দপুর)', econ: 'আলু (রাজ্যে শীর্ষ), ধান, ধনেখালি তাঁত ও শিল্পাঞ্চল' },
+    'Howrah': { hq: 'হাওড়া', rivers: 'হুগলি, রূপনারায়ণ, দামোদর', famous: 'হাওড়া ব্রিজ (রবীন্দ্র সেতু), বেলুড় মঠ, আচার্য জগদীশচন্দ্র বসু বোটানিক্যাল গার্ডেন, গড়চুমুক', icons: 'বিপ্লবী যতীন মুখোপাধ্যায় (কর্মক্ষেত্র), মহেন্দ্রলাল সরকার', econ: 'ইঞ্জিনিয়ারিং ও ফাউন্ড্রি শিল্প (ভারতের শেফিল্ড), রেলওয়ে জংশন' },
+    'Jalpaiguri': { hq: 'জলপাইগুড়ি', rivers: 'তিস্তা, জলঢাকা, করলা, মহানন্দা', famous: 'গোরুমারা জাতীয় উদ্যান, চাপড়ামারি অভয়ারণ্য, জল্পেশ মন্দির, গজলডোবা', icons: 'ডুয়ার্সের চা ও বনভূমি ঐতিহ্য, উত্তরবঙ্গের বিভাগীয় সদর', econ: 'চা, পর্যটন, আনারস ও কাঠ শিল্প' },
+    'Jhargram': { hq: 'ঝাড়গ্রাম', rivers: 'সুবর্ণরেখা, কংসাবতী, ডুলুং', famous: 'ঝাড়গ্রাম রাজবাড়ি, বেলপাহাড়ি, কাঁকড়াঝোড়, চিল্কিগড় কনকদুর্গা মন্দির', icons: 'রঘুনাথ মুর্মু ও সাঁওতালি সংস্কৃতি, জঙ্গলমহল ঐতিহ্য', econ: 'শালপাতা, কেন্দুপাতা, বনজ সম্পদ ও ইকো-ট্যুরিজম' },
+    'Kalimpong': { hq: 'কালিম্পং', rivers: 'তিস্তা, রেলি, ঋষিখোলা', famous: 'ডেলো হিল, নেওড়া ভ্যালি জাতীয় উদ্যান, লাভা-লোলেগাঁও, মর্গ্যান হাউস', icons: 'রবীন্দ্রনাথের গৌরীপুর হাউস, হিমালয়ান অর্কিড ঐতিহ্য', econ: 'অর্কিড ও ফুল চাষ, বড় এলাচ, আদা ও পর্যটন' },
+    'Kolkata': { hq: 'কলকাতা', rivers: 'হুগলি নদী', famous: 'ভিক্টোরিয়া মেমোরিয়াল, ভারতীয় জাদুঘর, ন্যাশনাল লাইব্রেরি, কালীঘাট, কলেজ স্ট্রিট', icons: 'রবীন্দ্রনাথ ঠাকুর, স্বামী বিবেকানন্দ, সত্যজিৎ রায়, ঈশ্বরচন্দ্র বিদ্যাসাগর (কর্মভূমি)', econ: 'পূর্ব ভারতের বাণিজ্যিক, প্রশাসনিক, শিক্ষা ও আইটি (সল্টলেক সেক্টর-V) কেন্দ্র' },
+    'Malda': { hq: 'ইংরেজ বাজার (মালদা)', rivers: 'গঙ্গা, মহানন্দা, ফুলহর, কালিন্দী', famous: 'গৌড় ও পাণ্ডুয়ার প্রাচীন স্থাপত্য (বড় সোনা মসজিদ, আদিনা মসজিদ, ফিরোজ মিনার)', icons: 'সুলতানি বাংলার রাজধানী, বিনয় সরকার, গম্ভীরা লোকসংগীত', econ: 'ফজলি ও হিমসাগর আম (GI ট্যাগ), রেশম (মালদা সিল্ক) ও লিচু' },
+    'Murshidabad': { hq: 'বহরমপুর', rivers: 'ভাগীরথী, পদ্মা, জলঙ্গী, ভৈরব', famous: 'হাজারদুয়ারি প্যালেস, কাটরা মসজিদ, পলাশীর প্রান্তর, মতিঝিল, কিরীটেশ্বরী', icons: 'নবাব সিরাজ-উদ-দৌলা, মণীন্দ্রচন্দ্র নন্দী, সৈয়দ মুস্তাফা সিরাজ', econ: 'মুর্শিদাবাদ সিল্ক, শাঁখা-পিতল শিল্প, আম ও পাট' },
+    'Nadia': { hq: 'কৃষ্ণনগর', rivers: 'ভাগীরথী, জলঙ্গী, চূর্ণী, মাথাভাঙ্গা', famous: 'মায়াপুর (ইসকন), নবদ্বীপ, বেথুয়াডহরী অভয়ারণ্য, পলাশী স্মৃতিস্তম্ভ', icons: 'শ্রীচৈতন্য মহাপ্রভু, মহারাজা কৃষ্ণচন্দ্র, দ্বিজেন্দ্রলাল রায়', econ: 'কৃষ্ণনগরের মাটির পুতুল ও সরভাজা-সরপুরিয়া, শান্তিপুর-ফুলিয়া তাঁত শাড়ি' },
+    'North 24 Parganas': { hq: 'বারাসাত', rivers: 'ইছামতী, বিদ্যাধরী, হুগলি, রায়মঙ্গল', famous: 'দক্ষিণেশ্বর কালীবাড়ি, ব্যারাকপুর গান্ধী ঘাট, চন্দ্রকেতুগড়, বিভূতিভূষণ অভয়ারণ্য (পারমাদান)', icons: 'বঙ্কিমচন্দ্র চট্টোপাধ্যায় (কাঁঠালপাড়া), বিভূতিভূষণ বন্দ্যোপাধ্যায়, মঙ্গল পাণ্ডে', econ: 'পাটকল, আইটি (নিউটাউন/রাজারহাট), কৃষি ও মৎস্য চাষ' },
+    'Paschim Bardhaman': { hq: 'আসানসোল', rivers: 'দামোদর, অজয়, বরাকর', famous: 'মাইথন বাঁধ, দুর্গাপুর ব্যারেজ, কল্যাণেশ্বরী মন্দির, চুরুলিয়া (নজরুল জন্মস্থান)', icons: 'কাজী নজরুল ইসলাম (চুরুলিয়া)', econ: 'রাণীগঞ্জ কয়লাখনি, দুর্গাপুর ও বার্নপুর ইস্পাত কারখানা (রাঢ় বাংলার শিল্পনগরী)' },
+    'Paschim Medinipur': { hq: 'মেদিনীপুর', rivers: 'কংসাবতী, শিলাবতী, সুবর্ণরেখা, কেলেঘাই', famous: 'গনগনি (বাংলার গ্র্যান্ড ক্যানিয়ন), পাথরা মন্দির, খড়্গপুর IIT, বীরসিংহ গ্রাম', icons: 'ঈশ্বরচন্দ্র বিদ্যাসাগর (বীরসিংহ), ক্ষুদিরাম বসু', econ: 'ধান, আলু, সবজি, রেলওয়ে ওয়ার্কশপ (খড়্গপুর)' },
+    'Purba Bardhaman': { hq: 'বর্ধমান', rivers: 'দামোদর, ভাগীরথী, অজয়, বাঁকা', famous: 'কার্জন গেট, ১০৮ শিব মন্দির (নবাবহাট), কালনা রাজবাড়ি, পূর্বস্থলী পাখিরালয়', icons: 'রাসবিহারী বসু, বটুকৃষ্ণ পাল, "বাংলার ধানের গোলা"', econ: 'ধান (পশ্চিমবঙ্গের ধানের গোলা), আলু, সীতাভোগ-মিহিদানা (GI ট্যাগ)' },
+    'Purba Medinipur': { hq: 'তমলুক', rivers: 'রূপনারায়ণ, হলদি, রসুলপুর, কেলেঘাই', famous: 'দিঘা-মন্দারমণি-তাজপুর সমুদ্রসৈকত, বর্গভীমা মন্দির (তমলুক), হলদিয়া বন্দর', icons: 'মাতঙ্গিনী হাজরা, সতীশচন্দ্র সামন্ত (তাম্রলিপ্ত জাতীয় সরকার)', econ: 'হলদিয়া পেট্রোকেমিক্যাল ও বন্দর, পান, কাজুবাদাম, মৎস্য ও পর্যটন' },
+    'Purulia': { hq: 'পুরুলিয়া', rivers: 'কংসাবতী, দামোদর, সুবর্ণরেখা, কুমারী', famous: 'অযোধ্যা পাহাড়, জয়চণ্ডী পাহাড়, বড়ন্তি, গড়পঞ্চকোট, চড়িদা মুখোশ গ্রাম', icons: 'ছৌ নাচ (UNESCO Intangible Heritage), মানভূম ভাষা আন্দোলন', econ: 'ছৌ মুখোশ, লাক্ষা (গালা), ইকো-ট্যুরিজম ও পাথর/খনিজ' },
+    'South 24 Parganas': { hq: 'আলিপুর', rivers: 'মাতলা, বিদ্যাধরী, পিয়ালী, হুগলি, সপ্তমুখী', famous: 'সুন্দরবন (UNESCO World Heritage ও ম্যানগ্রোভ), গঙ্গাসাগর (সাগরদ্বীপ), বকখালি, হেনরি আইল্যান্ড', icons: 'রয়্যাল বেঙ্গল টাইগার, কপিল মুনি আশ্রম, জয়নগরের মোয়া (GI ট্যাগ)', econ: 'মৎস্য চাষ, সুন্দরবন মধু, ধান, পান ও পর্যটন' },
+    'Uttar Dinajpur': { hq: 'রায়গঞ্জ', rivers: 'কুলিক, মহানন্দা, নাগর, ডাহুক', famous: 'কুলিক পাখিরালয় (রায়গঞ্জ — এশিয়ার অন্যতম বৃহৎ শামুকখোল অভয়ারণ্য), কর্ণজোড়া', icons: 'প্রিয়রঞ্জন দাশমুন্সি, "চিকেনস নেক" (চোপড়া-ইসলামপুর) কৌশলগত অঞ্চল', econ: 'ভুট্টা, পাট, আনারস, ধান ও চা (ইসলামপুর-চোপড়া)' }
+  };
+
+  function calcDobBeatPct_(postCode, yr) {
+    const hist = NTS_DOB_HIST[postCode] || {};
+    let total = 0, younger = 0, same = 0, older = 0;
+    Object.keys(hist).forEach(k => {
+      const y = Number(k), c = Number(hist[k]) || 0;
+      total += c;
+      if (y > yr) younger += c;
+      else if (y === yr) same += c;
+      else older += c;
+    });
+    return { total, older, same, younger, beatPct: total ? +(100 * younger / total).toFixed(1) : 50 };
+  }
+
+  let searchExtrasMounted = false;
+  function mountSearchExtras_() {
+    if (searchExtrasMounted) return;
+    const pane = el('ntsPane_search');
+    if (!pane) return;
+    searchExtrasMounted = true;
+    const extra = document.createElement('div');
+    extra.style.marginTop = '12px';
+    extra.innerHTML = `<div class="nts-grid-2">
+<div class="stat-tile" style="border-color:rgba(168,85,247,0.45)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+<div class="strong" style="font-size:13.8px;color:#c084fc">🎯 Final Merit (/100 Clerk · /50 Gr-D) &amp; DOB Tie-Breaker Sim</div>
+<span class="pill p-both mono" id="ntsSimTotPill" style="font-size:10.5px">Total: 90.0 / 100</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">
+<div><label class="kpi-label" style="display:block;margin-bottom:2px">POST</label><select id="ntsSimPost" style="width:100%" onchange="NTS_HUB.runTargetSim()"><option value="C">Group C (Clerk · /100)</option><option value="D">Group D (NTS · /50)</option></select></div>
+<div><label class="kpi-label" style="display:block;margin-bottom:2px">BIRTH YEAR (DOB TIE-BREAKER)</label><input id="ntsSimDobYr" type="number" min="1972" max="2007" value="1995" style="width:100%" oninput="NTS_HUB.runTargetSim()"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:9px">
+<div><div style="display:flex;justify-content:space-between;font-size:11.5px"><span>Pre-Interview Score (OMR+Acad+Exp)</span><strong class="mono" id="ntsSimPreLbl">68</strong></div><input id="ntsSimPre" type="range" min="30" max="75" step="0.5" value="68" style="width:100%" oninput="NTS_HUB.runTargetSim()"></div>
+<div id="ntsSimTypRow"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span>Computer Typing &amp; Proficiency (/15)</span><strong class="mono" id="ntsSimTypLbl">13.0 / 15</strong></div><input id="ntsSimTyp" type="range" min="0" max="15" step="0.5" value="13" style="width:100%" oninput="NTS_HUB.runTargetSim()"></div>
+<div><div style="display:flex;justify-content:space-between;font-size:11.5px"><span id="ntsSimIntName">Oral Interview (/10)</span><strong class="mono" id="ntsSimIntLbl">8.0 / 10</strong></div><input id="ntsSimInt" type="range" min="0" max="10" step="0.5" value="8" style="width:100%" oninput="NTS_HUB.runTargetSim()"></div>
+</div>
+<div id="ntsSimOut" style="padding:9px 11px;border-radius:10px;background:var(--surface-solid);border:1px solid var(--border);font-size:12px;line-height:1.55"></div>
+</div>
+<div class="stat-tile" style="border-color:rgba(56,189,248,0.42)">
+<div class="strong" style="font-size:13.8px;color:var(--accent);margin-bottom:6px">⚖️ Compare Any 2 Group C / Group D Roll Numbers</div>
+<div class="status-text" style="font-size:11.4px;margin-bottom:8px">Compare Score, OMR, Academic/Experience, Pool Ratio &amp; DOB Age Tie-Breaker side-by-side!</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px">
+<input id="ntsCmpR1" placeholder="Roll No 1 (e.g. 108250…)" style="width:100%;font-family:'JetBrains Mono',monospace;font-size:12px">
+<input id="ntsCmpR2" placeholder="Roll No 2 (e.g. 108250…)" style="width:100%;font-family:'JetBrains Mono',monospace;font-size:12px">
+</div>
+<button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="NTS_HUB.runCompare()">⚖️ Compare 2 Candidates Now</button>
+<div id="ntsCmpOut" style="margin-top:8px;font-size:11.8px"></div>
+</div>
+</div>`;
+    pane.appendChild(extra);
+    runTargetSim_();
+  }
+
+  function runTargetSim_() {
+    const p = (el('ntsSimPost') || {}).value || 'C';
+    const isC = p === 'C';
+    const preInp = el('ntsSimPre'), intInp = el('ntsSimInt'), typRow = el('ntsSimTypRow');
+    if (preInp) {
+      preInp.max = isC ? '75' : '45';
+      preInp.min = isC ? '45' : '25';
+      if (Number(preInp.value) > Number(preInp.max)) preInp.value = isC ? '68' : '40';
+      if (Number(preInp.value) < Number(preInp.min)) preInp.value = isC ? '68' : '40';
+    }
+    if (intInp) {
+      intInp.max = isC ? '10' : '5';
+      if (Number(intInp.value) > Number(intInp.max)) intInp.value = isC ? '8' : '4';
+    }
+    if (typRow) typRow.classList.toggle('hidden', !isC);
+    if (el('ntsSimIntName')) el('ntsSimIntName').textContent = isC ? 'Oral Interview (/10)' : 'Oral Interview (/5)';
+
+    const pre = Number((preInp || {}).value) || (isC ? 68 : 40);
+    const typ = isC ? (Number((el('ntsSimTyp') || {}).value) || 0) : 0;
+    const iv  = Number((intInp || {}).value) || 0;
+    const yr  = Math.min(2007, Math.max(1972, Number((el('ntsSimDobYr') || {}).value) || 1996));
+    const tot = +(pre + typ + iv).toFixed(1);
+    const maxTot = isC ? 100 : 50;
+
+    if (el('ntsSimPreLbl')) el('ntsSimPreLbl').textContent = pre + ' / ' + (isC ? '75' : '45');
+    if (el('ntsSimTypLbl')) el('ntsSimTypLbl').textContent = typ.toFixed(1) + ' / 15';
+    if (el('ntsSimIntLbl')) el('ntsSimIntLbl').textContent = iv.toFixed(1) + ' / ' + (isC ? '10' : '5');
+    if (el('ntsSimTotPill')) el('ntsSimTotPill').textContent = 'Total: ' + tot + ' / ' + maxTot;
+
+    const dobInfo = calcDobBeatPct_(p, yr);
+    const bench = isC ? 88.5 : 44.0;
+    const prob = Math.min(98, Math.max(12, Math.round(55 + (tot - bench) * (isC ? 8.5 : 15) + (dobInfo.beatPct - 50) * 0.18)));
+    const pColor = prob >= 75 ? 'var(--emerald)' : (prob >= 50 ? 'var(--amber)' : 'var(--rose)');
+    const out = el('ntsSimOut');
+    if (out) {
+      out.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px">
+<span class="strong" style="color:${pColor}">Estimated Final Panel Chance: ${prob}%</span>
+<span class="pill p-gen mono" style="font-size:10px">🎂 Born ${yr} beats ${dobInfo.beatPct}% tied peers</span>
+</div>
+<div class="status-text" style="font-size:11.4px">Official WBSSC Tie-Breaker Rule: সমান স্কোর হলে <strong>আগে জন্মানো প্রার্থী (Older DOB)</strong> উপরে থাকেন। ${isC ? '৮,৫৭৪ জন' : '২৪,০৫৪ জন'} কাট-অফ টাই প্রার্থীর মধ্যে <strong>${dobInfo.younger.toLocaleString('en-IN')} জন</strong> আপনার চেয়ে ছোট (পেছনে) এবং <strong>${dobInfo.older.toLocaleString('en-IN')} জন</strong> বড়।</div>`;
+    }
+  }
+
+  let anaPost = 'D';
+  function renderNtsAnalytics_() {
+    const pane = el('ntsPane_analytics');
+    if (!pane) return;
+    const isC = anaPost === 'C';
+    const maxBar = Math.max(...NTS_REG_STATS.map(r => isC ? r.cList : r.dList));
+    const mix = NTS_GEN_MIX[anaPost];
+    const hist = NTS_DOB_HIST[anaPost] || {};
+    const yrs = Object.keys(hist).map(Number).filter(y => y >= 1982 && y <= 2006).sort((a,b) => a - b);
+    const maxY = Math.max(...yrs.map(y => hist[y] || 0), 1);
+
+    pane.innerHTML = `<div class="stat-tile" style="margin-bottom:11px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+<div>
+<div class="strong" style="font-size:14.5px;color:var(--accent)">📊 Official 38,374-Candidate Deep Analytics (05 Nov 2026 PDFs)</div>
+<div class="status-text" style="font-size:11.5px">100% parsed from all 1,479 official pages — Regional Tie Ratios, GEN Category Migration &amp; 3,003 Cross-Post Overlap</div>
+</div>
+<div style="display:flex;gap:6px">
+<button type="button" class="btn btn-sm ${isC?'btn-primary':''}" onclick="NTS_HUB.setAnaPost('C')">💼 Group C (11,321)</button>
+<button type="button" class="btn btn-sm ${!isC?'btn-primary':''}" onclick="NTS_HUB.setAnaPost('D')">🏫 Group D (27,053)</button>
+</div>
+</div>
+<div class="nts-grid-2">
+<div style="padding:11px 13px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border)">
+<div class="strong" style="font-size:13px;margin-bottom:8px">🗺️ Regional Vacancies vs. Actual Shortlisted (${isC?'Clerk · 3.80×':'Group D · 4.94×'})</div>
+${NTS_REG_STATS.map(r => {
+  const vac = isC ? r.cVac : r.dVac;
+  const lst = isC ? r.cList : r.dList;
+  const tied = isC ? r.cTied : r.dTied;
+  const rat = (lst / Math.max(1, vac)).toFixed(2);
+  const wPct = Math.max(6, Math.round(100 * lst / maxBar));
+  const vPct = Math.max(3, Math.round(100 * vac / maxBar));
+  const rc = Number(rat) >= 5 ? 'var(--rose)' : (Number(rat) >= 3.8 ? 'var(--amber)' : 'var(--emerald)');
+  return `<div style="margin-bottom:9px">
+<div style="display:flex;justify-content:space-between;font-size:11.6px;margin-bottom:3px">
+<span><strong>${r.reg}</strong> <span class="status-text">(${vac.toLocaleString('en-IN')} Vac · ${Math.round(100*tied/lst)}% Tied)</span></span>
+<span class="mono strong" style="color:${rc}">${lst.toLocaleString('en-IN')} (${rat}×)</span>
+</div>
+<div style="position:relative;height:10px;border-radius:6px;background:rgba(148,163,184,0.16);overflow:hidden">
+<div style="position:absolute;left:0;top:0;bottom:0;width:${wPct}%;background:linear-gradient(90deg,#0284c7,#6366f1);border-radius:6px"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:${vPct}%;background:#10b981;border-radius:6px"></div>
+</div>
+</div>`;
+}).join('')}
+<div class="status-text" style="font-size:10.5px;margin-top:6px"><span style="color:#10b981">■</span> Official Vacancies &nbsp; <span style="color:#6366f1">■</span> Actual Shortlisted (Includes Cutoff Ties)</div>
+</div>
+<div style="padding:11px 13px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border)">
+<div class="strong" style="font-size:13px;margin-bottom:4px">🧬 Open-Merit GEN Pool Category Mix (n = ${mix.total.toLocaleString('en-IN')})</div>
+<div class="status-text" style="font-size:11.2px;margin-bottom:9px">${isC ? '51.0% of Clerk GEN-pool qualifiers belong to SC/OBC/EWS/ST/PH categories on open merit!' : 'Key Finding: SC candidates (5,413) OUTNUMBER GEN candidates (5,205) inside the Group D GEN pool (63.6% reserved-category open merit)!'}</div>
+${mix.items.map(([lbl, cnt, col]) => {
+  const pct = (100 * cnt / mix.total).toFixed(1);
+  return `<div style="margin-bottom:7px">
+<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px"><span><strong>${lbl}</strong></span><span class="mono">${cnt.toLocaleString('en-IN')} (${pct}%)</span></div>
+<div style="height:8px;border-radius:5px;background:rgba(148,163,184,0.16);overflow:hidden"><div style="width:${pct}%;height:100%;background:${col}"></div></div>
+</div>`;
+}).join('')}
+</div>
+</div>
+</div>
+<div class="nts-grid-2">
+<div class="stat-tile" style="border-color:rgba(168,85,247,0.42)">
+<div class="strong" style="font-size:13.5px;color:#c084fc;margin-bottom:5px">🏆 3,003 Double-Shortlisted Overlap (Clerk + Group D Both)</div>
+<div class="status-text" style="font-size:11.4px;margin-bottom:9px">Candidates who cracked BOTH posts will naturally prefer <strong>Group C (Clerk · ₹26.4k–30k)</strong> over Group D (₹20k) — directly boosting Group D waiting lists in every region!</div>
+<table class="mini-tbl" style="width:100%">
+<thead><tr><th>Region</th><th class="num">In BOTH Posts</th><th class="num">Gr-D Vac</th><th class="num">Overlap % of Gr-D Vac</th></tr></thead>
+<tbody>
+${NTS_REG_STATS.map(r => `<tr><td><strong>${r.reg}</strong></td><td class="num mono strong" style="color:#c084fc">${r.both}</td><td class="num mono">${r.dVac}</td><td class="num mono" style="color:var(--emerald)">${(100*r.both/r.dVac).toFixed(1)}%</td></tr>`).join('')}
+</tbody>
+</table>
+</div>
+<div class="stat-tile">
+<div class="strong" style="font-size:13.5px;margin-bottom:4px">🎂 Cutoff-Tie Birth Year Wave (1982–2006 · ${isC?'8,574':'24,054'} Tied)</div>
+<div class="status-text" style="font-size:11.3px;margin-bottom:8px">Peak tie density sits between <strong>1995–2001</strong>. Candidates born before 1995 enjoy a massive automatic DOB tie-breaker rank advantage!</div>
+<div style="display:flex;align-items:flex-end;gap:3px;height:125px;padding:6px 4px 2px;border-radius:10px;background:var(--surface-solid);border:1px solid var(--border)">
+${yrs.map(y => {
+  const c = hist[y] || 0;
+  const hPx = Math.max(4, Math.round(108 * c / maxY));
+  const bg = y <= 1994 ? '#10b981' : (y <= 2000 ? '#f59e0b' : '#38bdf8');
+  return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%" title="Born ${y}: ${c.toLocaleString('en-IN')} tied at cutoff"><div style="width:100%;height:${hPx}px;background:${bg};border-radius:3px 3px 0 0"></div></div>`;
+}).join('')}
+</div>
+<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px"><span>1982 (Older · High Priority)</span><span>1994</span><span>2000</span><span>2006 (Younger)</span></div>
+</div>
+</div>`;
+  }
+
+  let typingExtrasMounted = false;
+  function mountTypingExtras_() {
+    if (typingExtrasMounted) return;
+    typingExtrasMounted = true;
+    const sel = el('ntsTypPassSel');
+    if (sel && sel.options.length < 6) {
+      const o5 = document.createElement('option'); o5.value = '4'; o5.textContent = 'Passage 5: Cash Book, Memos & ROPA Numbers'; sel.appendChild(o5);
+      const o6 = document.createElement('option'); o6.value = '5'; o6.textContent = 'Passage 6: RTI 2005, Audit & MC Minutes'; sel.appendChild(o6);
+    }
+    const resEl = el('ntsTypResult');
+    if (resEl && resEl.parentNode) {
+      const hBox = document.createElement('div');
+      hBox.id = 'ntsWpmHistBar';
+      hBox.style.marginTop = '8px';
+      resEl.parentNode.appendChild(hBox);
+    }
+    const pane = el('ntsPane_typing');
+    if (pane) {
+      const exDiv = document.createElement('div');
+      exDiv.className = 'stat-tile';
+      exDiv.style.marginTop = '12px';
+      exDiv.style.borderColor = 'rgba(52,211,153,0.45)';
+      exDiv.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+<div>
+<div class="strong" style="font-size:14px;color:var(--emerald)">📊 Interactive School Office MS Excel Formula Lab (Group C 15-Mark Practical)</div>
+<div class="status-text" style="font-size:11.5px">Type real Excel formulas for Mid-Day Meal, Marks &amp; Attendance sheets — instant live formula checker!</div>
+</div>
+<span class="pill p-panel mono" id="ntsExcelScorePill">0 / 5 Mastered</span>
+</div>
+<div id="ntsExcelLabWrap"></div>`;
+      pane.insertBefore(exDiv, pane.children[1] || null);
+    }
+  }
+
+  function renderWpmHistory_() {
+    const box = el('ntsWpmHistBar');
+    if (!box) return;
+    let hist = [];
+    try { hist = JSON.parse(localStorage.getItem('slst_nts_wpm_hist_v1') || '[]'); } catch (e) {}
+    if (!hist.length) { box.innerHTML = ''; return; }
+    const best = Math.max(...hist.map(x => Number(x.net) || 0));
+    box.innerHTML = `<div style="padding:7px 10px;border-radius:9px;background:rgba(16,185,129,0.08);border:1px solid rgba(52,211,153,0.32);font-size:11.4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+<span>🏅 <strong>Personal Best:</strong> <span class="mono strong" style="color:var(--emerald)">${best.toFixed(1)} Net WPM</span></span>
+<span class="status-text">Recent: ${hist.map(x => `<code style="margin-right:4px">${x.net} WPM (${x.acc}%)</code>`).join('')}</span>
+</div>`;
+  }
+
+  function renderExcelLab_() {
+    const wrap = el('ntsExcelLabWrap');
+    if (!wrap) return;
+    let okCnt = 0;
+    wrap.innerHTML = EXCEL_TASKS.map((t, idx) => {
+      const st = excelSolved[t.id];
+      if (st === 'ok') okCnt++;
+      return `<div class="nts-mcq-card" style="margin-bottom:8px">
+<div class="strong" style="font-size:12.6px;margin-bottom:2px">${_esc(t.title)}</div>
+<div class="status-text mono" style="font-size:11px;margin-bottom:5px">Data: ${_esc(t.tbl)}</div>
+<div style="font-size:11.8px;margin-bottom:6px">${_esc(t.prompt)}</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<input id="ntsExInp_${idx}" style="flex:1;min-width:190px;font-family:'JetBrains Mono',monospace;font-size:12.2px;padding:5px 9px" placeholder="Type formula starting with = …" onkeydown="if(event.key==='Enter')NTS_HUB.checkExcel(${idx})">
+<button type="button" class="btn btn-primary btn-sm" onclick="NTS_HUB.checkExcel(${idx})">✓ Check</button>
+<button type="button" class="btn btn-sm" onclick="NTS_HUB.fillExcelSol(${idx})">💡 Show</button>
+</div>
+<div id="ntsExMsg_${idx}" style="font-size:11.3px;margin-top:4px">${st === 'ok' ? '<span style="color:var(--emerald)">✅ Correct Formula!</span>' : ''}</div>
+</div>`;
+    }).join('');
+    if (el('ntsExcelScorePill')) el('ntsExcelScorePill').textContent = okCnt + ' / ' + EXCEL_TASKS.length + ' Mastered';
+  }
+
+  let distBoxMounted = false;
+  function mountDistrictVivaBox_() {
+    if (distBoxMounted) return;
+    const pane = el('ntsPane_viva');
+    if (!pane) return;
+    distBoxMounted = true;
+    const box = document.createElement('div');
+    box.className = 'stat-tile';
+    box.style.marginBottom = '11px';
+    box.style.borderColor = 'rgba(56,189,248,0.45)';
+    const opts = Object.keys(WB_23_DISTRICTS).sort().map(d => `<option value="${_esc(d)}">${_esc(d)}</option>`).join('');
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+<div>
+<div class="strong" style="font-size:14px;color:var(--accent)">🗺️ নিজের জেলা স্পেশাল ভাইভা শিট (All 23 West Bengal Districts)</div>
+<div class="status-text" style="font-size:11.4px">প্রতিটি গ্রুপ C ও গ্রুপ D বোর্ডেই নিজের জেলা থেকে ২–৩টি প্রশ্ন করা হয় — জেলা বেছে নিন ও শুনুন!</div>
+</div>
+<div style="display:flex;gap:6px;align-items:center">
+<select id="ntsDistSel" style="padding:5px 9px;font-size:12px" onchange="NTS_HUB.renderDistrictCard()">${opts}</select>
+<button type="button" class="btn btn-sm" onclick="NTS_HUB.speakDistrict()">🔊 শুনুন</button>
+</div>
+</div>
+<div id="ntsDistCardOut" style="padding:10px 12px;border-radius:11px;background:var(--surface-solid);border:1px solid var(--border);font-size:12.2px;line-height:1.6"></div>`;
+    pane.insertBefore(box, pane.firstChild);
+    renderDistrictCard_();
+  }
+
+  function renderDistrictCard_() {
+    const dName = (el('ntsDistSel') || {}).value || 'Bankura';
+    const d = WB_23_DISTRICTS[dName];
+    const out = el('ntsDistCardOut');
+    if (!d || !out) return;
+    out.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">
+<div><span class="kpi-label">জেলা সদর (HQ)</span><div class="strong">${_esc(d.hq)}</div></div>
+<div><span class="kpi-label">প্রধান নদীসমূহ</span><div>${_esc(d.rivers)}</div></div>
+<div><span class="kpi-label">বিখ্যাত স্থান ও ঐতিহ্য</span><div>${_esc(d.famous)}</div></div>
+<div><span class="kpi-label">মনীষী ও সংস্কৃতি</span><div>${_esc(d.icons)}</div></div>
+<div style="grid-column:1/-1"><span class="kpi-label">কৃষি / অর্থনীতি / বিশেষ পরিচিতি</span><div>${_esc(d.econ)}</div></div>
+</div>`;
+  }
+
+  function renderNtsSalary_() {
+    const pane = el('ntsPane_salary');
+    if (!pane) return;
+    if (!el('ntsSalPost')) {
+      pane.innerHTML = `<div class="nts-grid-2">
+<div class="stat-tile" style="border-color:rgba(251,191,36,0.45)">
+<div class="strong" style="font-size:14.2px;color:var(--amber);margin-bottom:7px">💰 WB ROPA 2019 Exact In-Hand Salary &amp; Joining Calculator</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px">
+<div><label class="kpi-label" style="display:block;margin-bottom:2px">POST &amp; PAY LEVEL</label><select id="ntsSalPost" style="width:100%" onchange="NTS_HUB.calcSalary()"><option value="C">Group C (Clerk · Level 6 · ₹22,700)</option><option value="D">Group D (NTS · Level 1 · ₹17,000)</option></select></div>
+<div><label class="kpi-label" style="display:block;margin-bottom:2px">DA RATE (%)</label><input id="ntsSalDa" type="number" min="0" max="60" value="18" style="width:100%" oninput="NTS_HUB.calcSalary()"></div>
+<div><label class="kpi-label" style="display:block;margin-bottom:2px">HRA (% — Default 12%)</label><input id="ntsSalHra" type="number" min="0" max="24" value="12" style="width:100%" oninput="NTS_HUB.calcSalary()"></div>
+<div><label class="kpi-label" style="display:block;margin-bottom:2px">GPF DEDUCTION (% · Min 6%)</label><input id="ntsSalGpf" type="number" min="6" max="25" value="6" style="width:100%" oninput="NTS_HUB.calcSalary()"></div>
+</div>
+<div id="ntsSalOut" style="padding:11px 13px;border-radius:11px;background:var(--surface-solid);border:1px solid var(--border)"></div>
+</div>
+<div class="stat-tile">
+<div class="strong" style="font-size:14px;margin-bottom:7px">📈 5-Year &amp; 10-Year Growth + Service Benefits (WBBSE Rules)</div>
+<div id="ntsSalProjTbl" style="overflow-x:auto;margin-bottom:9px"></div>
+<div class="notice-box" style="margin:0;font-size:11.6px;line-height:1.6">
+<div>• <strong>Annual Increment:</strong> প্রতি বছর ১লা জুলাই ৩% (3% ROPA 2019 Cell jump)।</div>
+<div>• <strong>CAS Benefits:</strong> ১০ বছর ও ২০ বছর সন্তোষজনক চাকরির পর স্বয়ংক্রিয় উচ্চতর পে-লেভেল (CAS)।</div>
+<div>• <strong>Leave Entitlement:</strong> ১৪ দিন CL + ১৫ দিন পূর্ণ বেতনে Medical Leave (সর্বাধিক ৩৬৫ দিন) + স্কুলের ছুটি।</div>
+<div>• <strong>Pension &amp; Gratuity:</strong> DCRB নিয়মে পেনশন, গ্র্যাচুইটি ও GPF সুবিধা।</div>
+</div>
+</div>
+</div>`;
+    }
+    calcSalary_();
+  }
+
+  function calcSalary_() {
+    const isC = ((el('ntsSalPost') || {}).value || 'C') === 'C';
+    const basic = isC ? 22700 : 17000;
+    const daPct = Number((el('ntsSalDa') || {}).value) || 0;
+    const hraPct = Number((el('ntsSalHra') || {}).value) || 0;
+    const gpfPct = Math.max(6, Number((el('ntsSalGpf') || {}).value) || 6);
+    const da  = Math.round(basic * daPct / 100);
+    const hra = Math.round(basic * hraPct / 100);
+    const med = 500;
+    const gross = basic + da + hra + med;
+    const gpf = Math.round(basic * gpfPct / 100);
+    const ptax = gross > 25000 ? 150 : (gross > 15000 ? 130 : 110);
+    const giss = isC ? 20 : 10;
+    const ded = gpf + ptax + giss;
+    const net = gross - ded;
+
+    const out = el('ntsSalOut');
+    if (out) {
+      out.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:1px dashed var(--border);margin-bottom:8px">
+<span class="kpi-label">ESTIMATED MONTHLY IN-HAND</span>
+<span class="mono strong" style="font-size:24px;color:var(--emerald)">₹${net.toLocaleString('en-IN')}</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:11.8px">
+<div>Basic Pay: <strong class="mono">₹${basic.toLocaleString('en-IN')}</strong></div>
+<div>DA (${daPct}%): <strong class="mono">₹${da.toLocaleString('en-IN')}</strong></div>
+<div>HRA (${hraPct}%): <strong class="mono">₹${hra.toLocaleString('en-IN')}</strong></div>
+<div>Medical: <strong class="mono">₹500</strong></div>
+<div style="color:var(--accent)">Gross Salary: <strong class="mono">₹${gross.toLocaleString('en-IN')}</strong></div>
+<div style="color:var(--rose)">Deductions (GPF+PTax): <strong class="mono">-₹${ded.toLocaleString('en-IN')}</strong></div>
+</div>`;
+    }
+    const proj = el('ntsSalProjTbl');
+    if (proj) {
+      const rows = [1, 3, 5, 10].map(yr => {
+        const bY = Math.round(basic * Math.pow(1.03, yr) / 100) * 100;
+        const gY = bY + Math.round(bY * (daPct + hraPct) / 100) + 500;
+        const nY = gY - Math.round(bY * gpfPct / 100) - 150 - giss;
+        return `<tr><td>Year ${yr}${yr===10?' (+CAS)':''}</td><td class="num mono">₹${bY.toLocaleString('en-IN')}</td><td class="num mono">₹${gY.toLocaleString('en-IN')}</td><td class="num mono strong" style="color:var(--emerald)">₹${nY.toLocaleString('en-IN')}</td></tr>`;
+      }).join('');
+      proj.innerHTML = `<table class="mini-tbl" style="width:100%"><thead><tr><th>Milestone</th><th class="num">Est. Basic</th><th class="num">Gross</th><th class="num">In-Hand</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+  }
+
+  function downloadNtsRankCard_(m) {
+    if (!m) return;
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 1080;
+    const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 900, 1080);
+    bg.addColorStop(0, '#071326'); bg.addColorStop(1, '#11183a');
+    g.fillStyle = bg; g.fillRect(0, 0, 900, 1080);
+    g.strokeStyle = '#38bdf8'; g.lineWidth = 5; g.strokeRect(26, 26, 848, 1028);
+
+    g.fillStyle = '#38bdf8'; g.font = 'bold 26px sans-serif';
+    g.fillText('WBSSC 1st SLST (NON-TEACHING STAFF) 2025', 60, 88);
+    g.fillStyle = '#fbbf24'; g.font = 'bold 34px sans-serif';
+    g.fillText(String(m.post || 'Group C / D') + ' — OFFICIAL RESULT CARD', 60, 134);
+
+    g.fillStyle = 'rgba(255,255,255,0.07)'; g.fillRect(55, 165, 790, 210);
+    g.fillStyle = '#ffffff'; g.font = 'bold 40px sans-serif';
+    g.fillText(String(m.name || '').slice(0, 30), 82, 228);
+    g.fillStyle = '#94a3b8'; g.font = 'bold 24px monospace';
+    g.fillText('ROLL: ' + m.roll + '   |   DOB: ' + (m.dob || '—'), 82, 275);
+    g.fillStyle = '#34d399'; g.font = 'bold 24px sans-serif';
+    g.fillText('ZONE: ' + m.region + ' · ' + m.medium + ' · ' + m.vCat + ' (' + m.vGen + ')', 82, 325);
+    g.fillStyle = '#c084fc'; g.font = 'bold 22px sans-serif';
+    g.fillText('OFFICIAL RANK: ' + (m.officialRank || ('#' + m.poolRank)) + '   |   PDF PAGE: ' + (m.pdfPage || '—'), 82, 360);
+
+    const kpis = [
+      ['PRE-INT TOTAL', String(m.total), '#38bdf8'],
+      ['SECTION CUTOFF', String(m.cutoff) + ' (' + (m.leadVsCutoff >= 0 ? '+' : '') + m.leadVsCutoff + ')', '#fbbf24'],
+      ['POOL RANK', '#' + m.poolRank + ' / ' + m.poolCalled, '#34d399'],
+      ['STRICTLY AHEAD', String(m.strictlyAhead) + ' (Tied: ' + m.tiedAtSameScore + ')', '#f472b6']
+    ];
+    kpis.forEach((k, idx) => {
+      const x = 55 + (idx % 2) * 405, y = 405 + Math.floor(idx / 2) * 145;
+      g.fillStyle = 'rgba(15,23,42,0.85)'; g.fillRect(x, y, 385, 125);
+      g.strokeStyle = 'rgba(148,163,184,0.35)'; g.lineWidth = 2; g.strokeRect(x, y, 385, 125);
+      g.fillStyle = '#94a3b8'; g.font = 'bold 20px sans-serif'; g.fillText(k[0], x + 22, y + 40);
+      g.fillStyle = k[2]; g.font = 'bold 34px monospace'; g.fillText(k[1], x + 22, y + 95);
+    });
+
+    g.fillStyle = 'rgba(16,185,129,0.16)'; g.fillRect(55, 715, 790, 95);
+    g.fillStyle = '#34d399'; g.font = 'bold 28px sans-serif';
+    g.fillText('STATUS: ' + String(m.safetyTier || 'SHORTLISTED'), 82, 773);
+
+    g.fillStyle = '#e2e8f0'; g.font = '22px sans-serif';
+    g.fillText('Score Split: OMR ' + m.omr + (m.postKey === 'GROUP_C' ? (' + Acad ' + m.academic) : '') + ' + Exp ' + m.experience + ' = ' + m.total, 60, 865);
+    g.fillText('Pool Vacancies: ' + m.vacancies + '  |  True Shortlist Ratio: ' + m.effectiveRatio + 'x', 60, 905);
+    if (m.alsoInOtherPost) {
+      g.fillStyle = '#e9d5ff'; g.font = 'bold 22px sans-serif';
+      g.fillText('🏆 DOUBLE SHORTLISTED: ' + String(m.alsoInOtherPost).slice(0, 56), 60, 950);
+    }
+    g.fillStyle = '#94a3b8'; g.font = '20px sans-serif';
+    g.fillText('Generated via WBSSC SLST 2025 Portal · tinyurl.com/slst2025phy', 60, 1020);
+
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'WBSSC_NTS_' + m.roll + '_RankCard.png';
+    a.click();
+    _toast('🪪 Rank Card PNG downloaded! Share on WhatsApp Status!');
   }
 
   window.NTS_HUB = {
@@ -22564,6 +23057,99 @@ ${chosen !== undefined ? `<div class="status-text" style="font-size:11.2px;margi
       }
     },
     setSub(t) { ntsSubTab = t; renderNtsSubTab_(); },
+    runTargetSim() { runTargetSim_(); },
+    setAnaPost(p) { anaPost = p; renderNtsAnalytics_(); },
+    calcSalary() { calcSalary_(); },
+    renderDistrictCard() { renderDistrictCard_(); },
+    speakDistrict() {
+      const dName = (el('ntsDistSel') || {}).value || 'Bankura';
+      const d = WB_23_DISTRICTS[dName];
+      if (!d || !window.speechSynthesis) { _toast('Voice unavailable'); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(dName + ' জেলার সদর শহর ' + d.hq + '। প্রধান নদী ' + d.rivers + '। বিখ্যাত স্থান ' + d.famous + '। মনীষী ' + d.icons + '। অর্থনীতি ও পরিচিতি: ' + d.econ);
+      u.lang = 'bn-IN'; u.rate = 0.98;
+      window.speechSynthesis.speak(u);
+      _toast('🔊 ' + dName + ' জেলার তথ্য শোনানো হচ্ছে…');
+    },
+    fillExcelSol(idx) {
+      const t = EXCEL_TASKS[idx];
+      const inp = el('ntsExInp_' + idx);
+      if (t && inp) { inp.value = t.sol; this.checkExcel(idx); }
+    },
+    checkExcel(idx) {
+      const t = EXCEL_TASKS[idx];
+      const inp = el('ntsExInp_' + idx);
+      const msg = el('ntsExMsg_' + idx);
+      if (!t || !inp || !msg) return;
+      const norm = String(inp.value || '').replace(/\s+/g, '').toLowerCase();
+      const ok = (t.normOk || []).indexOf(norm) >= 0;
+      if (ok) {
+        excelSolved[t.id] = 'ok';
+        msg.innerHTML = '<span style="color:var(--emerald)">✅ একদম সঠিক ফর্মুলা! (' + _esc(t.sol) + ')</span>';
+        const cnt = Object.values(excelSolved).filter(x => x === 'ok').length;
+        if (el('ntsExcelScorePill')) el('ntsExcelScorePill').textContent = cnt + ' / ' + EXCEL_TASKS.length + ' Mastered';
+        _toast('✅ Excel Formula Correct!');
+      } else {
+        msg.innerHTML = '<span style="color:var(--amber)">⚠️ সঠিক নয় — হিন্ট: ' + _esc(t.hint) + '</span>';
+      }
+    },
+    downloadCard(idx) {
+      const m = (window.__lastNtsMatches || [])[idx];
+      downloadNtsRankCard_(m);
+    },
+    askAiForMatch(idx) {
+      const m = (window.__lastNtsMatches || [])[idx];
+      if (!m || typeof launchSubhaWithPrompt_ !== 'function') return;
+      launchSubhaWithPrompt_('Analyze my WBSSC 1st SLST (NTS) 2025 result: ' + m.post + ', Name ' + m.name + ', Roll ' + m.roll + ', Region ' + m.region + ', Medium ' + m.medium + ', Pool ' + m.vCat + ' ' + m.vGen + ', Total ' + m.total + ' (Cutoff ' + m.cutoff + '), Official Rank ' + m.officialRank + ' (Strictly ahead: ' + m.strictlyAhead + ', Tied: ' + m.tiedAtSameScore + ', Vacancies: ' + m.vacancies + '). Give me my realistic final selection strategy in Bengali!', true);
+    },
+    loadMatchToSim(idx) {
+      const m = (window.__lastNtsMatches || [])[idx];
+      if (!m) return;
+      mountSearchExtras_();
+      if (el('ntsSimPost')) el('ntsSimPost').value = m.postKey === 'GROUP_C' ? 'C' : 'D';
+      if (el('ntsSimPre')) el('ntsSimPre').value = m.total;
+      const yrM = String(m.dob || '').match(/(\d{4})$/);
+      if (yrM && el('ntsSimDobYr')) el('ntsSimDobYr').value = yrM[1];
+      runTargetSim_();
+      const tgt = el('ntsSimOut'); if (tgt) tgt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      _toast('🎯 Loaded ' + m.name + ' into Target Merit & DOB Simulator!');
+    },
+    runCompare() {
+      const r1 = String((el('ntsCmpR1') || {}).value || '').trim();
+      const r2 = String((el('ntsCmpR2') || {}).value || '').trim();
+      const out = el('ntsCmpOut');
+      if (!r1 || !r2) { _toast('Enter both Roll Numbers to compare'); return; }
+      if (out) out.innerHTML = '<div class="status-text">⏳ Comparing both candidates across 38,374 official rows…</div>';
+      google.script.run
+        .withSuccessHandler(res => {
+          if (!out) return;
+          if (!res || !res.ok || (!res.c1 && !res.c2)) {
+            out.innerHTML = '<div class="status-text" style="color:var(--amber)">Could not find both Roll Numbers (ensure Group_C_Clerk_NTS / Group_D_NTS CSVs are imported).</div>';
+            return;
+          }
+          const a = res.c1, b = res.c2;
+          if (!a || !b) {
+            out.innerHTML = '<div class="status-text" style="color:var(--amber)">Only 1 Roll Number matched (' + _esc((a || b).name) + '). Check the other Roll No!</div>';
+            return;
+          }
+          const diff = +(a.total - b.total).toFixed(2);
+          out.innerHTML = `<table class="mini-tbl" style="width:100%">
+<thead><tr><th>Metric</th><th>${_esc(a.name)}</th><th>${_esc(b.name)}</th></tr></thead>
+<tbody>
+<tr><td>Post · Pool</td><td>${_esc(a.post)} · ${_esc(a.region)}</td><td>${_esc(b.post)} · ${_esc(b.region)}</td></tr>
+<tr><td>Official Rank</td><td class="mono strong">${_esc(a.officialRank)}</td><td class="mono strong">${_esc(b.officialRank)}</td></tr>
+<tr><td>Total (OMR/Ac/Ex)</td><td class="mono strong" style="color:var(--accent)">${a.total} (${a.omr}/${a.academic}/${a.experience})</td><td class="mono strong" style="color:var(--accent)">${b.total} (${b.omr}/${b.academic}/${b.experience})</td></tr>
+<tr><td>Strictly Ahead</td><td class="mono">${a.strictlyAhead} (Tied ${a.tiedAtSameScore})</td><td class="mono">${b.strictlyAhead} (Tied ${b.tiedAtSameScore})</td></tr>
+<tr><td>DOB</td><td class="mono">${_esc(a.dob)}</td><td class="mono">${_esc(b.dob)}</td></tr>
+</tbody>
+</table>
+<div style="margin-top:6px;font-size:11.3px;color:var(--emerald)">⚡ Score Lead: <strong>${diff === 0 ? 'EXACT TIE!' : (diff > 0 ? (_esc(a.name) + ' +' + diff) : (_esc(b.name) + ' +' + Math.abs(diff)))}</strong> · 🎂 DOB Tie-Breaker: <strong>${_esc(res.dobWinner)}</strong></div>`;
+        })
+        .withFailureHandler(err => {
+          if (out) out.innerHTML = '<div class="status-text" style="color:var(--rose)">Error: ' + _esc(err && err.message ? err.message : err) + '</div>';
+        })
+        .compareNtsCandidates(r1, r2);
+    },
     runCalc() { runSafetyCalc_(); },
     renderCutoffs() { renderNtsCutoffExplorer_(); },
     pickPool(postCode, reg, cut, vac, called) {
@@ -22601,7 +23187,8 @@ ${chosen !== undefined ? `<div class="status-text" style="font-size:11.2px;margi
 </div>`;
             return;
           }
-          box.innerHTML = headNote + res.matches.map(m => `<div class="nts-res-card">
+          window.__lastNtsMatches = res.matches || [];
+          box.innerHTML = headNote + res.matches.map((m, mi) => `<div class="nts-res-card">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
 <div>
 <span class="pill p-both" style="font-size:10px">${_esc(m.post)}</span>
@@ -22618,6 +23205,11 @@ ${chosen !== undefined ? `<div class="status-text" style="font-size:11.2px;margi
 </div>
 <div style="margin-top:7px;font-size:11.6px;color:var(--emerald)">🧭 <strong>${m.strictlyAhead}</strong> strictly higher · <strong>${m.tiedAtSameScore}</strong> tied at ${m.total} · Pool Rank <strong>#${m.poolRank} / ${m.poolCalled}</strong> (${m.vacancies} Vac · True Ratio ${m.effectiveRatio}×)</div>
 ${m.alsoInOtherPost ? `<div style="margin-top:5px;padding:5px 8px;border-radius:8px;background:rgba(168,85,247,0.14);border:1px solid rgba(168,85,247,0.42);font-size:11.3px;color:#e9d5ff">🏆 <strong>Double Shortlisted!</strong> Also qualified in ${_esc(m.alsoInOtherPost)}</div>` : ''}
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+<button type="button" class="btn btn-primary btn-sm" style="font-size:11px;padding:4px 9px" onclick="NTS_HUB.downloadCard(${mi})">🪪 Download Rank Card (PNG)</button>
+<button type="button" class="btn btn-ai btn-sm" style="font-size:11px;padding:4px 9px" onclick="NTS_HUB.askAiForMatch(${mi})">🤖 Ask SUBHA AI Strategy</button>
+<button type="button" class="btn btn-sm" style="font-size:11px;padding:4px 9px" onclick="NTS_HUB.loadMatchToSim(${mi})">🎯 Load in Target Sim</button>
+</div>
 </div>`).join('');
         })
         .withFailureHandler(err => {
