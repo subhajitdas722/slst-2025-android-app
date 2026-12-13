@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="SLST 2025">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&family=Noto+Sans+Bengali:wght@500;700;800&family=Atma:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700;800&family=Atma:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>:root{--bg:#040711;--bg-mesh:radial-gradient(ellipse 70% 45% at 10% -5%,rgba(56,189,248,0.2),transparent 60%),radial-gradient(ellipse 60% 45% at 92% 0%,rgba(129,140,248,0.22),transparent 58%),radial-gradient(ellipse 55% 40% at 50% 105%,rgba(16,185,129,0.12),transparent 60%);--surface:rgba(12,19,36,0.78);--surface-solid:#0c1426;--surface-2:rgba(20,31,56,0.74);--border:rgba(148,163,184,0.16);--border-hi:rgba(255,255,255,0.1);--border-glow:rgba(56,189,248,0.46);--text:#eef4ff;--muted:#8ea2c4;--accent:#38bdf8;--accent-2:#818cf8;--emerald:#34d399;--amber:#fbbf24;--rose:#fb7185;--violet:#a78bfa;--row-hover:rgba(56,189,248,0.085);--shadow:0 18px 46px rgba(2,6,23,0.56)}
 [data-theme="light"]{--bg:#eef3fa;--bg-mesh:radial-gradient(ellipse 70% 45% at 10% -5%,rgba(14,165,233,0.14),transparent 60%),radial-gradient(ellipse 60% 45% at 92% 0%,rgba(99,102,241,0.12),transparent 58%);--surface:rgba(255,255,255,0.9);--surface-solid:#ffffff;--surface-2:#f5f8fd;--border:rgba(15,23,42,0.09);--border-hi:rgba(255,255,255,0.8);--border-glow:rgba(2,132,199,0.4);--text:#0f172a;--muted:#576b86;--accent:#0284c7;--accent-2:#4f46e5;--emerald:#059669;--amber:#d97706;--rose:#e11d48;--violet:#7c3aed;--row-hover:rgba(2,132,199,0.055);--shadow:0 12px 32px rgba(15,23,42,0.07)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1810,7 +1810,8 @@ tbody tr:hover td{background:var(--row-hover)!important}
 <button class="btn btn-sm" style="color:var(--emerald)" onclick="closeHeaderToolsMenu();openFeedbackModal()">📝 Send Feedback / Report</button>
 </div>
 </div>
-<button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()" title="Switch Dark / Light Theme">☀️</button>
+<button class="btn btn-sm" id="uxQuickJumpBtn" onclick="UX_SUITE.open('jump')" title="Smart Toolkit, Top-15 Schools, Pin Map, 4-Exam Radar &amp; Quick Jump (Ctrl+K)" style="border-color:rgba(56,189,248,0.5);color:var(--accent)">⚡ Tools</button>
+<button class="btn btn-sm" id="themeBtn" onclick="toggleTheme()" title="Switch Dark / Light / Outdoor Sunlight Theme">🌙</button>
 <button class="btn btn-sm btn-ai mob-only hidden" id="mobAiBtn" onclick="openAiModal()" title="SUBHA AI · Voice & All-Sheets Assistant">✨ SUBHA</button>
 <button class="btn btn-sm btn-primary mob-only" id="mobMenuBtn" onclick="openMobileHub()">☰ Menu</button>
 </div>
@@ -23469,6 +23470,921 @@ ${m.alsoInOtherPost ? `<div style="margin-top:5px;padding:5px 8px;border-radius:
   };
 })();
 } catch (errNts) { console.error('[NTS_HUB]', errNts); }
+
+</script>
+<script id="uxSuiteScript">
+try {
+(function initUxSuiteV960_() {
+  const _esc = (typeof esc === 'function') ? esc : (v => String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])));
+  const _toast = (typeof toast === 'function') ? toast : (m => { try { console.log('[UX_SUITE]', m); } catch (e) {} });
+  const el = id => document.getElementById(id);
+
+  // --------------------------------------------------------------------------
+  // 1. INJECT BENGALI EDITORIAL TYPOGRAPHY, SUNLIGHT HIGH-CONTRAST MODE,
+  //    SKELETON SHIMMER, AND UX SUITE MODAL STYLES (0 BYTES ADDED TO Index.html!)
+  // --------------------------------------------------------------------------
+  const styleEl = document.createElement('style');
+  styleEl.id = 'uxSuiteStylesV960';
+  styleEl.textContent = `
+body,button,input,select,textarea{font-family:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif}
+.mono,.score-pill,.cmr-badge,td.num,th.num{font-variant-numeric:tabular-nums}
+html[data-theme="sunlight"]{
+  --bg:#ffffff;--bg-mesh:none;--surface:#ffffff;--surface-solid:#ffffff;--surface-2:#f8fafc;
+  --text:#020617;--muted:#334155;--border:#0f172a;--accent:#0369a1;--emerald:#047857;
+  --amber:#b45309;--rose:#be123c;--violet:#6d28d9;
+}
+html[data-theme="sunlight"] .glass,html[data-theme="sunlight"] .stat-tile,html[data-theme="sunlight"] .modal,html[data-theme="sunlight"] .m-card{
+  background:#ffffff !important;backdrop-filter:none !important;border:1.8px solid #0f172a !important;box-shadow:0 2px 6px rgba(0,0,0,0.08) !important;color:#020617 !important;
+}
+html[data-theme="sunlight"] .btn{border:1.5px solid #0f172a;color:#020617;background:#f1f5f9;font-weight:700}
+html[data-theme="sunlight"] .btn-primary{background:#0369a1 !important;color:#ffffff !important;border-color:#0369a1 !important}
+html[data-theme="sunlight"] .pill,html[data-theme="sunlight"] .subj-pill{border:1.3px solid #334155 !important;font-weight:700}
+html[data-theme="sunlight"] .subj-pill.active,html[data-theme="sunlight"] .lvl-btn.active{background:#020617 !important;color:#ffffff !important}
+.ux-journey-card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px;border-radius:16px;margin-bottom:10px;background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(99,102,241,0.14));border:1.5px solid rgba(56,189,248,0.48)}
+.ux-sk-overlay{position:relative;overflow:hidden;border-radius:14px;padding:14px;margin:8px 0;background:var(--surface-solid);border:1px solid var(--border)}
+.ux-sk-line{height:14px;border-radius:7px;margin-bottom:9px;background:linear-gradient(90deg,rgba(148,163,184,0.12) 25%,rgba(148,163,184,0.28) 50%,rgba(148,163,184,0.12) 75%);background-size:200% 100%;animation:uxShimmer 1.15s infinite}
+@keyframes uxShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.ux-cmd-backdrop{position:fixed;inset:0;z-index:9990;background:rgba(2,6,23,0.74);backdrop-filter:blur(7px);display:flex;align-items:flex-start;justify-content:center;padding:40px 12px 20px;overflow-y:auto}
+.ux-cmd-backdrop.hidden{display:none}
+.ux-cmd-box{width:100%;max-width:860px;border-radius:18px;background:var(--surface-solid);border:1.5px solid rgba(56,189,248,0.45);box-shadow:0 24px 60px rgba(0,0,0,0.45);padding:16px;color:var(--text)}
+.ux-tabs{display:flex;gap:5px;flex-wrap:wrap;padding:5px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);margin:10px 0}
+.ux-tab-btn{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:8px;font-weight:700;font-size:11.8px;cursor:pointer}
+.ux-tab-btn.active{background:linear-gradient(135deg,#0284c7,#6366f1);color:#fff}
+.ux-pref-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:6px;cursor:grab}
+.ux-pref-row.is-struck{opacity:0.55;text-decoration:line-through;border-color:rgba(244,63,94,0.45)}
+.ux-pulse-card{padding:10px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px}
+.ux-split-typing{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:720px){.ux-split-typing{grid-template-columns:1fr}}
+`;
+  document.head.appendChild(styleEl);
+
+  // --------------------------------------------------------------------------
+  // 2. 3-WAY THEME TOGGLE: DARK -> LIGHT -> SUNLIGHT HIGH-CONTRAST (OUTDOOR!)
+  // --------------------------------------------------------------------------
+  function applyThemeIcon_(th) {
+    const btn = el('themeBtn');
+    if (!btn) return;
+    if (th === 'sunlight') { btn.textContent = '🔆'; btn.title = 'Sunlight High-Contrast Mode (Click for Dark)'; }
+    else if (th === 'light') { btn.textContent = '☀️'; btn.title = 'Light Mode (Click for Outdoor Sunlight Mode)'; }
+    else { btn.textContent = '🌙'; btn.title = 'Dark Mode (Click for Light)'; }
+  }
+  const initTh = (typeof store !== 'undefined' ? store.get('phy_theme', 'dark') : 'dark');
+  document.documentElement.setAttribute('data-theme', initTh);
+  applyThemeIcon_(initTh);
+
+  window.toggleTheme = function toggleTheme3Way_() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const next = cur === 'dark' ? 'light' : (cur === 'light' ? 'sunlight' : 'dark');
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('phy_theme', next); } catch (e) {}
+    applyThemeIcon_(next);
+    _toast(next === 'sunlight' ? '🔆 Outdoor Sunlight High-Contrast Mode ON!' : (next === 'light' ? '☀️ Light Theme' : '🌙 Dark Theme'));
+  };
+
+  // --------------------------------------------------------------------------
+  // 3. MICRO-CELEBRATION CONFETTI BURST (CANVAS OVERLAY)
+  // --------------------------------------------------------------------------
+  window.fireSlstConfetti = function fireSlstConfetti_() {
+    try {
+      const c = document.createElement('canvas');
+      c.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99999';
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      document.body.appendChild(c);
+      const g = c.getContext('2d');
+      const cols = ['#38bdf8', '#34d399', '#fbbf24', '#c084fc', '#fb7185', '#f97316'];
+      const pts = Array.from({ length: 75 }, () => ({
+        x: c.width * (0.2 + Math.random() * 0.6), y: c.height * 0.28,
+        vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 10 - 3,
+        sz: 5 + Math.random() * 5, col: cols[Math.floor(Math.random() * cols.length)],
+        rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3
+      }));
+      let frame = 0;
+      function tick() {
+        frame++;
+        g.clearRect(0, 0, c.width, c.height);
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vr;
+          g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+          g.fillStyle = p.col; g.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.6);
+          g.restore();
+        });
+        if (frame < 75) requestAnimationFrame(tick);
+        else c.remove();
+      }
+      requestAnimationFrame(tick);
+    } catch (e) {}
+  };
+
+  // --------------------------------------------------------------------------
+  // 4. PERSONALIZED "MY JOURNEY" HERO CARD + COLLAPSIBLE PROMO RAIL + SHIMMER
+  // --------------------------------------------------------------------------
+  let railCollapsed = false;
+  function renderMyJourneyBar_() {
+    const rail = el('hlCardsRail');
+    if (!rail || !rail.parentNode) return;
+    let bar = el('uxJourneyBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'uxJourneyBar';
+      rail.parentNode.insertBefore(bar, rail);
+    }
+    const pinned = (typeof pinnedRoll !== 'undefined' && pinnedRoll && typeof masterByRoll !== 'undefined') ? masterByRoll[pinnedRoll] : null;
+    if (!pinned) {
+      bar.innerHTML = `<div class="ux-journey-card" style="padding:9px 14px;background:rgba(14,165,233,0.08)">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<span class="pill p-panel" style="font-size:10.5px">✨ v9.6.0 SMART SUITE</span>
+<span style="font-size:12.2px"><strong>Quick Access:</strong> Top-15 School Builder · Pin-Code Map · All-4-Exams Radar · Live Hall Pulse · 9:16 Status Cards</span>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.open('jump')">⚡ Quick Jump (Ctrl+K)</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.open('top15')">📋 Top-15 Schools</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.open('map')">🗺️ Pin Map</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.open('pulse')">📢 Hall Pulse</button>
+</div>
+</div>`;
+      return;
+    }
+
+    const daysTo16 = Math.max(0, Math.ceil((new Date('2026-12-16T09:00:00+05:30').getTime() - Date.now()) / 86400000));
+    const actName = (typeof activeSubject !== 'undefined' && activeSubject) ? activeSubject.name : 'WBSSC SLST';
+    const isNts = (typeof isNtsStage_ === 'function') && isNtsStage_();
+    const isClk = (typeof isNtsClerk_ === 'function') && isNtsClerk_();
+    const cdText = isNts ? 'DV & Interview Dates Awaited' : (daysTo16 > 0 ? ('⏳ ' + daysTo16 + ' Day' + (daysTo16 === 1 ? '' : 's') + ' to 16 Dec') : '🏛️ Phase-1 / Round-2 LIVE');
+
+    bar.innerHTML = `<div class="ux-journey-card">
+<div>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px">
+<span class="pill p-panel" style="font-size:10.2px">📌 MY JOURNEY</span>
+<span class="pill p-both mono" style="font-size:10.2px">${_esc(cdText)}</span>
+<span class="pill p-gen" style="font-size:10.2px">${_esc(actName)}</span>
+</div>
+<div class="strong" style="font-size:15px">${_esc(pinned.Name)} <span class="mono status-text" style="font-size:12px">(${_esc(pinned.Roll_No)} · Score ${pinned.Total})</span></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+${isNts ? (isClk ? '<button type="button" class="btn btn-primary btn-sm" onclick="openNtsCommandHub(\'typing\')">⌨️ 20 WPM &amp; Leaderboard</button>' : '<button type="button" class="btn btn-primary btn-sm" onclick="openNtsCommandHub(\'viva\')">📚 23-District Viva</button>') : '<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.open(\'top15\')">📋 My Top-15 Schools</button>'}
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.open('offline')">📦 Offline Packet</button>
+<button type="button" class="btn btn-ai btn-sm" onclick="UX_SUITE.open('story')">📲 9:16 Status Card</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.open('radar')">📡 4-Exam Radar</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.toggleRail()">${railCollapsed ? '👁️ Show Cards' : '🗜️ Compact'}</button>
+</div>
+</div>`;
+    rail.classList.toggle('hidden', railCollapsed);
+  }
+
+  // Wrap `renderPinnedBanner` safely to refresh Journey Bar + celebrate Safe Zone pins!
+  if (typeof window.renderPinnedBanner === 'function') {
+    const _origRenderPinned = window.renderPinnedBanner;
+    let _lastCelebratedRoll = '';
+    window.renderPinnedBanner = function() {
+      _origRenderPinned.apply(this, arguments);
+      try {
+        renderMyJourneyBar_();
+        if (typeof pinnedRoll !== 'undefined' && pinnedRoll && pinnedRoll !== _lastCelebratedRoll && typeof masterByRoll !== 'undefined' && masterByRoll[pinnedRoll]) {
+          const u = masterByRoll[pinnedRoll];
+          if (u.Status === 'PANEL' || (u.Cutoff > 0 && u.Total > u.Cutoff) || (u.Vacancies > 0 && u.SL_No <= u.Vacancies)) {
+            _lastCelebratedRoll = pinnedRoll;
+            window.fireSlstConfetti();
+          }
+        }
+      } catch (e) {}
+    };
+  }
+
+  // Skeleton Shimmer Observer on `#subjLoadingBar`!
+  const loadBar = el('subjLoadingBar');
+  if (loadBar && typeof MutationObserver !== 'undefined') {
+    const skEl = document.createElement('div');
+    skEl.id = 'uxShimmerBox';
+    skEl.className = 'ux-sk-overlay hidden';
+    skEl.innerHTML = '<div class="ux-sk-line" style="width:42%"></div><div class="ux-sk-line" style="width:94%"></div><div class="ux-sk-line" style="width:86%"></div><div class="ux-sk-line" style="width:70%;margin-bottom:0"></div>';
+    loadBar.parentNode.insertBefore(skEl, loadBar.nextSibling);
+    new MutationObserver(() => {
+      skEl.classList.toggle('hidden', loadBar.classList.contains('hidden'));
+    }).observe(loadBar, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  // --------------------------------------------------------------------------
+  // 5. TOP-15 DRAG-AND-DROP SCHOOL PREFERENCE BUILDER (LOCALSTORAGE + A4 PRINT)
+  // --------------------------------------------------------------------------
+  const TOP15_KEY = 'slst_v960_top15_schools';
+  let top15List = [];
+  try { top15List = JSON.parse(localStorage.getItem(TOP15_KEY) || '[]'); } catch (e) {}
+  let dragSrcIdx = -1;
+
+  function saveTop15_() {
+    try { localStorage.setItem(TOP15_KEY, JSON.stringify(top15List.slice(0, 15))); } catch (e) {}
+  }
+
+  function renderTop15Pane_() {
+    const pane = el('uxPane_top15');
+    if (!pane) return;
+    pane.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:9px">
+<div>
+<div class="strong" style="font-size:14.5px;color:var(--accent)">📋 Drag-and-Drop Top-15 School Preference Builder (XI–XII Counselling)</div>
+<div class="status-text" style="font-size:11.5px">Reorder by dragging or ▲/▼, strike off taken schools live inside Salt Lake DK-7/2, and print your A4 Counselling Hall Sheet!</div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<span class="pill p-panel mono">${top15List.length} / 15 Added</span>
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.printTop15()">🖨️ Print A4 Hall Sheet</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.open('map')">🗺️ Find Schools via Pin Map</button>
+</div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+<input id="uxTop15ManualName" style="flex:1;min-width:200px" placeholder="Quick-add any school name (or add from Pin-Code Map tab)…">
+<input id="uxTop15ManualDist" style="width:140px" placeholder="District / Block">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.addManualTop15()">+ Add School</button>
+</div>
+<div id="uxTop15ListWrap">${!top15List.length
+  ? '<div class="notice-box" style="margin:0;font-size:12px">No schools added yet! Click <strong>🗺️ Find Schools via Pin Map</strong> to search all <strong>3,460 official Phase-1 schools</strong> by Pin Code / Distance and click <strong>+ Top-15</strong>, or type a school above.</div>'
+  : top15List.map((s, idx) => `<div class="ux-pref-row ${s.struck ? 'is-struck' : ''}" draggable="true" ondragstart="UX_SUITE.dragStart(${idx})" ondragover="event.preventDefault()" ondrop="UX_SUITE.dragDrop(${idx})">
+<div style="display:flex;align-items:center;gap:9px;min-width:0">
+<span class="cmr-badge" style="min-width:30px;text-align:center">#${idx + 1}</span>
+<div style="min-width:0">
+<div class="strong" style="font-size:12.6px">${_esc(s.name)} ${s.code ? ('<span class="mono status-text" style="font-size:10.5px">[' + _esc(s.code) + ']</span>') : ''}</div>
+<div class="status-text" style="font-size:11px">${_esc(s.dist || '')}${s.km != null ? (' · ' + s.km + ' km') : ''}${s.stn ? (' · Near ' + _esc(s.stn)) : ''}${s.subj ? (' · ' + _esc(s.subj)) : ''}</div>
+</div>
+</div>
+<div style="display:flex;gap:4px;flex-shrink:0">
+<button type="button" class="btn btn-sm" style="padding:3px 7px" onclick="UX_SUITE.moveTop15(${idx},-1)" title="Move Up">▲</button>
+<button type="button" class="btn btn-sm" style="padding:3px 7px" onclick="UX_SUITE.moveTop15(${idx},1)" title="Move Down">▼</button>
+<button type="button" class="btn btn-sm" style="padding:3px 7px;color:var(--amber)" onclick="UX_SUITE.strikeTop15(${idx})" title="Strike off as Taken in Hall">${s.struck ? '↺ Undo' : '✕ Taken'}</button>
+<button type="button" class="btn btn-sm" style="padding:3px 7px;color:var(--rose)" onclick="UX_SUITE.delTop15(${idx})" title="Remove">🗑</button>
+</div>
+</div>`).join('')}</div>`;
+  }
+
+  // --------------------------------------------------------------------------
+  // 6. INTERACTIVE WEST BENGAL PIN-CODE SCHOOL & COMMUTE RADAR MAP
+  // --------------------------------------------------------------------------
+  let lastPinMapRes = null;
+  function renderPinMapPane_() {
+    const pane = el('uxPane_map');
+    if (!pane) return;
+    if (!el('uxMapOrigin')) {
+      pane.innerHTML = `<div class="strong" style="font-size:14.5px;color:var(--emerald);margin-bottom:4px">🗺️ Interactive West Bengal School &amp; Commute Distance Finder (3,460 Official Schools)</div>
+<div class="status-text" style="font-size:11.5px;margin-bottom:9px">Enter any WB 6-digit Pin Code (838 pins) or Railway Station (e.g., <code>700091</code>, <code>713101</code>, <code>Howrah</code>, <code>Burdwan</code>, <code>Malda</code>, <code>Siliguri</code>) to plot schools within 10 / 25 / 50 km!</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+<input id="uxMapOrigin" style="flex:1;min-width:170px" placeholder="Pin Code (e.g. 713101) or Station…" onkeydown="if(event.key==='Enter')UX_SUITE.searchPinMap()">
+<select id="uxMapRadius" style="padding:5px 8px"><option value="10">Within 10 km</option><option value="25" selected>Within 25 km</option><option value="50">Within 50 km</option><option value="100">Within 100 km</option></select>
+<select id="uxMapSubj" style="padding:5px 8px;max-width:170px"><option value="ALL">All Phase-1 Subjects</option></select>
+<select id="uxMapDist" style="padding:5px 8px;max-width:155px"><option value="ALL">All 22 Districts</option></select>
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.searchPinMap()">🔍 Plot Schools</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.35fr;gap:10px" id="uxMapGrid">
+<div style="padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);text-align:center">
+<canvas id="uxMapCanvas" width="340" height="320" style="width:100%;max-width:340px;height:auto;border-radius:10px;background:#071326"></canvas>
+<div class="status-text" id="uxMapPlotLbl" style="font-size:11px;margin-top:5px">Enter a Pin Code or Station &amp; click Plot Schools</div>
+</div>
+<div id="uxMapResults" style="max-height:360px;overflow-y:auto;padding-right:3px"><div class="status-text" style="padding:12px">Click <strong>🔍 Plot Schools</strong> to find nearest schools with Google Maps travel directions &amp; 1-click <strong>+ Top-15</strong> add!</div></div>
+</div>`;
+      UX_SUITE.searchPinMap(true);
+    }
+  }
+
+  function drawPinRadarCanvas_(res) {
+    const c = el('uxMapCanvas');
+    if (!c) return;
+    const g = c.getContext('2d');
+    const W = c.width, H = c.height, cx = W / 2, cy = H / 2, maxR = 135;
+    g.fillStyle = '#071326'; g.fillRect(0, 0, W, H);
+    // Concentric distance rings
+    [0.33, 0.66, 1.0].forEach((f, idx) => {
+      g.beginPath(); g.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+      g.strokeStyle = 'rgba(56,189,248,0.28)'; g.lineWidth = 1.2; g.stroke();
+      g.fillStyle = '#64748b'; g.font = '10px monospace';
+      g.fillText(Math.round((res.radiusKm || 25) * f) + 'km', cx + 4, cy - maxR * f + 11);
+    });
+    g.strokeStyle = 'rgba(148,163,184,0.18)';
+    g.beginPath(); g.moveTo(cx, 12); g.lineTo(cx, H - 12); g.moveTo(12, cy); g.lineTo(W - 12, cy); g.stroke();
+
+    const origin = res.origin;
+    const schools = res.schools || [];
+    if (origin) {
+      schools.slice(0, 80).forEach(s => {
+        const dLatKm = (s.lat - origin.lat) * 111;
+        const dLonKm = (s.lon - origin.lon) * 111 * Math.cos(origin.lat * Math.PI / 180);
+        const px = cx + (dLonKm / (res.radiusKm || 25)) * maxR;
+        const py = cy - (dLatKm / (res.radiusKm || 25)) * maxR;
+        if (px < 10 || px > W - 10 || py < 10 || py > H - 10) return;
+        g.beginPath(); g.arc(px, py, 4.2, 0, Math.PI * 2);
+        g.fillStyle = s.km <= 10 ? '#34d399' : (s.km <= 25 ? '#38bdf8' : '#fbbf24');
+        g.fill();
+      });
+      g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2);
+      g.fillStyle = '#f43f5e'; g.fill();
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke();
+      g.fillStyle = '#f8fafc'; g.font = 'bold 11px sans-serif';
+      g.fillText('📍 ' + origin.label, 12, H - 12);
+    } else {
+      g.fillStyle = '#94a3b8'; g.font = '12px sans-serif';
+      g.fillText('Type a WB Pin Code (e.g. 700091)', 64, cy - 8);
+      g.fillText('or Station (e.g. Burdwan, Howrah)', 62, cy + 12);
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 7. UNIVERSAL "ALL-4-EXAMS" CROSS-SLST OVERLAP RADAR
+  // --------------------------------------------------------------------------
+  function renderRadarPane_() {
+    const pane = el('uxPane_radar');
+    if (!pane) return;
+    if (!el('uxRadarInp')) {
+      pane.innerHTML = `<div class="strong" style="font-size:14.5px;color:#c084fc;margin-bottom:4px">📡 Universal "All-4-Exams" Cross-SLST Overlap Radar</div>
+<div class="status-text" style="font-size:11.5px;margin-bottom:9px">Search any <strong>Name</strong> (or 12-digit Roll No) across <strong>XI–XII PG + IX–X + Group C (Clerk) + Group D</strong> simultaneously!</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+<input id="uxRadarInp" style="flex:1;min-width:190px" placeholder="Candidate Name or 12-digit Roll No…" onkeydown="if(event.key==='Enter')UX_SUITE.runRadar()">
+<input id="uxRadarDob" style="width:140px" placeholder="DOB (optional DD-MM-YYYY)">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.runRadar()">📡 Scan All 4 Exams</button>
+</div>
+<div id="uxRadarOut"></div>`;
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // 8. OFFLINE EXAM-DAY SURVIVAL PACKET (1-CLICK CACHE + PRINT/PDF)
+  // --------------------------------------------------------------------------
+  function buildOfflinePacketHtml_() {
+    const u = (typeof pinnedRoll !== 'undefined' && pinnedRoll && typeof masterByRoll !== 'undefined') ? masterByRoll[pinnedRoll] : null;
+    const actName = (typeof activeSubject !== 'undefined' && activeSubject) ? activeSubject.name : 'WBSSC SLST 2025';
+    const dSel = el('ntsDistSel');
+    const distName = dSel ? dSel.value : 'Your Home District';
+    const zInfo = u ? (typeof getZoneInfo === 'function' ? getZoneInfo(u.Roll_No) : { name: u.Zone_Name, hq: u.Zone_HQ }) : { name: 'Regional SSC', hq: 'West Bengal' };
+    return `<div style="padding:14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12.2px;line-height:1.6">
+<div class="strong" style="font-size:15px;color:var(--accent);margin-bottom:6px">📦 WBSSC Exam-Day Offline Survival Packet</div>
+<div style="margin-bottom:8px"><strong>1. Pinned Candidate Profile:</strong> ${u ? (_esc(u.Name) + ' · Roll <code class="mono">' + _esc(u.Roll_No) + '</code> · ' + _esc(actName) + ' · Score <strong>' + u.Total + '</strong> · ' + _esc(u.Medium) + ' · ' + _esc(zInfo.name)) : '<em>No Roll pinned yet — pin your Roll No on the main Explorer first!</em>'}</div>
+<div style="margin-bottom:8px"><strong>2. Saved Top-15 School Preferences (${top15List.length}):</strong> ${top15List.length ? ('<ol style="margin:4px 0 0 18px;padding:0">' + top15List.map(s => '<li style="' + (s.struck ? 'text-decoration:line-through;opacity:0.6' : '') + '"><strong>' + _esc(s.name) + '</strong> (' + _esc(s.dist || '') + (s.km != null ? (' · ' + s.km + ' km') : '') + ')</li>').join('') + '</ol>') : '<em>None saved yet (add in Top-15 Schools tab).</em>'}</div>
+<div style="margin-bottom:8px"><strong>3. Mandatory Hall Documents (Original + 2 Self-Attested Xerox Sets):</strong><br>
+• Official Intimation Letter &amp; Admit Card &nbsp;• Photo ID (Voter ID / PAN / Passport)<br>
+• Age Proof (Madhyamik Admit / Birth Cert) &nbsp;• Academic Certificates (PG/B.Ed for AT · Class 10 for Clerk · Class VIII for Gr-D)<br>
+• WB Govt Caste / Valid OBC-NCL / EWS (2025-26) / PwD Certificate &nbsp;• 4–6 Recent Passport Photos</div>
+<div><strong>4. Regional SSC Office &amp; Helpline:</strong> Salt Lake DK-7/2 (Acharya Sadan EE-11 &amp; 11/1, Kolkata-700091) · Zone: <strong>${_esc(zInfo.name)} (${_esc(zInfo.hq || '')})</strong> · Home District: <strong>${_esc(distName)}</strong></div>
+</div>`;
+  }
+
+  function renderOfflinePane_() {
+    const pane = el('uxPane_offline');
+    if (!pane) return;
+    pane.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:9px">
+<div>
+<div class="strong" style="font-size:14.5px;color:var(--amber)">📦 1-Click Offline Exam-Day Survival Packet</div>
+<div class="status-text" style="font-size:11.5px">Works with ZERO internet inside crowded Salt Lake DK-7/2 &amp; Regional SSC verification halls!</div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.saveOfflineNow()">💾 Save Offline Snapshot</button>
+<button type="button" class="btn btn-amber btn-sm" onclick="UX_SUITE.printOfflinePacket()">🖨️ Print / Save PDF</button>
+</div>
+</div>
+<div id="uxOfflinePreview">${buildOfflinePacketHtml_()}</div>`;
+  }
+
+  // --------------------------------------------------------------------------
+  // 9. LIVE VERIFICATION & COUNSELLING HALL PULSE (ZONE-TAGGED PEER FEED)
+  // --------------------------------------------------------------------------
+  function renderPulsePane_() {
+    const pane = el('uxPane_pulse');
+    if (!pane) return;
+    if (!el('uxPulseZoneF')) {
+      pane.innerHTML = `<div class="strong" style="font-size:14.5px;color:var(--emerald);margin-bottom:4px">📢 Live Verification &amp; Counselling Hall Pulse (Real-Time Peer Updates)</div>
+<div class="status-text" style="font-size:11.5px;margin-bottom:9px">Post live queue SL numbers, document table speed &amp; hall updates for Salt Lake DK-7/2 and all 5 Regional SSC offices!</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:7px">
+<select id="uxPulseZoneIn"><option>Salt Lake DK-7/2</option><option>Eastern (Burdwan)</option><option>Northern (Malda)</option><option>Southern (Kolkata)</option><option>Western (Bankura)</option><option>South-Eastern (Barasat)</option></select>
+<select id="uxPulseExamIn"><option>XI–XII Phase-1</option><option>IX–X Interview</option><option>Group C (Clerk)</option><option>Group D (NTS)</option></select>
+<input id="uxPulseAuthorIn" placeholder="Your Name / Alias (optional)">
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+<input id="uxPulseMsgIn" style="flex:1;min-width:200px" placeholder="e.g. Table 4 running fast, SL 120 called inside DK-7/2…" onkeydown="if(event.key==='Enter')UX_SUITE.postPulse()">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.postPulse()">📢 Post Live Update</button>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+<select id="uxPulseZoneF" style="padding:4px 8px;font-size:11.8px" onchange="UX_SUITE.loadPulse()"><option value="ALL">All Zones / Halls</option><option>Salt Lake DK-7/2</option><option>Eastern (Burdwan)</option><option>Northern (Malda)</option><option>Southern (Kolkata)</option><option>Western (Bankura)</option><option>South-Eastern (Barasat)</option></select>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.loadPulse()">🔄 Refresh Feed</button>
+</div>
+<div id="uxPulseList" style="max-height:310px;overflow-y:auto"><div class="status-text">⏳ Syncing live hall pulse…</div></div>`;
+    }
+    UX_SUITE.loadPulse();
+  }
+
+  // --------------------------------------------------------------------------
+  // 10. 9:16 WHATSAPP STATUS / STORY SHARE CARDS (1080x1920) + SMART DEEP LINKS
+  // --------------------------------------------------------------------------
+  function drawStoryCard916_(kind) {
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1920;
+    const g = c.getContext('2d');
+    const grd = g.createLinearGradient(0, 0, 1080, 1920);
+    if (kind === 'typing') { grd.addColorStop(0, '#042f2e'); grd.addColorStop(1, '#0f172a'); }
+    else if (kind === 'salary') { grd.addColorStop(0, '#2e1065'); grd.addColorStop(1, '#0f172a'); }
+    else { grd.addColorStop(0, '#0c4a6e'); grd.addColorStop(1, '#1e1b4b'); }
+    g.fillStyle = grd; g.fillRect(0, 0, 1080, 1920);
+    g.strokeStyle = '#38bdf8'; g.lineWidth = 8; g.strokeRect(42, 42, 996, 1836);
+
+    g.fillStyle = '#38bdf8'; g.font = 'bold 34px sans-serif';
+    g.fillText('WBSSC SLST 2025 · OFFICIAL PORTAL', 88, 150);
+
+    if (kind === 'typing') {
+      let best = { net: 26.5, acc: 97, gross: 28.0 };
+      try {
+        const h = JSON.parse(localStorage.getItem('slst_nts_wpm_hist_v1') || '[]');
+        if (h.length) best = h.reduce((a, b) => (b.net > a.net ? b : a), h[0]);
+      } catch (e) {}
+      g.fillStyle = '#34d399'; g.font = 'bold 64px sans-serif';
+      g.fillText('GROUP C CLERK', 88, 290);
+      g.fillStyle = '#ffffff'; g.font = 'bold 52px sans-serif';
+      g.fillText('TYPING TEST CERTIFICATE', 88, 365);
+      g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(88, 460, 904, 480);
+      g.fillStyle = '#fbbf24'; g.font = 'bold 148px monospace';
+      g.fillText(Number(best.net).toFixed(1) + ' WPM', 140, 670);
+      g.fillStyle = '#34d399'; g.font = 'bold 44px sans-serif';
+      g.fillText('NET SPEED · ACCURACY: ' + best.acc + '%', 140, 770);
+      g.fillStyle = '#e2e8f0'; g.font = 'bold 34px sans-serif';
+      g.fillText(best.net >= 20 ? '✅ QUALIFIED WBSSC ≥ 20 NET WPM BENCHMARK' : '🎯 PRACTICING FOR ≥ 20 NET WPM', 140, 860);
+    } else if (kind === 'salary') {
+      const isC = ((el('ntsSalPost') || {}).value || 'C') === 'C';
+      const sal = isC ? '₹26,405 – ₹29,955' : '~₹20,050';
+      g.fillStyle = '#fbbf24'; g.font = 'bold 62px sans-serif';
+      g.fillText('WB ROPA 2019 SALARY', 88, 290);
+      g.fillStyle = '#ffffff'; g.font = 'bold 48px sans-serif';
+      g.fillText(isC ? 'GROUP C (CLERK · PAY LEVEL 6)' : 'GROUP D (NTS · PAY LEVEL 1)', 88, 365);
+      g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(88, 460, 904, 520);
+      g.fillStyle = '#34d399'; g.font = 'bold 92px monospace';
+      g.fillText(sal, 130, 660);
+      g.fillStyle = '#e2e8f0'; g.font = 'bold 36px sans-serif';
+      g.fillText('ESTIMATED MONTHLY IN-HAND', 130, 745);
+      g.fillText('Basic: ' + (isC ? '₹22,700' : '₹17,000') + ' + DA + HRA 12% + Medical ₹500', 130, 845);
+      g.fillText('+ 3% Yearly Increment · CAS · DCRB Pension', 130, 915);
+    } else {
+      const u = (typeof pinnedRoll !== 'undefined' && pinnedRoll && typeof masterByRoll !== 'undefined') ? masterByRoll[pinnedRoll] : null;
+      const actName = (typeof activeSubject !== 'undefined' && activeSubject) ? activeSubject.name : 'WBSSC SLST 2025';
+      g.fillStyle = '#fbbf24'; g.font = 'bold 60px sans-serif';
+      g.fillText('MERIT STATUS CARD', 88, 290);
+      g.fillStyle = '#ffffff'; g.font = 'bold 46px sans-serif';
+      g.fillText(String(actName).slice(0, 28), 88, 365);
+      g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(88, 460, 904, 560);
+      g.fillStyle = '#ffffff'; g.font = 'bold 54px sans-serif';
+      g.fillText(u ? String(u.Name).slice(0, 22) : 'PIN YOUR ROLL NO', 130, 580);
+      g.fillStyle = '#38bdf8'; g.font = 'bold 40px monospace';
+      g.fillText(u ? ('ROLL: ' + u.Roll_No) : 'Open Portal & Pin Roll', 130, 665);
+      g.fillStyle = '#34d399'; g.font = 'bold 110px monospace';
+      g.fillText(u ? String(u.Total) : 'SLST', 130, 825);
+      g.fillStyle = '#e2e8f0'; g.font = 'bold 34px sans-serif';
+      g.fillText(u ? (u.Zone_Name + ' · ' + u.Medium + ' · ' + (u.Vacancy_Rank || ('#' + u.SL_No))) : 'XI–XII · IX–X · Group C · Group D', 130, 935);
+    }
+
+    g.fillStyle = 'rgba(56,189,248,0.16)'; g.fillRect(88, 1520, 904, 240);
+    g.fillStyle = '#ffffff'; g.font = 'bold 42px sans-serif';
+    g.fillText('CHECK YOUR RANK, TYPING & CUTOFFS:', 130, 1610);
+    g.fillStyle = '#fbbf24'; g.font = 'bold 52px monospace';
+    g.fillText('tinyurl.com/slst2025phy', 130, 1700);
+
+    const a = document.createElement('a');
+    a.href = c.toDataURL('image/png');
+    a.download = 'WBSSC_SLST_2025_9x16_' + kind + '_Status.png';
+    a.click();
+    window.fireSlstConfetti();
+    _toast('📲 9:16 WhatsApp Status PNG downloaded!');
+  }
+
+  function renderStoryPane_() {
+    const pane = el('uxPane_story');
+    if (!pane) return;
+    const subKey = (typeof activeSubject !== 'undefined' && activeSubject) ? activeSubject.key : 'physics_pg';
+    const rollP = (typeof pinnedRoll !== 'undefined' && pinnedRoll) ? ('&roll=' + encodeURIComponent(pinnedRoll)) : '';
+    const deepLink = 'https://tinyurl.com/slst2025phy?subject=' + encodeURIComponent(subKey) + rollP;
+    pane.innerHTML = `<div class="strong" style="font-size:14.5px;color:#c084fc;margin-bottom:4px">📲 9:16 WhatsApp Status Share Cards &amp; Smart Deep Links</div>
+<div class="status-text" style="font-size:11.5px;margin-bottom:10px">Generate vertical 1080×1920 PNG cards ready for WhatsApp Status / Telegram / Instagram Stories!</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px;margin-bottom:12px">
+<div class="stat-tile"><div class="strong" style="font-size:13px;color:var(--emerald);margin-bottom:4px">⌨️ Clerk Typing Certificate</div><div class="status-text" style="font-size:11.3px;margin-bottom:8px">Exports your Personal Best Net WPM &amp; Accuracy as a 9:16 certificate!</div><button type="button" class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="UX_SUITE.downloadStory('typing')">⬇ 9:16 Typing PNG</button></div>
+<div class="stat-tile"><div class="strong" style="font-size:13px;color:var(--amber);margin-bottom:4px">💰 ROPA 2019 Salary Card</div><div class="status-text" style="font-size:11.3px;margin-bottom:8px">Shareable Group C / Group D in-hand salary breakdown story card!</div><button type="button" class="btn btn-amber btn-sm" style="width:100%;justify-content:center" onclick="UX_SUITE.downloadStory('salary')">⬇ 9:16 Salary PNG</button></div>
+<div class="stat-tile"><div class="strong" style="font-size:13px;color:var(--accent);margin-bottom:4px">🏆 Pinned Merit Rank Card</div><div class="status-text" style="font-size:11.3px;margin-bottom:8px">Exports your pinned XI–XII / IX–X / NTS Rank &amp; Score as a 9:16 card!</div><button type="button" class="btn btn-ai btn-sm" style="width:100%;justify-content:center" onclick="UX_SUITE.downloadStory('rank')">⬇ 9:16 Rank PNG</button></div>
+</div>
+<div class="stat-tile" style="border-color:rgba(56,189,248,0.42)">
+<div class="strong" style="font-size:13px;margin-bottom:5px">🔗 Smart Deep Link (Direct Subject + Pinned Roll)</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<input id="uxDeepLinkInp" readonly value="${_esc(deepLink)}" style="flex:1;min-width:200px;font-family:'JetBrains Mono',monospace;font-size:11.8px">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.copyDeepLink()">📋 Copy Link</button>
+<a class="btn btn-sm" style="color:var(--emerald)" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('WBSSC SLST 2025 (XI-XII, IX-X, Group C & D) Live Rank, 20 WPM Typing & Counselling Portal: ' + deepLink)}">💬 WhatsApp</a>
+</div>
+</div>`;
+  }
+
+  // --------------------------------------------------------------------------
+  // 11. UNIVERSAL QUICK JUMP (Ctrl+K) + ALL-IN-ONE SMART TOOLKIT MODAL SHELL
+  // --------------------------------------------------------------------------
+  const QUICK_TOOLS = [
+    { ico: '📋', title: 'Top-15 Drag-and-Drop School Preference Builder', sub: 'Reorder & strike off XI–XII schools + A4 Hall Sheet', run: () => UX_SUITE.open('top15') },
+    { ico: '🗺️', title: 'Interactive West Bengal Pin-Code School Map', sub: 'Find schools within 10 / 25 / 50 km of your Pin or Station', run: () => UX_SUITE.open('map') },
+    { ico: '📡', title: 'All-4-Exams Cross-SLST Overlap Radar', sub: 'Search Name / Roll across XI–XII + IX–X + Clerk + Group D', run: () => UX_SUITE.open('radar') },
+    { ico: '📦', title: 'Offline Exam-Day Survival Packet', sub: 'Save Rank + Top-15 + Checklist + Helpline offline & print PDF', run: () => UX_SUITE.open('offline') },
+    { ico: '📢', title: 'Live Verification & Counselling Hall Pulse', sub: 'Real-time peer updates from Salt Lake DK-7/2 & 5 SSC Zones', run: () => UX_SUITE.open('pulse') },
+    { ico: '📲', title: '9:16 WhatsApp Status Cards & Smart Deep Links', sub: 'Download Typing Certificate, Salary & Merit Story PNGs', run: () => UX_SUITE.open('story') },
+    { ico: '⌨️', title: 'Group C 20 WPM Typing Test + WPM Leaderboard + Excel Lab', sub: 'Split-Screen Exam Mode, Error Heatmap & All-WB Leaderboard', run: () => { UX_SUITE.close(); if (typeof openNtsCommandHub === 'function') openNtsCommandHub('typing'); } },
+    { ico: '📊', title: '38,374 Group C & D Deep Analytics Dashboard', sub: 'Regional Tie Ratios, GEN Category Mix & 3,003 Overlap', run: () => { UX_SUITE.close(); if (typeof openNtsCommandHub === 'function') openNtsCommandHub('analytics'); } },
+    { ico: '📚', title: 'All 23 WB Districts Home-District Viva + 30 Office Q&As', sub: 'District cheat sheets + Bengali TTS audio playback', run: () => { UX_SUITE.close(); if (typeof openNtsCommandHub === 'function') openNtsCommandHub('viva'); } },
+    { ico: '💰', title: 'ROPA 2019 Exact In-Hand Salary Calculator', sub: 'Group C (Level 6) & Group D (Level 1) + 10-Yr Projection', run: () => { UX_SUITE.close(); if (typeof openNtsCommandHub === 'function') openNtsCommandHub('salary'); } },
+    { ico: '🔆', title: 'Switch Outdoor Sunlight High-Contrast Mode', sub: 'Pure white / black legibility for bright outdoor queues', run: () => { UX_SUITE.close(); window.toggleTheme(); } }
+  ];
+
+  function ensureModal_() {
+    if (el('uxSuiteBackdrop')) return;
+    const bd = document.createElement('div');
+    bd.id = 'uxSuiteBackdrop';
+    bd.className = 'ux-cmd-backdrop hidden';
+    bd.onclick = e => { if (e.target === bd) UX_SUITE.close(); };
+    bd.innerHTML = `<div class="ux-cmd-box" onclick="event.stopPropagation()">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<div>
+<div class="strong" style="font-size:17px">⚡ WBSSC Smart Toolkit &amp; Quick Jump (v9.6.0)</div>
+<div class="status-text" style="font-size:11.4px">Press <kbd>Ctrl + K</kbd> anytime · Schools, Pin Map, 4-Exam Radar, Offline Packet, Live Hall Pulse &amp; 9:16 Cards</div>
+</div>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.close()">✕ Close</button>
+</div>
+<div class="ux-tabs" id="uxSuiteTabs">
+<button type="button" class="ux-tab-btn active" id="uxTab_jump" onclick="UX_SUITE.setTab('jump')">⚡ Quick Jump</button>
+<button type="button" class="ux-tab-btn" id="uxTab_top15" onclick="UX_SUITE.setTab('top15')">📋 Top-15 Schools</button>
+<button type="button" class="ux-tab-btn" id="uxTab_map" onclick="UX_SUITE.setTab('map')">🗺️ Pin-Code Map</button>
+<button type="button" class="ux-tab-btn" id="uxTab_radar" onclick="UX_SUITE.setTab('radar')">📡 4-Exam Radar</button>
+<button type="button" class="ux-tab-btn" id="uxTab_offline" onclick="UX_SUITE.setTab('offline')">📦 Offline Packet</button>
+<button type="button" class="ux-tab-btn" id="uxTab_pulse" onclick="UX_SUITE.setTab('pulse')">📢 Hall Pulse</button>
+<button type="button" class="ux-tab-btn" id="uxTab_story" onclick="UX_SUITE.setTab('story')">📲 9:16 Cards</button>
+</div>
+<div id="uxPane_jump">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+<input id="uxJumpInp" style="flex:1;min-width:210px;font-size:13.5px;padding:8px 11px" placeholder="Search tool (typing, map, salary, pulse) OR type Roll/Name to scan all 4 exams…" oninput="UX_SUITE.filterJump()" onkeydown="if(event.key==='Enter')UX_SUITE.jumpEnter()">
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.jumpEnter()">🔍 Search All 4 Exams</button>
+</div>
+<div id="uxJumpList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:7px;max-height:380px;overflow-y:auto"></div>
+</div>
+<div id="uxPane_top15" class="hidden"></div>
+<div id="uxPane_map" class="hidden"></div>
+<div id="uxPane_radar" class="hidden"></div>
+<div id="uxPane_offline" class="hidden"></div>
+<div id="uxPane_pulse" class="hidden"></div>
+<div id="uxPane_story" class="hidden"></div>
+</div>`;
+    document.body.appendChild(bd);
+  }
+
+  function renderJumpList_() {
+    const wrap = el('uxJumpList');
+    if (!wrap) return;
+    const q = String((el('uxJumpInp') || {}).value || '').trim().toLowerCase();
+    const list = QUICK_TOOLS.filter(t => !q || (t.title + ' ' + t.sub).toLowerCase().includes(q));
+    wrap.innerHTML = list.map((t, i) => `<button type="button" class="stat-tile" style="text-align:left;cursor:pointer;padding:9px 11px" onclick="UX_SUITE.runQuickTool(${QUICK_TOOLS.indexOf(t)})">
+<div class="strong" style="font-size:12.6px">${t.ico} ${_esc(t.title)}</div>
+<div class="status-text" style="font-size:11px;margin-top:2px">${_esc(t.sub)}</div>
+</button>`).join('') || '<div class="status-text" style="padding:10px">Press Enter or click <strong>🔍 Search All 4 Exams</strong> to look up "' + _esc(q) + '" across XI–XII, IX–X, Clerk &amp; Group D!</div>';
+  }
+
+  // --------------------------------------------------------------------------
+  // 12. UPGRADE CLERK TYPING TEST 2.0: SPLIT-SCREEN + ERROR HEATMAP +
+  //     ANONYMOUS ALL-WB DAILY WPM LEADERBOARD!
+  // --------------------------------------------------------------------------
+  let typingV2Wired = false;
+  function wireTypingTestV2_() {
+    if (typingV2Wired) return;
+    const pane = el('ntsPane_typing');
+    const passEl = el('ntsTypPassage'), inpEl = el('ntsTypInput'), resEl = el('ntsTypResult');
+    if (!pane || !passEl || !inpEl || !resEl) return;
+    typingV2Wired = true;
+
+    // Add Split-Screen Toggle + 9:16 Certificate button right in the typing controls
+    const barWrap = passEl.parentNode;
+    const splitBtn = document.createElement('button');
+    splitBtn.type = 'button';
+    splitBtn.className = 'btn btn-sm';
+    splitBtn.style.marginBottom = '7px';
+    splitBtn.textContent = '🖥️ Toggle Split-Screen Exam Mode';
+    splitBtn.onclick = () => {
+      let sp = el('uxTypSplitGrid');
+      if (!sp) {
+        sp = document.createElement('div');
+        sp.id = 'uxTypSplitGrid';
+        passEl.parentNode.insertBefore(sp, passEl);
+        sp.appendChild(passEl);
+        sp.appendChild(inpEl);
+      }
+      sp.classList.toggle('ux-split-typing');
+      _toast(sp.classList.contains('ux-split-typing') ? '🖥️ Split-Screen Exam Mode ON!' : 'Stacked Mode');
+    };
+    barWrap.insertBefore(splitBtn, passEl);
+
+    // Add Error Heatmap + All-WB Daily WPM Leaderboard box right inside `#ntsPane_typing`!
+    const lbCard = document.createElement('div');
+    lbCard.className = 'stat-tile';
+    lbCard.style.marginTop = '12px';
+    lbCard.style.borderColor = 'rgba(251,191,36,0.45)';
+    lbCard.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+<div>
+<div class="strong" style="font-size:14px;color:var(--amber)">🏆 All-West Bengal Group C Daily WPM Leaderboard &amp; Error Heatmap</div>
+<div class="status-text" style="font-size:11.4px">Finish any typing test (≥10 WPM, ≥75% acc) to submit your anonymous score &amp; compare against WB Clerk aspirants!</div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="btn btn-ai btn-sm" onclick="UX_SUITE.downloadStory('typing')">📲 9:16 Typing Certificate</button>
+<button type="button" class="btn btn-sm" onclick="UX_SUITE.loadWpmBoard()">🔄 Refresh Board</button>
+</div>
+</div>
+<div id="uxTypHeatmap" style="margin-bottom:8px"></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px">
+<input id="uxLbAlias" style="flex:1;min-width:150px;padding:5px 8px;font-size:12px" placeholder="Your Alias (e.g. Subhajit_Burdwan)">
+<select id="uxLbReg" style="padding:5px 8px;font-size:12px"><option>Eastern (Burdwan)</option><option>Northern (Malda)</option><option>Southern (Kolkata)</option><option>Western (Bankura)</option><option>South-Eastern (Barasat)</option></select>
+<button type="button" class="btn btn-primary btn-sm" onclick="UX_SUITE.submitWpmScore()">🏆 Submit Best WPM</button>
+</div>
+<div id="uxWpmBoardWrap" style="max-height:240px;overflow-y:auto"><div class="status-text">Click Refresh Board to view Top 20 WBSSC Clerk Typists.</div></div>`;
+    pane.appendChild(lbCard);
+
+    // Watch `#ntsTypResult` to compute Word Error Heatmap + trigger confetti on PASS!
+    if (typeof MutationObserver !== 'undefined') {
+      new MutationObserver(() => {
+        if (!resEl.classList.contains('hidden')) {
+          const txt = resEl.textContent || '';
+          if (txt.indexOf('QUALIFIED') >= 0) window.fireSlstConfetti();
+          // Compute missed words heatmap
+          const targetWords = (passEl.textContent || '').trim().split(/\s+/);
+          const typedWords = (inpEl.value || '').trim().split(/\s+/).filter(Boolean);
+          const misses = [];
+          typedWords.forEach((w, i) => {
+            if (i < targetWords.length && w !== targetWords[i]) misses.push({ got: w, exp: targetWords[i] });
+          });
+          const hm = el('uxTypHeatmap');
+          if (hm) {
+            hm.innerHTML = misses.length
+              ? ('<div style="padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.35);font-size:11.6px"><strong>🔥 Error Heatmap (' + misses.length + ' missed words):</strong> ' + misses.slice(0, 12).map(m => '<span class="pill p-st" style="margin:2px;font-size:10.5px">' + _esc(m.got) + ' → <strong>' + _esc(m.exp) + '</strong></span>').join('') + '</div>')
+              : '<div style="padding:7px 10px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.4);font-size:11.6px;color:var(--emerald)">🌟 <strong>Zero Word Errors!</strong> Flawless accuracy on this passage!</div>';
+          }
+        }
+      }).observe(resEl, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  // Hook `NTS_HUB.setSub` to auto-mount Typing Test 2.0 when user opens typing tab!
+  if (window.NTS_HUB && typeof window.NTS_HUB.setSub === 'function') {
+    const _origSetSub = window.NTS_HUB.setSub;
+    window.NTS_HUB.setSub = function(t) {
+      _origSetSub.apply(this, arguments);
+      if (t === 'typing') { wireTypingTestV2_(); UX_SUITE.loadWpmBoard(); }
+    };
+  }
+
+  // Global Ctrl+K / Cmd+K shortcut!
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && String(e.key || '').toLowerCase() === 'k') {
+      e.preventDefault();
+      UX_SUITE.open('jump');
+    } else if (e.key === 'Escape' && el('uxSuiteBackdrop') && !el('uxSuiteBackdrop').classList.contains('hidden')) {
+      UX_SUITE.close();
+    }
+  });
+
+  // Public `UX_SUITE` Controller
+  window.UX_SUITE = {
+    open(tabOpt) {
+      ensureModal_();
+      el('uxSuiteBackdrop').classList.remove('hidden');
+      this.setTab(tabOpt || 'jump');
+    },
+    close() {
+      const bd = el('uxSuiteBackdrop');
+      if (bd) bd.classList.add('hidden');
+    },
+    setTab(t) {
+      ['jump', 'top15', 'map', 'radar', 'offline', 'pulse', 'story'].forEach(k => {
+        const b = el('uxTab_' + k), p = el('uxPane_' + k);
+        if (b) b.classList.toggle('active', k === t);
+        if (p) p.classList.toggle('hidden', k !== t);
+      });
+      if (t === 'jump') { renderJumpList_(); setTimeout(() => { const i = el('uxJumpInp'); if (i) i.focus(); }, 40); }
+      if (t === 'top15') renderTop15Pane_();
+      if (t === 'map') renderPinMapPane_();
+      if (t === 'radar') renderRadarPane_();
+      if (t === 'offline') renderOfflinePane_();
+      if (t === 'pulse') renderPulsePane_();
+      if (t === 'story') renderStoryPane_();
+    },
+    toggleRail() { railCollapsed = !railCollapsed; renderMyJourneyBar_(); },
+    filterJump() { renderJumpList_(); },
+    runQuickTool(idx) { const t = QUICK_TOOLS[idx]; if (t && t.run) t.run(); },
+    jumpEnter() {
+      const q = String((el('uxJumpInp') || {}).value || '').trim();
+      if (!q) return;
+      this.setTab('radar');
+      if (el('uxRadarInp')) el('uxRadarInp').value = q;
+      this.runRadar();
+    },
+    addToTop15(s) {
+      if (!s || !s.name) return;
+      if (top15List.length >= 15) { _toast('Top-15 list is full! Remove one to add another.'); return; }
+      if (s.code && top15List.some(x => x.code === s.code)) { _toast('Already in your Top-15 list!'); return; }
+      top15List.push({ code: s.code || '', name: s.name, dist: s.dist || '', subj: s.subj || '', km: s.km != null ? s.km : null, stn: s.stn || '', struck: false });
+      saveTop15_();
+      _toast('✅ Added "' + s.name.slice(0, 26) + '" to Top-15 (' + top15List.length + '/15)!');
+    },
+    addManualTop15() {
+      const nm = String((el('uxTop15ManualName') || {}).value || '').trim();
+      const ds = String((el('uxTop15ManualDist') || {}).value || '').trim();
+      if (!nm) { _toast('Type a school name first'); return; }
+      this.addToTop15({ name: nm, dist: ds });
+      if (el('uxTop15ManualName')) el('uxTop15ManualName').value = '';
+      renderTop15Pane_();
+    },
+    moveTop15(idx, dir) {
+      const j = idx + dir;
+      if (j < 0 || j >= top15List.length) return;
+      const tmp = top15List[idx]; top15List[idx] = top15List[j]; top15List[j] = tmp;
+      saveTop15_(); renderTop15Pane_();
+    },
+    dragStart(idx) { dragSrcIdx = idx; },
+    dragDrop(idx) {
+      if (dragSrcIdx < 0 || dragSrcIdx === idx) return;
+      const [item] = top15List.splice(dragSrcIdx, 1);
+      top15List.splice(idx, 0, item);
+      dragSrcIdx = -1;
+      saveTop15_(); renderTop15Pane_();
+    },
+    strikeTop15(idx) { if (top15List[idx]) { top15List[idx].struck = !top15List[idx].struck; saveTop15_(); renderTop15Pane_(); } },
+    delTop15(idx) { top15List.splice(idx, 1); saveTop15_(); renderTop15Pane_(); },
+    printTop15() {
+      const w = window.open('', '_blank');
+      if (!w) { _toast('Allow popup to print A4 sheet'); return; }
+      const u = (typeof pinnedRoll !== 'undefined' && pinnedRoll && typeof masterByRoll !== 'undefined') ? masterByRoll[pinnedRoll] : null;
+      w.document.write('<html><head><title>WBSSC Top-15 School Preference Sheet</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #333;padding:7px;font-size:12px;text-align:left}th{background:#f1f5f9}<\/style><\/head><body><h2>WBSSC 2nd SLST 2025 — Personal Top-15 School Preference Sheet</h2><p>' + (u ? ('Candidate: <strong>' + _esc(u.Name) + '</strong> | Roll: ' + _esc(u.Roll_No) + ' | Score: ' + u.Total) : 'Generated via tinyurl.com/slst2025phy') + '</p><table><thead><tr><th>Pref</th><th>Code</th><th>School Name</th><th>District / Distance</th><th>Hall Status</th></tr></thead><tbody>' + top15List.map((s, i) => '<tr><td><strong>#' + (i + 1) + '</strong></td><td>' + _esc(s.code || '—') + '</td><td>' + _esc(s.name) + '</td><td>' + _esc(s.dist || '') + (s.km != null ? (' · ' + s.km + ' km') : '') + '</td><td>' + (s.struck ? 'TAKEN' : '☐ Open') + '</td></tr>').join('') + '</tbody></table><script>window.print();<\/script><\/body><\/html>');
+      w.document.close();
+    },
+    searchPinMap(isInit) {
+      const origin = String((el('uxMapOrigin') || {}).value || (isInit ? '700091' : '')).trim();
+      const rad = Number((el('uxMapRadius') || {}).value) || 25;
+      const subj = (el('uxMapSubj') || {}).value || 'ALL';
+      const dist = (el('uxMapDist') || {}).value || 'ALL';
+      const box = el('uxMapResults');
+      if (box) box.innerHTML = '<div class="ux-sk-overlay"><div class="ux-sk-line" style="width:70%"></div><div class="ux-sk-line" style="width:92%"></div><div class="ux-sk-line" style="width:80%"></div></div>';
+      google.script.run
+        .withSuccessHandler(res => {
+          if (!res || !res.ok) { if (box) box.innerHTML = '<div class="status-text" style="color:var(--rose)">Could not load geocoded schools.</div>'; return; }
+          lastPinMapRes = res;
+          const sSel = el('uxMapSubj'), dSel = el('uxMapDist');
+          if (sSel && sSel.options.length <= 1 && res.subjects) {
+            res.subjects.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sSel.appendChild(o); });
+          }
+          if (dSel && dSel.options.length <= 1 && res.districts) {
+            res.districts.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; dSel.appendChild(o); });
+          }
+          drawPinRadarCanvas_(res);
+          if (el('uxMapPlotLbl')) el('uxMapPlotLbl').textContent = (res.origin ? (res.origin.label + ' · ') : '') + res.totalMatched + ' schools within ' + res.radiusKm + ' km';
+          if (box) {
+            if (!res.schools.length) {
+              box.innerHTML = '<div class="notice-box" style="margin:0;font-size:12px">No schools matched within ' + res.radiusKm + ' km. Try expanding radius to 50 km or clearing Subject/District filter!</div>';
+              return;
+            }
+            box.innerHTML = res.schools.slice(0, 60).map((s, si) => `<div style="padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:6px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+<div class="strong" style="font-size:12.2px">${_esc(s.name)} <span class="mono status-text" style="font-size:10px">[${_esc(s.code)}]</span></div>
+${s.km != null ? ('<span class="pill p-panel mono" style="font-size:10px;flex-shrink:0">' + s.km + ' km</span>') : ''}
+</div>
+<div class="status-text" style="font-size:10.8px;margin:2px 0 5px">${_esc(s.dist)} · ${_esc(s.subj)} · ${_esc(s.med)}${s.stn ? (' · 🚆 ' + _esc(s.stn) + ' (' + s.stnKm + 'km)') : ''}</div>
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button type="button" class="btn btn-primary btn-sm" style="padding:2px 8px;font-size:10.5px" onclick="UX_SUITE.addMapSchool(${si})">+ Top-15</button>
+<a class="btn btn-sm" style="padding:2px 8px;font-size:10.5px" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">🧭 Directions</a>
+</div>
+</div>`).join('');
+          }
+        })
+        .withFailureHandler(err => {
+          if (box) box.innerHTML = '<div class="status-text" style="color:var(--rose)">Map Error: ' + _esc(err && err.message ? err.message : err) + '</div>';
+        })
+        .getP1SchoolPinMapData(origin, rad, subj, dist);
+    },
+    addMapSchool(idx) {
+      if (lastPinMapRes && lastPinMapRes.schools && lastPinMapRes.schools[idx]) {
+        this.addToTop15(lastPinMapRes.schools[idx]);
+      }
+    },
+    runRadar() {
+      const q = String((el('uxRadarInp') || {}).value || '').trim();
+      const dob = String((el('uxRadarDob') || {}).value || '').trim();
+      const out = el('uxRadarOut');
+      if (!q || q.length < 3) { _toast('Enter a Roll No or Name (min 3 chars)'); return; }
+      if (out) out.innerHTML = '<div class="ux-sk-overlay"><div class="ux-sk-line" style="width:65%"></div><div class="ux-sk-line" style="width:90%"></div></div>';
+      google.script.run
+        .withSuccessHandler(res => {
+          if (!out) return;
+          if (!res || !res.ok) { out.innerHTML = '<div class="status-text" style="color:var(--rose)">' + _esc((res && res.error) || 'Search error') + '</div>'; return; }
+          out.innerHTML = `<div class="notice-box" style="margin:0 0 9px;font-size:12px">${_esc(res.overlapSummary)}</div>` +
+            (res.hits || []).map(h => `<div style="padding:9px 11px;border-radius:11px;background:var(--surface-2);border:1px solid rgba(56,189,248,0.4);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<div>
+<span class="pill p-both" style="font-size:10px">${_esc(h.exam)}</span>
+<span class="pill p-panel" style="font-size:10px">${_esc(h.status)}</span>
+<div class="strong" style="font-size:13.5px;margin-top:3px">${_esc(h.name)} <span class="mono status-text">(${_esc(h.roll)})</span></div>
+<div class="status-text" style="font-size:11.2px">${_esc(h.subject)} · ${_esc(h.region)} · ${_esc(h.medium)} · ${_esc(h.category)} · DOB: ${_esc(h.dob || '—')}</div>
+</div>
+<div style="text-align:right">
+<div class="mono strong" style="font-size:17px;color:var(--accent)">${h.score}/${h.maxScore}</div>
+<div class="status-text mono" style="font-size:11px">${_esc(h.rank)}</div>
+</div>
+</div>`).join('');
+        })
+        .withFailureHandler(err => {
+          if (out) out.innerHTML = '<div class="status-text" style="color:var(--rose)">Error: ' + _esc(err && err.message ? err.message : err) + '</div>';
+        })
+        .universalSearchAllExams(q, dob);
+    },
+    saveOfflineNow() {
+      try {
+        localStorage.setItem('slst_v960_offline_packet_html', buildOfflinePacketHtml_());
+        localStorage.setItem('slst_v960_offline_saved_at', new Date().toLocaleString('en-IN'));
+        _toast('📦 Offline Exam-Day Survival Packet saved on your device!');
+      } catch (e) {}
+    },
+    printOfflinePacket() {
+      const w = window.open('', '_blank');
+      if (!w) { _toast('Allow popup to print PDF packet'); return; }
+      w.document.write('<html><head><title>WBSSC Exam-Day Survival Packet</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111;line-height:1.6}<\/style><\/head><body>' + buildOfflinePacketHtml_() + '<script>window.print();<\/script><\/body><\/html>');
+      w.document.close();
+    },
+    loadPulse() {
+      const zf = (el('uxPulseZoneF') || {}).value || 'ALL';
+      const box = el('uxPulseList');
+      google.script.run
+        .withSuccessHandler(res => {
+          if (!box || !res || !res.ok) return;
+          box.innerHTML = (res.posts || []).map(p => `<div class="ux-pulse-card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+<div><span class="pill p-both" style="font-size:9.8px">${_esc(p.zone)}</span> <span class="pill p-gen" style="font-size:9.8px">${_esc(p.exam)}</span> <strong style="font-size:11.8px">${_esc(p.author)}</strong></div>
+<span class="status-text" style="font-size:10.5px">${_esc(p.ts)}</span>
+</div>
+<div style="font-size:12.2px;margin-bottom:5px">${_esc(p.msg)}</div>
+<button type="button" class="btn btn-sm" style="padding:2px 8px;font-size:10.5px" onclick="UX_SUITE.upvotePulse('${_esc(p.id)}',this)">👍 Helpful (${p.upvotes})</button>
+</div>`).join('') || '<div class="status-text">No updates in this zone yet. Be the first to post!</div>';
+        })
+        .getHallPulseFeed(zf);
+    },
+    postPulse() {
+      const msg = String((el('uxPulseMsgIn') || {}).value || '').trim();
+      if (msg.length < 8) { _toast('Write at least 8 characters'); return; }
+      google.script.run
+        .withSuccessHandler(res => {
+          if (res && res.ok) {
+            if (el('uxPulseMsgIn')) el('uxPulseMsgIn').value = '';
+            _toast('📢 Live update posted to Hall Pulse!');
+            UX_SUITE.loadPulse();
+          } else _toast((res && res.error) || 'Could not post');
+        })
+        .submitHallPulsePost({
+          zone: (el('uxPulseZoneIn') || {}).value,
+          exam: (el('uxPulseExamIn') || {}).value,
+          author: (el('uxPulseAuthorIn') || {}).value,
+          msg: msg
+        });
+    },
+    upvotePulse(id, btn) {
+      if (btn) btn.disabled = true;
+      google.script.run.withSuccessHandler(res => {
+        if (btn && res && res.ok) btn.textContent = '👍 Helpful (' + res.upvotes + ')';
+      }).upvoteHallPulsePost(id);
+    },
+    loadWpmBoard() {
+      const box = el('uxWpmBoardWrap');
+      if (!box) return;
+      google.script.run.withSuccessHandler(res => {
+        if (!res || !res.ok || !res.topAll || !res.topAll.length) {
+          box.innerHTML = '<div class="status-text">No leaderboard entries yet — finish a typing test &amp; submit to claim #1 in West Bengal!</div>';
+          return;
+        }
+        box.innerHTML = `<table class="mini-tbl" style="width:100%"><thead><tr><th>#</th><th>Alias</th><th>Region</th><th class="num">Net WPM</th><th class="num">Acc</th></tr></thead><tbody>` +
+          res.topAll.map((r, i) => `<tr><td class="mono strong">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ('#' + (i + 1))}</td><td><strong>${_esc(r.alias)}</strong></td><td class="status-text">${_esc(r.region)}</td><td class="num mono strong" style="color:var(--emerald)">${r.netWpm}</td><td class="num mono">${r.acc}%</td></tr>`).join('') +
+          '</tbody></table>';
+      }).getNtsWpmLeaderboard();
+    },
+    submitWpmScore() {
+      let best = null;
+      try {
+        const h = JSON.parse(localStorage.getItem('slst_nts_wpm_hist_v1') || '[]');
+        if (h.length) best = h.reduce((a, b) => (b.net > a.net ? b : a), h[0]);
+      } catch (e) {}
+      if (!best) { _toast('Complete at least 1 typing test above first!'); return; }
+      google.script.run.withSuccessHandler(res => {
+        if (res && res.ok) {
+          window.fireSlstConfetti();
+          _toast('🏆 Score (' + best.net + ' Net WPM) added to All-WB Leaderboard!');
+          UX_SUITE.loadWpmBoard();
+        } else _toast((res && res.error) || 'Could not submit score');
+      }).submitNtsWpmScore({
+        alias: (el('uxLbAlias') || {}).value,
+        region: (el('uxLbReg') || {}).value,
+        netWpm: best.net, grossWpm: best.gross, acc: best.acc, errors: best.err, durSec: 180
+      });
+    },
+    downloadStory(kind) { drawStoryCard916_(kind); },
+    copyDeepLink() {
+      const inp = el('uxDeepLinkInp');
+      if (!inp) return;
+      try { navigator.clipboard.writeText(inp.value); _toast('🔗 Smart Deep Link copied!'); }
+      catch (e) { inp.select(); document.execCommand('copy'); _toast('🔗 Deep Link copied!'); }
+    }
+  };
+
+  // Mount Journey Bar on initial load!
+  setTimeout(renderMyJourneyBar_, 400);
+})();
+} catch (errUx) { console.error('[UX_SUITE]', errUx); }
 
 </script>
 </body>
