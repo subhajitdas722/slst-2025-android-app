@@ -1767,9 +1767,308 @@ tbody tr:hover td{background:var(--row-hover)!important}
 .nts-viva-card{padding:11px 13px;border-radius:12px;background:var(--surface-solid);border:1px solid var(--border);margin-bottom:8px}
 .nts-res-card{padding:12px 14px;border-radius:13px;background:var(--surface-solid);border:1px solid rgba(56,189,248,0.42);margin-bottom:8px}
 
+
+/* ===== v9.8.0 MOBILE-FIRST NATIVE APP SHELL (ANDROID / MOBILE ONLY) ===== */
+html,body{max-width:100vw;overflow-x:hidden !important;-webkit-text-size-adjust:100%}
+.apk-dl-only{display:none !important}
+
+#appSplashOverlay{
+  position:fixed;inset:0;z-index:100000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(ellipse 90% 55% at 50% 10%,rgba(56,189,248,0.22),transparent 65%),
+             radial-gradient(ellipse 80% 50% at 50% 95%,rgba(99,102,241,0.2),transparent 65%),
+             #040814;
+  color:#f8fafc;text-align:center;
+  transition:opacity 0.38s ease,visibility 0.38s ease;
+}
+#appSplashOverlay.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.app-sp-orb{
+  width:84px;height:84px;border-radius:26px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#0284c7,#6366f1 60%,#10b981);
+  box-shadow:0 0 0 8px rgba(56,189,248,0.14),0 18px 42px rgba(2,132,199,0.45);
+  animation:appSpPulse 1.8s ease-in-out infinite;
+  margin-bottom:18px;
+}
+@keyframes appSpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.app-sp-title{font-size:24px;font-weight:800;letter-spacing:-0.3px;margin-bottom:4px}
+.app-sp-sub{font-size:13.5px;color:#94a3b8;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;margin-bottom:24px;max-width:300px;line-height:1.45}
+.app-sp-bar-wrap{width:230px;height:7px;border-radius:99px;background:rgba(148,163,184,0.18);overflow:hidden;margin-bottom:12px}
+.app-sp-bar-fill{width:14%;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#818cf8,#34d399);transition:width 0.35s ease}
+.app-sp-status{font-size:12px;color:#7dd3fc;font-weight:600;min-height:18px}
+.app-sp-foot{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));font-size:11px;color:#64748b}
+
+#appSectionHome{
+  min-height:100dvh;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(26px + env(safe-area-inset-bottom,0px));
+  max-width:560px;margin:0 auto;
+  display:none;flex-direction:column;gap:12px;
+}
+body.app-home-mode #appSectionHome{display:flex}
+body.app-home-mode header.hero,
+body.app-home-mode main,
+body.app-home-mode .mobile-dock,
+body.app-home-mode #appSecTopBar,
+body.app-home-mode #appSecQuickStrip{display:none !important}
+
+.app-hm-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 12px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--border);backdrop-filter:blur(14px);
+}
+.app-hm-brand{display:flex;align-items:center;gap:9px}
+.app-hm-logo{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,#0284c7,#6366f1);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:18px;color:#fff;flex-shrink:0;
+}
+.app-hm-head{padding:2px 4px}
+.app-hm-head h2{margin:0;font-size:20px;font-weight:800;line-height:1.25}
+.app-hm-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+
+.app-sec-card{
+  position:relative;overflow:hidden;
+  border-radius:20px;padding:16px 16px 14px;
+  background:var(--surface-solid);
+  border:1.6px solid var(--border);
+  box-shadow:0 10px 28px rgba(2,6,23,0.32);
+  cursor:pointer;text-align:left;width:100%;color:var(--text);
+  transition:transform 0.14s ease,border-color 0.2s ease;
+}
+.app-sec-card:active{transform:scale(0.985)}
+.app-sec-card.c-xi{border-color:rgba(56,189,248,0.52);background:linear-gradient(145deg,rgba(14,165,233,0.16),rgba(12,20,38,0.92) 55%)}
+.app-sec-card.c-ix{border-color:rgba(251,191,36,0.52);background:linear-gradient(145deg,rgba(245,158,11,0.16),rgba(12,20,38,0.92) 55%)}
+.app-sec-card.c-nts{border-color:rgba(52,211,153,0.55);background:linear-gradient(145deg,rgba(16,185,129,0.16),rgba(12,20,38,0.92) 55%)}
+html[data-theme="light"] .app-sec-card.c-xi{background:linear-gradient(145deg,#e0f2fe,#ffffff 62%)}
+html[data-theme="light"] .app-sec-card.c-ix{background:linear-gradient(145deg,#fef3c7,#ffffff 62%)}
+html[data-theme="light"] .app-sec-card.c-nts{background:linear-gradient(145deg,#d1fae5,#ffffff 62%)}
+html[data-theme="sunlight"] .app-sec-card{background:#ffffff !important;border:2px solid #020617 !important;box-shadow:none !important}
+
+.app-sc-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.app-sc-ico{
+  width:46px;height:46px;border-radius:14px;font-size:24px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
+}
+.app-sc-title{font-size:17.5px;font-weight:800;line-height:1.22}
+.app-sc-bn{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.app-sc-tags{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.app-sc-tag{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(148,163,184,0.15);color:var(--text)}
+.app-sc-desc{font-size:12px;color:var(--muted);line-height:1.45;margin-bottom:10px}
+.app-sc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px dashed var(--border);font-size:12.5px;font-weight:800}
+.app-nts-quick-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.app-nts-qbtn{
+  border:1px solid rgba(52,211,153,0.45);background:rgba(16,185,129,0.12);
+  color:var(--text);border-radius:10px;padding:7px 6px;font-size:11px;font-weight:700;
+  text-align:center;cursor:pointer;min-height:38px;
+}
+
+.app-hm-utils{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.app-util-btn{
+  display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:14px;
+  background:var(--surface-solid);border:1px solid var(--border);color:var(--text);
+  font-size:12.2px;font-weight:700;cursor:pointer;min-height:46px;text-align:left;
+}
+
+#appSecTopBar{
+  display:none;
+  position:sticky;top:0;z-index:920;
+  align-items:center;justify-content:space-between;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;
+  background:var(--surface-solid);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 6px 20px rgba(2,6,23,0.28);
+}
+body.app-in-section #appSecTopBar{display:flex}
+body.app-in-section header.hero{display:none !important}
+body.app-in-section .level-switch{display:none !important}
+body.app-in-section .hl-deck,
+body.app-in-section #hlCardsRail,
+body.app-in-section #uxJourneyBar{display:none !important}
+body.app-sec-xi #ixLiveExpBanner{display:none !important}
+body.app-sec-nts #ixLiveExpBanner{display:none !important}
+
+#appSecQuickStrip{
+  display:none;gap:7px;overflow-x:auto;padding:8px 12px 4px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+#appSecQuickStrip::-webkit-scrollbar{display:none}
+body.app-in-section #appSecQuickStrip{display:flex}
+.app-qchip{
+  flex-shrink:0;display:inline-flex;align-items:center;gap:5px;
+  padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;
+  background:var(--surface-solid);border:1.2px solid var(--border);color:var(--text);
+  cursor:pointer;min-height:40px;white-space:nowrap;
+}
+.app-qchip.is-hi{border-color:rgba(56,189,248,0.55);background:rgba(14,165,233,0.14);color:var(--accent)}
+.app-qchip.is-gold{border-color:rgba(251,191,36,0.55);background:rgba(245,158,11,0.14);color:var(--amber)}
+.app-qchip.is-em{border-color:rgba(52,211,153,0.55);background:rgba(16,185,129,0.14);color:var(--emerald)}
+
+body.app-in-section main{
+  padding-top:6px !important;
+  padding-left:10px !important;
+  padding-right:10px !important;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important;
+}
+body.app-in-section .subject-bar-wrap,
+body.app-in-section .subj-strip{padding:8px 10px !important;border-radius:14px !important}
+body.app-in-section .subject-pills{gap:7px !important;scroll-snap-type:x proximity}
+body.app-in-section .subj-pill{min-height:40px !important;padding:8px 13px !important;font-size:12.5px !important;scroll-snap-align:start}
+body.app-in-section input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.app-in-section select,
+body.app-in-section textarea{font-size:15.5px !important;min-height:42px}
+body.app-in-section .btn{min-height:38px}
+body.app-in-section .m-card{padding:13px !important;border-radius:15px !important;margin-bottom:9px !important}
+body.app-in-section .m-card-name{font-size:15px !important}
+body.app-in-section .desktop-table{display:none !important}
+body.app-in-section .mobile-cards{display:block !important}
+body.app-in-section .nav-bar{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+body.app-in-section .nav-bar::-webkit-scrollbar{display:none}
+body.app-in-section .tabs{display:flex !important;flex-wrap:nowrap !important;width:max-content}
+body.app-in-section .tab{padding:8px 12px !important;font-size:12px !important;white-space:nowrap}
+
+body.app-in-section .mobile-dock{
+  display:grid !important;
+  grid-template-columns:repeat(5,1fr) !important;
+  padding:5px 4px calc(6px + env(safe-area-inset-bottom,0px)) !important;
+  height:auto !important;
+  background:var(--surface-solid) !important;
+  border-top:1.5px solid var(--border) !important;
+  box-shadow:0 -8px 24px rgba(2,6,23,0.4) !important;
+}
+body.app-in-section .mobile-dock .dock-btn{
+  display:flex !important;flex-direction:column;align-items:center;justify-content:center;
+  min-height:48px;padding:4px 2px;font-size:10.2px;font-weight:700;gap:2px;
+}
+body.app-in-section .mobile-dock .dock-btn.app-dock-hide{display:none !important}
+body.app-in-section .modal{width:100% !important;max-width:100% !important;border-radius:18px 18px 0 0 !important;max-height:92dvh !important}
+body.app-in-section .backdrop{align-items:flex-end !important;padding:0 !important}
+body.app-in-section .nts-grid-2,
+body.app-in-section .nts-kpi-row,
+body.app-in-section #uxMapGrid,
+body.app-in-section #proPane_xi>div,
+body.app-in-section #proPane_ix>div,
+body.app-in-section #proPane_nts>div{grid-template-columns:1fr !important}
+
 </style>
 </head>
-<body>
+<body class="app-home-mode">
+<div id="appSplashOverlay" role="status" aria-live="polite">
+  <div class="app-sp-orb">Φ</div>
+  <div class="app-sp-title">WBSSC SLST 2025</div>
+  <div class="app-sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
+  <div class="app-sp-bar-wrap"><div class="app-sp-bar-fill" id="appSpFill"></div></div>
+  <div class="app-sp-status" id="appSpStatus">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
+  <div class="app-sp-foot">v9.8.0 Mobile App · Loading data in background</div>
+</div>
+
+<section id="appSectionHome" aria-label="Choose WBSSC Exam Section">
+  <div class="app-hm-top">
+    <div class="app-hm-brand">
+      <div class="app-hm-logo">Φ</div>
+      <div>
+        <div class="strong" style="font-size:14.5px;line-height:1.15">WBSSC SLST 2025</div>
+        <div class="status-text" id="appHomeSyncPill" style="font-size:10.8px;color:var(--emerald)">🟢 Live Data Synced</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button type="button" class="btn btn-sm" style="padding:5px 9px;font-size:11.5px" onclick="toggleLang()">বাংলা/EN</button>
+      <button type="button" class="btn btn-sm" style="padding:5px 9px;font-size:13px" onclick="toggleTheme()" title="Dark / Light / Outdoor Sunlight">🔆</button>
+    </div>
+  </div>
+
+  <div class="app-hm-head">
+    <h2>কোন পরীক্ষার তথ্য দেখতে চান?</h2>
+    <p>Choose your exam section — only that section's data &amp; tools will open.</p>
+  </div>
+
+  <div class="app-sec-card c-xi" role="button" tabindex="0" onclick="APP_SHELL.enterSection('XI–XII')">
+    <div class="app-sc-row">
+      <div>
+        <div class="app-sc-title" style="color:var(--accent)">🎓 Class XI–XII (PG)</div>
+        <div class="app-sc-bn">একাদশ-দ্বাদশ (উচ্চ মাধ্যমিক · প্যানেল ও কাউন্সেলিং)</div>
+      </div>
+      <div class="app-sc-ico">🏛️</div>
+    </div>
+    <div class="app-sc-tags">
+      <span class="app-sc-tag" id="appCntXiTag">Final Panel + WL</span>
+      <span class="app-sc-tag" style="color:var(--amber)">3,460 Phase-1 Schools</span>
+      <span class="app-sc-tag" style="color:var(--emerald)">16–28 Dec · DK-7/2</span>
+    </div>
+    <div class="app-sc-desc">রিভাইজড প্যানেল, ওয়েটিং CMR, Net Queue, ফেজ-১ কাউন্সেলিং হাব, ৫–৫০ কিমি পিনকোড স্কুল ম্যাপ ও Top-15 স্কুল বিল্ডার।</div>
+    <div class="app-sc-foot" style="color:var(--accent)">
+      <span>শুধু XI–XII ডেটা দেখুন</span>
+      <span>Open XI–XII →</span>
+    </div>
+  </div>
+
+  <div class="app-sec-card c-ix" role="button" tabindex="0" onclick="APP_SHELL.enterSection('IX–X')">
+    <div class="app-sc-row">
+      <div>
+        <div class="app-sc-title" style="color:var(--amber)">📘 Class IX–X (GRAD)</div>
+        <div class="app-sc-bn">নবম-দশম (মাধ্যমিক · ইন্টারভিউ ও ভেরিফিকেশন)</div>
+      </div>
+      <div class="app-sc-ico">🎤</div>
+    </div>
+    <div class="app-sc-tags">
+      <span class="app-sc-tag" id="appCntIxTag">11 Subjects · 1.6×</span>
+      <span class="app-sc-tag" style="color:var(--emerald)">14 Verified Reports</span>
+      <span class="app-sc-tag" style="color:#c084fc">🎧 5-Ch Audio Story</span>
+    </div>
+    <div class="app-sc-desc">প্রিলিমিনারি ইন্টারভিউ তালিকা, ১৬ ডিসে রাউন্ড-২ নির্ঘণ্ট, ৮–১৩ ডিসে ১৪টি বাস্তব বোর্ড অভিজ্ঞতা, বাংলা অডিও স্টোরি ও AI ডেমো গ্রেডার।</div>
+    <div class="app-sc-foot" style="color:var(--amber)">
+      <span>শুধু IX–X ডেটা দেখুন</span>
+      <span>Open IX–X →</span>
+    </div>
+  </div>
+
+  <div class="app-sec-card c-nts" role="button" tabindex="0" onclick="APP_SHELL.enterSection('NTS','group_c_nts')">
+    <div class="app-sc-row">
+      <div>
+        <div class="app-sc-title" style="color:var(--emerald)">💼 Group C (Clerk) &amp; Group D</div>
+        <div class="app-sc-bn">১ম SLST শিক্ষাকর্মী ২০২৫ (ক্লার্ক ও গ্রুপ D)</div>
+      </div>
+      <div class="app-sc-ico">⌨️</div>
+    </div>
+    <div class="app-sc-tags">
+      <span class="app-sc-tag" style="color:var(--accent)">11,321 Clerk</span>
+      <span class="app-sc-tag" style="color:var(--emerald)">27,053 Group D</span>
+      <span class="app-sc-tag" style="color:var(--amber)">244 Cutoffs · 20 WPM</span>
+    </div>
+    <div class="app-sc-desc">৩৮,৩৭৪ প্রার্থীর লাইভ জোন র‍্যাঙ্ক, ২৪৪ কাট-অফ, ফ্রি ২০ WPM টাইপিং লিডারবোর্ড, MS Excel ল্যাব, ২৩ জেলার ভাইভা অডিও ও ROPA 19 বেতন।</div>
+    <div class="app-nts-quick-row">
+      <button type="button" class="app-nts-qbtn" onclick="event.stopPropagation();APP_SHELL.enterSection('NTS','group_c_nts')">💼 Group C</button>
+      <button type="button" class="app-nts-qbtn" onclick="event.stopPropagation();APP_SHELL.enterSection('NTS','group_d_nts')">🏫 Group D</button>
+      <button type="button" class="app-nts-qbtn" style="border-color:rgba(168,85,247,0.5);background:rgba(168,85,247,0.14)" onclick="event.stopPropagation();APP_SHELL.enterSection('NTS','hub')">⌨️ Typing/Viva</button>
+    </div>
+  </div>
+
+  <div class="app-hm-utils">
+    <button type="button" class="app-util-btn" style="border-color:rgba(251,191,36,0.5)" onclick="PRO_SUITE.open('xi')"><span>👑</span><span>Pro Suite<br><span class="status-text" style="font-size:10px;font-weight:500">₹25+ UPI · 1 Free Trial</span></span></button>
+    <button type="button" class="app-util-btn" style="border-color:rgba(168,85,247,0.45)" onclick="UX_SUITE.open('radar')"><span>📡</span><span>4-Exam Radar<br><span class="status-text" style="font-size:10px;font-weight:500">All-Lists Overlap Check</span></span></button>
+    <button type="button" class="app-util-btn" style="border-color:rgba(52,211,153,0.45)" onclick="UX_SUITE.open('pulse')"><span>📢</span><span>Live Hall Pulse<br><span class="status-text" style="font-size:10px;font-weight:500">DK-7/2 &amp; 5 SSC Zones</span></span></button>
+    <button type="button" class="app-util-btn" style="border-color:rgba(56,189,248,0.45)" onclick="PRO_SUITE.open('ref')"><span>🎁</span><span>7 Days Free Pro<br><span class="status-text" style="font-size:10px;font-weight:500">Invite 3 WBSSC Friends</span></span></button>
+  </div>
+</section>
+
+<div id="appSecTopBar">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0">
+    <button type="button" class="btn btn-sm" style="padding:6px 10px;font-size:12.5px;font-weight:800;border-radius:10px" onclick="APP_SHELL.goHome()">← Home</button>
+    <div style="min-width:0">
+      <div id="appSecBarTitle" class="strong" style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Class XI–XII (PG)</div>
+      <div id="appSecBarSub" class="status-text" style="font-size:10.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">WBSSC SLST 2025</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:5px;flex-shrink:0">
+    <button type="button" class="btn btn-sm" style="padding:5px 8px;font-size:11.5px;border-color:rgba(251,191,36,0.55);color:var(--amber)" onclick="APP_SHELL.openSectionPro()">👑 Pro</button>
+    <button type="button" class="btn btn-sm" style="padding:5px 8px;font-size:13px" onclick="toggleTheme()" title="Theme / Sunlight">🔆</button>
+    <button type="button" class="btn btn-sm btn-primary" style="padding:5px 9px;font-size:12px" onclick="openMobileHub()">☰</button>
+  </div>
+</div>
+<div id="appSecQuickStrip"></div>
 <div class="aurora-bg" aria-hidden="true">
 <div class="aurora-orb aurora-orb-1"></div>
 <div class="aurora-orb aurora-orb-2"></div>
@@ -2086,14 +2385,14 @@ tbody tr:hover td{background:var(--row-hover)!important}
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
 <span class="p1-live-badge"><span class="live-dot"></span>লাইভ আপডেট · IX–X</span>
 <span class="strong" style="font-size:15px">🎙️ IX–X লাইভ ইন্টারভিউ ও ভেরিফিকেশন অভিজ্ঞতা হাব</span>
-<span class="pill p-panel" style="font-size:10.5px"><span id="ixBannerExpCnt">7</span>টি যাচাইকৃত রিপোর্ট</span>
+<span class="pill p-panel" style="font-size:10.5px"><span id="ixBannerExpCnt">14</span>টি যাচাইকৃত রিপোর্ট</span>
 </div>
 <span class="status-text" style="font-size:11.2px">৫টি রিজিওনাল বোর্ডের বাস্তব অভিজ্ঞতা ও প্রশ্নোত্তর (বাংলায়)</span>
 </div>
 <div class="ix-show-grid">
 <div class="ix-show-tile">
 <strong style="color:var(--amber)">⚠️ ভেরিফিকেশন কড়া নিয়ম (ইন্টিমেশন লেটার)</strong>
-ডকুমেন্ট <b>২১.০৭.২০২৫</b>-এর মধ্যে · <b>EWS:</b> ০১.০৪–১২.০৮.২০২৫ · <b>OBC:</b> ১৮.০৫.২০২৬ বা তার পরের (945/1037-BCW) · পাসের বছরের <b>B.Ed. NCTE</b> ও <b>নাগরিকত্ব অ্যাফিডেভিট</b>।
+<b>২ কপি ইন্টিমেশন লেটার</b> · ডকুমেন্ট <b>২১.০৭.২০২৫</b>-এর মধ্যে · <b>EWS:</b> ০১.০৪–১২.০৮.২০২৫ · <b>OBC:</b> পুরোনো + ১৮.০৫.২০২৬+ নতুন কপি · পাসের বছরের <b>B.Ed. NCTE</b> ও <b>নাগরিকত্ব অ্যাফিডেভিট</b>।
 </div>
 <div class="ix-show-tile">
 <strong style="color:var(--emerald)">✅ নিশ্চিন্ত থাকুন (স্পট রিজেকশন নয়)</strong>
@@ -2101,7 +2400,7 @@ B.Ed. পাসের বছরের NCTE প্রমাণ সঙ্গে �
 </div>
 <div class="ix-show-tile">
 <strong style="color:var(--accent)">🧑‍🏫 বোর্ড, ডেমো ও সঠিক তারিখ মনে রাখুন</strong>
-গড় ডেমো <b>২–৫ মি.</b>, ভাইভা <b>৫–১৪ মি.</b> · নিজস্ব টপিক প্রায় সব বোর্ডেই এলাউড · বিজ্ঞপ্তিতে রেঞ্জ দেওয়া আছে — আপনার স্কোরকার্ডে <b>সঠিক তারিখ, সময় ও বোর্ড নং</b> সেভ করুন!
+হোয়াইটবোর্ড ও মার্কার (কলকাতায় <b>৪ মি. কড়া টাইমার</b>) · ডেমো <b>২–৫ মি.</b>, ভাইভা <b>৬–১৫ মি.</b> · বারাসাতে আগের প্রার্থীর আঁকা ছবি থেকেও ডেমো দিয়েছে — <b>৪–৫টি ব্যাকআপ টপিক</b> (Botany/Zoology/Physiology) তৈরি রাখুন!
 </div>
 </div>
 <div class="ix-mini-ticker" id="ixBannerMiniTicker"></div>
@@ -3662,17 +3961,21 @@ onerror="this.style.display='none';document.getElementById('creatorFallback').st
 <strong>Source:</strong> WBSSC 2nd SLST (AT) 2025 Final Panel &amp; Waiting List (Revised) · Memo No. 2326/7028 A/CSSC/ESTT/2026 dated 04.12.2026 · <span id="footerSubjectText">Physics (PG)</span>, All Mediums (Bengali, English, Hindi, Urdu). Combined Merit Rank (CMR) &amp; Effective Net Waiting Queue are independent analytical metrics. Subject to pending writ petition <strong>WPA 12434 of 2025</strong>. Verify official details at <a href="https://westbengalssc.com" target="_blank" rel="noopener" style="color:var(--accent)">westbengalssc.com</a> · <a href="#" onclick="event.preventDefault();openFeedbackModal()" style="color:var(--emerald);font-weight:700">📝 Share Feedback / Report Issue</a>.
 </footer>
 </main>
-<nav class="mobile-dock">
-<button class="dock-btn active" id="d-unique" onclick="setTab('unique')"><span class="ico">🏆</span><span data-i18n="dockMerit">Merit</span></button>
-<button class="dock-btn mob-overflow-tab" id="d-entries" onclick="setTab('entries')"><span class="ico">📑</span><span data-i18n="dockEntries">Entries</span></button>
-<button class="dock-btn" id="d-analytics" onclick="setTab('analytics')"><span class="ico">📊</span><span data-i18n="dockCharts">Cutoffs</span></button>
-<button class="dock-btn mob-overflow-tab" id="d-simulator" onclick="setTab('simulator')"><span class="ico">🎯</span><span data-i18n="dockSim">Sim</span></button>
-<button class="dock-btn mob-overflow-tab" id="d-compare" onclick="setTab('compare')"><span class="ico">⚖️</span><span data-i18n="dockCmp">Compare</span></button>
-<button class="dock-btn mob-overflow-tab" id="d-schools" onclick="setTab('schools')"><span class="ico">🏫</span><span data-i18n="dockSchools">Schools</span></button>
-<button class="dock-btn mob-overflow-tab" id="d-vacancies" onclick="setTab('vacancies')"><span class="ico">🏛️</span><span data-i18n="dockVac">Vacancies</span></button>
-<button class="dock-btn" id="d-p1hub" onclick="openP1CommandHub('card')"><span class="ico">🏛️</span><span>Phase-1</span></button>
-<button class="dock-btn" id="d-mockstudio" onclick="setTab('mockstudio')"><span class="ico">🎬</span><span>মক ডেমো</span></button>
-<button class="dock-btn" id="d-more" onclick="openMobileHub()"><span class="ico">☰</span><span data-i18n="dockMore">More</span></button>
+<nav class="mobile-dock" id="appMobDock">
+<button class="dock-btn" id="d-home" onclick="APP_SHELL.goHome()"><span class="ico">🏠</span><span>Home</span></button>
+<button class="dock-btn active" id="d-unique" onclick="setTab('unique')"><span class="ico">🏆</span><span>List</span></button>
+<button class="dock-btn" id="d-ctxhub" onclick="APP_SHELL.openContextHub()"><span class="ico" id="dCtxIco">🏛️</span><span id="dCtxLbl">Phase-1</span></button>
+<button class="dock-btn" id="d-ai" onclick="openAiModal()"><span class="ico">🤖</span><span>SUBHA AI</span></button>
+<button class="dock-btn" id="d-pro" onclick="APP_SHELL.openSectionPro()"><span class="ico">👑</span><span>Pro</span></button>
+<button class="dock-btn app-dock-hide" id="d-entries" onclick="setTab('entries')"></button>
+<button class="dock-btn app-dock-hide" id="d-analytics" onclick="setTab('analytics')"></button>
+<button class="dock-btn app-dock-hide" id="d-simulator" onclick="setTab('simulator')"></button>
+<button class="dock-btn app-dock-hide" id="d-compare" onclick="setTab('compare')"></button>
+<button class="dock-btn app-dock-hide" id="d-schools" onclick="setTab('schools')"></button>
+<button class="dock-btn app-dock-hide" id="d-vacancies" onclick="setTab('vacancies')"></button>
+<button class="dock-btn app-dock-hide" id="d-p1hub" onclick="openP1CommandHub('card')"></button>
+<button class="dock-btn app-dock-hide" id="d-mockstudio" onclick="setTab('mockstudio')"></button>
+<button class="dock-btn app-dock-hide" id="d-more" onclick="openMobileHub()"></button>
 </nav>
 <div class="fab-stack" id="portalFabStack" aria-label="Quick navigation">
 <button type="button" class="fab-btn is-focus hidden" id="fabFocusBtn" onclick="if(window.P1_HUB) P1_HUB.openFocusMode()">⚡ Hall Focus</button>
@@ -5046,8 +5349,8 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
 <div class="bn-audio-card" id="intExpAudioCard">
 <div class="bn-audio-top">
 <div>
-<div class="strong" style="font-size:14px;color:var(--emerald)">🎧 <span id="bnAudioTitle">বাংলা অডিও ব্রিফিং — ৮–১২ ডিসে ১২টি রিপোর্ট, লাইফ সায়েন্স ও মুচলেকা নিয়ম</span></div>
-<div class="status-text" id="bnAudioSub" style="font-size:11.3px">এক ক্লিকে শুনুন: ডেমো নিয়ম, B.Ed. NCTE আশ্বাস, Memo 2098 তারিখ ও বোর্ডের আসল প্রশ্ন!</div>
+<div class="strong" style="font-size:14px;color:var(--emerald)">🎧 <span id="bnAudioTitle">বাংলা অডিও স্টোরি — ৮–১৩ ডিসে ১৪টি রিপোর্ট, বাংলা-জীবনবিজ্ঞান ও ১৬ ডিসে গাইড</span></div>
+<div class="status-text" id="bnAudioSub" style="font-size:11.3px">এক ক্লিকে শুনুন: ১২ ডিসে ২-কপি ইন্টিমেশন ও OBC নিয়ম, ৪-মি. টাইমার, বারাসাত হৃৎপিণ্ড ডেমো ও বাংলা-জীবনবিজ্ঞানের হুবহু প্রশ্ন!</div>
 </div>
 <span class="pill p-panel" id="bnAudioModePill">🔊 বাংলা ভয়েস রেডি</span>
 </div>
@@ -5503,14 +5806,24 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
       var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
       if (capApp && capApp.addListener) {
         capApp.addListener('backButton', function() {
+          var uxBd = document.getElementById('uxSuiteBackdrop');
+          if (uxBd && !uxBd.classList.contains('hidden') && window.UX_SUITE) { window.UX_SUITE.close(); return; }
+          var prBd = document.getElementById('proSuiteBackdrop');
+          if (prBd && !prBd.classList.contains('hidden') && window.PRO_SUITE) { window.PRO_SUITE.close(); return; }
           var openMod = document.querySelector('.backdrop.open, .p1g-hall-modal.open, .p1f-overlay.open');
           if (openMod) {
             document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
             return;
           }
-          if (typeof activeTab !== 'undefined' && activeTab !== 'unique' && typeof setTab === 'function') {
-            setTab('unique');
-            return;
+          if (document.body.classList.contains('app-in-section')) {
+            if (typeof activeTab !== 'undefined' && activeTab !== 'unique' && typeof setTab === 'function') {
+              setTab('unique');
+              return;
+            }
+            if (window.APP_SHELL && window.APP_SHELL.goHome) {
+              window.APP_SHELL.goHome();
+              return;
+            }
           }
           capApp.exitApp();
         });
@@ -16503,7 +16816,7 @@ publishPublic: pub ? Boolean(pub.checked) : true,
 sendEmail: ml ? Boolean(ml.checked) : false
 });
 }
-const DEFAULT_BN_AUDIO_CHAPTERS_ = [{"id":"ch1","num":"১","short":"১. ৮–১২ ডিসে চিত্র","title":"অধ্যায় ১: ৮–১২ ডিসেম্বর সার্বিক চিত্র (বাংলা ও জীবনবিজ্ঞান)","text":"নমস্কার, WBSSC দ্বিতীয় SLST ২০২৫ নবম-দশম স্তরের ১২ই ডিসেম্বর পর্যন্ত সর্বশেষ বাংলা অডিও ব্রিফিংয়ে আপনাকে স্বাগত। ৮ই ডিসেম্বর থেকে বাংলা এবং ১১ই ডিসেম্বর থেকে জীবনবিজ্ঞানের প্রথম রাউন্ড ইন্টারভিউ শুরু হয়েছে। আর ১৬ই ডিসেম্বর থেকে ৬ই ফেব্রুয়ারি ২০২৭ পর্যন্ত বাকি সাতটি বিষয়ের দ্বিতীয় রাউন্ড চলবে। বারোটি যাচাইকৃত রিপোর্ট অনুযায়ী প্রতিটি বোর্ডে তিন থেকে পাঁচজন সদস্য থাকছেন, গড় ইন্টারভিউ ছয় থেকে সাত মিনিট চলছে এবং সামগ্রিক পরিবেশ আন্তরিক ও সহযোগিতাপূর্ণ।"},{"id":"ch2","num":"২","short":"২. ভেরিফিকেশন ও মুচলেকা","title":"অধ্যায় ২: কড়া ভেরিফিকেশন, B.Ed. NCTE, বোনাফাইড ও ১০ দিনের মুচলেকা","text":"ভেরিফিকেশন টেবিলে ইন্টিমেশন লেটার, আধার কার্ড, মাধ্যমিক অ্যাডমিট, স্নাতকের তিন বছরের মার্কশিট, OBC-NCL ও EWS-এর বৈধ বছর খুব খুঁটিয়ে দেখা হচ্ছে। বিশেষত ভিনরাজ্য ও বেসরকারি B.Ed. প্রার্থীদের পাসের বছরের NCTE অনুমোদন চাওয়া হচ্ছে। বারাসাত জোনে এর পাশাপাশি B.Ed. কলেজ লিভিং বা বোনাফাইড সার্টিফিকেট চাওয়া হয়েছে, আর পূর্ব জোন বর্ধমানে বিশ্ববিদ্যালয়ের অ্যাফিলিয়েশন কন্টিনিউয়েশন লেটারও গৃহীত হচ্ছে। তবে কোনো কাগজ বাকি থাকলেও কারোর ইন্টারভিউ বাতিল হচ্ছে না — পশ্চিমাঞ্চল বাঁকুড়ায় দশ দিন বা কুড়িই ডিসেম্বর পর্যন্ত সময় দিয়ে লিখিত মুচলেকা নিয়ে নিশ্চিন্তে ইন্টারভিউ নেওয়া হচ্ছে।"},{"id":"ch3","num":"৩","short":"৩. হোয়াইটবোর্ড ও ৪-মি. টাইমার","title":"অধ্যায় ৩: হোয়াইটবোর্ড-মার্কার, ৪-মিনিট টাইমার ও ৪–৫টি ব্যাকআপ টপিক","text":"ডেমো ক্লাসের ক্ষেত্রে কয়েকটি বাস্তব পরিবর্তন মাথায় রাখুন। প্রতিটি কেন্দ্রে চকের বদলে হোয়াইটবোর্ড ও মার্কার পেন ব্যবহার হচ্ছে। কলকাতা সাউদার্ন জোনে ১১ই ডিসেম্বর জীবনবিজ্ঞান বোর্ডে চার মিনিটের কড়া অ্যালার্ম টাইমার চালু ছিল। বেশিরভাগ বোর্ডে নিজের পছন্দের টপিক পড়ানো গেলেও বাঁকুড়ায় বারবার একই কবিতা যেমন আয় আরো বেঁধে বেঁধে থাকি বলায় কিছু বোর্ড টপিক বদলাতে বলেছে — তাই আলাদা অধ্যায় থেকে চার থেকে পাঁচটি ব্যাকআপ টপিক তৈরি রাখুন। আর প্যানেলকে ছাত্র ভেবে নাটকীয় B.Ed. অভিনয় করবেন না; বোর্ডের নির্দেশ মেনে এক মিনিটের মধ্যেই মূল বিষয়ে ঢুকে স্পষ্টভাবে বোঝান।"},{"id":"ch4","num":"৪","short":"৪. বাংলা ও B.Ed. প্রশ্ন","title":"অধ্যায় ৪: বাংলা (বারাসাত, বাঁকুড়া, পূর্ব-পশ্চিম) ও B.Ed. মেথডের আসল প্রশ্ন","text":"বাংলার সাম্প্রতিক বোর্ডে কারক, সমাস ও সংক্ষেপ বানানের পাশাপাশি স্পেশাল পেপার থেকে গভীর প্রশ্ন হচ্ছে। বারাসাত বোর্ড দুইয়ে মধুসূদনের কৃষ্ণকুমারী নাটক, বুড়ো শালিকের ঘাড়ে রোঁ ও একেই কি বলে সভ্যতা প্রহসনের শ্রেষ্ঠত্ব, আর B.Ed. মেথড থেকে আরোহী পদ্ধতি, স্কিমা এবং বৌদ্ধিক বিকাশ ধরা হয়েছে। পশ্চিমাঞ্চলে সারদামঙ্গল, তুঙ্গভদ্রার তীরে, রক্তকরবীর অপ্রধান চরিত্র, মাথুর, প্রেমবৈচিত্র্য ও আক্ষেপানুরাগ এবং ১১ই ডিসেম্বর বাঁকুড়ায় শঙ্খ ঘোষের পেশা, কবিতার মুহূর্ত ও লোকসাহিত্য থেকে প্রশ্ন এসেছে।"},{"id":"ch5","num":"৫","short":"৫. জীবনবিজ্ঞান (কলকাতা)","title":"অধ্যায় ৫: ১১ ডিসে কলকাতা লাইফ সায়েন্সের আসল প্রশ্ন ও শেষ পরামর্শ","text":"১১ই ডিসেম্বর কলকাতা সাউদার্ন জোনের জীবনবিজ্ঞান বোর্ডে সালোকসংশ্লেষের আলোক দশা ডেমো থেকে জলের আলোক-বিশ্লেষণে ম্যাঙ্গানিজ-ক্লোরাইড কমপ্লেক্স, লাল ও নীল আলোর শোষণ বর্ণালি, এমারসন প্রভাব, কলা পাতা ও গাঢ় সবুজ পাতার রঙের পার্থক্য, অ্যান্টিবডির গঠন এবং ADH বা ভ্যাসোপ্রেসিন হরমোন ধরা হয়েছে। অন্য প্রার্থীদের চলন-গমনে ওয়াকিং পাম গাছ এবং নিউরনে সল্টেটরি কন্ডাকশন ও মেমোরি সেল জিজ্ঞাসা করা হয়েছে। মূল নথি ও দুই সেট জেরক্স গুছিয়ে নিয়ে আত্মবিশ্বাসের সাথে বোর্ডে যান — আপনার জন্য রইল অসংখ্য শুভকামনা!"}];
+const DEFAULT_BN_AUDIO_CHAPTERS_ = [{"id":"ch1","num":"১","short":"১. ৮–১৩ ডিসে চিত্র","title":"অধ্যায় ১: ৮–১৩ ডিসেম্বর সার্বিক চিত্র ও ১৬ ডিসেম্বরের রাউন্ড-২ প্রস্তুতি","text":"নমস্কার, WBSSC দ্বিতীয় SLST ২০২৫ নবম-দশম স্তরের ১৩ই ডিসেম্বর পর্যন্ত সম্পূর্ণ আপডেটেড বাংলা অডিও স্টোরিতে আপনাকে স্বাগত। ৮ই ডিসেম্বর থেকে বাংলা এবং ১১ ও ১২ই ডিসেম্বর থেকে জীবনবিজ্ঞানের প্রথম রাউন্ড ভেরিফিকেশন ও ইন্টারভিউ রাজ্যের পাঁচটি আঞ্চলিক কমিশনে পুরোদমে চলছে। আর ১৬ই ডিসেম্বর থেকে ৬ই ফেব্রুয়ারি ২০২৭ পর্যন্ত হিন্দি, ভৌতবিজ্ঞান, ভূগোল, ইতিহাস, গণিত, ইংরেজি ও নেপালি — এই বাকি সাতটি বিষয়ের দ্বিতীয় রাউন্ড শুরু হচ্ছে। এখনও পর্যন্ত সংকলিত চোদ্দোটি যাচাইকৃত অভিজ্ঞতা অনুযায়ী প্রতিটি বোর্ডে তিন থেকে পাঁচজন সদস্য থাকছেন, যাঁদের মাঝখানে বিষয় বিশেষজ্ঞ মূল প্রশ্ন করছেন। বোর্ডের সামগ্রিক পরিবেশ অত্যন্ত আন্তরিক ও সহযোগিতাপূর্ণ। গড় ইন্টারভিউ চলছে ছয় থেকে আট মিনিট, যদিও কোনো কোনো বোর্ডে পনেরো থেকে কুড়ি মিনিটও লাগছে। মনে রাখবেন, ইন্টারভিউয়ের সময় কম মানেই খারাপ নম্বর নয় — ১২ই ডিসেম্বর কলকাতা সাউদার্ন জোনে এক প্রার্থী সাতটি প্রশ্নের নির্ভুল উত্তর দেওয়ায় বোর্ড মাত্র সাত-আট মিনিটেই সন্তুষ্ট হয়ে সেশন শেষ করেছে।"},{"id":"ch2","num":"২","short":"২. ভেরিফিকেশন ও মুচলেকা","title":"অধ্যায় ২: ১২ ডিসেম্বরের নতুন ভেরিফিকেশন নিয়ম, OBC, B.Ed. NCTE ও মুচলেকা","text":"এবার ভেরিফিকেশন টেবিলের সবচেয়ে গুরুত্বপূর্ণ নিয়মগুলো মন দিয়ে শুনুন। ১২ই ডিসেম্বর কলকাতা ও বারাসাত জোনে প্রবেশ ও যাচাইয়ের জন্য ইন্টিমেশন লেটারের অন্তত দুটি কপি এবং নির্দিষ্ট ক্রমে সাজানো স্ব-প্রত্যয়িত ফটোকপির সেট চাওয়া হয়েছে — তাই সবসময় তিন-চার কপি ইন্টিমেশন লেটার সঙ্গে রাখুন। আধার কার্ড, মাধ্যমিক অ্যাডমিট ও স্নাতকের তিন বছরের মার্কশিট-সার্টিফিকেট খুঁটিয়ে মিলিয়ে দেখা হচ্ছে। ২০২৫-২৬ অর্থবর্ষের EWS সার্টিফিকেট ১লা এপ্রিল থেকে ১২ই আগস্ট ২০২৫-এর মধ্যে ইস্যু হতে হবে; আর OBC-NCL প্রার্থীদের ক্ষেত্রে ১৮ই মে ২০২৬ বা তার পরের পুনর্নবীকৃত সার্টিফিকেটের পাশাপাশি আগের সমস্ত পুরোনো OBC সার্টিফিকেটও সঙ্গে নিয়ে যাওয়া নিরাপদ। ৪ঠা ডিসেম্বরের নির্দেশিকা অনুযায়ী নাগরিকত্ব হলফনামাও রাখুন। ভিনরাজ্য ও বেসরকারি কলেজের B.Ed. প্রার্থীদের পাসের বছরের NCTE অনুমোদন চাওয়া হচ্ছে। পূর্ব জোন বর্ধমানে বিশ্ববিদ্যালয়ের অ্যাফিলিয়েশন কন্টিনিউয়েশন লেটার গৃহীত হয়েছে, আর ১২ই ডিসেম্বর বারাসাত জোনে কোনো বাড়তি ঝামেলা ছাড়াই NCTE কপি মসৃণভাবে মেনে নেওয়া হয়েছে। সবচেয়ে বড় আশ্বাসের কথা হলো, কোনো নথি বাকি থাকলেও কাউকে বাদ দেওয়া হচ্ছে না — পশ্চিমাঞ্চল বাঁকুড়ায় দশ দিন বা কুড়িই ডিসেম্বর পর্যন্ত সময় দিয়ে লিখিত মুচলেকা নিয়ে নিশ্চিন্তে ইন্টারভিউ দেওয়ার সুযোগ মিলছে।"},{"id":"ch3","num":"৩","short":"৩. ৪-মি. টাইমার ও ব্যাকআপ","title":"অধ্যায় ৩: হোয়াইটবোর্ড, ৪-মিনিটের কড়া টাইমার ও ব্যাকআপ টপিকের জরুরি সতর্কতা","text":"ডেমো ক্লাস বা লেকচার ডেমোনস্ট্রেশনের ক্ষেত্রে গত কয়েকদিনে দারুণ কিছু বাস্তব ট্রেন্ড দেখা গেছে। প্রথমত, রাজ্যের প্রতিটি কেন্দ্রে চক-ডাস্টারের বদলে হোয়াইটবোর্ড ও মার্কার পেন ব্যবহার করা হচ্ছে। কলকাতা সাউদার্ন জোনের একাধিক জীবনবিজ্ঞান বোর্ডে ১১ ও ১২ই ডিসেম্বর ঠিক চার মিনিটের অ্যালার্ম টাইমার চালু ছিল — সময় শেষ হলেই চিত্র আঁকার মাঝপথেও থামিয়ে সরাসরি ভাইভায় চলে যাচ্ছেন। দ্বিতীয়ত, বেশিরভাগ বোর্ড তারিখ, শ্রেণি বা কবির নাম লেখার আনুষ্ঠানিকতা বাদ দিয়ে এক মিনিটের মধ্যে সরাসরি মূল পাঠদানে ঢুকতে বলছেন। বাঁকুড়ার একাধিক বোর্ড প্যানেল সদস্যদের ছাত্র ভেবে নাটকীয় B.Ed. অভিনয় করা অপছন্দ করেছে এবং অনেকেই একই কবিতা 'আয় আরো বেঁধে বেঁধে থাকি' বলার ফলে টপিক বদলাতে বলেছে। আর ১২ই ডিসেম্বর বারাসাত জোনে এক চমকপ্রদ ঘটনা ঘটেছে — এক জীবনবিজ্ঞান প্রার্থীকে তাঁর প্রস্তুত জীববৈচিত্র্য টপিকের বদলে আগের প্রার্থীর হোয়াইটবোর্ডে এঁকে যাওয়া মানব হৃৎপিণ্ডের ছবি দেখিয়ে সংবহন তন্ত্র পড়াতে বলা হয়। তাই সবার জন্য সেরা কৌশল হলো আলাদা অধ্যায় থেকে অন্তত চার-পাঁচটি ব্যাকআপ টপিক — বিশেষত জীবনবিজ্ঞানে উদ্ভিদবিদ্যা, প্রাণিবিদ্যা ও শারীরবিদ্যা তিন শাখা থেকেই একটি করে — ভালোভাবে তৈরি রাখা।"},{"id":"ch4","num":"৪","short":"৪. বাংলা ও B.Ed. প্রশ্ন","title":"অধ্যায় ৪: বাংলা (সব জোন) ও B.Ed. মেথড পেপারের হুবহু প্রশ্নোত্তর","text":"বাংলা বিষয়ের পাঁচটি জোনের অভিজ্ঞতায় দেখা গেছে, ডেমোর পাশাপাশি ব্যাকরণ, স্পেশাল পেপার ও পাঠ্যবইয়ের বাইরের সাহিত্য থেকে দ্রুত ক্রস-প্রশ্ন করা হচ্ছে। ব্যাকরণ থেকে ধরা হয়েছে অধিকরণ ও অপাদান কারকের পার্থক্য, কর্তৃ-কর্ম বাচ্য, প্রযোজক ও প্রযোজ্য কর্তা, মুখ্য ও গৌণ কর্ম, অপিনিহিতি বনাম অভিশ্রুতি, 'মৌমাছি' ও 'রাজর্ষি'-র সমাস এবং 'সংক্ষেপ' শব্দের সঠিক বানান। মধ্যযুগ ও আধুনিক সাহিত্য থেকে এসেছে বৈষ্ণব ও শাক্ত পদাবলী, পূর্বরাগের পর্যায়, ভাবসম্মেলনের দশটি দশা, মাথুর, প্রেমবৈচিত্র্য ও আক্ষেপানুরাগ এবং মঙ্গলকাব্যের ধাঁচে লেখা 'সারদামঙ্গল'। রবীন্দ্রসাহিত্য থেকে গোরার ধর্ম, গীতাঞ্জলির প্রকাশকাল ও গান সংখ্যা, প্রথম সার্থক ছোটগল্প 'ভিখারিণী', 'রক্তকরবী'-র অপ্রধান চরিত্র ও 'রবীন্দ্রজীবনী' জিজ্ঞাসা করা হয়েছে। বারাসাত জোনে 'অভিষেক' ডেমো থেকে মধুসূদনের 'কৃষ্ণকুমারী', 'বুড়ো শালিকের ঘাড়ে রোঁ' ও 'একেই কি বলে সভ্যতা' প্রহসনের শ্রেষ্ঠত্ব, আর B.Ed. মেথড থেকে আরোহী পদ্ধতি, স্কিমা ও বৌদ্ধিক বিকাশ ধরা হয়েছে। এছাড়াও 'বন্দে মাতরম্', 'নীলকণ্ঠ পাখির খোঁজে', 'সেই সময়', 'তুঙ্গভদ্রার তীরে', শঙ্খ ঘোষের 'কবিতার মুহূর্ত', লোকসাহিত্য এবং সমসাময়িক সাহিত্য পত্রিকার নাম জানতে চাওয়া হয়েছে।"},{"id":"ch5","num":"৫","short":"৫. জীবনবিজ্ঞান (১১–১২ ডিসে)","title":"অধ্যায় ৫: ১১–১২ ডিসেম্বর জীবনবিজ্ঞান (কলকাতা-বারাসাত) আসল প্রশ্ন ও শেষ টিপস","text":"১১ ও ১২ই ডিসেম্বর কলকাতা সাউদার্ন ও বারাসাত জোনের জীবনবিজ্ঞান বোর্ডগুলোতে ছিল গভীর কনসেপচুয়াল প্রশ্নের ছড়াছড়ি। সালোকসংশ্লেষের আলোক দশা ডেমো থেকে ধরা হয়েছে জলের আলোক-বিশ্লেষণে ম্যাঙ্গানিজ-ক্লোরাইড কমপ্লেক্স, লাল ও নীল আলোয় শোষণ বর্ণালি, এমারসন প্রভাব, কলা পাতা ও গাঢ় সবুজ পাতার রঙের পার্থক্য, অ্যান্টিবডির গঠন, চলন-গমনে আমাজনের ওয়াকিং পাম গাছ এবং নিউরনের সল্টেটরি কন্ডাকশন ও মেমোরি সেল। ১২ই ডিসেম্বর কলকাতা বোর্ড ওয়ানে কোষচক্র থেকে G0 দশা, মেটাফেজ ও চোখের অন্ধবিন্দু; অসম্পূর্ণ প্রকটতা থেকে মেন্ডেলের সূত্র, ইমাস্কুলেশন ও যকৃতের ফ্যাগোসাইটিক কুফার কোষ; এবং প্রতিবর্ত পথ থেকে পঞ্চম করোটিক স্নায়ু ট্রাইজেমিনাল ও সমবেদী বনাম পরাসমবেদী স্নায়ু জিজ্ঞাসা করা হয়েছে। একাধিক প্রার্থীকে ভিটামিনের শ্রেণিবিভাগ ও প্রতিটি ভিটামিনের রাসায়নিক নাম ধরা হয়েছে। আর রেচন তন্ত্র ও নেফ্রন ডেমো থেকে এসেছে পোডোসাইট, জাক্সটাগ্লোমেরুলার অ্যাপারেটাস বা JGA, ইন-সিটু বনাম এক্স-সিটু সংরক্ষণ, সাইন্যাপস বনাম সাইন্যাপসিস, রেনিন বনাম রেন্নিন, ভ্যাসোপ্রেসিন বা ADH এবং সোডিয়াম পুনঃশোষণে অ্যালডোস্টেরনের ভূমিকা। শেষে সবার জন্য একটাই মূলমন্ত্র — নিজের সিলেবাসের মৌলিক ধারণা, নিজ জেলার নদী-মনীষী-বিজ্ঞানী ও সরকারি প্রকল্পগুলো ঝালিয়ে নিন; কোনো উত্তর না জানলে বিনয়ের সাথে বলুন, স্যার এই মুহূর্তে জানা নেই। ১৬ই ডিসেম্বরের দ্বিতীয় রাউন্ডসহ সকল পরীক্ষার্থীর জন্য রইল অসংখ্য শুভকামনা!"}];
 let interviewAudioData = { hasStudioAudio: false, chapters: DEFAULT_BN_AUDIO_CHAPTERS_ };
 let bnAudioPlaying = false;
 let bnAudioActiveChIdx = 0;
@@ -23515,7 +23828,7 @@ html[data-theme="sunlight"] .subj-pill.active,html[data-theme="sunlight"] .lvl-b
 .ux-pref-row.is-struck{opacity:0.55;text-decoration:line-through;border-color:rgba(244,63,94,0.45)}
 .ux-pulse-card{padding:10px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:7px}
 .ux-split-typing{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media (max-width:720px){.ux-split-typing{grid-template-columns:1fr}}
+@media (max-width:768px){.ux-split-typing,#uxMapGrid,.nts-grid-2,.nts-kpi-row{grid-template-columns:1fr !important}#proPane_xi>div,#proPane_ix>div,#proPane_nts>div{grid-template-columns:1fr !important}.ux-cmd-backdrop{padding:10px 6px calc(18px + env(safe-area-inset-bottom,0px)) !important;align-items:flex-end !important}.ux-cmd-box{border-radius:18px 18px 0 0 !important;max-height:90dvh;overflow-y:auto;padding:13px !important}}
 `;
   document.head.appendChild(styleEl);
 
@@ -25054,6 +25367,155 @@ ${b.docFlags.length ? ('<div style="font-size:10.8px;color:var(--amber);margin-t
 })();
 } catch (errPro) { console.error('[PRO_SUITE]', errPro); }
 
+</script>
+
+<script id="appMobileShellScript">
+(function initMobileAppShellV980_() {
+  const el = id => document.getElementById(id);
+  let splashClosed = false;
+  let dataReadyCount = 0;
+  let currentAppSec = '';
+  const bootStartTs = Date.now();
+
+  function setSplash_(pct, msg) {
+    const f = el('appSpFill'), s = el('appSpStatus');
+    if (f) f.style.width = pct + '%';
+    if (s && msg) s.textContent = msg;
+  }
+
+  function refreshHomeCounts_() {
+    try {
+      if (typeof subjectRegistry !== 'undefined' && Array.isArray(subjectRegistry)) {
+        const live = subjectRegistry.filter(s => s && s.status === 'LIVE');
+        const xiCnt = live.filter(s => { const lv = String(s.level || 'XI–XII'); return lv.indexOf('IX') !== 0 && lv.toUpperCase() !== 'NTS'; }).length;
+        const ixCnt = live.filter(s => String(s.level || '').indexOf('IX') === 0).length;
+        if (el('appCntXiTag') && xiCnt) el('appCntXiTag').textContent = xiCnt + ' Subjects · Final Panel';
+        if (el('appCntIxTag') && ixCnt) el('appCntIxTag').textContent = ixCnt + ' Subjects · Interview 1.6×';
+      }
+    } catch (e) {}
+  }
+
+  function finishSplash_() {
+    if (splashClosed) return;
+    splashClosed = true;
+    setSplash_(100, '✅ ডেটা তৈরি! বিভাগ নির্বাচন করুন…');
+    refreshHomeCounts_();
+    const hp = el('appHomeSyncPill');
+    if (hp) hp.textContent = dataReadyCount > 0 ? '🟢 Live Server Data Ready' : '🔄 Syncing in background…';
+    setTimeout(() => {
+      const ov = el('appSplashOverlay');
+      if (ov) ov.classList.add('is-done');
+    }, 260);
+  }
+
+  setTimeout(() => { if (!splashClosed) setSplash_(38, '📦 ৪৬টি বিষয় ও ৩৮,৩৭৪ গ্রুপ C/D ডেটা সিঙ্ক হচ্ছে…'); }, 350);
+  setTimeout(() => { if (!splashClosed) setSplash_(72, '🎧 ১৪টি ইন্টারভিউ রিপোর্ট ও অডিও স্টোরি লোড হচ্ছে…'); }, 950);
+
+  if (typeof window.hydratePortalData_ === 'function') {
+    const _origHyd = window.hydratePortalData_;
+    window.hydratePortalData_ = function() {
+      _origHyd.apply(this, arguments);
+      dataReadyCount++;
+      refreshHomeCounts_();
+      const hp = el('appHomeSyncPill');
+      if (hp) hp.textContent = '🟢 Live Server Synced';
+      const elapsed = Date.now() - bootStartTs;
+      const waitMs = Math.max(0, 1100 - elapsed);
+      setTimeout(() => finishSplash_(), waitMs);
+    };
+  }
+  setTimeout(() => finishSplash_(), 3600);
+
+  function renderSectionQuickStrip_(sec) {
+    const strip = el('appSecQuickStrip');
+    if (!strip) return;
+    if (sec === 'XI–XII') {
+      strip.innerHTML =
+        '<button type="button" class="app-qchip is-gold" onclick="openP1CommandHub(\'card\')">🏛️ Phase-1 (3,460 Schools)</button>' +
+        '<button type="button" class="app-qchip is-hi" onclick="UX_SUITE.open(\'top15\')">📋 Top-15 Builder</button>' +
+        '<button type="button" class="app-qchip is-em" onclick="UX_SUITE.open(\'map\')">🗺️ Pin-Code Map</button>' +
+        '<button type="button" class="app-qchip" onclick="setTab(\'analytics\')">📊 Cutoffs</button>' +
+        '<button type="button" class="app-qchip" onclick="UX_SUITE.open(\'offline\')">📦 Offline Pack</button>';
+    } else if (sec === 'IX–X') {
+      strip.innerHTML =
+        '<button type="button" class="app-qchip is-em" onclick="openIntExpModal()">🎧 5-Ch Audio &amp; 14 Reports</button>' +
+        '<button type="button" class="app-qchip is-gold" onclick="PRO_SUITE.open(\'ix\')">🤖 AI Demo Grader</button>' +
+        '<button type="button" class="app-qchip is-hi" onclick="setTab(\'mockstudio\')">🎬 Mock Studio</button>' +
+        '<button type="button" class="app-qchip" onclick="setTab(\'analytics\')">📊 Cutoffs</button>' +
+        '<button type="button" class="app-qchip" onclick="UX_SUITE.open(\'pulse\')">📢 Hall Pulse</button>';
+    } else {
+      strip.innerHTML =
+        '<button type="button" class="app-qchip is-hi" onclick="switchSubject(\'group_c_nts\')">💼 Group C (11,321)</button>' +
+        '<button type="button" class="app-qchip is-em" onclick="switchSubject(\'group_d_nts\')">🏫 Group D (27,053)</button>' +
+        '<button type="button" class="app-qchip is-gold" onclick="openNtsCommandHub(\'typing\')">⌨️ 20 WPM &amp; Excel</button>' +
+        '<button type="button" class="app-qchip" onclick="openNtsCommandHub(\'viva\')">📚 23-Dist Viva</button>' +
+        '<button type="button" class="app-qchip" onclick="openNtsCommandHub(\'salary\')">💰 ROPA Salary</button>';
+    }
+  }
+
+  window.APP_SHELL = {
+    goHome() {
+      currentAppSec = '';
+      document.body.classList.remove('app-in-section', 'app-sec-xi', 'app-sec-ix', 'app-sec-nts');
+      document.body.classList.add('app-home-mode');
+      refreshHomeCounts_();
+      try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    },
+    enterSection(sec, subOpt) {
+      currentAppSec = sec;
+      document.body.classList.remove('app-home-mode', 'app-sec-xi', 'app-sec-ix', 'app-sec-nts');
+      document.body.classList.add('app-in-section');
+      const tEl = el('appSecBarTitle'), sEl = el('appSecBarSub'), cIco = el('dCtxIco'), cLbl = el('dCtxLbl');
+
+      if (sec === 'XI–XII') {
+        document.body.classList.add('app-sec-xi');
+        if (tEl) tEl.textContent = '🎓 Class XI–XII (PG)';
+        if (sEl) sEl.textContent = 'Final Panel · Waiting · 3,460 Phase-1 Schools';
+        if (cIco) cIco.textContent = '🏛️';
+        if (cLbl) cLbl.textContent = 'Phase-1';
+        renderSectionQuickStrip_('XI–XII');
+        if (typeof switchExamLevel === 'function') switchExamLevel('XI–XII');
+        if (typeof setTab === 'function') setTab('unique');
+      } else if (sec === 'IX–X') {
+        document.body.classList.add('app-sec-ix');
+        if (tEl) tEl.textContent = '📘 Class IX–X (GRAD)';
+        if (sEl) sEl.textContent = 'Interview 1.6× · 14 Reports · 5-Ch Audio';
+        if (cIco) cIco.textContent = '🎧';
+        if (cLbl) cLbl.textContent = '14 Reports';
+        renderSectionQuickStrip_('IX–X');
+        if (typeof switchExamLevel === 'function') switchExamLevel('IX–X');
+      } else {
+        document.body.classList.add('app-sec-nts');
+        if (tEl) tEl.textContent = '💼 Group C & Group D';
+        if (sEl) sEl.textContent = '38,374 Listed · 244 Cutoffs · 20 WPM';
+        if (cIco) cIco.textContent = '⌨️';
+        if (cLbl) cLbl.textContent = 'NTS Hub';
+        renderSectionQuickStrip_('NTS');
+        if (typeof ensureNtsInClientRegistry_ === 'function') ensureNtsInClientRegistry_();
+        if (typeof activeExamLevel !== 'undefined') activeExamLevel = 'NTS';
+        if (typeof renderSubjectBar === 'function') renderSubjectBar();
+        if (subOpt === 'hub') {
+          if (typeof openNtsCommandHub === 'function') openNtsCommandHub('typing');
+        } else {
+          if (typeof setTab === 'function') setTab('unique');
+          if (typeof switchSubject === 'function') switchSubject(subOpt || 'group_c_nts');
+        }
+      }
+      try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); }
+    },
+    openContextHub() {
+      if (currentAppSec === 'XI–XII') { if (typeof openP1CommandHub === 'function') openP1CommandHub('card'); }
+      else if (currentAppSec === 'IX–X') { if (typeof openIntExpModal === 'function') openIntExpModal(); }
+      else { if (typeof openNtsCommandHub === 'function') openNtsCommandHub('typing'); }
+    },
+    openSectionPro() {
+      if (!window.PRO_SUITE) return;
+      if (currentAppSec === 'IX–X') window.PRO_SUITE.open('ix');
+      else if (currentAppSec === 'NTS') window.PRO_SUITE.open('nts');
+      else window.PRO_SUITE.open('xi');
+    }
+  };
+})();
 </script>
 </body>
 </html>
