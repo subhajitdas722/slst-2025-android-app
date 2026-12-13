@@ -1843,7 +1843,7 @@ tbody tr:hover td{background:var(--row-hover)!important}
 <div class="level-switch-wrap" id="levelSwitchBar" title="Switch between Class XI-XII (PG Final Panel) and Class IX-X (GRAD Interview List)">
 <button class="lvl-btn active" id="lvlBtnXi" onclick="switchExamLevel('XI–XII')">XI–XII <span class="lvl-cnt" id="lvlCntXi"></span></button>
 <button class="lvl-btn" id="lvlBtnIx" onclick="switchExamLevel('IX–X')">IX–X <span class="lvl-cnt" id="lvlCntIx"></span></button>
-<button class="lvl-btn" id="lvlBtnNts" onclick="switchExamLevel('NTS')" title="WBSSC 1st SLST Non-Teaching Staff: Group C (Clerk) &amp; Group D">Gr C &amp; D</button>
+<button class="lvl-btn" id="lvlBtnNts" onclick="switchExamLevel('NTS')" title="WBSSC 1st SLST Non-Teaching Staff: Group C (Clerk) &amp; Group D">Gr C &amp; D <span class="lvl-cnt" id="lvlCntNts">2</span></button>
 </div>
 <div class="subj-rail-outer">
 <button type="button" class="subj-scroll-btn" onclick="scrollSubjectRail(-260)" title="Scroll subjects left">‹</button>
@@ -5761,23 +5761,24 @@ Medium: String(raw.Medium != null && String(raw.Medium).trim() ? raw.Medium : 'B
 Candidate_Category: String(raw.Candidate_Category != null ? raw.Candidate_Category : '').trim(),
 Candidate_Gender: String(raw.Candidate_Gender != null ? raw.Candidate_Gender : '').trim(),
 DOB: String(raw.DOB != null ? raw.DOB : '').trim(),
-Educational_Qualification: Number(raw.Educational_Qualification != null ? raw.Educational_Qualification : raw.Qualification) || 0,
+Educational_Qualification: Number(raw.Educational_Qualification != null ? raw.Educational_Qualification : (raw.Qualification != null ? raw.Qualification : raw.Academic)) || 0,
 Experience_Score: Number(raw.Experience_Score != null ? raw.Experience_Score : raw.Experience) || 0,
-OMR: Number(raw.OMR) || 0,
+OMR: Number(raw.OMR != null ? raw.OMR : raw.Written_OMR) || 0,
 Interview: Number(raw.Interview) || 0,
-Total: Number(raw.Total) || 0,
+Total: Number(raw.Total != null ? raw.Total : raw.Total_Pre_Interview) || 0,
 Vacancy_Category: String(raw.Vacancy_Category != null ? raw.Vacancy_Category : '').trim(),
 Vacancy_Gender: String(raw.Vacancy_Gender != null ? raw.Vacancy_Gender : '').trim(),
-Vacancy_Rank: String(raw.Vacancy_Rank != null ? raw.Vacancy_Rank : (raw.Waiting_Rank != null ? raw.Waiting_Rank : '')).trim(),
+Vacancy_Rank: String(raw.Vacancy_Rank != null ? raw.Vacancy_Rank : (raw.Waiting_Rank != null ? raw.Waiting_Rank : (raw.Official_Rank != null ? raw.Official_Rank : ''))).trim(),
 Vacancies: Number(raw.Vacancies) || 0,
 Vacancy_1_6: Number(raw.Vacancy_1_6) || 0,
-Cutoff: Number(raw.Cutoff) || 0,
+Cutoff: Number(raw.Cutoff != null ? raw.Cutoff : raw.Section_Cutoff) || 0,
+Region_Raw: String(raw.Region != null ? raw.Region : '').trim(),
 PDF_Page: raw.PDF_Page != null ? raw.PDF_Page : '',
 List_Type: listType
 };
 const zInfo = getZoneInfo(o.Roll_No);
 o.Zone_Code = zInfo.code;
-o.Zone_Name = zInfo.name;
+o.Zone_Name = (o.Region_Raw && (zInfo.name.indexOf('Zone ') === 0 || !zInfo.name)) ? o.Region_Raw : zInfo.name;
 o.Zone_HQ = zInfo.hq;
 o.Zone_Districts = zInfo.districts;
 o._dobMs = parseDobMs(o.DOB);
@@ -5874,20 +5875,31 @@ if (orb) orb.textContent = s.icon || 'Φ';
 const titleEl = document.getElementById('appTitleText');
 const subEl = document.getElementById('appSubText');
 const isIntStg = isInterviewStage_();
+const isNts = isNtsStage_();
+const ntsMax = isNtsClerk_() ? 75 : 45;
 if (lang === 'bn') {
 if (titleEl) titleEl.textContent = (s.nameBn || s.name) + ' · ' + medBn;
-if (subEl) subEl.textContent = isIntStg
+if (subEl) subEl.textContent = isNts
+? ('WBSSC ১ম SLST (শিক্ষাকর্মী) ২০২৫ ইন্টারভিউ তালিকা (/' + ntsMax + ') · ' + medBn + ' · ' + (isNtsClerk_() ? 'Memo 2037' : 'Memo 2036'))
+: (isIntStg
 ? ('WBSSC ২য় SLST ২০২৫ সংশোধিত ইন্টারভিউ তালিকা (১.৬× · /৮০) · ' + medBn + ' · IX–X')
-: ('WBSSC ২য় SLST ২০২৫ (সংশোধিত) · ' + medBn + ' (পৃথক কাউন্সেলিং) · ' + (s.level || 'XI–XII'));
+: ('WBSSC ২য় SLST ২০২৫ (সংশোধিত) · ' + medBn + ' (পৃথক কাউন্সেলিং) · ' + (s.level || 'XI–XII')));
 } else {
 if (titleEl) titleEl.textContent = s.name + ' · ' + med + ' Medium';
-if (subEl) subEl.textContent = isIntStg
+if (subEl) subEl.textContent = isNts
+? ('WBSSC 1st SLST (NTS) 2025 Preliminary Interview List (Pre-Int /' + ntsMax + ') · ' + med + ' Medium · ' + (isNtsClerk_() ? 'Memo 2037' : 'Memo 2036'))
+: (isIntStg
 ? ('WBSSC Revised Preliminary Interview List (1.6× · Pre-Interview /80) · ' + med + ' Medium · IX–X')
-: ('WBSSC Revised Panel & Waiting List · ' + med + ' Medium (Separate Counselling) · ' + (s.level || 'XI–XII'));
+: ('WBSSC Revised Panel & Waiting List · ' + med + ' Medium (Separate Counselling) · ' + (s.level || 'XI–XII')));
 }
 const fmT = document.getElementById('findMeTitleSpan'), fmS = document.getElementById('findMeSubSpan');
 if (fmT && fmS) {
-if (isIntStg) {
+if (isNts) {
+fmT.textContent = lang === 'bn' ? ('নিজেকে খুঁজুন (' + (isNtsClerk_() ? 'গ্রুপ C ক্লার্ক · /৭৫' : 'গ্রুপ D · /৪৫') + ')') : ('Find Yourself (' + (isNtsClerk_() ? 'Group C Clerk · /75' : 'Group D · /45') + ')');
+fmS.textContent = lang === 'bn'
+? 'আপনার রোল বা নাম পিন করে জোন র‍্যাঙ্ক, কাট-অফ লিড, টাই-ব্রেকার ও চূড়ান্ত নির্বাচনের টার্গেট দেখুন।'
+: 'Pin your Roll or Name to see Regional Pool Rank, Cutoff Lead, Strictly Ahead count & Final Merit Target.';
+} else if (isIntStg) {
 fmT.textContent = lang === 'bn' ? 'নিজেকে খুঁজুন (ইন্টারভিউ তালিকা · /৮০)' : 'Find Yourself (Preliminary Interview List · /80)';
 fmS.textContent = lang === 'bn'
 ? 'আপনার রোল বা নাম পিন করে ১.০× সেফ জোন, ইন্টারভিউ টার্গেট (/২০) ও র‍্যাঙ্ক সিমুলেটর দেখুন।'
@@ -5929,6 +5941,7 @@ return 'phy_swr_v4_' + String(subKey || 'physics_pg');
 }
 function saveSubjectSwrCache_(subKey, payload) {
 try {
+if (payload && payload.unique && payload.unique.rows && payload.unique.rows.length > 5000) return;
 let idx = JSON.parse(store.get(SWR_INDEX_KEY, '[]'));
 idx = [subKey].concat(idx.filter(k => k !== subKey));
 while (idx.length > 2) {
@@ -5944,30 +5957,40 @@ const wrap = document.getElementById('liveSubjectPills');
 const meta = document.getElementById('subjCountMeta');
 if (!wrap) return;
 const liveAll = subjectRegistry.filter(s => s.status === 'LIVE');
-const xiLive = liveAll.filter(s => String(s.level || 'XI–XII').indexOf('IX') !== 0);
+const xiLive = liveAll.filter(s => { const lv = String(s.level || 'XI–XII'); return lv.indexOf('IX') !== 0 && lv.toUpperCase() !== 'NTS'; });
 const ixLive = liveAll.filter(s => String(s.level || '').indexOf('IX') === 0);
-const cXi = document.getElementById('lvlCntXi'), cIx = document.getElementById('lvlCntIx');
+const ntsLive = liveAll.filter(s => String(s.level || '').toUpperCase() === 'NTS');
+const cXi = document.getElementById('lvlCntXi'), cIx = document.getElementById('lvlCntIx'), cNt = document.getElementById('lvlCntNts');
 if (cXi) cXi.textContent = xiLive.length || '';
 if (cIx) cIx.textContent = ixLive.length || '11';
-const live = activeExamLevel === 'IX–X' ? ixLive : activeExamLevel === 'XI–XII' ? xiLive : liveAll;
+if (cNt) cNt.textContent = ntsLive.length || '2';
+const live = activeExamLevel === 'NTS' ? ntsLive : (activeExamLevel === 'IX–X' ? ixLive : (activeExamLevel === 'XI–XII' ? xiLive : liveAll));
 const displayLive = live.length ? live : liveAll;
 const soonCnt = subjectRegistry.length - liveAll.length;
+const ntsExtraPill = activeExamLevel === 'NTS'
+  ? `<button type="button" class="subj-pill" style="border-color:rgba(168,85,247,0.52);color:#c084fc" onclick="openNtsCommandHub('typing')" title="Open 20 WPM Typing Test, Excel Lab, 23-District Viva &amp; 38,374 Analytics"><span>⌨️</span><span>Typing · Viva · Analytics Hub</span></button>`
+  : '';
 wrap.innerHTML = displayLive.map(s => {
 const isAct = s.key === activeSubject.key;
 const lbl = (lang === 'bn' && s.nameBn) ? s.nameBn : s.name;
 const hasP1 = isSubjectInPhase1Schedule_(s.key, s.name, s.level);
 return `<button class="subj-pill ${isAct ? 'active' : ''}" onclick="switchSubject('${esc(s.key)}')"><span>${esc(s.icon)}</span><span>${esc(lbl)}</span>${hasP1 ? '<span class="sched-dot-badge" title="Phase-1 Schedule Published">📅</span>' : ''}</button>`;
-}).join('');
+}).join('') + ntsExtraPill;
 if (meta) {
-meta.textContent = live.length + ' Live' + (soonCnt > 0 ? (' · ' + soonCnt + ' Ready') : '');
+meta.textContent = activeExamLevel === 'NTS'
+  ? '2 Posts Live · 38,374 Listed (1st SLST NTS)'
+  : (live.length + ' Live' + (soonCnt > 0 ? (' · ' + soonCnt + ' Ready') : ''));
 }
 const stPill = document.getElementById('activeStagePill');
 if (stPill) {
+const isNts = isNtsStage_();
 const isInt = isInterviewStage_();
-stPill.textContent = isInt ? '🟡 Interview 1.6× (/80)' : '🟢 Final Panel + WL';
-stPill.style.borderColor = isInt ? 'rgba(251,191,36,0.48)' : 'rgba(52,211,153,0.44)';
-stPill.style.color = isInt ? 'var(--amber)' : 'var(--emerald)';
-stPill.style.background = isInt ? 'rgba(251,191,36,0.14)' : 'rgba(52,211,153,0.14)';
+stPill.textContent = isNts
+  ? (isNtsClerk_() ? '💼 Clerk NTS (/75 + 25)' : '🏫 Group D NTS (/45 + Viva)')
+  : (isInt ? '🟡 Interview 1.6× (/80)' : '🟢 Final Panel + WL');
+stPill.style.borderColor = isNts ? 'rgba(56,189,248,0.52)' : (isInt ? 'rgba(251,191,36,0.48)' : 'rgba(52,211,153,0.44)');
+stPill.style.color = isNts ? 'var(--accent)' : (isInt ? 'var(--amber)' : 'var(--emerald)');
+stPill.style.background = isNts ? 'rgba(14,165,233,0.16)' : (isInt ? 'rgba(251,191,36,0.14)' : 'rgba(52,211,153,0.14)');
 }
 const actPill = wrap.querySelector('.subj-pill.active');
 if (actPill && wrap.scrollWidth > wrap.clientWidth) {
@@ -6029,7 +6052,9 @@ return `<div class="subj-card ${isAct ? 'is-active' : ''} ${isLive ? '' : 'is-so
 }
 function switchSubject(subKey) {
 const cleanKey = String(subKey || '').trim().toLowerCase();
-if (!cleanKey || (cleanKey === activeSubject.key && panelUnique.length)) return;
+if (!cleanKey) return;
+if (activeTab === 'ntshub') setTab('unique');
+if (cleanKey === activeSubject.key && panelUnique.length) return;
 const found = subjectRegistry.find(s => s.key === cleanKey);
 if (found && found.status !== 'LIVE') {
 toast(found.name + ' is coming soon!');
@@ -6152,10 +6177,13 @@ function hydratePortalData_(res, isFromCache, isSubjectSwitch) {
 if (res.subjects && res.subjects.length) subjectRegistry = res.subjects;
 if (res.activeSubject && res.activeSubject.key) {
 activeSubject = res.activeSubject;
-activeExamLevel = String(activeSubject.level || 'XI–XII').indexOf('IX') === 0 ? 'IX–X' : 'XI–XII';
-const bXi = document.getElementById('lvlBtnXi'), bIx = document.getElementById('lvlBtnIx');
+window.__ntsNeedsImport = Boolean(res.ntsNeedsImport);
+const _actLv = String(activeSubject.level || 'XI–XII');
+activeExamLevel = _actLv.toUpperCase() === 'NTS' ? 'NTS' : (_actLv.indexOf('IX') === 0 ? 'IX–X' : 'XI–XII');
+const bXi = document.getElementById('lvlBtnXi'), bIx = document.getElementById('lvlBtnIx'), bNt = document.getElementById('lvlBtnNts');
 if (bXi) bXi.classList.toggle('active', activeExamLevel === 'XI–XII');
 if (bIx) bIx.classList.toggle('active', activeExamLevel === 'IX–X');
+if (bNt) bNt.classList.toggle('active', activeExamLevel === 'NTS');
 }
 const unpackedUnique = unpack(res.unique, 'PANEL');
 const rawEntUnpacked = unpack(res.entries, 'PANEL');
@@ -6492,11 +6520,13 @@ stamp(masterUnique, 'Master_CMR', 'Master_Tied_Rank', 'Master_Tied_Count');
 masterEntries = [...panelEntries, ...waitingEntries];
 panelGroups = {}; waitingGroups = {};
 const gKeys = new Set();
-panelEntries.forEach(r => { const k = r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender; gKeys.add(k); (panelGroups[k] = panelGroups[k] || []).push(r); });
-waitingEntries.forEach(r => { const k = r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender; gKeys.add(k); (waitingGroups[k] = waitingGroups[k] || []).push(r); });
+const isNtsG = isNtsStage_();
+const mkGrpKey_ = r => isNtsG ? (r.Zone_Name + '|||' + r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender) : (r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender);
+panelEntries.forEach(r => { const k = mkGrpKey_(r); gKeys.add(k); (panelGroups[k] = panelGroups[k] || []).push(r); });
+waitingEntries.forEach(r => { const k = mkGrpKey_(r); gKeys.add(k); (waitingGroups[k] = waitingGroups[k] || []).push(r); });
 const offVacByKey = {};
 let offVacMedTotal = 0, offVacZeroCandTotal = 0;
-const ovCells = (activeOfficialVac && activeOfficialVac.data && activeOfficialVac.data.cells)
+const ovCells = (!isNtsG && activeOfficialVac && activeOfficialVac.data && activeOfficialVac.data.cells)
 ? activeOfficialVac.data.cells.filter(c => c[0] === activeMedium) : [];
 ovCells.forEach(c => {
 const k = c[0] + '|||' + c[1] + '|||' + c[2];
@@ -6506,14 +6536,18 @@ if (c[4] === 0) offVacZeroCandTotal += c[3];
 gKeys.add(k);
 });
 combinedGroups = [...gKeys].map(k => {
-const [med, cat, gen] = k.split('|||');
+const pts = k.split('|||');
+const reg = isNtsG ? pts[0] : '';
+const med = isNtsG ? pts[1] : pts[0];
+const cat = isNtsG ? pts[2] : pts[1];
+const gen = isNtsG ? pts[3] : pts[2];
 const pRows = (panelGroups[k] || []).sort(meritCompare);
 const wRows = (waitingGroups[k] || []).sort((a, b) => a.SL_No - b.SL_No);
 const pSc = pRows.map(x => x.Total), wSc = wRows.map(x => x.Total);
 const wNetRows = wRows.filter(x => !x.Holds_Panel_Seat);
-const offVac = offVacByKey[k] != null ? offVacByKey[k] : ((wRows[0] && wRows[0].Vacancies) || pRows.length);
+const offVac = offVacByKey[k] != null ? offVacByKey[k] : ((pRows[0] && pRows[0].Vacancies) || (wRows[0] && wRows[0].Vacancies) || pRows.length);
 return {
-key: k, med, cat, gen, vacancies: offVac,
+key: k, reg, med, cat, gen, vacancies: offVac,
 officialVac: offVac,
 unfilled: Math.max(0, offVac - pRows.length),
 isZeroCandOmitted: offVac > 0 && pRows.length === 0,
@@ -6551,23 +6585,27 @@ const l1 = document.getElementById('kLblPanel'), l2 = document.getElementById('k
 l3 = document.getElementById('kLblMaster'), l4 = document.getElementById('kLblHigh'),
 l5 = document.getElementById('kLblMean');
 if (isInterviewStage_()) {
-const safeCnt = panelUnique.filter(r => r.Vacancies > 0 && r.SL_No <= r.Vacancies).length;
+const isNts = isNtsStage_();
+const maxSc = getPreIntMax_();
+const safeCnt = isNts
+  ? panelUnique.filter(r => r.Cutoff > 0 ? r.Total > r.Cutoff : (r.Vacancies > 0 && r.SL_No <= r.Vacancies)).length
+  : panelUnique.filter(r => r.Vacancies > 0 && r.SL_No <= r.Vacancies).length;
 const battleCnt = Math.max(0, stats.pUnique - safeCnt);
 const totV = combinedGroups.filter(g => g.med === activeMedium).reduce((s, g) => s + (g.vacancies || 0), 0) || safeCnt;
 const freshPct = panelUnique.length ? (panelUnique.filter(r => r.Experience_Score === 0).length / panelUnique.length) * 100 : 0;
-const ratio = totV ? (stats.pUnique / totV).toFixed(2) : '1.60';
-if (l1) l1.textContent = 'Shortlisted (1.6×)';
-if (l2) l2.textContent = 'Safe Zone (≤1.0×)';
-if (l3) l3.textContent = 'Battleground (>1.0×)';
-if (l4) l4.textContent = 'Top Score (/80)';
-if (l5) l5.textContent = 'Pool Mean (/80)';
+const ratio = totV ? (stats.pUnique / totV).toFixed(2) : (isNts ? '4.00' : '1.60');
+if (l1) l1.textContent = isNts ? (isNtsClerk_() ? 'Clerk Shortlisted' : 'Group D Shortlisted') : 'Shortlisted (1.6×)';
+if (l2) l2.textContent = isNts ? 'Above Cutoff (>Cut)' : 'Safe Zone (≤1.0×)';
+if (l3) l3.textContent = isNts ? 'Tied at Cutoff (=Cut)' : 'Battleground (>1.0×)';
+if (l4) l4.textContent = 'Top Score (/' + maxSc + ')';
+if (l5) l5.textContent = 'Pool Mean (/' + maxSc + ')';
 animateNumber(document.getElementById('kPanel'), stats.pUnique, dur, v => Math.round(v).toLocaleString('en-IN'));
 animateNumber(document.getElementById('kWait'), safeCnt, dur, v => Math.round(v).toLocaleString('en-IN'));
 animateNumber(document.getElementById('kMaster'), battleCnt, dur, v => Math.round(v).toLocaleString('en-IN'));
-animateNumber(document.getElementById('kHigh'), stats.high, dur, v => v.toFixed(0) + '/80');
-animateNumber(document.getElementById('kMean'), stats.pMean, dur, v => v.toFixed(1) + '/80');
+animateNumber(document.getElementById('kHigh'), stats.high, dur, v => v.toFixed(0) + '/' + maxSc);
+animateNumber(document.getElementById('kMean'), stats.pMean, dur, v => v.toFixed(1) + '/' + maxSc);
 document.getElementById('kPanelSub').textContent = ratio + '× of ' + totV.toLocaleString('en-IN') + ' official posts';
-document.getElementById('kWaitSub').textContent = 'Top 1.0× seat holders';
+document.getElementById('kWaitSub').textContent = isNts ? 'Strictly above cutoff ties' : 'Top 1.0× seat holders';
 document.getElementById('kOverlapSub').textContent = 'Interview decider pool';
 document.getElementById('kTopper').textContent = stats.topper ? (stats.topper.Name + ' (' + stats.topper.Candidate_Category + ')') : '—';
 document.getElementById('kOmrAvg').textContent = 'Freshers (Exp=0): ' + freshPct.toFixed(1) + '%';
@@ -6591,16 +6629,33 @@ document.getElementById('kOmrAvg').textContent = 'Panel Exp ' + stats.pExpPct.to
 }
 renderIntelPulseBar_();
 }
+function isNtsStage_() {
+return Boolean(activeSubject && (String(activeSubject.level || '').toUpperCase() === 'NTS' || activeSubject.key === 'group_c_nts' || activeSubject.key === 'group_d_nts'));
+}
+function isNtsClerk_() {
+return Boolean(activeSubject && activeSubject.key === 'group_c_nts');
+}
+function isNtsGroupD_() {
+return Boolean(activeSubject && activeSubject.key === 'group_d_nts');
+}
+function getPreIntMax_() {
+if (isNtsClerk_()) return 75;
+if (isNtsGroupD_()) return 45;
+return isInterviewStage_() ? 80 : 100;
+}
 function isInterviewStage_() {
-return Boolean(activeSubject && (activeSubject.stage === 'INTERVIEW_LIST' || (String(activeSubject.level || '').indexOf('IX') === 0 && !hasWaiting && stats.high <= 80.01)));
+return Boolean(activeSubject && (isNtsStage_() || activeSubject.stage === 'INTERVIEW_LIST' || (String(activeSubject.level || '').indexOf('IX') === 0 && !hasWaiting && stats.high <= 80.01)));
 }
 function renderScopeCounts() {
 if (isInterviewStage_()) {
-const safeCnt = panelUnique.filter(r => r.Vacancies > 0 && r.SL_No <= r.Vacancies).length;
+const isNts = isNtsStage_();
+const safeCnt = isNts
+  ? panelUnique.filter(r => r.Cutoff > 0 ? r.Total > r.Cutoff : (r.Vacancies > 0 && r.SL_No <= r.Vacancies)).length
+  : panelUnique.filter(r => r.Vacancies > 0 && r.SL_No <= r.Vacancies).length;
 const margCnt = Math.max(0, panelUnique.length - safeCnt);
-document.getElementById('sc-panel').innerHTML = '🟢 <span>All Shortlisted (1.6×)</span> <span class="scope-cnt" id="scCntPanel">(' + stats.pUnique + ')</span>';
-document.getElementById('sc-waiting').innerHTML = '🏆 <span>Safe Zone (≤1.0×)</span> <span class="scope-cnt" id="scCntWait">(' + safeCnt + ')</span>';
-document.getElementById('sc-master').innerHTML = '🟠 <span>Battleground (&gt;1.0×)</span> <span class="scope-cnt" id="scCntMaster">(' + margCnt + ')</span>';
+document.getElementById('sc-panel').innerHTML = (isNts ? '🟢 <span>All Shortlisted</span>' : '🟢 <span>All Shortlisted (1.6×)</span>') + ' <span class="scope-cnt" id="scCntPanel">(' + stats.pUnique.toLocaleString('en-IN') + ')</span>';
+document.getElementById('sc-waiting').innerHTML = (isNts ? '🏆 <span>Above Cutoff (&gt;Cut)</span>' : '🏆 <span>Safe Zone (≤1.0×)</span>') + ' <span class="scope-cnt" id="scCntWait">(' + safeCnt.toLocaleString('en-IN') + ')</span>';
+document.getElementById('sc-master').innerHTML = (isNts ? '🟠 <span>Tied at Cutoff (=Cut)</span>' : '🟠 <span>Battleground (&gt;1.0×)</span>') + ' <span class="scope-cnt" id="scCntMaster">(' + margCnt.toLocaleString('en-IN') + ')</span>';
 return;
 }
 const dict = I18N[lang] || I18N.en;
@@ -7093,10 +7148,21 @@ if (selCat !== 'ALL' && selCat !== 'GEN') {
 cols.splice(1, 0, { k: '_trueCatPos', l: !excludeURMigrated ? ('All ' + selCat + ' Rank') : (excludeCrossGenF ? ('Eff ' + selCat + ' Rank') : ('Roster ' + selCat + ' Rank')), num: true, trueCat: true });
 }
 if (isInterviewStage_()) {
+const isNts = isNtsStage_();
 const cleanCols = cols.filter(c => c.k !== 'Interview' && c.k !== 'Status');
-cleanCols.splice(3, 0, { k: '_ixZoneLbl', l: '1.6× Zone', ixZone: true });
+if (isNtsClerk_()) {
+const expI = cleanCols.findIndex(c => c.k === 'Experience_Score');
+if (expI >= 0) cleanCols.splice(expI, 0, { k: 'Educational_Qualification', l: 'Acad', num: true });
+}
+cleanCols.splice(3, 0, { k: '_ixZoneLbl', l: isNts ? 'NTS Zone' : '1.6× Zone', ixZone: true });
+if (isNts) {
+cleanCols.push({ k: 'Cutoff', l: 'Cutoff', num: true });
+cleanCols.push({ k: '_ixNeed20', l: isNtsClerk_() ? 'Need /25' : 'Need /5', num: true, ixNeed: true });
+cleanCols.push({ k: 'Vacancy_Rank', l: 'Official Rank' });
+} else {
 cleanCols.push({ k: '_ixNeed20', l: 'Need /20', num: true, ixNeed: true });
 cleanCols.push({ k: 'Vacancy_Rank', l: 'Block Rank' });
+}
 return cleanCols;
 }
 if (activeScope === 'waiting') cols.push({ k: 'Best_Net_Wait', l: 'Net Queue', num: true, net: true });
@@ -7122,6 +7188,11 @@ return cols;
 function getActiveSource() {
 if (isInterviewStage_()) {
 const base = activeTab === 'unique' ? panelUnique : panelEntries;
+if (isNtsStage_()) {
+if (activeScope === 'waiting') return base.filter(r => r.Cutoff > 0 ? r.Total > r.Cutoff : (r.Vacancies > 0 && r.SL_No <= r.Vacancies));
+if (activeScope === 'master') return base.filter(r => r.Cutoff > 0 ? r.Total <= r.Cutoff : (r.Vacancies > 0 && r.SL_No > r.Vacancies));
+return base;
+}
 if (activeScope === 'waiting') return base.filter(r => r.Vacancies > 0 && r.SL_No <= r.Vacancies);
 if (activeScope === 'master') return base.filter(r => r.Vacancies > 0 && r.SL_No > r.Vacancies);
 return base;
@@ -7273,8 +7344,11 @@ const start = (page - 1) * pageSize, slice = filtered.slice(start, start + pageS
 const tbody = document.getElementById('tblBody'), mCards = document.getElementById('mobileCards');
 tbody.innerHTML = ''; mCards.innerHTML = '';
 if (!slice.length) {
-tbody.innerHTML = '<tr><td colspan="' + cols.length + '" style="text-align:center;padding:28px;color:var(--muted)">No matching candidates found.</td></tr>';
-mCards.innerHTML = '<div class="stat-tile" style="text-align:center;color:var(--muted)">No matching candidates found.</div>';
+const ntsEmptyHtml = (isNtsStage_() && window.__ntsNeedsImport)
+  ? '<div style="padding:18px;text-align:center"><div class="strong" style="font-size:15px;color:var(--amber);margin-bottom:6px">📂 Import Official ' + esc(activeSubject.name) + ' CSV into Your Master Sheet</div><div class="status-text" style="font-size:12px;max-width:560px;margin:0 auto 10px">1) Click <strong>💼 Init Gr C &amp; D Sheet Tabs</strong> in Admin Panel &nbsp;→&nbsp; 2) Open <code>' + (isNtsClerk_() ? 'Group_C_Clerk_NTS' : 'Group_D_NTS') + '</code> in Google Sheets &nbsp;→&nbsp; <strong>File → Import → Upload</strong> <code>' + (isNtsClerk_() ? 'WBSSC_1st_SLST_NTS_2025_GroupC_Clerk_11321.csv' : 'WBSSC_1st_SLST_NTS_2025_GroupD_27053.csv') + '</code> (Replace current sheet).</div><button type="button" class="btn btn-primary btn-sm" onclick="openNtsCommandHub(\'search\')">💼 Open 244 Cutoffs, 20 WPM Typing &amp; Viva Hub →</button></div>'
+  : '';
+tbody.innerHTML = ntsEmptyHtml ? ('<tr><td colspan="' + cols.length + '">' + ntsEmptyHtml + '</td></tr>') : ('<tr><td colspan="' + cols.length + '" style="text-align:center;padding:28px;color:var(--muted)">No matching candidates found.</td></tr>');
+mCards.innerHTML = ntsEmptyHtml ? ('<div class="stat-tile">' + ntsEmptyHtml + '</div>') : '<div class="stat-tile" style="text-align:center;color:var(--muted)">No matching candidates found.</div>';
 } else {
 const isMobView = window.innerWidth <= 768;
 const isIntMode = isInterviewStage_();
@@ -7368,7 +7442,7 @@ card.innerHTML = `
 <span class="${pillCls(r.Candidate_Category)}">${esc(r.Candidate_Category)}</span>
 </div>
 <div style="display:flex;align-items:center;gap:5px">
-<span class="score-pill">${r.Total.toFixed(isIntMode ? 0 : 2)}${isIntMode ? '<span style="font-size:10px;opacity:0.75">/80</span>' : ''}</span>
+<span class="score-pill">${r.Total.toFixed(isIntMode ? 0 : 2)}${isIntMode ? ('<span style="font-size:10px;opacity:0.75">/' + getPreIntMax_() + '</span>') : ''}</span>
 <button class="btn btn-icon btn-star ${isStar ? 'starred' : ''}" onclick="toggleStar('${esc(r.Roll_No)}',event)">${isStar ? '★' : '☆'}</button>
 <button class="btn btn-icon ${inCmp ? 'btn-active' : ''}" onclick="quickCompare('${esc(r.Roll_No)}',event)">⚖</button>
 </div>
@@ -7711,7 +7785,7 @@ const wBtn = g.wCount
 const unf = Math.max(0, (g.vacancies || 0) - g.pCount);
 const zeroPill = g.isZeroCandOmitted ? '<span class="pill p-st">0-Cand Omitted</span>' : '';
 return `<tr>
-<td><span class="${medPillCls(g.med)}">${esc(g.med)}</span></td>
+<td>${g.reg ? ('<span class="pill p-both" style="margin-right:4px">' + esc(g.reg) + '</span>') : ''}<span class="${medPillCls(g.med)}">${esc(g.med)}</span></td>
 <td><span class="${pillCls(g.cat)}">${esc(g.cat)}</span></td>
 <td>${esc(g.gen)}</td>
 <td class="num strong mono">${g.vacancies}</td>
@@ -7936,7 +8010,7 @@ document.getElementById('mStatusPill').innerHTML = statusPillHtml(u.Status);
 document.getElementById('mMeta').innerHTML = 'Subject: <strong>' + esc(activeSubject.name) + '</strong> · Roll: <strong class="mono">' + esc(u.Roll_No) + '</strong> · <span class="' + medPillCls(u.Medium) + '">' + esc(u.Medium) + '</span> · ' + zonePillHtml(u.Zone_Code, false) + ' · <span class="' + pillCls(u.Candidate_Category) + '">' + esc(u.Candidate_Category) + '</span> · ' + esc(u.Candidate_Gender) + ' · DOB: <span class="mono">' + esc(fmtDob(u.DOB)) + '</span>';
 updateModalStarBtn();
 const isIntStg = isInterviewStage_();
-const maxTot = isIntStg ? 80 : 100;
+const maxTot = getPreIntMax_();
 const rad = 54, circ = 2 * Math.PI * rad, targetOff = circ * (1 - Math.min(maxTot, u.Total) / maxTot);
 const c1 = isWlOnly ? '#fbbf24' : '#38bdf8', c2 = isWlOnly ? '#ea580c' : '#818cf8';
 document.getElementById('mGauge').innerHTML = `
@@ -7947,7 +8021,7 @@ document.getElementById('mGauge').innerHTML = `
           stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
           transform="rotate(-90 70 70)" style="transition:stroke-dashoffset 0.85s cubic-bezier(0.22,1,0.36,1)"/>
 <text id="gaugeTxt" x="70" y="68" text-anchor="middle" fill="var(--text)" font-size="23" font-weight="800">0.00</text>
-<text x="70" y="86" text-anchor="middle" fill="var(--muted)" font-size="10.5">${isIntStg ? 'OUT OF 80' : 'OUT OF 100'}</text>
+<text x="70" y="86" text-anchor="middle" fill="var(--muted)" font-size="10.5">${isIntStg ? ('OUT OF ' + maxTot) : 'OUT OF 100'}</text>
 </svg>`;
 document.getElementById('mMasterCmr').textContent = '#' + rk.masterCmr + ' / ' + stats.mUnique;
 document.getElementById('mScopeRankLbl').textContent = isIntStg
@@ -8001,7 +8075,7 @@ renderModalHomeDistGauge_(u);
 syncCandModalProGate_();
 switchCandModalTab('overview');
 const ab = document.getElementById('mAiBriefBox'); if (ab) { ab.classList.add('hidden'); ab.innerHTML = ''; }
-const smBtn = document.getElementById('mAiSmartTriggerBtn'); if (smBtn) smBtn.textContent = isIntStg ? '✨ Build My /20 Interview Plan' : '✨ Explain Zone Rank & Chances';
+const smBtn = document.getElementById('mAiSmartTriggerBtn'); if (smBtn) smBtn.textContent = isNtsStage_() ? (isNtsClerk_() ? '✨ Build Clerk Typing + Viva Plan' : '✨ Build Group D Viva Plan') : (isIntStg ? '✨ Build My /20 Interview Plan' : '✨ Explain Zone Rank & Chances');
 const insights = [];
 if (u.Status === 'BOTH') insights.push('🔀 Holds Confirmed Panel Seat + Waiting List');
 if (rk.percentile >= 95) insights.push('🏆 Top 5% Overall Merit');
@@ -8023,13 +8097,26 @@ insights.push((m.isCrossLevel ? '⬆️ Also in ' : '🔀 Also in ') + m.subject
 document.getElementById('mInsights').innerHTML = insights.map(t => '<span class="insight-tag">' + esc(t) + '</span>').join('');
 renderTieBreakerInspector(u);
 const mBarsT = document.getElementById('mBarsTitle');
-if (mBarsT) mBarsT.textContent = isIntStg ? 'Pre-Interview Score Breakdown (/80 · Interview 20 Marks Pending)' : 'Score Breakdown vs. Final Panel Mean';
+if (mBarsT) mBarsT.textContent = isNtsStage_() ? (isNtsClerk_() ? 'Group C Clerk Pre-Int Score (/75 · Typing 15 + Viva 10 Pending)' : 'Group D Pre-Int Score (/45 · Oral Interview 5 Marks Pending)') : (isIntStg ? 'Pre-Interview Score Breakdown (/80 · Interview 20 Marks Pending)' : 'Score Breakdown vs. Final Panel Mean');
 const mPSecT = document.getElementById('mPanelSecTitle');
 if (mPSecT) {
-mPSecT.textContent = isIntStg ? '🎤 Official Preliminary Interview List Entry (1.6×)' : '🟢 Official Final Panel Listings';
+mPSecT.textContent = isNtsStage_() ? ('💼 Official 1st SLST (NTS) 2025 Entry (' + (isNtsClerk_() ? 'Memo 2037' : 'Memo 2036') + ')') : (isIntStg ? '🎤 Official Preliminary Interview List Entry (1.6×)' : '🟢 Official Final Panel Listings');
 mPSecT.style.color = isIntStg ? 'var(--amber)' : 'var(--emerald)';
 }
-const comps = isIntStg
+const comps = isNtsClerk_()
+? [
+{ l: 'OMR Written Test', v: u.OMR, m: 60, avg: stats.meanOmr },
+{ l: 'Academic Qualification', v: u.Educational_Qualification, m: 10, avg: stats.meanEdu },
+{ l: 'Experience Score', v: u.Experience_Score, m: 5, avg: stats.meanExp },
+{ l: 'Computer Typing (15) + Viva (10)', pending: true, m: 25 }
+]
+: isNtsGroupD_()
+? [
+{ l: 'OMR Written Test', v: u.OMR, m: 40, avg: stats.meanOmr },
+{ l: 'Experience Score', v: u.Experience_Score, m: 5, avg: stats.meanExp },
+{ l: 'Oral Interview & Verification', pending: true, m: 5 }
+]
+: isIntStg
 ? [
 { l: 'Educational Qualification', v: u.Educational_Qualification, m: 10, avg: stats.meanEdu },
 { l: 'Experience Score', v: u.Experience_Score, m: 10, avg: stats.meanExp },
@@ -8046,9 +8133,9 @@ const ixTgtBar = isIntStg ? computeIxXInterviewTarget_(u) : null;
 document.getElementById('mBars').innerHTML = comps.map(c => {
 if (c.pending) {
 const tgtStr = ixTgtBar ? ixTgtBar.needLabel : 'Pending';
-const tgtPct = ixTgtBar ? Math.min(100, (ixTgtBar.nReal / 20) * 100) : 0;
+const tgtPct = ixTgtBar ? Math.min(100, (ixTgtBar.nReal / (c.m || 20)) * 100) : 0;
 return `<div class="bar-item">
-<div class="bar-head"><span>${esc(c.l)}</span><span><strong style="color:var(--amber)">Pending (/20)</strong> <span class="mono" style="color:var(--accent)">(Target: ${esc(tgtStr)})</span></span></div>
+<div class="bar-head"><span>${esc(c.l)}</span><span><strong style="color:var(--amber)">Pending (/${c.m || 20})</strong> <span class="mono" style="color:var(--accent)">(Target: ${esc(tgtStr)})</span></span></div>
 <div class="bar-bg"><div class="bar-fg" data-w="${tgtPct.toFixed(1)}%" style="background:linear-gradient(90deg,#fbbf24,#f97316);opacity:0.65"></div></div>
 </div>`;
 }
@@ -10855,7 +10942,9 @@ const bNt = document.getElementById('lvlBtnNts');
 if (bXi) bXi.classList.toggle('active', lvl === 'XI–XII');
 if (bIx) bIx.classList.toggle('active', lvl === 'IX–X');
 if (bNt) bNt.classList.toggle('active', lvl === 'NTS');
-if (lvl === 'NTS') { openNtsCommandHub('search'); return; }
+if (activeTab === 'ntshub' || activeTab === 'p1hub' || activeTab === 'mockstudio' || activeTab === 'vacancies') {
+setTab('unique');
+}
 const liveInLvl = subjectRegistry.filter(s => s.status === 'LIVE' && String(s.level || 'XI–XII') === lvl);
 renderSubjectBar();
 if (lvl === 'IX–X' && !liveInLvl.length) {
@@ -13330,7 +13419,7 @@ renderOfficialVacancyTab();
 let ixBoardAvgCustom = 17.5;
 let ixBlockMetaCache = {};
 function getIxXBlockMeta_(r) {
-const k = r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender;
+const k = isNtsStage_() ? (r.Zone_Name + '|||' + r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender) : (r.Medium + '|||' + r.Vacancy_Category + '|||' + r.Vacancy_Gender);
 if (ixBlockMetaCache[k]) return ixBlockMetaCache[k];
 const pRows = (panelGroups[k] || []).slice().sort(meritCompare);
 const vac = Number(r.Vacancies) || (pRows[0] && Number(pRows[0].Vacancies)) || pRows.length || 1;
@@ -13354,6 +13443,27 @@ const bm = getIxXBlockMeta_(r);
 const sl = Number(r.SL_No) || 1;
 const ratio = bm.vac > 0 ? (sl / bm.vac) : 1;
 const cushion = +(r.Total - bm.safe1xScore).toFixed(2);
+if (isNtsStage_()) {
+const isClk = isNtsClerk_();
+const maxPend = isClk ? 25 : 5;
+const cutVal = Number(r.Cutoff) || bm.cutoff80;
+const leadCut = +(r.Total - cutVal).toFixed(2);
+const baseAvg = isClk ? 18.5 : 3.5;
+const needRaw = Math.max(0, Math.min(maxPend + 0.5, +((bm.safe1xScore + baseAvg + (leadCut <= 0 ? 0.8 : 0.3)) - r.Total).toFixed(1)));
+let zoneBadge, zoneShort, zoneCls, zoneHex;
+if (leadCut > 0 && ratio <= 0.85) { zoneBadge = '🟢 Safe (>Cut)'; zoneShort = 'SAFE'; zoneCls = 'zone-safe-1'; zoneHex = '#34d399'; }
+else if (leadCut > 0 || ratio <= 1.15) { zoneBadge = '🟡 Decider Zone'; zoneShort = 'DECIDER'; zoneCls = 'zone-decider'; zoneHex = '#fbbf24'; }
+else { zoneBadge = '🟠 Cutoff Tie'; zoneShort = 'TIE BATTLE'; zoneCls = 'zone-comeback'; zoneHex = '#fb7185'; }
+const needLabel = needRaw <= (isClk ? 14 : 2.5) ? ('≤' + needRaw.toFixed(1) + '/' + maxPend + ' 🔒') : (needRaw <= maxPend ? (needRaw.toFixed(1) + '/' + maxPend + (needRaw >= (isClk ? 21 : 4.2) ? ' 🔥' : '')) : ('>' + maxPend + ' (Tough)'));
+const needCls = needRaw <= (isClk ? 15 : 2.5) ? 'ch-confirmed' : (needRaw <= (isClk ? 19 : 3.5) ? 'ch-vhigh' : (needRaw <= (isClk ? 22 : 4.2) ? 'ch-mod' : 'ch-low'));
+return {
+vac: bm.vac, called: bm.called, safe1xScore: bm.safe1xScore, cutoff80: cutVal,
+spread: bm.spread, selShift: bm.selShift, cushion: leadCut, ratio,
+nStrict: Math.max(0, +(needRaw - (isClk ? 1.5 : 0.5)).toFixed(1)), nReal: needRaw, nLenient: Math.min(maxPend, +(needRaw + (isClk ? 1.5 : 0.5)).toFixed(1)),
+predCutMod: +(bm.safe1xScore + baseAvg - 1).toFixed(1), predCutReal: +(bm.safe1xScore + baseAvg).toFixed(1), predCutHigh: +(bm.safe1xScore + baseAvg + 1).toFixed(1),
+zoneBadge, zoneShort, zoneCls, zoneHex, needLabel, needShort: needLabel, needCls
+};
+}
 const calcNeed = baseAvg => {
 const predCut = +(bm.safe1xScore + baseAvg + bm.selShift).toFixed(2);
 const req = +(predCut - r.Total).toFixed(2);
@@ -13388,6 +13498,33 @@ if (currentModalRec && isInterviewStage_()) renderModalIxXTargetBox_(currentModa
 function renderModalIxXTargetBox_(u) {
 const box = document.getElementById('mIntTargetBox');
 if (!box) return;
+if (isNtsStage_()) {
+const t = computeIxXInterviewTarget_(u);
+const isClk = isNtsClerk_();
+const maxSc = isClk ? 75 : 45;
+const kGrp = u.Zone_Name + '|||' + u.Medium + '|||' + u.Vacancy_Category + '|||' + u.Vacancy_Gender;
+const pRows = panelGroups[kGrp] || [];
+const strictlyAhead = pRows.filter(x => x.Total > u.Total).length;
+const tiedSame = Math.max(0, pRows.filter(x => x.Total === u.Total).length - 1);
+const effRatio = t.vac > 0 ? (t.called / t.vac).toFixed(2) : '2.00';
+box.classList.remove('hidden');
+box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<div class="strong" style="font-size:13.5px">💼 ${isClk ? 'Group C (Clerk) Selection Target (/75 + 15 Typing + 10 Viva)' : 'Group D (NTS) Selection Target (/45 + Oral Viva)'}</div>
+<span class="pill ${t.zoneCls}">${esc(t.zoneBadge)}</span>
+</div>
+<div class="status-text" style="font-size:12px;margin-top:5px;color:var(--text)">
+  Score: <strong>${u.Total}/${maxSc}</strong> · Section Cutoff: <strong>${t.cutoff80}</strong> (<strong style="color:${t.cushion >= 0 ? 'var(--emerald)' : 'var(--rose)'}">${t.cushion >= 0 ? '+' : ''}${t.cushion}</strong>) · Strictly Ahead: <strong>${strictlyAhead}</strong> · Tied at ${u.Total}: <strong>${tiedSame}</strong>
+</div>
+<div class="status-text" style="font-size:11.5px;margin-top:4px">
+  📍 Pool: <strong>${esc(u.Zone_Name)} · ${esc(u.Medium)} · ${esc(u.Vacancy_Category)} (${esc(u.Vacancy_Gender)})</strong> · Vacancies: <strong>${t.vac}</strong> · Listed: <strong>${t.called} (${effRatio}×)</strong> · 💰 ROPA 19: <strong>${isClk ? '₹26.4k–30k/mo' : '~₹20,050/mo'}</strong>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+  ${isClk ? '<button type="button" class="btn btn-primary btn-sm" onclick="closeCandModal();openNtsCommandHub(\'typing\')">⌨️ 20 WPM Typing &amp; Excel Lab</button>' : ''}
+  <button type="button" class="btn btn-sm" onclick="closeCandModal();openNtsCommandHub('viva')">📚 23-District &amp; Office Viva</button>
+  <button type="button" class="btn btn-amber btn-sm" onclick="closeCandModal();openNtsCommandHub('salary')">💰 ROPA 19 Salary</button>
+</div>`;
+return;
+}
 const t = computeIxXInterviewTarget_(u, ixBoardAvgCustom);
 const fmtNeed = v => v > 20 ? '>20 (WL Likely)' : (v <= 0 ? 'Any Score 🔒' : (v.toFixed(1) + ' / 20'));
 const cColor = t.cushion >= 0 ? 'var(--emerald)' : 'var(--rose)';
@@ -13470,6 +13607,23 @@ renderIxXScheduleMatrix_();
 function renderModalIxXScheduleBox_(u) {
 const box = document.getElementById('mIntScheduleBox');
 if (!box) return;
+if (isNtsStage_()) {
+const zc = String(u.Zone_Code || String(u.Roll_No || '').charAt(0));
+const reg = (ixXScheduleData && ixXScheduleData.regions && ixXScheduleData.regions[zc]) || { name: u.Zone_Name || 'Regional SSC', address: 'West Bengal Regional School Service Commission', phone: '' };
+const isClk = isNtsClerk_();
+box.classList.remove('hidden');
+box.classList.add('is-awaited');
+box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+<div class="strong" style="font-size:13.2px;color:var(--amber)">📅 1st SLST (NTS) 2025 — DV${isClk ? ', 20 WPM Typing' : ''} &amp; Interview Dates Awaited</div>
+<span class="pill p-wait">${isClk ? 'Memo 2037' : 'Memo 2036'}</span>
+</div>
+<div class="status-text" style="font-size:11.6px;margin-top:5px">Regional Office: <strong>${esc(reg.name)}</strong> · ${esc(reg.address || '')}</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">
+<button type="button" class="btn btn-amber btn-sm" onclick="closeCandModal();openAlertSubModal('${isClk ? 'group_c_nts' : 'group_d_nts'}')">🔔 Get Free Email Alert When Dates Drop</button>
+<button type="button" class="btn btn-sm" onclick="closeCandModal();openNtsCommandHub('checklist')">✅ NTS Doc Verification Checklist</button>
+</div>`;
+return;
+}
 const sch = ixXScheduleData;
 if (!sch || !sch.regions) { box.classList.add('hidden'); return; }
 const zc = String(u.Zone_Code || String(u.Roll_No || '').charAt(0));
@@ -15758,7 +15912,7 @@ if (el) el.textContent = cnt;
 const pill = document.getElementById('intExpLiveCountPill');
 if (pill) pill.textContent = cnt + ' Verified Report' + (cnt === 1 ? '' : 's');
 const ixBan = document.getElementById('ixLiveExpBanner');
-if (ixBan) ixBan.classList.toggle('hidden', !isInterviewStage_());
+if (ixBan) ixBan.classList.toggle('hidden', !isInterviewStage_() || isNtsStage_());
 renderIxBannerMiniTicker_();
 }
 function populateIntExpFilters_() {
