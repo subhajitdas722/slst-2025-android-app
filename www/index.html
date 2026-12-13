@@ -5056,18 +5056,29 @@ Shortlisted in both XI–XII &amp; IX–X? Unlock our financial &amp; commute tr
       if (typeof errCb === 'function') errCb(new Error(msg), userObj);
       return;
     }
-    fetch(API_URL, {
-      method: 'POST',
-      mode: 'cors',
-      redirect: 'follow',
-      // text/plain avoids CORS OPTIONS preflight so Google Apps Script doPost() responds cleanly!
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ rpc: fnName, args: args || [] })
-    })
-    .then(function(resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.text();
-    })
+    var doFetchOnce_ = function(attempt) {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var tOut = ctrl ? setTimeout(function() { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+      return fetch(API_URL, {
+        method: 'POST',
+        mode: 'cors',
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ rpc: fnName, args: args || [] })
+      })
+      .then(function(resp) {
+        if (tOut) clearTimeout(tOut);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.text();
+      })
+      .catch(function(err) {
+        if (tOut) clearTimeout(tOut);
+        if (attempt < 1) return new Promise(function(res) { setTimeout(res, 1200); }).then(function() { return doFetchOnce_(attempt + 1); });
+        throw err;
+      });
+    };
+    doFetchOnce_(0)
     .then(function(txt) {
       var data;
       try { data = JSON.parse(txt); } catch (pe) {
@@ -5923,6 +5934,13 @@ visitStats: res.visitStats, webAppUrl: res.webAppUrl, updated: res.updated
 })
 .withFailureHandler(err => {
 if (window._ldWatchTimer) clearTimeout(window._ldWatchTimer);
+if (!hadCache && !window.__ldAutoRetried) {
+  window.__ldAutoRetried = true;
+  const sb = document.getElementById('statusBar');
+  if (sb) sb.innerHTML = '⏳ Server cold-start — retrying live sync automatically…';
+  setTimeout(() => loadData(), 1800);
+  return;
+}
 if (hadCache) {
 document.getElementById('updatedLabel').textContent = 'Offline Cache';
 toast('Using cached data (live sync unavailable)');
