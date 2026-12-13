@@ -1731,6 +1731,15 @@ tbody tr:hover td{background:var(--row-hover)!important}
   .ai-sidebar.open{display:flex}
 }
 
+
+
+.ai-pin-nudge{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;border-radius:11px;margin-bottom:8px;background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.44);font-size:11.5px}
+.ai-pin-nudge input{flex:1;min-width:140px;padding:5px 8px!important;font-size:11.5px!important;border-radius:8px!important}
+.ai-doc-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:11px;margin-bottom:8px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.48);font-size:11.5px}
+.ai-upgrade-card{padding:11px 13px;border-radius:12px;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(99,102,241,0.14));border:1px solid rgba(251,191,36,0.52)}
+.btn-doc-cam{padding:8px 10px!important;border-radius:10px!important;background:rgba(16,185,129,0.16)!important;border:1px solid rgba(52,211,153,0.5)!important;color:var(--emerald)!important;font-weight:700!important;cursor:pointer;white-space:nowrap}
+.admin-auto-box{padding:10px 11px;border-radius:11px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.34);margin-bottom:10px}
+
 </style>
 </head>
 <body>
@@ -2965,6 +2974,8 @@ WBSSC Official Phase-1 Counselling Dates &amp; Saltlake Venue (Memo 2337) are <s
 <div class="status-text" id="p1hMainSub" style="font-size:12px">100% Verified from WBSSC Revised Merit List (231 Pages) &amp; Revised School Vacancy List (266 Pages) · Counselling: 16–28 Dec 2026 at Salt Lake DK-7/2</div>
 </div>
 <div style="display:flex;gap:5px;flex-wrap:wrap">
+<button type="button" class="btn btn-ai btn-sm" onclick="askAiBuildPhase1Plan()">✨ AI Plan A/B/C</button>
+<button type="button" class="btn btn-sm" style="border-color:rgba(52,211,153,0.55);color:var(--emerald);font-weight:800" onclick="askAiLiveHallCopilot()">🏛️ Hall Co-Pilot</button>
 <button type="button" class="btn btn-sm" style="border-color:rgba(129,140,248,0.58);color:#c084fc;font-weight:800" onclick="openProProfileModal()">👤 My Profile</button>
 <button type="button" class="btn btn-sm btn-tut-pill" onclick="openTutorialVideoModal(2)">📺 গাইড</button>
 <button type="button" class="btn btn-sm" id="p1hLangBtn" style="border-color:rgba(251,191,36,0.6);color:var(--amber);font-weight:800" onclick="P1_HUB.toggleLang()">🌐 বাংলা</button>
@@ -3534,7 +3545,9 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <button class="btn btn-sm" onclick="printScorecard()">🖨 Print A4 Scorecard</button>
 <button class="btn btn-sm" onclick="openDocChecklistForCurrent()">✅ Doc Checklist</button>
 <button class="btn btn-sm" onclick="copyProfileLink()">🔗 Copy Profile Link</button>
-<button class="btn btn-ai btn-sm hidden" id="mAiBriefBtn" onclick="generateCandidateAiBrief()">✨ SUBHA AI Brief</button>
+<button class="btn btn-ai btn-sm hidden" id="mAiSmartTriggerBtn" onclick="askAiAboutCurrentCandidate()">✨ Explain Zone Rank &amp; Chances</button>
+<button class="btn btn-sm hidden" id="mAiVivaPdfBtn" style="color:var(--emerald);border-color:rgba(52,211,153,0.5)" onclick="openVivaCheatSheetForCurrent()">📄 Viva Cheat-Sheet PDF</button>
+<button class="btn btn-ai btn-sm hidden" id="mAiBriefBtn" onclick="generateCandidateAiBrief()">✨ Quick Brief</button>
 <button class="btn btn-sm" onclick="copyWhatsAppSummary()">💬 Copy for WhatsApp</button>
 </div>
 </div>
@@ -3698,6 +3711,10 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <label class="kpi-label" style="display:block;margin-bottom:3px">PER-USER DAILY CAP</label>
 <input id="adminAiUserCap" type="number" min="1" max="50" value="6" style="width:100%">
 </div>
+<div>
+<label class="kpi-label" style="display:block;margin-bottom:3px">🎁 FREE TRIAL Qs / VISITOR</label>
+<input id="adminAiFreeTrialInp" type="number" min="0" max="10" value="2" style="width:100%" title="Free teaser AI questions per visitor before Pro Pass upgrade prompt (0 = disable trial)">
+</div>
 <div style="display:flex;align-items:flex-end">
 <label class="ur-toggle-lbl" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-solid);width:100%">
 <input type="checkbox" id="adminAiEnabledChk">
@@ -3737,6 +3754,18 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 </div>
 <textarea id="adminSubMsgInp" rows="2" style="width:100%;margin-bottom:7px;border-radius:10px;padding:8px 10px;background:var(--surface-solid);color:var(--text);border:1px solid var(--border);font-family:inherit;font-size:12px" placeholder="Write short update message (portal link is added automatically)…"></textarea>
 <button type="button" class="btn btn-primary btn-sm" id="btnAdminSendSubAlert" onclick="sendAdminScheduleBroadcast()">📨 Send Email Broadcast</button>
+<div class="admin-auto-box" style="margin-top:10px;margin-bottom:0">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+<div class="strong" style="font-size:12.8px;color:var(--accent)">📣 Daily Bengali WhatsApp &amp; Facebook Promo Post Generator (AI)</div>
+<button type="button" class="btn btn-ai btn-sm" id="btnGenPromoPost" onclick="runAdminGeneratePromoPostAI()">📣 Generate Daily Bengali Post</button>
+</div>
+<input id="adminPromoNoteInp" style="width:100%;margin-bottom:6px;font-size:12px" placeholder="Optional highlight today (e.g. New Kolkata Life Sci report added / 200+ Pro Teachers!)">
+<textarea id="adminPromoOutputTa" rows="6" class="hidden" style="width:100%;margin-bottom:6px;border-radius:10px;padding:8px 10px;background:var(--surface-solid);color:var(--text);border:1px solid var(--border);font-family:inherit;font-size:12px"></textarea>
+<div class="hidden" id="adminPromoActions" style="display:flex;gap:7px;flex-wrap:wrap">
+<button type="button" class="btn btn-primary btn-sm" onclick="copyAdminPromoPost()">📋 Copy Post</button>
+<button type="button" class="btn btn-sm" style="color:var(--emerald)" onclick="shareAdminPromoPostWa()">💬 Share on WhatsApp</button>
+</div>
+</div>
 </div>
 <div class="stat-tile" style="margin-bottom:14px;border:1px solid rgba(251,191,36,0.42)" id="adminMonetizationBox">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
@@ -3954,6 +3983,11 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <button type="button" class="med-btn" onclick="setAdminQueryFilter('ALL',this)">All</button>
 </div>
 </div>
+<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+<button type="button" class="btn btn-ai btn-sm" id="btnClusterFaqsAi" onclick="runAdminClusterFaqsAI()">🧠 Auto-Cluster Top FAQs (AI)</button>
+<span class="status-text" style="font-size:11px">Finds repeated doubts across all queries &amp; drafts pinned Bengali FAQs for Live Notices!</span>
+</div>
+<div id="adminFaqClusterWrap" class="hidden" style="margin-bottom:8px"></div>
 <div id="adminQueryListWrap" style="max-height:340px;overflow-y:auto"></div>
 </div>
 <div class="stat-tile" style="margin-bottom:14px;border:1px solid rgba(52,211,153,0.44)" id="adminIntExpBox">
@@ -3968,6 +4002,15 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <button type="button" class="med-btn" onclick="setAdminIntExpFilter('LIVE',this)">Live</button>
 <button type="button" class="med-btn" onclick="setAdminIntExpFilter('HIDDEN',this)">Hidden</button>
 </div>
+</div>
+<div class="admin-auto-box">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+<div class="strong" style="font-size:12.6px;color:var(--emerald)">📥 1-Click Raw WhatsApp / YouTube Report → Structured Portal Entry (AI)</div>
+<button type="button" class="btn btn-ai btn-sm" onclick="runAdminParseRawInterviewAI()">✨ Parse &amp; Preview with AI</button>
+</div>
+<textarea id="adminRawReportInp" rows="3" style="width:100%;border-radius:10px;padding:7px 9px;background:var(--surface-solid);color:var(--text);border:1px solid var(--border);font-family:inherit;font-size:11.8px" placeholder="Paste any messy Bengali/English WhatsApp forward or YouTube interview transcript here…"></textarea>
+<div class="status-text" id="adminRawImportStatus" style="font-size:11px;margin-top:4px"></div>
+<div id="adminParsedPreviewBox" class="hidden" style="margin-top:7px;padding:9px 10px;border-radius:10px;background:var(--surface-solid);border:1px solid rgba(52,211,153,0.48)"></div>
 </div>
 <div id="adminIntExpListWrap" style="max-height:260px;overflow-y:auto"></div>
 </div>
@@ -4019,7 +4062,7 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 </div>
 <div class="status-text" id="docModalSub">Category-smart WBSSC Physics (PG) XI–XII checklist · Saved automatically on this device</div>
 </div>
-<button class="btn btn-sm" onclick="closeDocModal()">✕</button>
+<div style="display:flex;gap:5px;flex-wrap:wrap"><button type="button" class="btn btn-ai btn-sm" onclick="askAiDocRiskCheck()">✨ Check Doc / B.Ed. Risk</button><button type="button" class="btn btn-sm" style="color:var(--emerald);border-color:rgba(52,211,153,0.5)" onclick="openAiDocPhotoChecker()">📸 Photo Check</button><button class="btn btn-sm" onclick="closeDocModal()">✕</button></div>
 </div>
 <div class="doc-profile-bar">
 <div id="docCandSummary" style="font-size:12.5px">
@@ -4232,7 +4275,7 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <div class="modal-head">
 <div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-<h2 style="margin:0;font-size:18.5px">✨ SUBHA AI <span class="pill p-both" style="font-size:10px;vertical-align:middle">v8.0 Full-Portal Agent</span></h2>
+<h2 style="margin:0;font-size:18.5px">✨ SUBHA AI <span class="pill p-both" style="font-size:10px;vertical-align:middle">v9.0 Smart Co-Pilot</span></h2>
 <span class="pill p-both" id="aiEnginePill">🌐 Online Gemini Agent</span>
 <span class="mono" id="aiSyncStatusBadge" style="font-size:10.5px;color:var(--muted)">📱 Local</span>
 </div>
@@ -4306,6 +4349,30 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <span id="aiListenTxt">🎙️ Listening… Speak clearly in English or বাংলা</span>
 <button type="button" class="btn btn-sm" style="padding:2px 8px;font-size:11px;color:var(--rose)" onclick="stopSubhaVoiceInput()">Stop</button>
 </div>
+<div class="ai-pin-nudge hidden" id="aiPinNudgeBar">
+<span style="color:var(--amber);font-weight:700">📌 Pin your Roll No for exact Zone Rank &amp; /20 Marks:</span>
+<input id="aiQuickPinInp" placeholder="Roll No or Name…" onkeydown="if(event.key==='Enter')pinRollFromAiBar()">
+<button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px;font-size:11px" onclick="pinRollFromAiBar()">Pin ✓</button>
+</div>
+<div class="ai-doc-bar hidden" id="aiDocPhotoBar">
+<span style="color:var(--emerald);font-weight:800">📸 Gemini Vision Doc Check (Memo 2098):</span>
+<select id="aiDocTypeSel" style="padding:5px 8px;font-size:11.5px;border-radius:8px">
+<option value="OBC-NCL Certificate">OBC-NCL Certificate (18.05.2026+)</option>
+<option value="EWS Certificate (2025-26)">EWS Certificate (01.04–12.08.2025)</option>
+<option value="B.Ed. NCTE Approval / Bonafide">B.Ed. NCTE / College Affiliation</option>
+<option value="WBSSC Intimation Letter">WBSSC Intimation Letter</option>
+<option value="Citizenship Affidavit / Experience">Citizenship Affidavit / Experience</option>
+<option value="Auto-Detect WBSSC Document">Auto-Detect Other Document</option>
+</select>
+<label class="btn btn-primary btn-sm" style="cursor:pointer;padding:5px 10px;font-size:11.5px">📷 Upload / Take Photo<input type="file" accept="image/*" style="display:none" onchange="runAiDocPhotoCheck(this)"></label>
+<button type="button" class="btn btn-sm" style="padding:3px 7px;font-size:11px" onclick="closeAiDocPhotoBar()">✕</button>
+</div>
+<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px">
+<button type="button" class="btn btn-sm" style="padding:4px 8px;font-size:11px;color:var(--emerald);border-color:rgba(52,211,153,0.45)" onclick="openAiDocPhotoChecker()">📸 Photo Doc Check</button>
+<button type="button" class="btn btn-sm" style="padding:4px 8px;font-size:11px;color:#c084fc;border-color:rgba(168,85,247,0.45)" onclick="startSubhaVoiceMockGrader()">🎭 Voice Mock /20</button>
+<button type="button" class="btn btn-sm" style="padding:4px 8px;font-size:11px;color:var(--amber);border-color:rgba(251,191,36,0.45)" onclick="openVivaCheatSheetGenerator()">📄 Viva Cheat-Sheet PDF</button>
+<button type="button" class="btn btn-sm" style="padding:4px 8px;font-size:11px;color:var(--accent);border-color:rgba(56,189,248,0.45)" onclick="askAiWaitlistAdvisor()">⚖️ Waitlist / Cross-Level</button>
+</div>
 <div class="ai-prompt-chips" id="aiQuickChipsRow">
 <button class="ai-chip" onclick="sendAiQuickPrompt('How many candidates are in front of me overall and in my zone? Auto-detect my zone and show 5-zone breakdown with chart.')">🧭 Ahead in My Zone</button>
 <button class="ai-chip" onclick="sendAiQuickPrompt('Based on my Candidate Card prediction, how many marks out of 20 do I need in the interview to get selected?')">🎯 Marks Needed (/20)</button>
@@ -4316,6 +4383,7 @@ Unlock this candidate's <strong>Counselling Selection Probability %</strong>, <s
 <div class="ai-chat-feed" id="aiChatFeed"></div>
 <div class="ai-input-row">
 <button type="button" class="btn-mic" id="aiMicBtn" onclick="toggleSubhaVoiceInput()" title="Speak in English or Bengali">🎙️</button>
+<button type="button" class="btn-doc-cam" onclick="openAiDocPhotoChecker()" title="Upload Document Photo for WBSSC Memo 2098 AI Verification">📸</button>
 <input id="aiQueryInput" maxlength="700" placeholder="Ask SUBHA AI v8.0: 'How many ahead of [Name]?', 'Marks needed in interview?', 'Schools in Bankura?'…" onkeydown="if(event.key==='Enter')sendAiPrompt()">
 <button class="btn btn-ai" id="aiSendBtn" onclick="sendAiPrompt()">Send ✨</button>
 </div>
@@ -7693,6 +7761,7 @@ renderModalHomeDistGauge_(u);
 syncCandModalProGate_();
 switchCandModalTab('overview');
 const ab = document.getElementById('mAiBriefBox'); if (ab) { ab.classList.add('hidden'); ab.innerHTML = ''; }
+const smBtn = document.getElementById('mAiSmartTriggerBtn'); if (smBtn) smBtn.textContent = isIntStg ? '✨ Build My /20 Interview Plan' : '✨ Explain Zone Rank & Chances';
 const insights = [];
 if (u.Status === 'BOTH') insights.push('🔀 Holds Confirmed Panel Seat + Waiting List');
 if (rk.percentile >= 95) insights.push('🏆 Top 5% Overall Merit');
@@ -11408,13 +11477,14 @@ catch (e) { stopSubhaVoiceInput(); toast('Could not start microphone'); }
 function isSubhaAiAllowed_() {
 const isAdminActive = Boolean(adminPass && adminData);
 const hasPaidPass = Boolean(activeAiPassCode && activeAiPassInfo && activeAiPassInfo.ok);
-return Boolean(isAdminActive || hasPaidPass || (aiPublicStatus && aiPublicStatus.publicVisible));
+const hasFreeTrial = Boolean(aiPublicStatus && aiPublicStatus.cloudReady && (Number(aiPublicStatus.freeTrialCount) || 0) > 0);
+return Boolean(isAdminActive || hasPaidPass || (aiPublicStatus && aiPublicStatus.publicVisible) || hasFreeTrial);
 }
 function syncAiVisibility_() {
 const allowed = isSubhaAiAllowed_();
 const upiOn = Boolean(aiPublicStatus && aiPublicStatus.upi && aiPublicStatus.upi.enabled);
 const showAiMenus = Boolean(allowed || upiOn || (aiPublicStatus && aiPublicStatus.pollPopupEnabled));
-['askAiBtn', 'mobAiBtn', 'mobHubAiTile', 'mAiBriefBtn'].forEach(id => {
+['askAiBtn', 'mobAiBtn', 'mobHubAiTile', 'mAiBriefBtn', 'mAiSmartTriggerBtn', 'mAiVivaPdfBtn'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.classList.toggle('hidden', !allowed);
 });
@@ -11443,7 +11513,8 @@ pill.className = 'pill ' + (cloudOn ? 'p-both' : 'p-wait');
 }
 if (qBadge) {
 if (cloudOn) {
-qBadge.textContent = isAdminSess ? 'Admin Mode · Unlimited' : (activeAiPassInfo ? ('🔑 ' + activeAiPassInfo.name + ' · ' + (aiRemainingClient !== null ? aiRemainingClient : activeAiPassInfo.remainingToday) + ' left') : ('Online · ' + (aiRemainingClient !== null ? aiRemainingClient : aiPublicStatus.userDailyLimit) + ' left'));
+const isTrialSess = !isAdminSess && !activeAiPassInfo && !(aiPublicStatus && aiPublicStatus.publicVisible) && (Number(aiPublicStatus && aiPublicStatus.freeTrialCount) || 0) > 0;
+qBadge.textContent = isAdminSess ? 'Admin Mode · Unlimited' : (activeAiPassInfo ? ('🔑 ' + activeAiPassInfo.name + ' · ' + (aiRemainingClient !== null ? aiRemainingClient : activeAiPassInfo.remainingToday) + ' left') : (isTrialSess ? ('🎁 Free Trial · ' + (aiRemainingClient !== null ? aiRemainingClient : aiPublicStatus.freeTrialCount) + ' left') : ('Online · ' + (aiRemainingClient !== null ? aiRemainingClient : aiPublicStatus.userDailyLimit) + ' left')));
 } else {
 qBadge.textContent = 'Cloud Key Required';
 }
@@ -12470,6 +12541,8 @@ const chipsRow = document.getElementById('aiQuickChipsRow');
 const isInt = isInterviewStage_();
 const pinU = pinnedRoll ? masterByRoll[pinnedRoll] : null;
 const turnCnt = aiChatHistory.filter(m => m.role === 'user').length;
+const pinNudge = document.getElementById('aiPinNudgeBar');
+if (pinNudge) pinNudge.classList.toggle('hidden', Boolean(pinU));
 if (strip) {
 const focusPart = subhaActiveFocus && subhaActiveFocus.name ? (' · Focus: <strong>' + esc(subhaActiveFocus.name) + '</strong>') : '';
 const pinPart = pinU ? (' · Pinned: <strong>' + esc(pinU.Name) + '</strong>') : '';
@@ -12667,6 +12740,19 @@ return `<div class="ai-msg is-user">${esc(m.text)}</div>`;
 if (m.isLoading) {
 return `<div class="ai-msg is-bot"><div><span class="ai-dots"><span></span><span></span><span></span></span>${esc(m.text)}</div><div class="ai-msg-meta"><span>${esc(m.source || '🌐 SUBHA AI Online Agent')}</span></div></div>`;
 }
+if (m.isTrialExhausted) {
+return `<div class="ai-msg is-bot">
+<div class="ai-upgrade-card">
+<div class="strong" style="color:var(--amber);font-size:13.5px;margin-bottom:4px">🔑 Free Trial Completed — Unlock Unlimited SUBHA AI Pro!</div>
+<div style="font-size:12px;line-height:1.5;margin-bottom:8px">${esc(m.text)}</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button type="button" class="btn btn-amber btn-sm" onclick="closeAiModal();openAiPassModal('buy')">🔓 Unlock ₹25 Day / ₹49 Pro Pass (UPI QR)</button>
+<button type="button" class="btn btn-sm" onclick="closeAiModal();openAiPassModal('activate')">🔑 I Already Have a Pass Code</button>
+</div>
+</div>
+<div class="ai-msg-meta"><span>🎁 SUBHA AI Free Trial Funnel</span></div>
+</div>`;
+}
 if (m.isOnlineError) {
 return `<div class="ai-msg is-bot">
 <div class="ai-err-card">
@@ -12780,10 +12866,13 @@ saveSubhaSession_();
 renderAiChatFeed_();
 maybeAutoSpeakSubha_(aiChatHistory[loadIdx].speechText || aiChatHistory[loadIdx].text, loadIdx);
 } else {
+if (res && res.trialExhausted) aiRemainingClient = 0;
+updateAiStatusBadges_();
 aiChatHistory[loadIdx] = {
 role: 'bot',
-isOnlineError: true,
-source: '🌐 Online-Only Mode',
+isTrialExhausted: Boolean(res && res.trialExhausted),
+isOnlineError: !(res && res.trialExhausted),
+source: (res && res.trialExhausted) ? '🔑 Pro Pass Required' : '🌐 Online-Only Mode',
 speedMs: elapsed,
 text: (res && res.reason) ? res.reason : 'Could not reach Online Gemini AI right now. Please try again.'
 };
@@ -12898,6 +12987,8 @@ const gCap = document.getElementById('adminAiGlobalCap');
 if (gCap) gCap.value = cfg.globalDailyLimit || 400;
 const uCap = document.getElementById('adminAiUserCap');
 if (uCap) uCap.value = cfg.userDailyLimit || 6;
+const fTr = document.getElementById('adminAiFreeTrialInp');
+if (fTr) fTr.value = cfg.freeTrialCount !== undefined ? cfg.freeTrialCount : 2;
 const chk = document.getElementById('adminAiEnabledChk');
 if (chk) chk.checked = Boolean(cfg.enabled);
 const pubChk = document.getElementById('adminAiPublicChk');
@@ -12935,7 +13026,8 @@ enabled: clearKey ? false : Boolean((document.getElementById('adminAiEnabledChk'
 publicVisible: Boolean((document.getElementById('adminAiPublicChk') || {}).checked),
 pollPopupEnabled: Boolean((document.getElementById('adminAiPollChk') || {}).checked),
 globalDailyLimit: Number((document.getElementById('adminAiGlobalCap') || {}).value) || 400,
-userDailyLimit: Number((document.getElementById('adminAiUserCap') || {}).value) || 6
+userDailyLimit: Number((document.getElementById('adminAiUserCap') || {}).value) || 6,
+freeTrialCount: Math.max(0, Math.min(10, Number((document.getElementById('adminAiFreeTrialInp') || {}).value ?? 2)))
 };
 google.script.run
 .withSuccessHandler(res => {
@@ -16697,6 +16789,457 @@ toast('Part-II Error: ' + m);
 .adminInitPart2Tabs(pass);
 };
 loadData();
+
+// ============================================================================
+// v9.3.0 — CONTEXTUAL TRIGGERS, VISION DOC CHECK, MOCK BOARD /20, VIVA PDF & ADMIN AI SUITE
+// ============================================================================
+function launchSubhaWithPrompt_(promptText, deepOpt) {
+  if (!isSubhaAiAllowed_()) {
+    openAiPassModal('buy');
+    toast('Unlock SUBHA AI with a ₹25 Day Pass or ₹49 Pro Pass 🔑');
+    return;
+  }
+  if (deepOpt) {
+    subhaDeepThink = true;
+    const chk = document.getElementById('aiTurboModeChk');
+    if (chk) chk.checked = true;
+  }
+  openAiModal();
+  setTimeout(() => sendAiQuickPrompt(promptText), 120);
+}
+
+function pinRollFromAiBar() {
+  const inp = document.getElementById('aiQuickPinInp');
+  const q = String((inp && inp.value) || '').trim();
+  if (!q) { toast('Enter your 12-digit Roll No or Name'); return; }
+  const qLow = q.toLowerCase();
+  const hit = masterUnique.find(r => String(r.Roll_No) === q) ||
+    masterUnique.find(r => String(r.Name || '').toLowerCase().includes(qLow));
+  if (!hit) {
+    toast('Not found in active subject (' + (activeSubject ? activeSubject.name : '') + ') — switch subject or type your Name directly in chat!');
+    return;
+  }
+  pinCandidate(hit.Roll_No);
+  if (inp) inp.value = '';
+  updateSubhaContextStrip_();
+  toast('📌 Pinned ' + hit.Name + ' (' + hit.Zone_Name + ') for instant SUBHA AI analysis!');
+}
+
+function askAiAboutCurrentCandidate() {
+  if (!currentModalRec) return;
+  const u = currentModalRec;
+  const isInt = isInterviewStage_();
+  closeCandModal();
+  const prompt = isInt
+    ? ('Analyze ' + u.Name + ' (Roll ' + u.Roll_No + ', ' + activeSubject.name + ', ' + u.Medium + '): show my exact Zone Panel Rank & candidates ahead in my zone, my 1.0x safety cushion, and exact Interview Marks Needed out of 20 across Moderate (16.0), Realistic WBSSC (17.5) & High-Scoring (18.5) boards with a visual chart and a 3-point demo strategy!')
+    : ('Analyze ' + u.Name + ' (Roll ' + u.Roll_No + ', ' + activeSubject.name + ', ' + u.Medium + '): show my exact Overall Zone Panel Rank (candidates ahead in my zone across all categories), my Category Roster Same-Zone Ahead + Effective Rank, 5-zone chart, and personalized Counselling & School-Choice strategy!');
+  launchSubhaWithPrompt_(prompt, true);
+}
+
+function askAiDocRiskCheck() {
+  const cat = (document.getElementById('docCatSelect') || {}).value || 'GEN';
+  const exp = ((document.getElementById('docExpToggle') || {}).checked) ? 'Yes (In-Service Experienced)' : 'No (Fresher)';
+  const pinU = pinnedRoll ? masterByRoll[pinnedRoll] : null;
+  const zoneStr = pinU ? (pinU.Zone_Name + ' Zone') : 'my Regional SSC Zone';
+  closeDocModal();
+  const prompt = 'Check my WBSSC 2nd SLST 2025 Document Verification risk for Category: ' + cat + ', Prior Experience: ' + exp + ', Region: ' + zoneStr + '. Explain exact Memo 2098 date cutoffs (21.07.2025, EWS 01.04–12.08.2025, OBC 18.05.2026+), 04.12.2026 Citizenship Affidavit, and out-of-state/private B.Ed. NCTE rules (Barasat Bonafide, Burdwan University Affiliation Letter, Bankura 10-day muchleka) in Bengali & English.';
+  launchSubhaWithPrompt_(prompt, false);
+}
+
+function askAiBuildPhase1Plan() {
+  const pinU = pinnedRoll ? masterByRoll[pinnedRoll] : null;
+  const prof = (typeof activeProProfile !== 'undefined' && activeProProfile) ? activeProProfile : null;
+  const subj = (prof && prof.subject) || (activeSubject ? activeSubject.name : 'Physics (PG)');
+  const dist = (prof && prof.homeDistrict) || '';
+  const pin  = (prof && prof.homePin) || '';
+  const zone = pinU ? pinU.Zone_Name : '';
+  const prompt = 'Auto-Build a ranked 15-School XI-XII Phase-1 Counselling Preference List (5 Safe · 5 Target · 5 Backup) for ' + subj +
+    (pinU ? (' (Candidate: ' + pinU.Name + ', Roll ' + pinU.Roll_No + ', Zone: ' + zone + ')') : '') +
+    (dist ? (', Home District: ' + dist + (pin ? (' PIN ' + pin) : '')) : '') +
+    '. Use analyze_phase1_schools_and_salary to check LIVE currently available schools (excluding confirmed Taken schools) and show a district-wise availability chart!';
+  launchSubhaWithPrompt_(prompt, true);
+}
+
+function askAiLiveHallCopilot() {
+  const pinU = pinnedRoll ? masterByRoll[pinnedRoll] : null;
+  const prof = (typeof activeProProfile !== 'undefined' && activeProProfile) ? activeProProfile : null;
+  const subj = (prof && prof.subject) || (activeSubject ? activeSubject.name : 'Physics (PG)');
+  const dist = (prof && prof.homeDistrict) || '';
+  const prompt = 'LIVE COUNSELLING HALL CO-PILOT (Salt Lake DK-7/2): Check live P1_Taken_Schools right now via analyze_phase1_schools_and_salary for ' + subj +
+    (dist ? (' near ' + dist) : '') + (pinU ? (' for ' + pinU.Name + ' (' + pinU.Zone_Name + ')') : '') +
+    '. Tell me how many schools are already confirmed TAKEN vs AVAILABLE right now, and list the top 8 best remaining open schools to pick immediately when my roll is called!';
+  launchSubhaWithPrompt_(prompt, true);
+}
+
+function startSubhaVoiceMockGrader() {
+  const subj = activeSubject ? activeSubject.name : 'Physical Science (IX-X)';
+  const prompt = '🎭 START LIVE VOICE MOCK BOARD GRADER (/20) for ' + subj + '! Act as a realistic 3-member WBSSC Regional SSC panel (like the Dec 2026 Kolkata/Bankura/Barasat boards). Ask Question 1 first (short intro + chosen demo topic), wait for my reply, then continue up to Q5. After Q5, grade me strictly out of 20 with a visual <<<SUBHA_CHART>>> scorecard (Subject Depth /8, Explanation Clarity /6, Composure & Pedagogy /6) + 3 concrete improvements!';
+  sendAiQuickPrompt(prompt);
+}
+
+function askAiWaitlistAdvisor() {
+  const pinU = pinnedRoll ? masterByRoll[pinnedRoll] : null;
+  const prompt = '⚖️ SMART WAITLIST REALITY CHECK & XI-XII vs IX-X ADVISOR' +
+    (pinU ? (' for ' + pinU.Name + ' (Roll ' + pinU.Roll_No + ', ' + activeSubject.name + ')') : '') +
+    ': Check cross-level XI-XII ↔ IX-X overlap, realistic Waiting List dropout conversion, ROPA 2019 salary difference (PG Level 14 vs GRAD Level 11), and Home Zone posting trade-off with a comparison table and visual chart!';
+  sendAiQuickPrompt(prompt);
+}
+
+function openAiDocPhotoChecker() {
+  if (!isSubhaAiAllowed_()) {
+    openAiPassModal('buy');
+    toast('Unlock SUBHA AI with a ₹25 Day Pass or ₹49 Pro Pass 🔑');
+    return;
+  }
+  const docBd = document.getElementById('docBackdrop');
+  if (docBd && docBd.classList.contains('open')) closeDocModal();
+  openAiModal();
+  const box = document.getElementById('aiDocPhotoBar');
+  if (box) box.classList.remove('hidden');
+}
+
+function closeAiDocPhotoBar() {
+  const box = document.getElementById('aiDocPhotoBar');
+  if (box) box.classList.add('hidden');
+}
+
+function runAiDocPhotoCheck(inp) {
+  const file = inp && inp.files && inp.files[0];
+  if (!file) return;
+  const docType = (document.getElementById('aiDocTypeSel') || {}).value || 'Auto-Detect WBSSC Document';
+  const pinU = pinnedRoll ? masterByRoll[pinnedRoll] : null;
+  const t0 = performance.now();
+
+  aiChatHistory.push({ role: 'user', text: '📸 Uploaded document photo for Memo 2098 Verification Check: [' + docType + '] (' + file.name + ')' });
+  const loadIdx = aiChatHistory.push({
+    role: 'bot', isLoading: true,
+    source: '📸 SUBHA AI Vision Inspector',
+    text: 'Compressing photo & inspecting dates, stamps, and WBSSC Memo 2098 validity rules with Gemini Vision…'
+  }) - 1;
+  renderAiChatFeed_();
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      try {
+        const maxSide = 1200;
+        let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) {
+          const sc = maxSide / Math.max(w, h);
+          w = Math.round(w * sc); h = Math.round(h * sc);
+        }
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = cv.toDataURL('image/jpeg', 0.82);
+        const b64 = dataUrl.split('base64,')[1];
+        google.script.run
+          .withSuccessHandler(res => {
+            if (inp) inp.value = '';
+            closeAiDocPhotoBar();
+            const elapsed = performance.now() - t0;
+            if (res && res.ok && res.text) {
+              if (typeof res.remainingToday === 'number') aiRemainingClient = res.remainingToday;
+              updateAiStatusBadges_();
+              aiChatHistory[loadIdx] = {
+                role: 'bot',
+                source: '📸 SUBHA AI Vision · ' + (res.model || 'Gemini'),
+                toolsUsed: ['gemini_vision_doc_inspector'],
+                speedMs: elapsed,
+                text: res.text,
+                speechText: res.text,
+                followUps: ['✅ What if B.Ed. NCTE is missing?', '📋 Show full DV checklist', '📸 Check another document']
+              };
+              saveSubhaSession_();
+              renderAiChatFeed_();
+            } else {
+              aiChatHistory[loadIdx] = {
+                role: 'bot',
+                isTrialExhausted: Boolean(res && res.trialExhausted),
+                isOnlineError: !(res && res.trialExhausted),
+                source: '📸 Vision Doc Check',
+                speedMs: elapsed,
+                text: (res && res.error) ? res.error : 'Could not inspect document photo right now.'
+              };
+              renderAiChatFeed_();
+            }
+          })
+          .withFailureHandler(err => {
+            if (inp) inp.value = '';
+            aiChatHistory[loadIdx] = {
+              role: 'bot', isOnlineError: true, source: '📸 Vision Error',
+              text: 'Upload error: ' + ((err && err.message) ? err.message : 'Please retry with a smaller photo.')
+            };
+            renderAiChatFeed_();
+          })
+          .analyzeDocumentPhotoAI({
+            imageBase64: b64,
+            mimeType: 'image/jpeg',
+            docType: docType,
+            zone: pinU ? pinU.Zone_Name : '',
+            lang: lang === 'en' ? 'en' : 'bn',
+            deviceId: getOrCreateDeviceId_(),
+            adminPass: adminPass || '',
+            aiPass: activeAiPassCode || ''
+          });
+      } catch (ce) {
+        if (inp) inp.value = '';
+        aiChatHistory[loadIdx] = { role: 'bot', isOnlineError: true, source: '📸 Vision Error', text: 'Could not process image: ' + ce.message };
+        renderAiChatFeed_();
+      }
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openVivaCheatSheetGenerator(candOpt) {
+  if (!isSubhaAiAllowed_()) {
+    openAiPassModal('buy');
+    toast('Unlock SUBHA AI with a ₹25 Day Pass or ₹49 Pro Pass 🔑');
+    return;
+  }
+  const u = candOpt || (pinnedRoll ? masterByRoll[pinnedRoll] : null);
+  const prof = (typeof activeProProfile !== 'undefined' && activeProProfile) ? activeProProfile : {};
+  const defDist = prof.homeDistrict || (u ? (u.Zone_HQ || '') : '');
+  const defSubj = prof.subject || (activeSubject ? activeSubject.name : 'Physical Science (IX-X)');
+  const distIn = prompt('Enter your Home District (for local rivers, heritage & writers/scientists):', defDist || 'North 24 Parganas');
+  if (distIn === null) return;
+  const demoIn = prompt('Enter your Prepared Demo Topic (e.g. Photosynthesis, Karak, Ohm\'s Law):', '');
+  if (demoIn === null) return;
+  const specIn = prompt('Optional: Graduation/PG Special Paper (leave blank if none):', prof.specialPaper || '');
+  if (specIn === null) return;
+
+  const candBd = document.getElementById('candBackdrop');
+  if (candBd && candBd.classList.contains('open')) closeCandModal();
+  openAiModal();
+  const t0 = performance.now();
+  aiChatHistory.push({ role: 'user', text: '📄 Generate Personal 16-Q&A Printable Viva Cheat-Sheet PDF (' + defSubj + ' · District: ' + (distIn || 'WB') + (demoIn ? (' · Demo: ' + demoIn) : '') + ')' });
+  const loadIdx = aiChatHistory.push({
+    role: 'bot', isLoading: true,
+    source: '📄 SUBHA AI Viva Cheat-Sheet Builder',
+    text: 'Drafting 16 customized Bengali/English viva Q&As (Demo + Home District + B.Ed. Traps + Dec 2026 Schemes)…'
+  }) - 1;
+  renderAiChatFeed_();
+
+  google.script.run
+    .withSuccessHandler(res => {
+      const elapsed = performance.now() - t0;
+      if (res && res.ok && res.text) {
+        if (typeof res.remainingToday === 'number') aiRemainingClient = res.remainingToday;
+        updateAiStatusBadges_();
+        aiChatHistory[loadIdx] = {
+          role: 'bot',
+          source: '📄 Personal Viva Cheat-Sheet · ' + (res.model || 'Gemini'),
+          toolsUsed: ['personal_viva_cheat_sheet_pdf'],
+          speedMs: elapsed,
+          text: res.text,
+          speechText: res.text,
+          followUps: ['🎭 Start Voice Mock Board /20', '🎤 Build 5-min Blackboard Script']
+        };
+        saveSubhaSession_();
+        renderAiChatFeed_();
+        printPersonalVivaCheatSheet_(res.meta || {}, res.text);
+      } else {
+        aiChatHistory[loadIdx] = {
+          role: 'bot',
+          isTrialExhausted: Boolean(res && res.trialExhausted),
+          isOnlineError: !(res && res.trialExhausted),
+          source: '📄 Viva Cheat-Sheet',
+          speedMs: elapsed,
+          text: (res && res.error) ? res.error : 'Could not generate Viva Cheat-Sheet right now.'
+        };
+        renderAiChatFeed_();
+      }
+    })
+    .withFailureHandler(err => {
+      aiChatHistory[loadIdx] = { role: 'bot', isOnlineError: true, source: '📄 Error', text: 'Error: ' + ((err && err.message) ? err.message : 'Failed') };
+      renderAiChatFeed_();
+    })
+    .generatePersonalVivaCheatSheetAI({
+      name: (u && u.Name) || prof.fullName || 'Candidate',
+      subject: defSubj,
+      homeDistrict: distIn || 'West Bengal',
+      zone: u ? u.Zone_Name : '',
+      specialPaper: specIn || '',
+      demoTopic: demoIn || '',
+      expType: (u && u.Experience_Score > 0) ? 'In-Service Teacher' : (prof.expType || 'Fresher'),
+      deviceId: getOrCreateDeviceId_(),
+      adminPass: adminPass || '',
+      aiPass: activeAiPassCode || ''
+    });
+}
+
+function openVivaCheatSheetForCurrent() {
+  openVivaCheatSheetGenerator(currentModalRec || null);
+}
+
+function printPersonalVivaCheatSheet_(meta, rawText) {
+  const hEsc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const htmlBody = formatSubhaRichHtml_(rawText);
+  const docHtml = '<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>WBSSC_SLST_Personal_Viva_CheatSheet</title><style>'
+    + '@page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font-family:"Noto Sans Bengali",Inter,Arial,sans-serif;color:#0f172a;margin:0;padding:18px;font-size:11.5px;line-height:1.58;background:#fff}'
+    + '.hdr{border-bottom:2.5px solid #0284c7;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}'
+    + '.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-weight:700;font-size:10px}'
+    + 'h3,h4{color:#0c4a6e;margin:12px 0 5px;border-left:3.5px solid #0284c7;padding-left:8px}'
+    + '.no-print{display:flex;gap:8px;margin-bottom:12px}@media print{.no-print{display:none!important}body{padding:0}}<\/style><\/head><body>'
+    + '<div class="no-print"><button onclick="window.print()" style="padding:7px 14px;background:#0284c7;color:#fff;border:0;border-radius:7px;font-weight:700;cursor:pointer">🖨️ Print / Save as PDF</button>'
+    + '<button onclick="window.close()" style="padding:7px 14px;background:#e2e8f0;color:#0f172a;border:0;border-radius:7px;font-weight:700;cursor:pointer">✕ Close</button></div>'
+    + '<div class="hdr"><div><span class="badge">WBSSC 2nd SLST 2025 · SUBHA AI v9.0 PERSONAL VIVA CHEAT-SHEET</span>'
+    + '<h2 style="margin:4px 0 2px;font-size:17px">' + hEsc(meta.name || 'Candidate') + ' — ' + hEsc(meta.subject || '') + '</h2>'
+    + '<div style="font-size:10.5px;color:#475569">Home District: <b>' + hEsc(meta.district || 'WB') + '</b>' + (meta.demoTopic ? (' · Demo: <b>' + hEsc(meta.demoTopic) + '</b>') : '') + (meta.specialPaper ? (' · Special Paper: <b>' + hEsc(meta.specialPaper) + '</b>') : '') + '</div></div>'
+    + '<div style="text-align:right;font-size:9.5px;color:#475569">Generated: ' + hEsc(meta.generatedAt || '') + '<br>https://tinyurl.com/slst2025phy</div></div>'
+    + '<div>' + htmlBody + '</div><\/body><\/html>';
+  const w = window.open('', '_blank');
+  if (w && w.document) {
+    w.document.open(); w.document.write(docHtml); w.document.close();
+    setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 450);
+    toast('📄 Print-Ready Viva Cheat-Sheet opened! Choose Save as PDF.');
+  } else {
+    downloadTextBlob_(docHtml, 'text/html;charset=utf-8', 'WBSSC_SLST_Viva_CheatSheet.html');
+    toast('📄 Downloaded Viva Cheat-Sheet HTML (open & press Ctrl+P → Save as PDF)');
+  }
+}
+
+// --- ADMIN AI AUTOMATION SUITE CLIENT HANDLERS ---
+let adminParsedInterviewObj_ = null;
+function runAdminParseRawInterviewAI() {
+  if (!adminPass) { toast('Unlock Admin first'); return; }
+  const raw = String((document.getElementById('adminRawReportInp') || {}).value || '').trim();
+  const st = document.getElementById('adminRawImportStatus');
+  const prevBox = document.getElementById('adminParsedPreviewBox');
+  if (raw.length < 20) { toast('Paste raw interview report text first'); return; }
+  if (st) st.textContent = '⏳ SUBHA AI is parsing Date, Zone, Board, Demo & Bengali Q&As…';
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.ok && res.entry) {
+        adminParsedInterviewObj_ = res.entry;
+        if (st) st.textContent = '✅ Parsed with ' + (res.model || 'Gemini') + '! Review below & tap Publish Live.';
+        if (prevBox) {
+          prevBox.classList.remove('hidden');
+          const e = res.entry;
+          prevBox.innerHTML = `<div style="font-size:11.5px;line-height:1.5">
+<strong>📅 ${esc(e.Date || '')} · ${esc(e.Zone || '')} · ${esc(e.Subject || '')} (${esc(e.Level || 'IX-X')})</strong><br>
+<b>Board:</b> ${esc(e.Board_Info || '')} | <b>Demo:</b> ${esc(e.Demo_Topic || '')} (${esc(e.Demo_Duration || '')})<br>
+<b>Verification:</b> ${esc(e.Verification_Notes || '')}<br>
+<b>Questions:</b> ${esc(e.Questions_Asked || '')}
+</div>
+<div style="display:flex;gap:7px;margin-top:8px">
+<button type="button" class="btn btn-primary btn-sm" id="btnPublishParsedInt" onclick="publishAdminParsedInterview()">✅ Publish LIVE to Portal</button>
+<button type="button" class="btn btn-sm" onclick="document.getElementById('adminParsedPreviewBox').classList.add('hidden')">Discard</button>
+</div>`;
+        }
+      }
+    })
+    .withFailureHandler(err => {
+      if (st) st.textContent = '⚠️ Parse error: ' + ((err && err.message) ? err.message : err);
+    })
+    .adminParseRawInterviewAI(adminPass, raw);
+}
+
+function publishAdminParsedInterview() {
+  if (!adminPass || !adminParsedInterviewObj_) return;
+  const btn = document.getElementById('btnPublishParsedInt');
+  if (btn) { btn.disabled = true; btn.textContent = 'Publishing…'; }
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btn) { btn.disabled = false; btn.textContent = '✅ Publish LIVE to Portal'; }
+      if (res && res.ok) {
+        adminParsedInterviewObj_ = null;
+        const inp = document.getElementById('adminRawReportInp'); if (inp) inp.value = '';
+        const pb = document.getElementById('adminParsedPreviewBox'); if (pb) pb.classList.add('hidden');
+        const st = document.getElementById('adminRawImportStatus'); if (st) st.textContent = res.message;
+        if (res.liveExperiences) { interviewExperiencesRaw = res.liveExperiences; syncIntExpEntryBadges_(); }
+        if (res.interviewExpStats && typeof renderAdminInterviewExpPanel === 'function') renderAdminInterviewExpPanel(res.interviewExpStats);
+        toast(res.message);
+      }
+    })
+    .withFailureHandler(err => {
+      if (btn) { btn.disabled = false; btn.textContent = '✅ Publish LIVE to Portal'; }
+      toast('Publish failed: ' + ((err && err.message) ? err.message : err));
+    })
+    .adminSaveParsedInterview(adminPass, adminParsedInterviewObj_);
+}
+
+function runAdminGeneratePromoPostAI() {
+  if (!adminPass) { toast('Unlock Admin first'); return; }
+  const note = String((document.getElementById('adminPromoNoteInp') || {}).value || '').trim();
+  const outTa = document.getElementById('adminPromoOutputTa');
+  const btn = document.getElementById('btnGenPromoPost');
+  if (btn) { btn.disabled = true; btn.textContent = '✨ Drafting Post…'; }
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btn) { btn.disabled = false; btn.textContent = '📣 Generate Daily Bengali Post'; }
+      if (res && res.ok && res.post) {
+        if (outTa) { outTa.value = res.post; outTa.classList.remove('hidden'); }
+        const acts = document.getElementById('adminPromoActions');
+        if (acts) acts.classList.remove('hidden');
+        toast('📣 Daily Bengali WhatsApp/FB Post ready!');
+      }
+    })
+    .withFailureHandler(err => {
+      if (btn) { btn.disabled = false; btn.textContent = '📣 Generate Daily Bengali Post'; }
+      toast('Promo draft failed: ' + ((err && err.message) ? err.message : err));
+    })
+    .adminGenerateDailyPromoPostAI(adminPass, note);
+}
+
+function copyAdminPromoPost() {
+  const txt = String((document.getElementById('adminPromoOutputTa') || {}).value || '').trim();
+  if (txt) copyText(txt, 'Daily Bengali promo post copied! 📋');
+}
+
+function shareAdminPromoPostWa() {
+  const txt = String((document.getElementById('adminPromoOutputTa') || {}).value || '').trim();
+  if (!txt) return;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+}
+
+let adminClusteredFaqs_ = [];
+function runAdminClusterFaqsAI() {
+  if (!adminPass) { toast('Unlock Admin first'); return; }
+  const wrap = document.getElementById('adminFaqClusterWrap');
+  const btn = document.getElementById('btnClusterFaqsAi');
+  if (btn) { btn.disabled = true; btn.textContent = '🧠 Clustering…'; }
+  if (wrap) { wrap.classList.remove('hidden'); wrap.innerHTML = '<div class="status-text" style="font-size:11.5px">⏳ Analyzing all Candidate_Queries for repeated doubts…</div>'; }
+  google.script.run
+    .withSuccessHandler(res => {
+      if (btn) { btn.disabled = false; btn.textContent = '🧠 Auto-Cluster Top FAQs (AI)'; }
+      if (!res || !res.ok || !res.faqs || !res.faqs.length) {
+        if (wrap) wrap.innerHTML = '<div class="status-text" style="font-size:11.5px">' + esc((res && res.message) || 'No repeated query clusters found yet.') + '</div>';
+        return;
+      }
+      adminClusteredFaqs_ = res.faqs;
+      if (wrap) {
+        wrap.innerHTML = res.faqs.map((f, fi) => `<div style="padding:8px 10px;border-radius:10px;background:var(--surface-solid);border:1px solid rgba(56,189,248,0.35);margin-bottom:7px;font-size:11.5px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+<strong style="color:var(--accent)">❓ ${esc(f.topic || f.questionBn)}</strong>
+<span class="pill p-panel" style="font-size:10px">${Number(f.count) || 1}x Asked</span>
+</div>
+<div style="margin:4px 0;color:var(--text)">${esc(f.answerBn)}</div>
+<button type="button" class="btn btn-sm" style="padding:3px 9px;font-size:10.8px;color:var(--emerald)" onclick="pinClusteredFaqNotice(${fi})">📌 Pin FAQ to Live Notices</button>
+</div>`).join('');
+      }
+    })
+    .withFailureHandler(err => {
+      if (btn) { btn.disabled = false; btn.textContent = '🧠 Auto-Cluster Top FAQs (AI)'; }
+      if (wrap) wrap.innerHTML = '<div class="status-text" style="color:var(--rose)">Error: ' + esc((err && err.message) ? err.message : err) + '</div>';
+    })
+    .adminClusterQueriesFaqAI(adminPass);
+}
+
+function pinClusteredFaqNotice(idx) {
+  const f = adminClusteredFaqs_[idx];
+  if (!adminPass || !f) return;
+  google.script.run
+    .withSuccessHandler(res => {
+      if (res && res.ok) toast(res.message || 'Pinned FAQ to Live Notices! 📌');
+    })
+    .withFailureHandler(err => toast('Pin failed: ' + ((err && err.message) ? err.message : err)))
+    .adminPublishFaqNotice(adminPass, f);
+}
+
 </script>
 <script id="p1HubScript">
 try {
