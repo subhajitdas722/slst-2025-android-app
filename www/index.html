@@ -300,6 +300,12 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .leaflet-popup-content{margin:10px 12px!important;font-family:inherit!important}
 
 
+
+.ix-ov-card{background:linear-gradient(135deg,rgba(124,58,237,0.18),rgba(14,165,233,0.1) 58%,var(--card));border:1.5px solid rgba(192,132,252,0.52);border-radius:17px;padding:12px 13px}
+.xi-ov-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;background:var(--vio-bg);color:var(--vio);border:1px solid rgba(192,132,252,0.45);margin-top:4px}
+.xi-ov-tag.wl{background:var(--amb-bg);color:var(--amb);border-color:rgba(251,191,36,0.45)}
+.ov-boost-box{padding:11px 12px;border-radius:14px;border:1.4px solid rgba(52,211,153,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(56,189,248,0.08));margin-bottom:10px}
+.ov-boost-box.is-p{border-color:rgba(192,132,252,0.58);background:linear-gradient(135deg,rgba(124,58,237,0.18),rgba(56,189,248,0.08))}
 </style>
 </head>
 <body>
@@ -310,7 +316,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.3.2 Webpage OSM Map</div>
+    <div class="sp-ver">v10.4.0 XI–XII Overlap Intel</div>
   </div>
 
   <main id="homeView"></main>
@@ -589,6 +595,11 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     p1NoFerry: false,
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
+    ixOvCache: {},
+    ixOvLoading: {},
+    ixOvMode: 'all',
+    ixOvSheetTab: 'pools',
+    ixOvSheetQ: '',
     upiPlan: 'month49'
   };
 
@@ -1072,7 +1083,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.3.2</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1182,6 +1193,34 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       });
   }
 
+  function ensureIxOverlap_(subKey, forceReload) {
+    if (!subKey || S.section !== 'IX–X') return;
+    if (!forceReload && S.ixOvCache[subKey] && S.ixOvCache[subKey].ok) return;
+    if (S.ixOvLoading[subKey]) return;
+    S.ixOvLoading[subKey] = true;
+    rpc('getIxXXiXiiOverlap', [subKey]).then(res => {
+      S.ixOvLoading[subKey] = false;
+      if (res && res.ok) {
+        S.ixOvCache[subKey] = res;
+        if (S.section === 'IX–X' && S.activeSubject && S.activeSubject.key === subKey) {
+          applyFilters();
+          if (S.tab === 'list') renderSectionView();
+        }
+      }
+    }).catch(() => { S.ixOvLoading[subKey] = false; });
+  }
+
+  function getCurIxOv_() {
+    if (S.section !== 'IX–X' || !S.activeSubject) return null;
+    return S.ixOvCache[S.activeSubject.key] || null;
+  }
+
+  function getIxOvHit_(roll) {
+    const ov = getCurIxOv_();
+    if (!ov || !ov.byIxRoll || !roll) return null;
+    return ov.byIxRoll[String(roll).trim()] || null;
+  }
+
   function hydrateSubjectBundle(res) {
     S.panelRows = unpackRows(res.unique, 'PANEL');
     S.waitingRows = unpackRows(res.waiting, 'WAITING');
@@ -1189,6 +1228,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     S.allMediums = meds.length ? meds : ['Bengali'];
     if (S.allMediums.indexOf(S.activeMedium) < 0) S.activeMedium = S.allMediums[0];
     S.ntsNeedsImport = Boolean(res.ntsNeedsImport);
+    if (S.section === 'IX–X' && S.activeSubject) ensureIxOverlap_(S.activeSubject.key, false);
     applyFilters();
   }
 
@@ -1225,6 +1265,12 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if (f.exp === 'FRESH' && r.Experience > 0) return false;
       if (f.min !== '' && r.Total < Number(f.min)) return false;
       if (f.max !== '' && r.Total > Number(f.max)) return false;
+      if (S.section === 'IX–X' && S.ixOvMode !== 'all') {
+        const hit = getIxOvHit_(r.Roll_No);
+        if (S.ixOvMode === 'hide_panel' && hit && hit.t === 'P') return false;
+        if (S.ixOvMode === 'only_panel' && !(hit && hit.t === 'P')) return false;
+        if (S.ixOvMode === 'only_wait' && !(hit && hit.t === 'W')) return false;
+      }
       if (q) {
         if (pgM) return String(r.PDF_Page) === pgM[1];
         if (rkM) return (i + 1) === Number(rkM[1]) || r.SL_No === Number(rkM[1]);
@@ -1286,7 +1332,33 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="kpi-box"><div class="kpi-l">Average</div><div class="kpi-v mono" style="color:var(--amb)">${avgSc}</div><div class="kpi-s">Out of ${maxSc}</div></div>
     </div>`;
 
-    const searchHtml = `<div class="search-bar">
+    let ixOvCardHtml = '';
+    if (S.section === 'IX–X' && S.activeSubject) {
+      const ov = getCurIxOv_();
+      if (ov && ov.ok) {
+        const topB = (ov.scoreBands && ov.scoreBands[0]) || { panelPct: 0, panel: 0 };
+        const mMode = S.ixOvMode || 'all';
+        ixOvCardHtml = `<div class="ix-ov-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+            <span class="pill p-vio" style="font-size:10px">🎓 XI–XII PANEL OVERLAP</span>
+            <span class="pill p-em mono" style="font-size:10.5px">${ov.oldRatio}× → ${ov.newRatio}× Eff.</span>
+          </div>
+          <div class="strong" style="font-size:13.8px;line-height:1.35;margin-bottom:6px">
+            <span style="color:var(--vio)">${ov.panelCount.toLocaleString('en-IN')}</span> (${ov.panelPct}%) already in <strong>XI–XII Final Panel</strong>${ov.waitCount ? (' · <span style="color:var(--amb)">' + ov.waitCount + '</span> Waiting') : ''}
+          </div>
+          <div class="muted" style="font-size:11.2px;margin-bottom:8px">🔥 <strong>${topB.panelPct}%</strong> of Top-25% scorers are in XI–XII Panel — effective competitors drop to <strong class="mono">${ov.effRemaining.toLocaleString('en-IN')}</strong>!</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-sm ${mMode==='hide_panel'?'btn-em':''}" style="flex:1" onclick="APP.setIxOvMode('${mMode==='hide_panel'?'all':'hide_panel'}')">${mMode==='hide_panel'?'✓ Effective Mode ON':'🚀 Hide XI–XII Panel'}</button>
+            <button class="btn btn-ai btn-sm" onclick="APP.openIxOvSheet('pools')">📊 Breakdown</button>
+            <button class="btn btn-sm" onclick="APP.openIxOvSheet('boost')">🎯 My Boost</button>
+          </div>
+        </div>`;
+      } else if (S.ixOvLoading[S.activeSubject.key]) {
+        ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px"><div class="strong" style="font-size:12.4px;color:var(--vio)">⏳ Scanning XI–XII Final Panel Overlap…</div><div class="muted" style="font-size:11px">Matching Name + DOB across all LIVE XI–XII PG sheets</div></div>';
+      }
+    }
+
+    const searchHtml = ixOvCardHtml + `<div class="search-bar">
       <input id="mobSearchInp" value="${esc(S.query)}" placeholder="Search Name, Roll No, Rank, p:Page…" oninput="APP.onSearch(this.value)">
       <button class="btn ${activeFCount ? 'btn-primary' : ''}" style="flex-shrink:0" onclick="APP.openFilterSheet()">🎛️${activeFCount ? (' ' + activeFCount) : ''}</button>
     </div>`;
@@ -1353,6 +1425,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
             <span class="score-chip mono">${r.Total}<span style="font-size:10px;opacity:0.75">/${maxSc}</span></span>
           </div>
           <div class="cc-name">${esc(r.Name)}</div>
+          ${(function(){ const h = S.section==='IX–X' ? getIxOvHit_(r.Roll_No) : null; if (!h) return ''; const sn = String(h.s||'XI–XII').replace(/\s*\(PG\)/i,''); return h.t==='P' ? ('<div><span class="xi-ov-tag">🎓 XI–XII PANEL · ' + esc(sn) + ' ' + h.sc + '/100</span></div>') : ('<div><span class="xi-ov-tag wl">⏳ XI–XII WL · ' + esc(sn) + '</span></div>'); })()}
           <div class="cc-meta mono">${esc(r.Roll_No)} · 📍 ${esc(r.Zone_Name)} · ${esc(r.Candidate_Category)} · ${esc(r.Vacancy_Category)} (${esc(r.Vacancy_Gender)})</div>
           ${scoresRow}
         </div>`;
@@ -1426,6 +1499,27 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         <div class="strong" style="font-size:12.4px;margin-bottom:4px">📍 Pool: ${esc(r.Zone_Name)} · ${esc(r.Medium)} · ${esc(r.Vacancy_Category)} (${esc(r.Vacancy_Gender)})</div>
         <div class="muted" style="font-size:11.6px">Pool Listed: <strong>${samePool.length}</strong>${r.Vacancies ? (' · Vac: <strong>' + r.Vacancies + '</strong>') : ''}${r.Cutoff ? (' · Cutoff: <strong>' + r.Cutoff + '</strong>') : ''}</div>
       </div>
+      ${(function() {
+        if (S.section !== 'IX–X') return '';
+        const ov = getCurIxOv_();
+        if (!ov || !ov.ok || !ov.byIxRoll) return '';
+        const myH = ov.byIxRoll[String(r.Roll_No).trim()];
+        if (myH && myH.t === 'P') {
+          return '<div class="ov-boost-box is-p"><div class="strong" style="font-size:13px;color:var(--vio);margin-bottom:3px">🎉 Confirmed in XI–XII Final Panel!</div><div style="font-size:11.8px;line-height:1.5"><strong>' + esc(myH.s) + '</strong> · Score <strong class="mono">' + myH.sc + '/100</strong> · Rank <strong class="mono">' + esc(myH.rk || 'Panel') + '</strong></div></div>';
+        }
+        let ahAll = 0, ahP = 0, ahW = 0, poolP = 0;
+        samePool.forEach(x => {
+          const xh = ov.byIxRoll[String(x.Roll_No).trim()];
+          if (xh && xh.t === 'P') poolP++;
+          if (x.Total > r.Total || (x.Total === r.Total && x.SL_No < r.SL_No && x.Roll_No !== r.Roll_No)) {
+            ahAll++;
+            if (xh && xh.t === 'P') ahP++;
+            else if (xh && xh.t === 'W') ahW++;
+          }
+        });
+        const curRk = ahAll + 1, effRk = Math.max(1, curRk - ahP);
+        return '<div class="ov-boost-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px"><span class="strong" style="font-size:12.8px;color:var(--em)">🚀 Personal Effective Rank Boost</span><span class="pill p-em mono">+' + ahP + ' Spots</span></div><div style="font-size:11.8px;line-height:1.5"><strong>' + ahP + '</strong> candidates ahead of you in this pool are already in the <strong>XI–XII Final Panel</strong>' + (ahW ? (' (+' + ahW + ' WL)') : '') + '.<br>Pool Rank: <strong class="mono">#' + curRk + '</strong> → Effective: <strong class="mono" style="color:var(--em)">#' + effRk + '</strong> (Pool Panelists: ' + poolP + ')</div></div>';
+      })()}
       <div style="margin-bottom:12px">${barsHtml}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <button class="btn btn-primary" onclick="APP.pinCurCand()">📌 Pin as Me</button>
@@ -2836,6 +2930,88 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   function openSheet(html) { $('sheetContent').innerHTML = html; $('sheetBackdrop').classList.remove('hidden'); }
   function closeSheet() { $('sheetBackdrop').classList.add('hidden'); }
 
+  function openIxOvSheet(tabOpt) {
+    const ov = getCurIxOv_();
+    if (!ov || !ov.ok) { toast('Loading XI–XII overlap data…'); return; }
+    if (tabOpt) S.ixOvSheetTab = tabOpt;
+    const tab = S.ixOvSheetTab || 'pools';
+
+    let bodyHtml = '';
+    if (tab === 'pools') {
+      const bandsHtml = (ov.scoreBands || []).map(b =>
+        '<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;font-size:11.6px"><span>' + esc(b.label) + '</span><strong class="mono" style="color:var(--vio)">' + b.panel + '/' + b.total + ' (' + b.panelPct + '%)</strong></div>' +
+        '<div class="bar-bg"><div class="bar-fg" style="width:' + Math.min(100, b.panelPct * 2) + '%;background:linear-gradient(90deg,#7c3aed,#38bdf8)"></div></div></div>'
+      ).join('');
+      const pgHtml = (ov.pgBreakdown || []).slice(0, 8).map(g =>
+        '<div style="display:flex;justify-content:space-between;font-size:11.8px;padding:4px 0;border-bottom:1px dashed var(--border)"><span>' + esc(g.subject) + '</span><strong class="mono" style="color:var(--em)">' + g.count + ' (' + g.pct + '%)</strong></div>'
+      ).join('');
+      const pRows = (ov.pools || []).slice(0, 35).map(p =>
+        '<tr><td><strong>' + esc(p.vCat) + '</strong><div class="muted" style="font-size:9.8px">' + esc(p.med) + ' · ' + esc(p.vGen) + '</div></td>' +
+        '<td class="num mono">' + p.called + '</td>' +
+        '<td class="num mono strong" style="color:var(--vio)">' + p.inPanel + '<div class="muted" style="font-size:9.5px">' + p.panelPct + '%</div></td>' +
+        '<td class="num mono">' + (p.oldRatio ? (p.oldRatio + '→<strong style="color:var(--em)">' + p.newRatio + '×</strong>') : p.effRemaining) + '</td></tr>'
+      ).join('');
+      bodyHtml = `
+        <div class="kpi-strip" style="margin-bottom:9px">
+          <div class="kpi-box"><div class="kpi-l">🎓 XI–XII Panel</div><div class="kpi-v mono" style="color:var(--vio)">${ov.panelCount}</div><div class="kpi-s">${ov.panelPct}% of list</div></div>
+          <div class="kpi-box"><div class="kpi-l">📉 Eff. Ratio</div><div class="kpi-v mono" style="color:var(--em);font-size:15px">${ov.oldRatio}→${ov.newRatio}×</div><div class="kpi-s">${ov.effRemaining} rem.</div></div>
+          <div class="kpi-box"><div class="kpi-l">⏳ Waiting</div><div class="kpi-v mono" style="color:var(--amb)">${ov.waitCount}</div><div class="kpi-s">${ov.waitPct}% secondary</div></div>
+        </div>
+        <div class="card" style="padding:11px;margin-bottom:9px;background:var(--card2)">
+          <div class="strong" style="font-size:12.6px;color:var(--vio);margin-bottom:6px">🔥 Score-Band Top-Drop Concentration</div>
+          ${bandsHtml}
+        </div>
+        <div class="card" style="padding:11px;margin-bottom:9px;background:var(--card2)">
+          <div class="strong" style="font-size:12.6px;color:var(--em);margin-bottom:5px">🎓 Source XI–XII PG Subjects</div>
+          ${pgHtml || '<div class="muted" style="font-size:11.5px">No overlaps found.</div>'}
+        </div>
+        <div class="card" style="padding:11px;background:var(--card2)">
+          <div class="strong" style="font-size:12.6px;margin-bottom:6px">📊 Category × Medium Competition Drop</div>
+          <table class="mtbl"><thead><tr><th>Pool</th><th class="num">Call</th><th class="num">Panel</th><th class="num">Ratio</th></tr></thead><tbody>${pRows}</tbody></table>
+        </div>`;
+    } else if (tab === 'boost') {
+      const pinBtn = (S.pinned && S.pinned.Roll_No) ? ('<button class="btn btn-sm" style="margin-top:6px" onclick="APP.calcMyIxBoost(\'' + esc(S.pinned.Roll_No) + '\')">📌 Check My Pinned Roll (' + esc(S.pinned.Roll_No) + ')</button>') : '';
+      bodyHtml = `
+        <div class="card" style="padding:11px;background:var(--card2);margin-bottom:9px">
+          <div class="strong" style="font-size:13px;color:var(--em);margin-bottom:6px">🎯 Instant Personal Effective Rank Boost</div>
+          <div class="search-bar">
+            <input id="mobBoostInp" placeholder="Enter your IX–X Roll No or Name…" onkeydown="if(event.key==='Enter')APP.calcMyIxBoost()">
+            <button class="btn btn-em btn-sm" onclick="APP.calcMyIxBoost()">Check</button>
+          </div>
+          ${pinBtn}
+        </div>
+        <div id="mobBoostOut"></div>`;
+    } else {
+      const q = (S.ixOvSheetQ || '').trim().toLowerCase();
+      const hits = (ov.topOverlaps || []).filter(x => !q || (x.name + ' ' + x.roll + ' ' + x.xiSubj + ' ' + x.vCat).toLowerCase().indexOf(q) >= 0);
+      bodyHtml = `
+        <input id="mobOvListQ" value="${esc(S.ixOvSheetQ || '')}" placeholder="Search overlapping candidate, roll, PG subject…" style="margin-bottom:8px" oninput="APP.setIxOvSheetQ(this.value)">
+        <div class="muted" style="font-size:11.2px;margin-bottom:6px">Showing ${Math.min(50, hits.length)} of ${hits.length} confirmed XI–XII Panelists:</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          ${hits.slice(0, 50).map(x => '<div style="padding:9px 10px;border-radius:12px;background:var(--card2);border-left:3px solid var(--vio)">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px"><strong style="font-size:13px">' + esc(x.name) + '</strong><span class="pill p-em mono" style="font-size:10px">PG ' + x.xiScore + '/100</span></div>' +
+            '<div class="muted mono" style="font-size:10.6px;margin:2px 0">' + esc(x.roll) + ' · IX–X: ' + x.ixScore + '/80 · ' + esc(x.med) + ' ' + esc(x.vCat) + '</div>' +
+            '<span class="xi-ov-tag">🎓 ' + esc(x.xiSubj) + ' · ' + esc(x.xiRank || 'Panel') + '</span></div>').join('') || '<div class="muted" style="text-align:center;padding:12px">No matches.</div>'}
+        </div>`;
+    }
+
+    openSheet(`
+      <div class="sheet-head">
+        <div>
+          <span class="pill p-vio" style="font-size:9.8px">🎓 SMART OVERLAP INTEL</span>
+          <div class="strong" style="font-size:15.5px;margin-top:3px">${esc(ov.subjectName)} ↔ XI–XII Panel</div>
+        </div>
+        <button class="btn btn-sm" onclick="APP.closeSheet()">✕</button>
+      </div>
+      <div class="seg-bar" style="margin-bottom:10px">
+        <button class="seg-btn ${tab==='pools'?'active':''}" onclick="APP.openIxOvSheet('pools')">📊 Pool Drops</button>
+        <button class="seg-btn ${tab==='boost'?'active':''}" onclick="APP.openIxOvSheet('boost')">🎯 My Boost</button>
+        <button class="seg-btn ${tab==='list'?'active':''}" onclick="APP.openIxOvSheet('list')">👥 List (${ov.panelCount})</button>
+      </div>
+      ${bodyHtml}
+    `);
+  }
+
   function openFilterSheet() {
     const rows = S.panelRows.filter(r => r.Medium === S.activeMedium);
     const cCats = [...new Set(rows.map(r => r.Candidate_Category).filter(Boolean))].sort();
@@ -3065,6 +3241,48 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     openCand: openCandSheet, closeSheet, openFilterSheet, openAiSheet,
     openProPass: openProPassSheet, openRadarSheet, openPulseSheet, openAlertSheet,
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
+    openIxOvSheet,
+    setIxOvMode(m) {
+      S.ixOvMode = m || 'all';
+      S.page = 1;
+      applyFilters();
+      renderSectionView();
+      toast(m === 'hide_panel' ? '🚀 Effective Mode ON — XI–XII Panelists hidden!' : 'Showing all IX–X candidates');
+    },
+    setIxOvSheetQ(v) {
+      S.ixOvSheetQ = v;
+      openIxOvSheet('list');
+      const el = $('mobOvListQ');
+      if (el) { el.focus(); el.setSelectionRange(v.length, v.length); }
+    },
+    calcMyIxBoost(overrideQ) {
+      const q = String(overrideQ || ($('mobBoostInp')||{}).value || '').trim().toLowerCase();
+      const out = $('mobBoostOut');
+      const ov = getCurIxOv_();
+      if (!q || q.length < 3) { toast('Enter Roll No or Name'); return; }
+      if (!ov || !ov.byIxRoll) return;
+      const cand = S.panelRows.find(r => r.Roll_No.toLowerCase() === q) || S.panelRows.find(r => r.Name.toLowerCase().indexOf(q) >= 0);
+      if (!cand) { if (out) out.innerHTML = '<div class="card muted">Candidate not found in ' + esc(S.activeSubject.name) + '.</div>'; return; }
+      const myH = ov.byIxRoll[String(cand.Roll_No).trim()];
+      if (myH && myH.t === 'P') {
+        if (out) out.innerHTML = '<div class="ov-boost-box is-p"><div class="strong" style="color:var(--vio)">🎉 ' + esc(cand.Name) + ' is ALREADY in XI–XII Final Panel!</div><div style="font-size:12px;margin-top:4px">' + esc(myH.s) + ' · Score ' + myH.sc + '/100 · ' + esc(myH.rk || 'Panel') + '</div></div>';
+        return;
+      }
+      const sameP = S.panelRows.filter(x => x.Medium === cand.Medium && x.Vacancy_Category === cand.Vacancy_Category && x.Vacancy_Gender === cand.Vacancy_Gender);
+      let ahAll = 0, ahP = 0, ahW = 0;
+      sameP.forEach(x => {
+        if (x.Total > cand.Total || (x.Total === cand.Total && x.SL_No < cand.SL_No && x.Roll_No !== cand.Roll_No)) {
+          ahAll++;
+          const xh = ov.byIxRoll[String(x.Roll_No).trim()];
+          if (xh && xh.t === 'P') ahP++;
+          else if (xh && xh.t === 'W') ahW++;
+        }
+      });
+      const curRk = ahAll + 1, effRk = Math.max(1, curRk - ahP);
+      const waTxt = 'WBSSC SLST 2025 IX-X Rank Boost (' + S.activeSubject.name + '): ' + cand.Name + ' | Pool Rank #' + curRk + ' -> Effective Rank #' + effRk + ' (+' + ahP + ' XI-XII Final Panelists ahead!) Check yours: https://tinyurl.com/slst2025phy';
+      if (out) out.innerHTML = '<div class="ov-boost-box"><div class="strong" style="font-size:14px">' + esc(cand.Name) + '</div><div class="muted mono" style="font-size:11px;margin-bottom:6px">' + esc(cand.Roll_No) + ' · ' + esc(cand.Medium) + ' · ' + esc(cand.Vacancy_Category) + ' (' + esc(cand.Vacancy_Gender) + ') · ' + cand.Total + '/80</div><div style="font-size:12.4px;line-height:1.55">🎓 XI–XII Final Panelists ahead of you: <strong class="mono" style="color:var(--vio)">' + ahP + '</strong>' + (ahW ? (' (+' + ahW + ' WL)') : '') + '<br>🚀 Effective Pool Rank: <strong class="mono">#' + curRk + ' → <span style="color:var(--em);font-size:15px">#' + effRk + '</span></strong></div><a class="btn btn-em btn-sm btn-block" style="margin-top:8px" target="_blank" href="https://wa.me/?text=' + encodeURIComponent(waTxt) + '">💬 Share Rank Boost on WhatsApp</a></div>';
+    },
+
     setMedium(m) { S.activeMedium = m; S.page = 1; applyFilters(); renderSectionView(); },
     setScope(sc) { S.scope = sc; S.page = 1; applyFilters(); renderSectionView(); },
     onSearch(v) { S.query = v; S.page = 1; applyFilters(); renderSectionView(); const inp = $('mobSearchInp'); if (inp) { inp.focus(); inp.setSelectionRange(v.length, v.length); } },
