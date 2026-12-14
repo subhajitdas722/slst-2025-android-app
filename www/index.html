@@ -310,7 +310,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.3.1 Map Fix Edition</div>
+    <div class="sp-ver">v10.3.2 Webpage OSM Map</div>
   </div>
 
   <main id="homeView"></main>
@@ -588,7 +588,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     p1Only2x: false,
     p1NoFerry: false,
     p1CmpList: [],
-    p1TileMode: localStorage.getItem('slst_p1_tile_v10') || 'voyager',
+    p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
     upiPlan: 'month49'
   };
 
@@ -1072,7 +1072,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.3.1</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.3.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1691,13 +1691,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   let p1LastMapArgs = null;
 
   const P1_TILE_PROVIDERS = {
-    voyager: {
-      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-      opts: { subdomains: 'abcd', maxZoom: 19, attribution: '© OpenStreetMap · CARTO' }
+    osm: {
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      opts: { maxZoom: 18, attribution: '© OpenStreetMap' }
     },
     esri: {
       url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-      opts: { maxZoom: 18, attribution: '© Esri · OpenStreetMap' }
+      opts: { maxZoom: 18, attribution: '© Esri' }
     },
     sat: {
       url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -1714,7 +1714,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 
   function applyP1TileLayer_(mode) {
     if (!p1MapInst || !window.L) return;
-    const key = P1_TILE_PROVIDERS[mode] ? mode : 'voyager';
+    const key = P1_TILE_PROVIDERS[mode] ? mode : 'osm';
     S.p1TileMode = key;
     try { localStorage.setItem('slst_p1_tile_v10', key); } catch (e) {}
     if (p1TileLayer) {
@@ -1725,7 +1725,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     p1TileLayer = window.L.tileLayer(spec.url, spec.opts);
     p1TileLayer.on('tileerror', () => {
       tileErrCnt++;
-      if (tileErrCnt === 3 && key === 'voyager') {
+      if (tileErrCnt === 3 && key === 'osm') {
         applyP1TileLayer_('esri');
       }
     });
@@ -1879,7 +1879,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         const initZoom = home ? (radKm > 0 && radKm <= 6 ? 12 : (radKm > 0 && radKm <= 15 ? 11 : 10)) : 7;
         p1MapInst = window.L.map(elNow, { zoomControl: true, preferCanvas: true }).setView([initLat, initLng], initZoom);
         p1MapCanvasEl = elNow;
-        applyP1TileLayer_(S.p1TileMode || 'voyager');
+        applyP1TileLayer_(S.p1TileMode || 'osm');
         p1CircleLayer = window.L.layerGroup().addTo(p1MapInst);
         p1MarkerLayer = window.L.layerGroup().addTo(p1MapInst);
 
@@ -2234,7 +2234,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         <div id="p1mMapCanvas" class="p1m-map-canvas"></div>
         <div id="p1mMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Interactive West Bengal Map…</div>
         <div class="p1m-tile-bar">
-          <button type="button" data-mtile="voyager" class="${S.p1TileMode==='voyager'?'active':''}" onclick="APP.setP1Tile('voyager')">🗺️ Map</button>
+          <button type="button" data-mtile="osm" class="${S.p1TileMode==='osm'?'active':''}" onclick="APP.setP1Tile('osm')">🗺️ OSM</button>
           <button type="button" data-mtile="esri" class="${S.p1TileMode==='esri'?'active':''}" onclick="APP.setP1Tile('esri')">🛣️ Street</button>
           <button type="button" data-mtile="sat" class="${S.p1TileMode==='sat'?'active':''}" onclick="APP.setP1Tile('sat')">🛰️ Sat</button>
         </div>
@@ -2276,7 +2276,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       } else {
         hasPinMap = true;
         S.lastMapSchools = pr.schools;
-        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="voyager" class="' + (S.p1TileMode==='voyager'?'active':'') + '" onclick="APP.setP1Tile(\'voyager\')">🗺️ Map</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile(\'esri\')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile(\'sat\')">🛰️ Sat</button></div></div>' +
+        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="osm" class="' + (S.p1TileMode==='osm'?'active':'') + '" onclick="APP.setP1Tile(\'osm\')">🗺️ OSM</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile(\'esri\')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile(\'sat\')">🛰️ Sat</button></div></div>' +
           '<div class="p1m-legend"><span><i class="p1m-dot" style="background:#0284c7"></i>' + esc((pr.origin && pr.origin.label) || 'Origin') + '</span><span><i class="p1m-dot" style="background:#10b981"></i>M/F</span><span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span><span style="margin-left:auto" class="mono">' + pr.totalMatched + ' schools</span></div>' +
           '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
           pr.schools.slice(0, 40).map((s, i) => {
