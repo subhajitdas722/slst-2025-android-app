@@ -36,6 +36,76 @@ jobs:
           distribution: "temurin"
           java-version: "21"
 
+      - name: Cache Gradle packages
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('package.json', 'package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Configure Google Maven Central mirror (fix HTTP 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+          def MIRROR_URL = "https://maven-central.storage-download.googleapis.com/maven2/"
+          def CENTRAL_HOSTS = ["repo.maven.apache.org", "repo1.maven.org"]
+
+          def rewriteList = { repos ->
+            def matched = false
+            new ArrayList(repos).each { repo ->
+              if (repo instanceof MavenArtifactRepository && repo.name != "MavenCentralFallback" && repo.url != null) {
+                def host = repo.url.host?.toLowerCase()
+                if (host in CENTRAL_HOSTS) {
+                  repo.setUrl(MIRROR_URL)
+                  matched = true
+                }
+              }
+            }
+            if (matched && repos.findByName("MavenCentralFallback") == null) {
+              repos.maven {
+                name = "MavenCentralFallback"
+                url = uri("https://repo.maven.apache.org/maven2/")
+              }
+            }
+          }
+
+          gradle.settingsEvaluated { settings ->
+            rewriteList(settings.pluginManagement.repositories)
+            rewriteList(settings.dependencyResolutionManagement.repositories)
+          }
+
+          gradle.allprojects {
+            buildscript {
+              repositories.all { repo ->
+                if (repo instanceof MavenArtifactRepository && repo.name != "MavenCentralFallback" && repo.url != null) {
+                  if (repo.url.host?.toLowerCase() in CENTRAL_HOSTS) {
+                    repo.setUrl(MIRROR_URL)
+                  }
+                }
+              }
+            }
+            repositories.all { repo ->
+              if (repo instanceof MavenArtifactRepository && repo.name != "MavenCentralFallback" && repo.url != null) {
+                if (repo.url.host?.toLowerCase() in CENTRAL_HOSTS) {
+                  repo.setUrl(MIRROR_URL)
+                }
+              }
+            }
+            afterEvaluate {
+              if (repositories.any { it instanceof MavenArtifactRepository && it.url?.toString()?.startsWith(MIRROR_URL) } &&
+                  repositories.findByName("MavenCentralFallback") == null) {
+                repositories.maven {
+                  name = "MavenCentralFallback"
+                  url = uri("https://repo.maven.apache.org/maven2/")
+                }
+              }
+            }
+          }
+          EOF
+
       - name: Install npm dependencies
         run: npm install
 
@@ -45,11 +115,6 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
-
-      # If your scripts/ folder contains an Android patch script (icons, manifest, back button),
-      # uncomment and match the exact filename below:
-      # - name: Run Android customization script
-      #   run: node scripts/patch-android.js
 
       - name: Build Debug APK
         working-directory: android
