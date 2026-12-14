@@ -272,6 +272,27 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .p1-buf-safe{background:var(--em-bg);border-color:rgba(52,211,153,0.55)}
 .p1-buf-tight{background:var(--amb-bg);border-color:rgba(251,191,36,0.55)}
 .p1-buf-crit{background:var(--rose-bg);border-color:rgba(251,113,133,0.55)}
+.p1m-map-wrap{position:relative;border-radius:15px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.5);background:#0b1324;height:290px;z-index:1}
+.p1m-map-wrap.is-full{height:60vh;min-height:400px}
+.p1m-map-canvas{width:100%;height:100%;z-index:1}
+.p1m-legend{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:6px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--border);font-size:10.6px;color:var(--muted)}
+.p1m-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle}
+.p1m-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px;border-radius:12px;background:var(--card2);border:1px solid var(--border)}
+.p1m-seg button{border:0;background:transparent;color:var(--muted);padding:7px 6px;border-radius:9px;font-size:11.6px;font-weight:800;cursor:pointer}
+.p1m-seg button.active{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;box-shadow:0 3px 10px rgba(56,189,248,0.28)}
+.p1m-tag-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.p1m-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:7px;font-size:10.4px;font-weight:700;background:var(--card2);border:1px solid var(--border);color:var(--text)}
+.p1m-tag.good{border-color:rgba(52,211,153,0.48);color:var(--em);background:var(--em-bg)}
+.p1m-tag.warn{border-color:rgba(251,191,36,0.48);color:var(--amb);background:var(--amb-bg)}
+.p1m-tag.risk{border-color:rgba(251,113,133,0.48);color:var(--rose);background:var(--rose-bg)}
+.p1m-cmp-card{padding:11px 12px;border-radius:14px;background:var(--card2);border:1.5px solid var(--border);margin-bottom:9px}
+.p1m-cmp-card.is-best{border-color:var(--em);background:linear-gradient(135deg,rgba(16,185,129,0.14),var(--card2))}
+.leaflet-popup-content-wrapper{border-radius:13px!important;background:#0f172a!important;color:#f1f5f9!important;border:1px solid rgba(56,189,248,0.45)!important;box-shadow:0 12px 30px rgba(0,0,0,0.55)!important}
+.leaflet-popup-tip{background:#0f172a!important}
+[data-theme="light"] .leaflet-popup-content-wrapper{background:#ffffff!important;color:#0f172a!important;border-color:rgba(2,132,199,0.35)!important}
+[data-theme="light"] .leaflet-popup-tip{background:#ffffff!important}
+.leaflet-popup-content{margin:10px 12px!important;font-family:inherit!important}
+
 
 </style>
 </head>
@@ -283,7 +304,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.2.0 Phase-1 Counselling Edition</div>
+    <div class="sp-ver">v10.3.0 Interactive Map Edition</div>
   </div>
 
   <main id="homeView"></main>
@@ -548,6 +569,19 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     p1CommData: null,
     p1CommBoard: 'ALL',
     p1DvChecks: (function() { try { return JSON.parse(localStorage.getItem('slst_p1_dv_checks_v10') || '{}'); } catch (e) { return {}; } })(),
+    p1ViewMode: localStorage.getItem('slst_p1_view_v10') || 'split',
+    p1HomeLoc: (function() { try { const l = JSON.parse(localStorage.getItem('slst_p1_home_loc_v10') || 'null'); return (l && l.lat && l.lng) ? l : null; } catch (e) { return null; } })(),
+    p1SpouseLoc: (function() { try { const l = JSON.parse(localStorage.getItem('slst_p1_spouse_loc_v10') || 'null'); return (l && l.lat && l.lng) ? l : null; } catch (e) { return null; } })(),
+    p1ShowSpouse: false,
+    p1ShowAdvF: false,
+    p1RadiusKm: Number(localStorage.getItem('slst_p1_rad_v10') || 0) || 0,
+    p1RailMax: 0,
+    p1HwMax: 0,
+    p1AreaF: 'ALL',
+    p1SortBy: 'match',
+    p1Only2x: false,
+    p1NoFerry: false,
+    p1CmpList: [],
     upiPlan: 'month49'
   };
 
@@ -1031,7 +1065,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.2.0</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.3.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1203,6 +1237,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       else renderXiCutoffsTab(body);
     }
     else if (S.tab === 'phase1') renderPhase1Tab(body);
+    if (S.tab !== 'phase1') destroyP1Map_();
     else if (S.tab === 'reports') renderIxReportsTab(body);
     else if (S.tab === 'audio') renderIxAudioTab(body);
     else if (S.tab === 'prep') renderNtsPrepTab(body);
@@ -1619,7 +1654,403 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     `;
   }
 
+  const P1_AREA_LBL = ['🌾 Rural', '🏘️ Semi-Urban', '🏙️ Metro/Urban'];
+  const P1_EST_LBL = ['Compact H.S. (~250–550)', 'Medium H.S. (~550–950)', 'Large H.S. (~900–1,600)'];
+  const P1_FERRY_KEYS = ['GOSABA','SAGAR','PATHARPRATIMA','SANDESHKHALI','HINGALGANJ','SUNDARBAN','KULTALI','NAMKHANA','BASANTI','KAKDWIP','NAYAGRAM','BELPAHARI','BANDWAN','JHALDA','BAGHMUNDI','ARSHA','JAIGAON','KALCHINI','KUMARGRAM','SITAI'];
+  let p1LeafLoaded = false, p1LeafLoading = false;
+  let p1MapInst = null, p1MapCanvasEl = null, p1MarkerLayer = null, p1CircleLayer = null, p1MarkerByCode = {};
+
+  function destroyP1Map_() {
+    if (p1MapInst) {
+      try { p1MapInst.remove(); } catch (e) {}
+    }
+    p1MapInst = null; p1MapCanvasEl = null; p1MarkerLayer = null; p1CircleLayer = null; p1MarkerByCode = {};
+  }
+
+  function haversineKm_(aLat, aLng, bLat, bLng) {
+    const R = 6371;
+    const dLat = (bLat - aLat) * Math.PI / 180;
+    const dLng = (bLng - aLng) * Math.PI / 180;
+    const p1 = aLat * Math.PI / 180, p2 = bLat * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  function resolveSchoolCoords_(s) {
+    if (!s) return null;
+    if (s.lat && (s.lng || s.lon)) return { lat: Number(s.lat), lng: Number(s.lng != null ? s.lng : s.lon), approx: false };
+    const pm = S.p1Overview && S.p1Overview.pinMap;
+    const pk = String(s.pin || '').trim();
+    if (pm && pk && pm[pk] && pm[pk][0] && pm[pk][1]) {
+      const codeNum = parseInt(String(s.code || '0').replace(/\D/g, '').slice(-4), 10) || 1;
+      const angle = (codeNum * 137.508) * Math.PI / 180;
+      const r = 0.0014 + ((codeNum % 7) * 0.00045);
+      return { lat: +(Number(pm[pk][0]) + Math.cos(angle) * r).toFixed(5), lng: +(Number(pm[pk][1]) + Math.sin(angle) * r).toFixed(5), approx: true };
+    }
+    return null;
+  }
+
+  function schoolDistanceKm_(lat, lng) {
+    if (!S.p1HomeLoc || !lat || !lng) return null;
+    const d1 = haversineKm_(S.p1HomeLoc.lat, S.p1HomeLoc.lng, lat, lng);
+    if (S.p1SpouseLoc && S.p1SpouseLoc.lat && S.p1SpouseLoc.lng) {
+      const d2 = haversineKm_(S.p1SpouseLoc.lat, S.p1SpouseLoc.lng, lat, lng);
+      return (d1 + d2) / 2;
+    }
+    return d1;
+  }
+
+  function isP1FerryRemote_(s) {
+    const hay = ((s.address || '') + ' ' + (s.district || '') + ' ' + (s.school || '')).toUpperCase();
+    for (let i = 0; i < P1_FERRY_KEYS.length; i++) if (hay.indexOf(P1_FERRY_KEYS[i]) >= 0) return true;
+    return false;
+  }
+
+  function computeP1MatchScore_(s, km) {
+    const distPts = km == null ? 65 : Math.max(0, 100 - km * 2.4);
+    const railPts = s.stnKm != null ? Math.max(0, 100 - Number(s.stnKm) * 8) : 60;
+    const hwPts   = s.hwKm != null ? Math.max(0, 100 - Number(s.hwKm) * 9) : 60;
+    const tranPts = 0.55 * railPts + 0.45 * hwPts;
+    const areaPts = s.area === 2 ? 100 : (s.area === 1 ? 72 : 45);
+    const safePts = (s.xfer === 2 ? 55 : (s.xfer === 1 ? 35 : 20)) + ((s.multi || 1) > 1 ? 45 : 25);
+    return Math.max(1, Math.min(99, Math.round(0.45 * distPts + 0.25 * tranPts + 0.15 * areaPts + 0.15 * safePts)));
+  }
+
+  function computeP1SurvivalPct_(s) {
+    if (s.takenStatus === 'VERIFIED') return 0;
+    let pct = 78;
+    if (['KOLKATA','HOWRAH','NORTH 24 PARGANAS','HOOGHLY'].indexOf(s.district) >= 0) pct -= 22;
+    if (s.area === 2) pct -= 10; else if (s.area === 0) pct += 12;
+    if (s.stnKm != null && s.stnKm <= 2) pct -= 8;
+    if ((s.multi || 1) > 1) pct += 14;
+    return Math.max(12, Math.min(96, pct));
+  }
+
+  function commuteTagHtml_(km) {
+    if (km == null) return '';
+    if (km <= 18) return '<span class="p1m-tag good">🟢 Daily ~' + Math.max(10, Math.round(km * 2.2)) + 'm</span>';
+    if (km <= 38) return '<span class="p1m-tag warn">🟡 ~' + Math.round(km * 2.1) + 'm Up-Down</span>';
+    return '<span class="p1m-tag risk">🟠 Mess/Stay (' + Math.round(km) + ' km)</span>';
+  }
+
+  function saveP1HomeLoc_() {
+    try {
+      if (S.p1HomeLoc) localStorage.setItem('slst_p1_home_loc_v10', JSON.stringify(S.p1HomeLoc));
+      else localStorage.removeItem('slst_p1_home_loc_v10');
+      if (S.p1SpouseLoc) localStorage.setItem('slst_p1_spouse_loc_v10', JSON.stringify(S.p1SpouseLoc));
+      else localStorage.removeItem('slst_p1_spouse_loc_v10');
+      localStorage.setItem('slst_p1_rad_v10', String(S.p1RadiusKm || 0));
+    } catch (e) {}
+  }
+
+  function ensureP1Leaflet_(cb) {
+    if (p1LeafLoaded && window.L) { cb(); return; }
+    if (p1LeafLoading) { setTimeout(() => ensureP1Leaflet_(cb), 220); return; }
+    p1LeafLoading = true;
+    const cssUrls = [
+      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'
+    ];
+    const jsUrls = [
+      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'
+    ];
+    if (!document.getElementById('p1LeafCss')) {
+      const link = document.createElement('link');
+      link.id = 'p1LeafCss';
+      link.rel = 'stylesheet';
+      link.href = cssUrls[0];
+      link.onerror = () => { link.href = cssUrls[1]; };
+      document.head.appendChild(link);
+    }
+    const loadJs = idx => {
+      const scr = document.createElement('script');
+      scr.src = jsUrls[idx];
+      scr.onload = () => { p1LeafLoaded = true; p1LeafLoading = false; cb(); };
+      scr.onerror = () => {
+        if (idx + 1 < jsUrls.length) loadJs(idx + 1);
+        else { p1LeafLoading = false; toast('Map library unavailable offline — using List view.'); }
+      };
+      document.head.appendChild(scr);
+    };
+    loadJs(0);
+  }
+
+  function renderP1LeafletMap_(canvasId, schools, opts) {
+    const canvas = $(canvasId);
+    if (!canvas) return;
+    ensureP1Leaflet_(() => {
+      const elNow = $(canvasId);
+      if (!elNow || !window.L) return;
+      if (p1MapInst && p1MapCanvasEl !== elNow) destroyP1Map_();
+
+      const home = opts.homeLoc || null;
+      const spouse = opts.spouseLoc || null;
+      const radKm = Number(opts.radiusKm) || 0;
+
+      if (!p1MapInst) {
+        const initLat = home ? home.lat : 22.9868;
+        const initLng = home ? home.lng : 87.8550;
+        const initZoom = home ? (radKm > 0 && radKm <= 6 ? 12 : (radKm > 0 && radKm <= 15 ? 11 : 10)) : 7;
+        p1MapInst = window.L.map(elNow, { zoomControl: true, tap: true }).setView([initLat, initLng], initZoom);
+        p1MapCanvasEl = elNow;
+        window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '© OpenStreetMap'
+        }).addTo(p1MapInst);
+        p1CircleLayer = window.L.layerGroup().addTo(p1MapInst);
+        p1MarkerLayer = window.L.layerGroup().addTo(p1MapInst);
+
+        if (opts.allowTapPin) {
+          p1MapInst.on('click', ev => {
+            S.p1HomeLoc = { lat: Number(ev.latlng.lat.toFixed(4)), lng: Number(ev.latlng.lng.toFixed(4)), label: 'Map Pin' };
+            if (!S.p1RadiusKm) S.p1RadiusKm = 15;
+            saveP1HomeLoc_();
+            toast('📍 Home Pin moved on Map (' + S.p1RadiusKm + ' km radius)');
+            renderP1SchoolsDynamic_();
+          });
+        }
+      }
+
+      setTimeout(() => { try { if (p1MapInst) p1MapInst.invalidateSize(); } catch (e) {} }, 90);
+      p1MarkerLayer.clearLayers();
+      p1CircleLayer.clearLayers();
+      p1MarkerByCode = {};
+      const bounds = [];
+
+      if (home && home.lat && home.lng) {
+        window.L.circleMarker([home.lat, home.lng], {
+          radius: 9, color: '#ffffff', weight: 2.5, fillColor: '#0284c7', fillOpacity: 1
+        }).bindPopup('<div style="font-size:12px;line-height:1.4"><strong>🏠 ' + esc(home.label || 'My Home Pin') + '</strong><br><span style="opacity:.75;font-size:11px">Tap anywhere on map to move Home Pin</span></div>').addTo(p1CircleLayer);
+        bounds.push([home.lat, home.lng]);
+        if (radKm > 0) {
+          window.L.circle([home.lat, home.lng], {
+            radius: radKm * 1000, color: '#38bdf8', weight: 2, fillColor: '#38bdf8', fillOpacity: 0.11
+          }).addTo(p1CircleLayer);
+        }
+      }
+      if (spouse && spouse.lat && spouse.lng) {
+        window.L.circleMarker([spouse.lat, spouse.lng], {
+          radius: 8, color: '#ffffff', weight: 2, fillColor: '#a855f7', fillOpacity: 1
+        }).bindPopup('<div style="font-size:12px"><strong>💑 Spouse / 2nd Anchor</strong><br>' + esc(spouse.label || 'Location 2') + '</div>').addTo(p1CircleLayer);
+        bounds.push([spouse.lat, spouse.lng]);
+      }
+
+      const maxPins = 220;
+      (schools || []).slice(0, maxPins).forEach(s => {
+        const pt = (s._lat && s._lng) ? { lat: s._lat, lng: s._lng, approx: s._approx } : resolveSchoolCoords_(s);
+        if (!pt) return;
+        const isTaken = s.takenStatus === 'VERIFIED';
+        const isMulti = (s.multi || 1) > 1;
+        const isFem = (s.gender || s.gen) === 'FEMALE';
+        const fill = isTaken ? '#f43f5e' : (isMulti ? '#f59e0b' : (isFem ? '#a855f7' : '#10b981'));
+        const m = window.L.circleMarker([pt.lat, pt.lng], {
+          radius: isMulti ? 8 : 6.5, color: '#0b1324', weight: 1.5, fillColor: fill, fillOpacity: isTaken ? 0.45 : 0.92
+        });
+        const nm = s.school || s.name || '';
+        const dist = s.district || s.dist || '';
+        const gen = s.gender || s.gen || '';
+        const kmVal = s._km != null ? s._km : s.km;
+        const kmLine = kmVal != null ? ('<strong>' + Number(kmVal).toFixed(1) + ' km</strong> from Home' + (pt.approx ? ' (PIN est.)' : '') + '<br>') : (pt.approx ? '<span style="opacity:.7">📍 PIN-level location</span><br>' : '');
+        const trLine = s.stn ? ('🚆 ' + esc(s.stn) + (s.stnKm !== '' && s.stnKm != null ? (' (' + s.stnKm + ' km)') : '') + (s.hw ? (' · 🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)') : '') + '<br>') : '';
+        const stuLine = s.students ? ('👥 Official Students: ' + s.students + (s.ptr ? (' (PTR ' + s.ptr + ')') : '') + '<br>') : (s.estTier != null ? ('👥 ' + P1_EST_LBL[s.estTier] + '<br>') : '');
+        const destQ = encodeURIComponent(nm + ', ' + dist + ', West Bengal ' + (s.pin || ''));
+        const origQ = home ? ('origin=' + home.lat + ',' + home.lng + '&') : '';
+        const saved = S.top15.some(x => x.code && x.code === s.code);
+        const popHtml = '<div style="font-size:12px;line-height:1.45;min-width:205px;max-width:245px">' +
+          '<div style="font-weight:800;margin-bottom:2px">' + esc(nm) + '</div>' +
+          '<div style="font-family:monospace;color:#fbbf24;font-weight:800;font-size:11px;margin-bottom:4px">' + esc(s.code) + ' · ' + esc(gen) + (isMulti ? ' · 2× POSTS' : '') + (isTaken ? ' · 🚩 TAKEN' : '') + '</div>' +
+          kmLine + trLine + stuLine +
+          '<div style="opacity:.8;font-size:11px;margin-bottom:6px">📍 ' + esc(dist) + ' · PIN ' + esc(s.pin || '—') + '</div>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+          '<button type="button" onclick="APP.addP1SchCodeTop15(\'' + esc(s.code) + '\')" style="flex:1;padding:5px 8px;border-radius:8px;border:0;background:' + (saved ? '#059669' : '#10b981') + ';color:#fff;font-weight:800;font-size:11px;cursor:pointer">' + (saved ? '✓ In Top-15' : '+ Top-15') + '</button>' +
+          '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + destQ + '" style="padding:5px 9px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:800;font-size:11px">🚗 Route</a>' +
+          '</div></div>';
+        m.bindPopup(popHtml).addTo(p1MarkerLayer);
+        p1MarkerByCode[s.code] = { marker: m, lat: pt.lat, lng: pt.lng };
+        bounds.push([pt.lat, pt.lng]);
+      });
+
+      if (!opts.skipFit) {
+        if (home && radKm > 0) {
+          const z = radKm <= 6 ? 12 : (radKm <= 15 ? 11 : (radKm <= 30 ? 10 : 9));
+          p1MapInst.setView([home.lat, home.lng], z);
+        } else if (bounds.length > 1) {
+          try { p1MapInst.fitBounds(bounds, { padding: [20, 20], maxZoom: 12 }); } catch (e) {}
+        } else if (bounds.length === 1) {
+          p1MapInst.setView(bounds[0], 11);
+        }
+      }
+    });
+  }
+
+  function getFilteredP1Schools_() {
+    const data = S.p1SchoolsData;
+    if (!data || !data.ok || !Array.isArray(data.schools)) return [];
+    const q = (S.p1SchQ || '').trim().toLowerCase();
+    const out = [];
+    data.schools.forEach(s => {
+      if (S.p1Dist !== 'ALL' && s.district !== S.p1Dist) return;
+      if (S.p1Stat === 'OPEN' && s.takenStatus) return;
+      if (S.p1Stat === 'TAKEN' && !s.takenStatus) return;
+      if (S.p1Only2x && (s.multi || 1) < 2) return;
+      if (S.p1NoFerry && isP1FerryRemote_(s)) return;
+      if (S.p1RailMax > 0 && (s.stnKm == null || Number(s.stnKm) > S.p1RailMax)) return;
+      if (S.p1HwMax > 0 && (s.hwKm == null || Number(s.hwKm) > S.p1HwMax)) return;
+      if (S.p1AreaF !== 'ALL' && s.area != null && String(s.area) !== S.p1AreaF) return;
+      if (q) {
+        const hay = (s.school + ' ' + s.code + ' ' + s.address + ' ' + s.district + ' ' + s.pin + ' ' + (s.stn || '') + ' ' + (s.hw || '')).toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+      }
+      const pt = resolveSchoolCoords_(s);
+      const km = pt ? schoolDistanceKm_(pt.lat, pt.lng) : null;
+      if (S.p1RadiusKm > 0 && S.p1HomeLoc) {
+        if (km == null || km > S.p1RadiusKm) return;
+      }
+      const copy = Object.assign({}, s, {
+        _lat: pt ? pt.lat : null,
+        _lng: pt ? pt.lng : null,
+        _approx: pt ? pt.approx : true,
+        _km: km,
+        _match: computeP1MatchScore_(s, km)
+      });
+      out.push(copy);
+    });
+
+    if (S.p1SortBy === 'dist' && S.p1HomeLoc) {
+      out.sort((a, b) => (a._km == null ? 9999 : a._km) - (b._km == null ? 9999 : b._km));
+    } else if (S.p1SortBy === 'rail') {
+      out.sort((a, b) => (a.stnKm == null ? 99 : a.stnKm) - (b.stnKm == null ? 99 : b.stnKm));
+    } else if (S.p1SortBy === 'hw') {
+      out.sort((a, b) => (a.hwKm == null ? 99 : a.hwKm) - (b.hwKm == null ? 99 : b.hwKm));
+    } else if (S.p1SortBy === 'students') {
+      out.sort((a, b) => (b.hsStudents || b.students || 0) - (a.hsStudents || a.students || 0));
+    } else if (S.p1HomeLoc) {
+      out.sort((a, b) => (b._match - a._match) || ((a._km == null ? 9999 : a._km) - (b._km == null ? 9999 : b._km)));
+    }
+    return out;
+  }
+
+  function renderP1SchoolsDynamic_() {
+    const dyn = $('p1SchDynamic');
+    if (!dyn) return;
+    const data = S.p1SchoolsData;
+
+    // Sync geo-status & radius chips
+    const stEl = $('p1mHomeStatus');
+    if (stEl) {
+      stEl.innerHTML = S.p1HomeLoc
+        ? ('<strong style="color:var(--em)">🏠 ' + esc(S.p1HomeLoc.label) + '</strong>' + (S.p1SpouseLoc ? (' + <strong style="color:var(--vio)">💑 ' + esc(S.p1SpouseLoc.label) + '</strong>') : '') + (S.p1RadiusKm > 0 ? (' · ≤' + S.p1RadiusKm + ' km') : ' · All km'))
+        : 'Tap <strong>GPS</strong>, pick Town/PIN, or <strong>tap map</strong> to drop Home Pin!';
+    }
+    const rvEl = $('p1mRadVal');
+    if (rvEl) rvEl.textContent = S.p1RadiusKm > 0 ? ('≤ ' + S.p1RadiusKm + ' km') : 'All WB';
+    const rsEl = $('p1mRadSlider');
+    if (rsEl) rsEl.value = S.p1RadiusKm > 0 ? S.p1RadiusKm : 55;
+    document.querySelectorAll('[data-mrad]').forEach(b => {
+      b.classList.toggle('active', Number(b.getAttribute('data-mrad')) === (S.p1RadiusKm || 0));
+    });
+    const cmpBadge = $('p1mCmpCnt');
+    if (cmpBadge) cmpBadge.textContent = String(S.p1CmpList.length);
+
+    if (S.p1SchLoading) {
+      dyn.innerHTML = [1,2,3].map(() => '<div class="sk-card"><div class="sk-line" style="width:40%"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:65%;margin-bottom:0"></div></div>').join('');
+      return;
+    }
+    if (!data || !data.ok) {
+      dyn.innerHTML = '<div class="card muted" style="text-align:center">' + esc((data && data.error) || 'Select a subject above to load official schools.') + '</div>';
+      return;
+    }
+    if (data.isUpcomingLocked) {
+      const mw = $('p1mMapBox'); if (mw) mw.classList.add('hidden');
+      dyn.innerHTML = '<div class="card" style="text-align:center;border-color:var(--amb)">' +
+        '<div class="strong" style="color:var(--amb);font-size:14.5px;margin-bottom:5px">🔒 ' + esc(data.subject) + ' (' + data.total + ' Schools — Phase-2 Preview)</div>' +
+        '<div class="muted" style="font-size:12px;margin-bottom:9px">Part-I (14 subjects · 3,460 schools) are 100% Free with Interactive Map. Unlock Phase-2 school preview with your Pass.</div>' +
+        '<button class="btn btn-amb btn-sm" onclick="APP.openProPass(\'buy\')">🔑 Unlock via UPI QR</button></div>';
+      return;
+    }
+
+    const filtered = getFilteredP1Schools_();
+    S._curP1Schools = filtered;
+    const openCnt = filtered.filter(s => !s.takenStatus).length;
+    const takenCnt = filtered.length - openCnt;
+
+    // Show/hide & update Leaflet map cleanly
+    const mapBox = $('p1mMapBox');
+    const mapLeg = $('p1mMapLegend');
+    if (mapBox) {
+      const showMap = S.p1ViewMode !== 'list';
+      mapBox.classList.toggle('hidden', !showMap);
+      mapBox.classList.toggle('is-full', S.p1ViewMode === 'map');
+      if (mapLeg) mapLeg.classList.toggle('hidden', !showMap);
+      if (showMap) {
+        renderP1LeafletMap_('p1mMapCanvas', filtered, {
+          homeLoc: S.p1HomeLoc, spouseLoc: S.p1SpouseLoc, radiusKm: S.p1RadiusKm, allowTapPin: true
+        });
+      }
+    }
+
+    const kpiHtml = '<div class="kpi-strip">' +
+      '<div class="kpi-box"><div class="kpi-l">Matching</div><div class="kpi-v mono" style="color:var(--accent)">' + filtered.length + '</div></div>' +
+      '<div class="kpi-box"><div class="kpi-l">🟢 Open</div><div class="kpi-v mono" style="color:var(--em)">' + openCnt + '</div></div>' +
+      '<div class="kpi-box"><div class="kpi-l">🚩 Taken</div><div class="kpi-v mono" style="color:var(--rose)">' + takenCnt + '</div></div></div>';
+
+    if (S.p1ViewMode === 'map') {
+      dyn.innerHTML = kpiHtml + '<div class="card muted" style="text-align:center;font-size:11.8px;padding:10px">🗺️ Showing up to <strong>' + Math.min(220, filtered.length) + '</strong> school pins on Map above. Tap any pin for school details &amp; 1-tap <strong>+ Top-15</strong>, or switch to <strong>⚡ Split</strong> to browse cards below.</div>';
+      return;
+    }
+
+    const totP = Math.max(1, Math.ceil(filtered.length / 25));
+    if (S.p1SchPage > totP) S.p1SchPage = totP;
+    const st = (S.p1SchPage - 1) * 25;
+    const sl = filtered.slice(st, st + 25);
+
+    const cardsHtml = sl.length ? sl.map((s, idx) => {
+      const absIdx = st + idx;
+      const isT = s.takenStatus === 'VERIFIED', isP = s.takenStatus === 'PENDING';
+      const cls = isT ? 'taken' : (isP ? 'pending' : '');
+      const stPill = isT ? '<span class="pill p-rose">🚩 TAKEN</span>' : (isP ? '<span class="pill p-amb">⏳ PENDING</span>' : '<span class="pill p-em">🟢 OPEN</span>');
+      const multiPill = s.multi > 1 ? ('<span class="pill p-vio">×' + s.multi + ' Posts</span>') : '';
+      const kmPill = s._km != null ? ('<span class="pill p-cyan mono">' + s._km.toFixed(1) + ' km</span>') : '';
+      const matchPill = S.p1HomeLoc ? ('<span class="pill p-em mono">⭐ ' + s._match + '%</span>') : '';
+      const tags = [];
+      if (s._km != null) tags.push(commuteTagHtml_(s._km));
+      if (s.stn) tags.push('<span class="p1m-tag">🚆 ' + esc(s.stn) + ' (' + s.stnKm + ' km)</span>');
+      if (s.hw) tags.push('<span class="p1m-tag">🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)</span>');
+      if (s.area != null) tags.push('<span class="p1m-tag">' + P1_AREA_LBL[s.area] + '</span>');
+      if (s.hsStudents) tags.push('<span class="p1m-tag">👨‍🎓 HS ' + s.hsStudents + '</span>');
+      const origQ = S.p1HomeLoc ? ('origin=' + S.p1HomeLoc.lat + ',' + S.p1HomeLoc.lng + '&') : '';
+      const destQ = encodeURIComponent(s.school + ', ' + s.district + ', West Bengal ' + s.pin);
+      const savedAlready = S.top15.some(x => x.code && x.code === s.code);
+      const inCmp = S.p1CmpList.some(x => x.code === s.code);
+      const takenBtn = !isT ? ('<button class="btn btn-sm" style="color:var(--rose);padding:0 9px" onclick="APP.quickReportTakenIdx(' + absIdx + ')" title="Report Taken">🚩</button>') : '';
+      const locBtn = s._lat ? ('<button class="btn btn-sm" style="padding:0 10px" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>') : '';
+      return '<div class="p1-sch-card ' + cls + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px">' +
+        '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span class="pill p-cyan mono">' + esc(s.code) + '</span>' + stPill + multiPill + kmPill + matchPill + '</div>' +
+        '<span class="pill p-muted" style="font-size:10px">' + esc(s.gender) + '</span></div>' +
+        '<div class="strong" style="font-size:13.8px;line-height:1.3">' + esc(s.school) + '</div>' +
+        '<div class="muted" style="font-size:11.2px;margin-top:2px">📍 ' + esc(s.district) + ' · PIN ' + esc(s.pin) + ' · ' + esc(s.medium) + '</div>' +
+        '<div class="muted" style="font-size:10.7px">' + esc(s.address) + '</div>' +
+        (tags.length ? ('<div class="p1m-tag-row">' + tags.join('') + '</div>') : '') +
+        '<div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap">' +
+        '<button class="btn ' + (savedAlready ? 'btn-em' : 'btn-primary') + ' btn-sm" style="flex:1;min-width:92px" onclick="APP.addP1SchTop15(' + absIdx + ')">' + (savedAlready ? '✓ Top-15' : '+ Top-15') + '</button>' +
+        locBtn +
+        '<button class="btn ' + (inCmp ? 'btn-amb' : '') + ' btn-sm" style="padding:0 9px" onclick="APP.toggleP1CmpIdx(' + absIdx + ')">⚖️ ' + (inCmp ? '✓' : 'Cmp') + '</button>' +
+        '<a class="btn btn-sm" style="padding:0 9px" target="_blank" href="https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + destQ + '">🚗</a>' +
+        takenBtn + '</div></div>';
+    }).join('') +
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">' +
+    '<button class="btn btn-sm" ' + (S.p1SchPage<=1?'disabled':'') + ' onclick="APP.stepP1SchPage(-1)">← Prev</button>' +
+    '<span class="muted mono" style="font-size:11.8px">Page ' + S.p1SchPage + '/' + totP + ' (' + filtered.length + ')</span>' +
+    '<button class="btn btn-sm" ' + (S.p1SchPage>=totP?'disabled':'') + ' onclick="APP.stepP1SchPage(1)">Next →</button></div>'
+    : '<div class="card muted" style="text-align:center">No schools match this filter/radius. Try increasing radius or clearing filters!</div>';
+
+    dyn.innerHTML = kpiHtml + cardsHtml;
+  }
+
   function renderP1SchoolsExplorer_(box) {
+    destroyP1Map_();
     ensureP1Schools_(false);
     const ov = S.p1Overview;
     const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
@@ -1628,93 +2059,111 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     const data = S.p1SchoolsData;
     const meds = (data && data.mediums && data.mediums.length) ? data.mediums : ['BENGALI','ENGLISH','HINDI','URDU','NEPALI'];
     const dists = (data && data.districts && data.districts.length) ? data.districts : [];
-
-    let listHtml = '';
-    if (S.p1SchLoading) {
-      listHtml = [1,2,3].map(() => '<div class="sk-card"><div class="sk-line" style="width:40%"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:65%;margin-bottom:0"></div></div>').join('');
-    } else if (!data || !data.ok) {
-      listHtml = '<div class="card muted" style="text-align:center">' + esc((data && data.error) || 'Select a subject above to load official schools.') + '</div>';
-    } else if (data.isUpcomingLocked) {
-      listHtml = '<div class="card" style="text-align:center;border-color:var(--amb)">' +
-        '<div class="strong" style="color:var(--amb);font-size:14.5px;margin-bottom:5px">🔒 ' + esc(data.subject) + ' (' + data.total + ' Schools — Phase-2 Preview)</div>' +
-        '<div class="muted" style="font-size:12px;margin-bottom:9px">Part-I (14 subjects · 3,460 schools) are 100% Free. Unlock Phase-2 school preview with your Counselling Pass.</div>' +
-        '<button class="btn btn-amb btn-sm" onclick="APP.openProPass(\'buy\')">🔑 Unlock via UPI QR</button></div>';
-    } else {
-      const q = (S.p1SchQ || '').trim().toLowerCase();
-      const filtered = (data.schools || []).filter(s => {
-        if (S.p1Dist !== 'ALL' && s.district !== S.p1Dist) return false;
-        if (S.p1Stat === 'OPEN' && s.takenStatus) return false;
-        if (S.p1Stat === 'TAKEN' && !s.takenStatus) return false;
-        if (q) {
-          const hay = (s.school + ' ' + s.code + ' ' + s.address + ' ' + s.district + ' ' + s.pin + ' ' + (s.stn || '')).toLowerCase();
-          if (hay.indexOf(q) < 0) return false;
-        }
-        return true;
-      });
-      const openCnt = filtered.filter(s => !s.takenStatus).length;
-      const takenCnt = filtered.length - openCnt;
-      const totP = Math.max(1, Math.ceil(filtered.length / 30));
-      if (S.p1SchPage > totP) S.p1SchPage = totP;
-      const st = (S.p1SchPage - 1) * 30;
-      const sl = filtered.slice(st, st + 30);
-      S._curP1Schools = filtered;
-
-      const cardsHtml = sl.length ? sl.map((s, idx) => {
-        const absIdx = st + idx;
-        const isT = s.takenStatus === 'VERIFIED', isP = s.takenStatus === 'PENDING';
-        const cls = isT ? 'taken' : (isP ? 'pending' : '');
-        const stPill = isT ? '<span class="pill p-rose">🚩 TAKEN</span>' : (isP ? '<span class="pill p-amb">⏳ PENDING</span>' : '<span class="pill p-em">🟢 OPEN</span>');
-        const multiPill = s.multi > 1 ? ('<span class="pill p-vio">×' + s.multi + ' Posts</span>') : '';
-        const proMeta = s.stn
-          ? ('<div class="muted" style="font-size:11px;margin-top:4px">🚆 ' + esc(s.stn) + ' (' + s.stnKm + ' km)' + (s.hw ? (' · 🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)') : '') + (s.hsStudents ? (' · 👨‍🎓 HS ' + s.hsStudents) : '') + '</div>') : '';
-        const mapQ = (s.lat && s.lng) ? (s.lat + ',' + s.lng) : encodeURIComponent(s.school + ', ' + s.district + ', West Bengal ' + s.pin);
-        const savedAlready = S.top15.some(x => x.code && x.code === s.code);
-        const takenBtn = !isT ? ('<button class="btn btn-sm" style="color:var(--rose)" onclick="APP.quickReportTakenIdx(' + absIdx + ')">🚩 Taken</button>') : '';
-        return '<div class="p1-sch-card ' + cls + '">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px">' +
-          '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><span class="pill p-cyan mono">' + esc(s.code) + '</span>' + stPill + multiPill + '</div>' +
-          '<span class="pill p-muted" style="font-size:10px">' + esc(s.gender) + '</span></div>' +
-          '<div class="strong" style="font-size:13.8px;line-height:1.3">' + esc(s.school) + '</div>' +
-          '<div class="muted" style="font-size:11.2px;margin-top:2px">📍 ' + esc(s.district) + ' · PIN ' + esc(s.pin) + ' · ' + esc(s.medium) + '</div>' +
-          '<div class="muted" style="font-size:10.8px">' + esc(s.address) + '</div>' + proMeta +
-          '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
-          '<button class="btn ' + (savedAlready ? 'btn-em' : 'btn-primary') + ' btn-sm" style="flex:1" onclick="APP.addP1SchTop15(' + absIdx + ')">' + (savedAlready ? '✓ In Top-15' : '+ Top-15') + '</button>' +
-          '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/search/?api=1&query=' + mapQ + '">🗺️ Map</a>' + takenBtn + '</div></div>';
-      }).join('') +
-      '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">' +
-      '<button class="btn btn-sm" ' + (S.p1SchPage<=1?'disabled':'') + ' onclick="APP.stepP1SchPage(-1)">← Prev</button>' +
-      '<span class="muted mono" style="font-size:11.8px">Page ' + S.p1SchPage + '/' + totP + ' (' + filtered.length + ')</span>' +
-      '<button class="btn btn-sm" ' + (S.p1SchPage>=totP?'disabled':'') + ' onclick="APP.stepP1SchPage(1)">Next →</button></div>'
-      : '<div class="card muted" style="text-align:center">No schools match this filter.</div>';
-
-      listHtml = '<div class="kpi-strip">' +
-        '<div class="kpi-box"><div class="kpi-l">Matching</div><div class="kpi-v mono" style="color:var(--accent)">' + filtered.length + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">🟢 Open</div><div class="kpi-v mono" style="color:var(--em)">' + openCnt + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">🚩 Taken</div><div class="kpi-v mono" style="color:var(--rose)">' + takenCnt + '</div></div></div>' + cardsHtml;
-    }
+    const places = (ov && Array.isArray(ov.places)) ? ov.places : [];
 
     const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s===S.p1Subj?' selected':'') + '>' + esc(s) + '</option>').join('');
     const mOpts = meds.map(m => '<option value="' + esc(m) + '"' + (m===S.p1Med?' selected':'') + '>' + esc(m) + '</option>').join('');
     const dOpts = dists.map(d => '<option value="' + esc(d) + '"' + (d===S.p1Dist?' selected':'') + '>' + esc(d) + '</option>').join('');
+    const pOpts = places.map(p => '<option value="' + esc(p[0]) + '"></option>').join('');
+    const proTag = (data && data.proUnlocked)
+      ? '<span class="pill p-em" style="font-size:9.8px">⭐ PRO GPS + RAIL</span>'
+      : '<span class="pill p-cyan" style="font-size:9.8px">🗺️ LIVE MAP · FREE</span>';
 
     box.innerHTML = `
-      <div class="card" style="padding:11px">
+      <div class="card" style="padding:11px;border-color:rgba(56,189,248,0.45)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+          <div class="strong" style="font-size:13.4px;color:var(--accent)">🗺️ Interactive School Map &amp; Geo-Finder</div>
+          ${proTag}
+        </div>
+        <div class="p1m-seg" style="margin-bottom:8px">
+          <button class="${S.p1ViewMode==='split'?'active':''}" onclick="APP.setP1ViewMode('split')">⚡ Split</button>
+          <button class="${S.p1ViewMode==='map'?'active':''}" onclick="APP.setP1ViewMode('map')">🗺️ Full Map</button>
+          <button class="${S.p1ViewMode==='list'?'active':''}" onclick="APP.setP1ViewMode('list')">📋 List</button>
+        </div>
+
         <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
           <select onchange="APP.setP1SchF('subj',this.value)">${sOpts}</select>
           <select onchange="APP.setP1SchF('med',this.value)"><option value="ALL">All Med</option>${mOpts}</select>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:6px;margin-bottom:6px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:6px;margin-bottom:7px">
           <select onchange="APP.setP1SchF('dist',this.value)"><option value="ALL">All Districts</option>${dOpts}</select>
-          <select onchange="APP.setP1SchF('gen',this.value)"><option value="ALL" ${S.p1Gen==='ALL'?'selected':''}>All Gender</option><option value="MALE/FEMALE" ${S.p1Gen==='MALE/FEMALE'?'selected':''}>M/F</option><option value="FEMALE" ${S.p1Gen==='FEMALE'?'selected':''}>Female Only</option></select>
+          <select onchange="APP.setP1SchF('gen',this.value)"><option value="ALL" ${S.p1Gen==='ALL'?'selected':''}>All Gender</option><option value="MALE/FEMALE" ${S.p1Gen==='MALE/FEMALE'?'selected':''}>M/F</option><option value="FEMALE" ${S.p1Gen==='FEMALE'?'selected':''}>Girls Only</option></select>
           <select onchange="APP.setP1SchF('stat',this.value)"><option value="ALL" ${S.p1Stat==='ALL'?'selected':''}>All</option><option value="OPEN" ${S.p1Stat==='OPEN'?'selected':''}>🟢 Open</option><option value="TAKEN" ${S.p1Stat==='TAKEN'?'selected':''}>🚩 Taken</option></select>
         </div>
-        <input id="p1SchSearchInp" value="${esc(S.p1SchQ)}" placeholder="Search School Name, 8-digit Code, PIN, Address…" oninput="APP.setP1SchQ(this.value)">
+
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+          <button class="btn btn-primary btn-sm" onclick="APP.useP1Gps(false)">📍 GPS</button>
+          <input id="p1mPlaceInp" list="p1mPlaceList" style="flex:1;min-width:130px" placeholder="🏙️ Town / Station…" onchange="APP.applyP1Place(false)">
+          <datalist id="p1mPlaceList">${pOpts}</datalist>
+          <input id="p1mPinInp" maxlength="6" style="width:94px" class="mono" placeholder="📮 PIN" oninput="APP.onP1Pin(false)">
+          <button class="btn btn-sm" style="padding:0 9px;color:var(--rose)" onclick="APP.clearP1HomeLoc()" title="Clear Home Pin">✕</button>
+        </div>
+
+        <div id="p1mHomeStatus" class="muted" style="font-size:11px;margin-bottom:6px"></div>
+
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+          <span class="strong" style="font-size:11.2px;white-space:nowrap">📏 <span id="p1mRadVal" class="mono" style="color:var(--amb)">All WB</span></span>
+          <input type="range" id="p1mRadSlider" min="2" max="55" value="${S.p1RadiusKm>0?S.p1RadiusKm:55}" step="1" style="flex:1;min-height:24px;padding:0;border:0;background:transparent" oninput="APP.onP1RadSlide(this.value)">
+        </div>
+        <div class="rail" style="margin-bottom:7px">
+          <button class="rpill ${S.p1RadiusKm===5?'active':''}" data-mrad="5" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(5)">5 km</button>
+          <button class="rpill ${S.p1RadiusKm===6?'active':''}" data-mrad="6" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(6)">6 km</button>
+          <button class="rpill ${S.p1RadiusKm===10?'active':''}" data-mrad="10" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(10)">10 km</button>
+          <button class="rpill ${S.p1RadiusKm===15?'active':''}" data-mrad="15" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(15)">15 km</button>
+          <button class="rpill ${S.p1RadiusKm===25?'active':''}" data-mrad="25" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(25)">25 km</button>
+          <button class="rpill ${!S.p1RadiusKm?'active':''}" data-mrad="0" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(0)">All WB</button>
+        </div>
+
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+          <input id="p1SchSearchInp" style="flex:1;min-width:160px" value="${esc(S.p1SchQ)}" placeholder="Search School, 8-digit Code, PIN, Station…" oninput="APP.setP1SchQ(this.value)">
+          <button class="btn btn-sm ${S.p1ShowAdvF?'btn-primary':''}" onclick="APP.toggleP1AdvF()">🎛️ Filters</button>
+          <button class="btn btn-sm ${S.p1ShowSpouse?'btn-amb':''}" onclick="APP.toggleP1Spouse()">💑</button>
+          <button class="btn btn-sm" style="color:var(--amb)" onclick="APP.openP1NetComparator()">⚖️ (<span id="p1mCmpCnt">${S.p1CmpList.length}</span>)</button>
+        </div>
+
+        <div id="p1mSpouseBar" class="${S.p1ShowSpouse?'':'hidden'}" style="padding:8px;border-radius:11px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.4);margin-bottom:6px">
+          <div class="strong" style="font-size:11.2px;color:var(--vio);margin-bottom:5px">💑 2nd / Spouse Anchor (Midpoint Distance)</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap">
+            <button class="btn btn-sm" onclick="APP.useP1Gps(true)">📍 GPS</button>
+            <input id="p1mSpousePlaceInp" list="p1mPlaceList" style="flex:1;min-width:120px" placeholder="Spouse Town/Station…" onchange="APP.applyP1Place(true)">
+            <input id="p1mSpousePinInp" maxlength="6" style="width:90px" class="mono" placeholder="PIN" oninput="APP.onP1Pin(true)">
+          </div>
+        </div>
+
+        <div id="p1mAdvBar" class="${S.p1ShowAdvF?'':'hidden'}" style="padding:8px;border-radius:11px;background:var(--card2);border:1px solid var(--border);margin-bottom:4px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+            <select onchange="APP.setP1Adv('sort',this.value)"><option value="match" ${S.p1SortBy==='match'?'selected':''}>⚖️ Best Match</option><option value="dist" ${S.p1SortBy==='dist'?'selected':''}>📍 Nearest km</option><option value="rail" ${S.p1SortBy==='rail'?'selected':''}>🚆 Nearest Rail</option><option value="hw" ${S.p1SortBy==='hw'?'selected':''}>🛣️ Nearest Hwy</option><option value="students" ${S.p1SortBy==='students'?'selected':''}>👨‍🎓 Largest HS</option></select>
+            <select onchange="APP.setP1Adv('area',this.value)"><option value="ALL" ${S.p1AreaF==='ALL'?'selected':''}>🏙️ All Areas</option><option value="2" ${S.p1AreaF==='2'?'selected':''}>🏙️ Urban/Metro</option><option value="1" ${S.p1AreaF==='1'?'selected':''}>🏘️ Semi-Urban</option><option value="0" ${S.p1AreaF==='0'?'selected':''}>🌾 Rural</option></select>
+            <select onchange="APP.setP1Adv('rail',this.value)"><option value="0" ${S.p1RailMax===0?'selected':''}>🚆 Rail: Any</option><option value="2" ${S.p1RailMax===2?'selected':''}>🚆 Rail ≤ 2 km</option><option value="5" ${S.p1RailMax===5?'selected':''}>🚆 Rail ≤ 5 km</option></select>
+            <select onchange="APP.setP1Adv('hw',this.value)"><option value="0" ${S.p1HwMax===0?'selected':''}>🛣️ Hwy: Any</option><option value="2" ${S.p1HwMax===2?'selected':''}>🛣️ Hwy ≤ 2 km</option><option value="5" ${S.p1HwMax===5?'selected':''}>🛣️ Hwy ≤ 5 km</option></select>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.6px">
+            <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1Only2x?'checked':''} onchange="APP.setP1Adv('only2x',this.checked)"> Only 2× Posts</label>
+            <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1NoFerry?'checked':''} onchange="APP.setP1Adv('noFerry',this.checked)"> 🚫 No Ferry/Island</label>
+            <button class="btn btn-em btn-sm" style="margin-left:auto" onclick="APP.autoFillP1Top15()">✨ Auto Top-15</button>
+          </div>
+        </div>
       </div>
-      ${listHtml}
+
+      <div id="p1mMapBox" class="p1m-map-wrap ${S.p1ViewMode==='list'?'hidden':''} ${S.p1ViewMode==='map'?'is-full':''}">
+        <div id="p1mMapCanvas" class="p1m-map-canvas"></div>
+      </div>
+      <div id="p1mMapLegend" class="p1m-legend ${S.p1ViewMode==='list'?'hidden':''}">
+        <span><i class="p1m-dot" style="background:#0284c7"></i>Home</span>
+        <span><i class="p1m-dot" style="background:#10b981"></i>Open M/F</span>
+        <span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span>
+        <span><i class="p1m-dot" style="background:#f59e0b"></i>2× Posts</span>
+        <span><i class="p1m-dot" style="background:#f43f5e"></i>Taken</span>
+        <span style="margin-left:auto;color:var(--accent);font-weight:700">Tap map = Move Home</span>
+      </div>
+
+      <div id="p1SchDynamic" style="display:flex;flex-direction:column;gap:8px"></div>
     `;
+    renderP1SchoolsDynamic_();
   }
 
   function renderP1PinCommute_(box) {
+    destroyP1Map_();
     const ov = S.p1Overview;
     const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
       ? ov.vacancySubjects
@@ -1728,13 +2177,17 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         '<div class="strong" style="font-size:12.4px;color:var(--em);margin-bottom:4px">📍 ' + esc(t.subject) + ' Near ' + esc(t.label) + '</div>' +
         '<div style="font-size:11.8px">≤6 km: <strong>' + t.in6 + '</strong> · ≤10 km: <strong>' + t.in10 + '</strong> · ≤20 km: <strong>' + t.in20 + '</strong> (🚆 ' + t.nearRail + ' Rail · 🛣️ ' + t.nearHw + ' Hwy)</div></div>';
     }
+    let hasPinMap = false;
     if (S.p1PinRes) {
       const pr = S.p1PinRes;
       if (!pr.ok || !pr.schools || !pr.schools.length) {
         resHtml += '<div class="card muted" style="text-align:center">' + esc(pr.error || ('No schools found within ' + S.p1PinRad + ' km. Try 50 km!')) + '</div>';
       } else {
+        hasPinMap = true;
         S.lastMapSchools = pr.schools;
-        resHtml += '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
+        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div></div>' +
+          '<div class="p1m-legend"><span><i class="p1m-dot" style="background:#0284c7"></i>' + esc((pr.origin && pr.origin.label) || 'Origin') + '</span><span><i class="p1m-dot" style="background:#10b981"></i>M/F</span><span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span><span style="margin-left:auto" class="mono">' + pr.totalMatched + ' schools</span></div>' +
+          '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
           pr.schools.slice(0, 40).map((s, i) => {
             const kmCol = s.km != null ? (s.km <= 10 ? 'p-em' : (s.km <= 25 ? 'p-cyan' : 'p-amb')) : 'p-muted';
             return '<div class="p1-sch-card">' +
@@ -1745,7 +2198,8 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
               '<div class="muted" style="font-size:11px;margin:2px 0 6px">' + esc(s.subj) + ' (' + esc(s.med) + ' · ' + esc(s.gen) + ') · ' + esc(s.dist) + ' ' + esc(s.pin) + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div>' +
               '<div style="display:flex;gap:6px">' +
               '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.addMapTop15(' + i + ')">+ Top-15</button>' +
-              '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Directions</a></div></div>';
+              '<button class="btn btn-sm" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>' +
+              '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Route</a></div></div>';
           }).join('');
       }
     }
@@ -1755,20 +2209,29 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 
     box.innerHTML = `
       <div class="card" style="border-color:rgba(56,189,248,0.45)">
-        <div class="strong" style="font-size:14.2px;color:var(--accent);margin-bottom:4px">🗺️ Home PIN / Station Commute Finder</div>
-        <div class="muted" style="font-size:11.2px;margin-bottom:8px">Find closest schools among 3,460 geocoded WB schools with road distance &amp; rail info.</div>
+        <div class="strong" style="font-size:14.2px;color:var(--accent);margin-bottom:4px">🗺️ Home PIN / Station Interactive Commute Map</div>
+        <div class="muted" style="font-size:11.2px;margin-bottom:8px">Plot nearest schools on an interactive map among all 3,460 geocoded WB schools with exact radius ring &amp; rail info.</div>
         <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
           <input id="pinMapInp" value="${esc(S.p1PinQ)}" placeholder="6-digit WB PIN or Station…">
           <select id="pinMapRad" onchange="APP.setPinOpt('rad',this.value)"><option value="10" ${S.p1PinRad===10?'selected':''}>≤ 10 km</option><option value="25" ${S.p1PinRad===25?'selected':''}>≤ 25 km</option><option value="50" ${S.p1PinRad===50?'selected':''}>≤ 50 km</option><option value="100" ${S.p1PinRad===100?'selected':''}>≤ 100 km</option></select>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
           <select id="pinMapSubj" onchange="APP.setPinOpt('subj',this.value)"><option value="ALL">All 14 Subjects</option>${sOpts}</select>
-          <button class="btn btn-primary btn-sm" onclick="APP.searchPinMap()">🔍 Find Nearest</button>
+          <button class="btn btn-primary btn-sm" onclick="APP.searchPinMap()">🔍 Plot on Map</button>
         </div>
         <div class="rail">${hubBtns}</div>
       </div>
       <div id="pinMapOut" style="display:flex;flex-direction:column;gap:8px">${resHtml}</div>
     `;
+    if (hasPinMap && S.p1PinRes) {
+      const pr = S.p1PinRes;
+      const origLoc = (pr.origin && pr.origin.lat && pr.origin.lon)
+        ? { lat: Number(pr.origin.lat), lng: Number(pr.origin.lon), label: pr.origin.label || S.p1PinQ }
+        : null;
+      renderP1LeafletMap_('p1PinMapCanvas', pr.schools, {
+        homeLoc: origLoc, spouseLoc: null, radiusKm: origLoc ? S.p1PinRad : 0, allowTapPin: false
+      });
+    }
   }
 
   function renderP1Top15AndDv_(box) {
@@ -2600,28 +3063,214 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       const msg = c.name + ', আপনার প্রথম পর্যায়ের কাউন্সেলিং তারিখ ' + c.cdate + ', সময় ' + c.ctime + ', স্থান সল্টলেক ডিকে সেভেন বাই টু। আপনার দিনের কিউ পজিশন ' + c.dayQueuePos + ' এবং আনুমানিক টেবিল কল সময় ' + c.estCallWindow + '। আপনার হোম জোন ' + c.homeRegion + '-এ যোগ্য পদ ' + (it.eligibleHomePosts || 0) + 'টি এবং বর্তমান সিট বাফার ' + (it.homeBuffer || 0) + '। শুভকামনা!';
       playNeuralVoice(msg, { label: 'Phase-1 Call Briefing' });
     },
+    setP1ViewMode(m) {
+      S.p1ViewMode = m;
+      try { localStorage.setItem('slst_p1_view_v10', m); } catch (e) {}
+      document.querySelectorAll('.p1m-seg button').forEach((b, i) => {
+        const key = ['split','map','list'][i];
+        b.classList.toggle('active', key === m);
+      });
+      renderP1SchoolsDynamic_();
+    },
+    setP1Rad(km) {
+      S.p1RadiusKm = Number(km) || 0;
+      saveP1HomeLoc_();
+      S.p1SchPage = 1;
+      renderP1SchoolsDynamic_();
+    },
+    onP1RadSlide(v) {
+      const n = Number(v);
+      S.p1RadiusKm = n >= 55 ? 0 : n;
+      saveP1HomeLoc_();
+      S.p1SchPage = 1;
+      renderP1SchoolsDynamic_();
+    },
+    useP1Gps(isSpouse) {
+      if (!navigator.geolocation) { toast('GPS unavailable — type Town or 6-digit PIN'); return; }
+      toast('📍 Detecting your GPS location…');
+      navigator.geolocation.getCurrentPosition(pos => {
+        const loc = { lat: Number(pos.coords.latitude.toFixed(4)), lng: Number(pos.coords.longitude.toFixed(4)), label: isSpouse ? 'Spouse GPS' : 'My GPS' };
+        if (isSpouse) S.p1SpouseLoc = loc; else { S.p1HomeLoc = loc; if (!S.p1RadiusKm) S.p1RadiusKm = 15; }
+        saveP1HomeLoc_();
+        toast('✅ ' + loc.label + ' set!');
+        renderP1SchoolsDynamic_();
+      }, () => toast('GPS permission denied — type 6-digit PIN or Town instead!'), { timeout: 9000 });
+    },
+    applyP1Place(isSpouse) {
+      const inp = $(isSpouse ? 'p1mSpousePlaceInp' : 'p1mPlaceInp');
+      const v = String((inp && inp.value) || '').trim().toLowerCase();
+      const places = (S.p1Overview && S.p1Overview.places) || [];
+      const hit = places.find(p => String(p[0] || '').toLowerCase() === v) || places.find(p => String(p[0] || '').toLowerCase().indexOf(v) >= 0);
+      if (!hit) return;
+      const loc = { lat: hit[1], lng: hit[2], label: hit[0] };
+      if (isSpouse) S.p1SpouseLoc = loc; else { S.p1HomeLoc = loc; if (!S.p1RadiusKm) S.p1RadiusKm = 15; }
+      saveP1HomeLoc_();
+      toast('📍 ' + hit[0] + ' set!');
+      renderP1SchoolsDynamic_();
+    },
+    onP1Pin(isSpouse) {
+      const inp = $(isSpouse ? 'p1mSpousePinInp' : 'p1mPinInp');
+      const pin = String((inp && inp.value) || '').replace(/\D/g, '').slice(0, 6);
+      if (pin.length !== 6) return;
+      const pm = (S.p1Overview && S.p1Overview.pinMap) || {};
+      if (pm[pin]) {
+        const loc = { lat: pm[pin][0], lng: pm[pin][1], label: 'PIN ' + pin };
+        if (isSpouse) S.p1SpouseLoc = loc; else { S.p1HomeLoc = loc; if (!S.p1RadiusKm) S.p1RadiusKm = 15; }
+        saveP1HomeLoc_();
+        toast('📮 PIN ' + pin + ' mapped!');
+        renderP1SchoolsDynamic_();
+      } else {
+        toast('PIN ' + pin + ' not in WB table — pick nearest Town!');
+      }
+    },
+    clearP1HomeLoc() {
+      S.p1HomeLoc = null; S.p1SpouseLoc = null; S.p1RadiusKm = 0;
+      saveP1HomeLoc_();
+      if ($('p1mPlaceInp')) $('p1mPlaceInp').value = '';
+      if ($('p1mPinInp')) $('p1mPinInp').value = '';
+      toast('Home Pin cleared');
+      renderP1SchoolsDynamic_();
+    },
+    toggleP1Spouse() {
+      S.p1ShowSpouse = !S.p1ShowSpouse;
+      const b = $('p1mSpouseBar'); if (b) b.classList.toggle('hidden', !S.p1ShowSpouse);
+    },
+    toggleP1AdvF() {
+      S.p1ShowAdvF = !S.p1ShowAdvF;
+      const b = $('p1mAdvBar'); if (b) b.classList.toggle('hidden', !S.p1ShowAdvF);
+    },
+    setP1Adv(k, v) {
+      if (k === 'sort') S.p1SortBy = v;
+      else if (k === 'area') S.p1AreaF = v;
+      else if (k === 'rail') S.p1RailMax = Number(v) || 0;
+      else if (k === 'hw') S.p1HwMax = Number(v) || 0;
+      else if (k === 'only2x') S.p1Only2x = Boolean(v);
+      else if (k === 'noFerry') S.p1NoFerry = Boolean(v);
+      S.p1SchPage = 1;
+      renderP1SchoolsDynamic_();
+    },
+    focusSchoolOnMap(code) {
+      if (S.p1SubTab === 'schools' && S.p1ViewMode === 'list') {
+        APP.setP1ViewMode('split');
+      }
+      setTimeout(() => {
+        const entry = p1MarkerByCode[code];
+        const mapWrap = $('p1mMapBox') || ($('p1PinMapCanvas') && $('p1PinMapCanvas').parentElement);
+        if (mapWrap) mapWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (entry && p1MapInst) {
+          p1MapInst.setView([entry.lat, entry.lng], 14, { animate: true });
+          setTimeout(() => { try { entry.marker.openPopup(); } catch (e) {} }, 260);
+        } else {
+          toast('📍 Showing school on Map…');
+        }
+      }, 180);
+    },
     setP1SchF(kind, val) {
       if (kind === 'subj') { S.p1Subj = val; S.p1Dist = 'ALL'; S.p1SchPage = 1; ensureP1Schools_(true); return; }
       if (kind === 'med')  { S.p1Med = val; S.p1SchPage = 1; ensureP1Schools_(true); return; }
       if (kind === 'gen')  { S.p1Gen = val; S.p1SchPage = 1; ensureP1Schools_(true); return; }
-      if (kind === 'dist') { S.p1Dist = val; S.p1SchPage = 1; renderP1SubBody_(); return; }
-      if (kind === 'stat') { S.p1Stat = val; S.p1SchPage = 1; renderP1SubBody_(); return; }
+      if (kind === 'dist') { S.p1Dist = val; S.p1SchPage = 1; renderP1SchoolsDynamic_(); return; }
+      if (kind === 'stat') { S.p1Stat = val; S.p1SchPage = 1; renderP1SchoolsDynamic_(); return; }
     },
     setP1SchQ(v) {
-      S.p1SchQ = v; S.p1SchPage = 1; renderP1SubBody_();
-      const inp = $('p1SchSearchInp');
-      if (inp) { inp.focus(); inp.setSelectionRange(v.length, v.length); }
+      S.p1SchQ = v; S.p1SchPage = 1;
+      renderP1SchoolsDynamic_();
     },
-    stepP1SchPage(d) { S.p1SchPage += d; renderP1SubBody_(); window.scrollTo(0, 0); },
+    stepP1SchPage(d) { S.p1SchPage += d; renderP1SchoolsDynamic_(); window.scrollTo(0, 0); },
     addP1SchTop15(idx) {
       const s = (S._curP1Schools || [])[idx];
       if (!s) return;
+      APP.addP1SchCodeTop15(s.code);
+    },
+    addP1SchCodeTop15(code) {
+      const s = (S._curP1Schools || []).find(x => x.code === code) || (S.lastMapSchools || []).find(x => x.code === code);
+      if (!s) return;
       if (S.top15.some(x => x.code && x.code === s.code)) { toast('Already in Top-15!'); return; }
       if (S.top15.length >= 15) { toast('Top-15 list is full (15/15)'); return; }
-      S.top15.push({ code: s.code, name: s.school, dist: s.district, km: null, struck: false });
+      const nm = s.school || s.name || '';
+      const dist = s.district || s.dist || '';
+      const km = s._km != null ? Number(s._km.toFixed(1)) : (s.km != null ? Number(s.km) : null);
+      S.top15.push({ code: s.code, name: nm, dist: dist, km: km, struck: false });
       saveTop15();
-      toast('✅ Added ' + s.school.slice(0, 24) + ' to Top-15!');
-      renderP1SubBody_();
+      toast('✅ Added ' + nm.slice(0, 22) + ' to Top-15 (' + S.top15.length + '/15)');
+      if (S.p1SubTab === 'schools') renderP1SchoolsDynamic_();
+    },
+    autoFillP1Top15() {
+      const pool = (S._curP1Schools || []).filter(s => s.takenStatus !== 'VERIFIED');
+      if (!pool.length) { toast('No open schools in current filter'); return; }
+      let added = 0;
+      for (let i = 0; i < pool.length && S.top15.length < 15; i++) {
+        const s = pool[i];
+        if (!S.top15.some(x => x.code === s.code)) {
+          S.top15.push({ code: s.code, name: s.school, dist: s.district, km: s._km != null ? Number(s._km.toFixed(1)) : null, struck: false });
+          added++;
+        }
+      }
+      saveTop15();
+      toast('✨ Added ' + added + ' top-matched open schools to Top-15!');
+      renderP1SchoolsDynamic_();
+    },
+    toggleP1CmpIdx(idx) {
+      const s = (S._curP1Schools || [])[idx];
+      if (!s) return;
+      const pos = S.p1CmpList.findIndex(x => x.code === s.code);
+      if (pos >= 0) {
+        S.p1CmpList.splice(pos, 1);
+        toast('Removed from Comparator (' + S.p1CmpList.length + '/3)');
+      } else {
+        if (S.p1CmpList.length >= 3) { APP.openP1NetComparator(); return; }
+        S.p1CmpList.push(s);
+        toast('⚖️ Added to 3-School Comparator (' + S.p1CmpList.length + '/3)');
+      }
+      renderP1SchoolsDynamic_();
+    },
+    openP1NetComparator() {
+      let items = S.p1CmpList.slice(0, 3);
+      if (!items.length && S.top15.length) {
+        items = S.top15.slice(0, 3).map(pf => (S._curP1Schools || []).find(x => x.code === pf.code) || {
+          code: pf.code, school: pf.name, district: pf.dist, _km: pf.km, area: 1, stnKm: null, multi: 1
+        });
+      }
+      if (!items.length) { toast('Tap ⚖️ Cmp on 2–3 schools (or add to Top-15 first)!'); return; }
+      const netInHand = 61594;
+      const evals = items.map(s => {
+        const km = s._km != null ? Number(s._km) : (s.km != null ? Number(s.km) : 18);
+        const isDaily = km <= 35;
+        const travelCost = isDaily ? Math.round(Math.max(600, km * 2 * 24 * 2.2)) : 2400;
+        const messRent = isDaily ? 0 : (s.area === 2 ? 7500 : (s.area === 1 ? 5800 : 4600));
+        const totalExp = travelCost + messRent;
+        const netSavings = netInHand - totalExp;
+        const surv = computeP1SurvivalPct_(s);
+        const lifeScore = Math.round((netSavings / 700) + (isDaily ? 18 : 0) + (s.stnKm != null && s.stnKm <= 3 ? 10 : 0) + (isP1FerryRemote_(s) ? -14 : 0));
+        return { s, km, isDaily, travelCost, messRent, totalExp, netSavings, surv, lifeScore };
+      });
+      const best = Math.max(...evals.map(e => e.lifeScore));
+      const cards = evals.map(e => `
+        <div class="p1m-cmp-card ${e.lifeScore===best?'is-best':''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+            <span class="pill p-cyan mono">${esc(e.s.code)}</span>
+            ${e.lifeScore===best?'<span class="pill p-em">🏆 BEST NET VALUE</span>':'<span class="pill p-muted">Score '+e.lifeScore+'</span>'}
+          </div>
+          <div class="strong" style="font-size:13.8px">${esc(e.s.school || e.s.name)}</div>
+          <div class="muted" style="font-size:11.2px;margin-bottom:6px">📍 ${esc(e.s.district || e.s.dist)} · ${e.km.toFixed(1)} km · ${e.isDaily ? '🚌 Daily Up-Down' : '🏠 Mess/Rent Stay'}</div>
+          <div style="font-size:12px;line-height:1.6">
+            PG In-Hand (38% DA): <strong class="mono">₹${netInHand.toLocaleString('en-IN')}</strong><br>
+            Est. Travel + Mess: <strong class="mono" style="color:var(--rose)">− ₹${e.totalExp.toLocaleString('en-IN')}/mo</strong><br>
+            <strong>Est. Net Savings: <span class="mono" style="color:var(--em)">₹${e.netSavings.toLocaleString('en-IN')}/mo</span></strong> · Survival: <strong class="mono">${e.surv}%</strong>
+          </div>
+        </div>
+      `).join('');
+      openSheet(`
+        <div class="sheet-head"><div class="strong" style="font-size:15.5px">⚖️ 3-School Net Take-Home Comparator</div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>
+        <div class="muted" style="font-size:11.5px;margin-bottom:9px">ROPA 2019 PG Entry (~₹61,594 in-hand @ 38% DA) minus monthly commute or mess/rent cost.</div>
+        ${cards}
+        <button class="btn btn-block" style="color:var(--rose)" onclick="APP.clearP1Cmp()">🗑 Clear Compared Schools</button>
+      `);
+    },
+    clearP1Cmp() {
+      S.p1CmpList = [];
+      closeSheet();
+      renderP1SchoolsDynamic_();
     },
     quickReportTakenIdx(idx) {
       const s = (S._curP1Schools || [])[idx];
