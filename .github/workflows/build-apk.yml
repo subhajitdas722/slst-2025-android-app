@@ -51,9 +51,24 @@ jobs:
           cd android
           ./gradlew assembleDebug
 
+      - name: Prepare named APK
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/WBSSC-SLST-2025-Portal.apk
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: WBSSC-SLST-2025-Portal-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: dist/WBSSC-SLST-2025-Portal.apk
+          archive: false
           if-no-files-found: error
+
+      - name: Publish APK to GitHub Release v1.0
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v1.0
+          name: WBSSC SLST 2025 Portal App (v1.0)
+          files: dist/WBSSC-SLST-2025-Portal.apk
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          make_latest: true
