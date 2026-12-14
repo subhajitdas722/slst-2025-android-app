@@ -311,6 +311,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .p1m-lock-zone.is-locked>.p1m-lock-inner{filter:blur(2.5px);opacity:0.42;pointer-events:none;user-select:none}
 .p1m-lock-veil{position:absolute;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;background:rgba(10,15,28,0.58);cursor:pointer}
 .p1m-lock-pill{padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#e11d48);color:#fff;font-weight:800;font-size:11.8px;text-align:center;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,0.42)}
+
+.ix-m-src{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0 7px}
+.ix-m-pill{font-size:9.8px;font-weight:700;padding:2px 6px;border-radius:6px;background:rgba(16,185,129,0.14);color:var(--em);border:1px solid rgba(52,211,153,0.35)}
+.ix-m-pill.warn{background:var(--amb-bg);color:var(--amb);border-color:rgba(251,191,36,0.4)}
+.ix-m-chips{display:flex;gap:5px;overflow-x:auto;padding-bottom:3px;margin-bottom:8px;scrollbar-width:none}
+.ix-m-chips::-webkit-scrollbar{display:none}
+.ix-m-chip{flex-shrink:0;padding:4px 8px;border-radius:8px;font-size:10.5px;font-weight:700;background:var(--card2);border:1px solid var(--border);color:var(--text);cursor:pointer}
 </style>
 </head>
 <body>
@@ -321,7 +328,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.2 Pro Counselling Gate</div>
+    <div class="sp-ver">v10.4.3 Smart Overlap & Pro Gate</div>
   </div>
 
   <main id="homeView"></main>
@@ -1088,7 +1095,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.2</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.3</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1203,7 +1210,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     if (!forceReload && S.ixOvCache[subKey] && S.ixOvCache[subKey].ok) return;
     if (!forceReload) {
       try {
-        const raw = sessionStorage.getItem('slst_m_ix_ov_v3_' + subKey);
+        const raw = sessionStorage.getItem('slst_m_ix_ov_v4_' + subKey);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.ok && parsed._ts && (Date.now() - parsed._ts) < 3600000) {
@@ -1221,7 +1228,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if (res && res.ok) {
         res._ts = Date.now();
         S.ixOvCache[subKey] = res;
-        try { sessionStorage.setItem('slst_m_ix_ov_v3_' + subKey, JSON.stringify(res)); } catch (e) {}
+        try { sessionStorage.setItem('slst_m_ix_ov_v4_' + subKey, JSON.stringify(res)); } catch (e) {}
       } else {
         S.ixOvErr = (res && res.error) || 'Unavailable';
       }
@@ -1364,23 +1371,43 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if (ov && ov.ok) {
         const topB = (ov.scoreBands && ov.scoreBands[0]) || { panelPct: 0, panel: 0 };
         const mMode = S.ixOvMode || 'all';
+        const meta = ov.indexMeta || {};
+        const tier = ov.reliefTier || (ov.panelPct >= 15 ? 'HIGH' : (ov.panelPct >= 6 ? 'MODERATE' : 'LOW'));
+        const tBadge = tier === 'HIGH' ? '<span class="pill p-em" style="font-size:9.5px">🔥 HIGH RELIEF</span>' : (tier === 'MODERATE' ? '<span class="pill p-amb" style="font-size:9.5px">⚡ MODERATE</span>' : '<span class="pill p-muted" style="font-size:9.5px">ℹ️ PARTIAL</span>');
+        const srcPills = (meta.linkedScanned || []).map(n => '<span class="ix-m-pill">✓ ' + esc(n.replace(/\s*\(PG\)/i, '')) + '</span>').join('')
+          + ((meta.linkedMissing && meta.linkedMissing.length) ? meta.linkedMissing.map(n => '<span class="ix-m-pill warn">⚠ ' + esc(n.replace(/\s*\(PG\)/i, '')) + '</span>').join('') : '')
+          + '<span class="ix-m-pill">' + (meta.uniquePanelKeys || 0).toLocaleString('en-IN') + ' PG checked</span>';
+        const topChips = (ov.pools || []).filter(p => p.inPanel > 0).slice(0, 4);
+        const chipsHtml = topChips.length ? ('<div class="ix-m-chips">' + topChips.map(p =>
+          '<button class="ix-m-chip" onclick="APP.jumpMobRelievedPool(\'' + esc(p.med) + '\',\'' + esc(p.vCat) + '\')">' + esc(p.vCat) + ' ' + (p.vGen==='FEMALE'?'♀':'M/F') + ' <strong class="mono" style="color:var(--em)">−' + p.inPanel + '</strong></button>'
+        ).join('') + '</div>') : '';
+
         ixOvCardHtml = `<div class="ix-ov-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">
-            <span class="pill p-vio" style="font-size:10px">🎓 XI–XII PANEL OVERLAP</span>
-            <span class="pill p-em mono" style="font-size:10.5px">${ov.oldRatio}× → ${ov.newRatio}× Eff.</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px">
+            <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap">
+              <span class="pill p-vio" style="font-size:9.8px">🎓 XI–XII OVERLAP</span>
+              ${tBadge}
+            </div>
+            <button class="btn btn-sm" style="min-height:28px;padding:2px 8px;font-size:11px" onclick="APP.retryIxOv()" title="Force Re-Scan">🔄</button>
           </div>
-          <div class="strong" style="font-size:13.8px;line-height:1.35;margin-bottom:6px">
-            <span style="color:var(--vio)">${ov.panelCount.toLocaleString('en-IN')}</span> (${ov.panelPct}%) already in <strong>XI–XII Final Panel</strong>${ov.waitCount ? (' · <span style="color:var(--amb)">' + ov.waitCount + '</span> Waiting') : ''}
+          <div class="strong" style="font-size:13.6px;line-height:1.35">
+            <span style="color:var(--vio)">${ov.panelCount.toLocaleString('en-IN')}</span> (${ov.panelPct}%) in <strong>XI–XII Panel</strong> · Ratio <span style="color:var(--em)" class="mono">${ov.oldRatio}×→${ov.newRatio}×</span>
           </div>
-          <div class="muted" style="font-size:11.2px;margin-bottom:8px">🔥 <strong>${topB.panelPct}%</strong> of Top-25% scorers are in XI–XII Panel — effective competitors drop to <strong class="mono">${ov.effRemaining.toLocaleString('en-IN')}</strong>!</div>
+          <div class="ix-m-src">${srcPills}</div>
+          <div class="kpi-strip" style="margin-bottom:7px">
+            <div class="kpi-box" style="padding:7px 5px"><div class="kpi-l">PG Outflow</div><div class="kpi-v mono" style="font-size:15px;color:var(--vio)">${ov.panelCount}</div><div class="kpi-s">${ov.panelPct}% vacating</div></div>
+            <div class="kpi-box" style="padding:7px 5px"><div class="kpi-l">Est. Relief</div><div class="strong mono" style="font-size:11px;color:var(--em);margin-top:4px">${esc(ov.estCutoffRelief || '—')}</div><div class="kpi-s">${ov.effRemaining.toLocaleString('en-IN')} eff.</div></div>
+            <div class="kpi-box" style="padding:7px 5px"><div class="kpi-l">Top-25%</div><div class="kpi-v mono" style="font-size:15px;color:var(--amb)">${topB.panelPct}%</div><div class="kpi-s">${topB.panel} toppers</div></div>
+          </div>
+          ${chipsHtml}
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn btn-sm ${mMode==='hide_panel'?'btn-em':''}" style="flex:1" onclick="APP.setIxOvMode('${mMode==='hide_panel'?'all':'hide_panel'}')">${mMode==='hide_panel'?'✓ Effective Mode ON':'🚀 Hide XI–XII Panel'}</button>
-            <button class="btn btn-ai btn-sm" onclick="APP.openIxOvSheet('pools')">📊 Breakdown</button>
+            <button class="btn btn-sm ${mMode==='hide_panel'?'btn-em':''}" style="flex:1" onclick="APP.setIxOvMode('${mMode==='hide_panel'?'all':'hide_panel'}')">${mMode==='hide_panel'?'✓ Effective ON':'🚀 Hide PG Panel'}</button>
+            <button class="btn btn-ai btn-sm" onclick="APP.openIxOvSheet('pools')">📊 Pools &amp; Zones</button>
             <button class="btn btn-sm" onclick="APP.openIxOvSheet('boost')">🎯 My Boost</button>
           </div>
         </div>`;
       } else if (S.ixOvLoading[S.activeSubject.key]) {
-        ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px"><div class="strong" style="font-size:12.4px;color:var(--vio)">⏳ Checking XI–XII Final Panel Overlap…</div><div class="muted" style="font-size:11px">Matching Name + DOB against linked XI–XII PG sheets (~2s)</div></div>';
+        ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px"><div class="strong" style="font-size:12.4px;color:var(--vio)">⏳ Scanning linked XI–XII PG Final Panels…</div><div class="muted" style="font-size:11px">Matching Name + DOB against linked PG &amp; Phase-1 sheets (~2s)</div></div>';
       } else if (S.ixOvErr) {
         ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="muted" style="font-size:11.4px">⚠️ XI–XII Overlap: ' + esc(S.ixOvErr) + '</div><button class="btn btn-sm" onclick="APP.retryIxOv()">🔄 Retry</button></div>';
       }
@@ -3085,6 +3112,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         <div class="card" style="padding:11px;margin-bottom:9px;background:var(--card2)">
           <div class="strong" style="font-size:12.6px;color:var(--em);margin-bottom:5px">🎓 Source XI–XII PG Subjects</div>
           ${pgHtml || '<div class="muted" style="font-size:11.5px">No overlaps found.</div>'}
+          ${(ov.byZone && ov.byZone.length) ? ('<div class="strong" style="font-size:12.2px;color:var(--accent);margin:8px 0 4px">🗺️ 5-Zone PG Outflow</div>' + ov.byZone.map(z => '<div style="display:flex;justify-content:space-between;font-size:11.4px;padding:3px 0;border-bottom:1px dashed var(--border)"><span>' + esc(z.zone) + '</span><strong class="mono" style="color:var(--accent)">' + z.inPanel + '/' + z.called + ' (' + z.panelPct + '%)</strong></div>').join('')) : ''}
         </div>
         <div class="card" style="padding:11px;background:var(--card2)">
           <div class="strong" style="font-size:12.6px;margin-bottom:6px">📊 Category × Medium Competition Drop</div>
@@ -3364,6 +3392,15 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
     openIxOvSheet,
     retryIxOv() { if (S.activeSubject) { delete S.ixOvCache[S.activeSubject.key]; ensureIxOverlap_(S.activeSubject.key, true); renderSectionView(); } },
+    jumpMobRelievedPool(med, vCat) {
+      if (med && S.allMediums.indexOf(med) >= 0) S.activeMedium = med;
+      S.filters.vCat = vCat || 'ALL';
+      S.ixOvMode = 'hide_panel';
+      S.page = 1;
+      applyFilters();
+      renderSectionView();
+      toast('🚀 Filtered ' + vCat + ' in Effective Mode!');
+    },
     setIxOvMode(m) {
       S.ixOvMode = m || 'all';
       S.page = 1;
