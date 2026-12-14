@@ -330,6 +330,19 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
 .bn-m-t1{font-size:11.6px;font-weight:800;line-height:1.28}
 .bn-m-t2{font-size:10.3px;color:var(--muted);line-height:1.35}
 
+
+.p1m-hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.p1m-hm-tile{padding:8px 9px;border-radius:11px;border:1.3px solid var(--border);background:var(--card2);text-align:left;cursor:pointer;color:var(--text)}
+.p1m-hm-tile.st-safe{border-color:rgba(52,211,153,0.52);background:var(--em-bg)}
+.p1m-hm-tile.st-tight{border-color:rgba(251,191,36,0.55);background:var(--amb-bg)}
+.p1m-hm-tile.st-crit{border-color:rgba(251,113,133,0.6);background:var(--rose-bg)}
+.p1m-hm-tile.st-out{opacity:0.55}
+.p1m-tag.rail{border-color:rgba(56,189,248,0.48);color:var(--accent);background:var(--accent-bg)}
+.p1m-tag.shift{border-color:rgba(251,191,36,0.48);color:var(--amb);background:var(--amb-bg)}
+.p1m-tag.safe{border-color:rgba(192,132,252,0.52);color:var(--vio);background:var(--vio-bg)}
+.p1m-tip-chip{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--card2);border:1.2px solid var(--border);color:var(--text);cursor:pointer}
+.p1m-tip-chip.active{background:linear-gradient(135deg,#7c3aed,#0284c7);color:#fff;border-color:transparent}
+
 </style>
 </head>
 <body>
@@ -340,7 +353,7 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.4 বাংলা আপডেট ব্যানার</div>
+    <div class="sp-ver">v10.4.5 Heatmap, Rail & Safety</div>
   </div>
 
   <main id="homeView"></main>
@@ -617,6 +630,11 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
     p1SortBy: 'match',
     p1Only2x: false,
     p1NoFerry: false,
+    p1RailLine: 'ALL',
+    p1ShiftF: 'ALL',
+    p1FemaleSafe: false,
+    p1HmSubj: 'ALL',
+    p1HmGen: 'ALL',
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
     ixOvCache: {},
@@ -1143,7 +1161,7 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.4</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.5</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -2191,6 +2209,9 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       if (S.p1Stat === 'TAKEN' && !s.takenStatus) return;
       if (S.p1Only2x && (s.multi || 1) < 2) return;
       if (S.p1NoFerry && isP1FerryRemote_(s)) return;
+      if (S.p1RailLine !== 'ALL' && s.railLine !== S.p1RailLine) return;
+      if (S.p1ShiftF !== 'ALL' && (s.shiftTag || 'Day Shift') !== S.p1ShiftF) return;
+      if (S.p1FemaleSafe && (s.safetyTier !== 'HIGH' || isP1FerryRemote_(s))) return;
       if (S.p1RailMax > 0 && (s.stnKm == null || Number(s.stnKm) > S.p1RailMax)) return;
       if (S.p1HwMax > 0 && (s.hwKm == null || Number(s.hwKm) > S.p1HwMax)) return;
       if (S.p1AreaF !== 'ALL' && s.area != null && String(s.area) !== S.p1AreaF) return;
@@ -2317,6 +2338,12 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       const tags = [];
       if (proOk) {
         if (s._km != null) tags.push(commuteTagHtml_(s._km));
+        if (s.railLine) tags.push('<span class="p1m-tag rail">🛤️ ' + esc(s.railLine) + (s.commuteType === 'EMU_DIRECT' ? ' · ⚡EMU' : '') + '</span>');
+        tags.push('<span class="p1m-tag shift">' + ((s.shiftTag === 'Morning Shift') ? '🌅 Morning' : '☀️ Day Shift') + '</span>');
+        if (s.lastTrainWarn) tags.push('<span class="p1m-tag risk">⏰ Early Last Train/Bus</span>');
+        if (s.safetyTier === 'HIGH') tags.push('<span class="p1m-tag safe">👩 Female-Safe' + (s.messLikely ? ' · Mess/Town' : '') + '</span>');
+        else if (s.safetyTier === 'CAUTION') tags.push('<span class="p1m-tag risk">⚠️ Interior — Verify Stay</span>');
+        if (s.psHospNear) tags.push('<span class="p1m-tag safe">🚓 PS/Hosp</span>');
         if (s.stn) tags.push('<span class="p1m-tag">🚆 ' + esc(s.stn) + ' (' + s.stnKm + ' km)</span>');
         if (s.hw) tags.push('<span class="p1m-tag">🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)</span>');
         if (s.area != null) tags.push('<span class="p1m-tag">' + P1_AREA_LBL[s.area] + '</span>');
@@ -2327,6 +2354,8 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       const savedAlready = S.top15.some(x => x.code && x.code === s.code);
       const inCmp = S.p1CmpList.some(x => x.code === s.code);
       const takenBtn = !isT ? ('<button class="btn btn-sm" style="color:var(--rose);padding:0 9px" onclick="APP.quickReportTakenIdx(' + absIdx + ')" title="Report Taken">🚩</button>') : '';
+      const notesRow = (proOk && s.notes && s.notes.length) ? ('<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px">' + s.notes.slice(-2).map(n => '<span class="p1m-tag safe">💬 ' + esc(n.tags || n.note) + '</span>').join('') + '</div>') : '';
+      const tipBtn = proOk ? ('<button class="btn btn-sm" style="padding:0 8px;color:var(--vio)" onclick="APP.openP1TipSheet(' + absIdx + ')" title="Add Safety/Shift/Mess Tip">💬</button>') : '';
       const locBtn = proOk
         ? (s._lat ? ('<button class="btn btn-sm" style="padding:0 10px" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>') : '')
         : '<button class="btn btn-sm" style="padding:0 10px;color:var(--amb)" onclick="APP.openProPass(\'buy\')">🔒 Map</button>';
@@ -2338,12 +2367,13 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
         '<div class="muted" style="font-size:11.2px;margin-top:2px">📍 ' + esc(s.district) + ' · PIN ' + esc(s.pin) + ' · ' + esc(s.medium) + '</div>' +
         '<div class="muted" style="font-size:10.7px">' + esc(s.address) + '</div>' +
         (tags.length ? ('<div class="p1m-tag-row">' + tags.join('') + '</div>') : '') +
+        notesRow +
         '<div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap">' +
         '<button class="btn ' + (savedAlready ? 'btn-em' : 'btn-primary') + ' btn-sm" style="flex:1;min-width:92px" onclick="APP.addP1SchTop15(' + absIdx + ')">' + (savedAlready ? '✓ Top-15' : '+ Top-15') + '</button>' +
         locBtn +
         (proOk ? ('<button class="btn ' + (inCmp ? 'btn-amb' : '') + ' btn-sm" style="padding:0 9px" onclick="APP.toggleP1CmpIdx(' + absIdx + ')">⚖️ ' + (inCmp ? '✓' : 'Cmp') + '</button>') : '<button class="btn btn-sm" style="padding:0 9px;color:var(--amb)" onclick="APP.openProPass(\'buy\')">🔒 Cmp</button>') +
         '<a class="btn btn-sm" style="padding:0 9px" target="_blank" href="https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + destQ + '">🚗</a>' +
-        takenBtn + '</div></div>';
+        tipBtn + takenBtn + '</div></div>';
     }).join('') +
     '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">' +
     '<button class="btn btn-sm" ' + (S.p1SchPage<=1?'disabled':'') + ' onclick="APP.stepP1SchPage(-1)">← Prev</button>' +
@@ -2468,10 +2498,13 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
                 <select onchange="APP.setP1Adv('area',this.value)"><option value="ALL" ${S.p1AreaF==='ALL'?'selected':''}>🏙️ All Areas</option><option value="2" ${S.p1AreaF==='2'?'selected':''}>🏙️ Urban/Metro</option><option value="1" ${S.p1AreaF==='1'?'selected':''}>🏘️ Semi-Urban</option><option value="0" ${S.p1AreaF==='0'?'selected':''}>🌾 Rural</option></select>
                 <select onchange="APP.setP1Adv('rail',this.value)"><option value="0" ${S.p1RailMax===0?'selected':''}>🚆 Rail: Any</option><option value="2" ${S.p1RailMax===2?'selected':''}>🚆 Rail ≤ 2 km</option><option value="5" ${S.p1RailMax===5?'selected':''}>🚆 Rail ≤ 5 km</option></select>
                 <select onchange="APP.setP1Adv('hw',this.value)"><option value="0" ${S.p1HwMax===0?'selected':''}>🛣️ Hwy: Any</option><option value="2" ${S.p1HwMax===2?'selected':''}>🛣️ Hwy ≤ 2 km</option><option value="5" ${S.p1HwMax===5?'selected':''}>🛣️ Hwy ≤ 5 km</option></select>
+                <select onchange="APP.setP1Adv('railLine',this.value)"><option value="ALL" ${S.p1RailLine==='ALL'?'selected':''}>🛤️ All Rail Lines</option><option value="Sealdah Main / Ranaghat" ${S.p1RailLine==='Sealdah Main / Ranaghat'?'selected':''}>⚡ Sealdah Main (EMU)</option><option value="Sealdah Bongaon / Hasnabad" ${S.p1RailLine==='Sealdah Bongaon / Hasnabad'?'selected':''}>⚡ Sealdah Bongaon (EMU)</option><option value="Sealdah South / Canning / DH" ${S.p1RailLine==='Sealdah South / Canning / DH'?'selected':''}>⚡ Sealdah South (EMU)</option><option value="Sealdah–Lalgola Line" ${S.p1RailLine==='Sealdah–Lalgola Line'?'selected':''}>🚆 Sealdah–Lalgola</option><option value="Howrah–Burdwan / Tarakeswar" ${S.p1RailLine==='Howrah–Burdwan / Tarakeswar'?'selected':''}>⚡ Howrah–Burdwan (EMU)</option><option value="Howrah–Kharagpur / Haldia" ${S.p1RailLine==='Howrah–Kharagpur / Haldia'?'selected':''}>⚡ Howrah–KGP (EMU)</option><option value="Bandel–Katwa / Farakka" ${S.p1RailLine==='Bandel–Katwa / Farakka'?'selected':''}>🚆 Bandel–Katwa</option><option value="Burdwan–Rampurhat / Birbhum" ${S.p1RailLine==='Burdwan–Rampurhat / Birbhum'?'selected':''}>🚆 Birbhum Loop</option><option value="Durgapur–Asansol Main" ${S.p1RailLine==='Durgapur–Asansol Main'?'selected':''}>⚡ Durgapur–Asansol</option><option value="Bankura–Adra–Purulia" ${S.p1RailLine==='Bankura–Adra–Purulia'?'selected':''}>🚆 Bankura–Purulia</option><option value="Malda–Balurghat–Raiganj" ${S.p1RailLine==='Malda–Balurghat–Raiganj'?'selected':''}>🚆 Malda–Balurghat</option><option value="NJP / Siliguri / Dooars" ${S.p1RailLine==='NJP / Siliguri / Dooars'?'selected':''}>🚆 NJP / Dooars</option></select>
+                <select onchange="APP.setP1Adv('shift',this.value)"><option value="ALL" ${S.p1ShiftF==='ALL'?'selected':''}>⏰ Shift: All</option><option value="Morning Shift" ${S.p1ShiftF==='Morning Shift'?'selected':''}>🌅 Morning Shift</option><option value="Day Shift" ${S.p1ShiftF==='Day Shift'?'selected':''}>☀️ Day Shift</option></select>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.6px">
                 <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1Only2x?'checked':''} onchange="APP.setP1Adv('only2x',this.checked)"> Only 2× Posts</label>
                 <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1NoFerry?'checked':''} onchange="APP.setP1Adv('noFerry',this.checked)"> 🚫 No Ferry/Island</label>
+                <label style="display:flex;align-items:center;gap:4px;color:var(--vio);font-weight:700"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1FemaleSafe?'checked':''} onchange="APP.setP1Adv('femaleSafe',this.checked)"> 👩 Female-Safe &amp; Mess</label>
                 <button class="btn btn-em btn-sm" style="margin-left:auto" onclick="APP.autoFillP1Top15()">✨ Auto Top-15</button>
               </div>
             </div>
@@ -2691,7 +2724,54 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       '<span class="pill ' + (s.buffer>=0?'p-em':'p-rose') + ' mono">' + (s.buffer>=0?('+'+s.buffer):s.buffer) + ' →</span></button>'
     ).join('');
 
+
+    const hmRows = (function() {
+      if (!ov || !Array.isArray(ov.distBase)) return [];
+      const vs = ov.vacancySubjects || [], vd = ov.vacancyDistricts || [], vr = ov.vacancyRegions || [];
+      const sw = S.p1HmSubj === 'ALL' ? -1 : vs.indexOf(S.p1HmSubj);
+      const acc = {};
+      ov.distBase.forEach(r => {
+        if (sw >= 0 && r[0] !== sw) return;
+        if (!acc[r[1]]) acc[r[1]] = { d: vd[r[1]] || 'Other', reg: vr[r[2]] || '', mfT: 0, fT: 0, mfV: 0, fV: 0 };
+        acc[r[1]].mfT += r[3]; acc[r[1]].fT += r[4];
+      });
+      (ov.distTaken || []).forEach(t => {
+        if (sw >= 0 && t[0] !== sw) return;
+        if (!acc[t[1]]) return;
+        acc[t[1]].mfV += t[2]; acc[t[1]].fV += t[4];
+      });
+      return Object.values(acc).map(x => {
+        const tot = S.p1HmGen === 'MF' ? x.mfT : (S.p1HmGen === 'FEMALE' ? x.fT : (x.mfT + x.fT));
+        const ver = S.p1HmGen === 'MF' ? x.mfV : (S.p1HmGen === 'FEMALE' ? x.fV : (x.mfV + x.fV));
+        const open = Math.max(0, tot - ver);
+        const pct = tot > 0 ? Math.round(100 * open / tot) : 0;
+        const tier = open === 0 ? 'out' : (pct >= 70 ? 'safe' : (pct >= 30 ? 'tight' : 'crit'));
+        return { d: x.d, reg: x.reg, tot, open, taken: ver, pct, tier };
+      }).filter(x => x.tot > 0).sort((a, b) => (a.pct - b.pct) || (b.tot - a.tot));
+    })();
+    const hmSubOpts = (ov.subjects || []).filter(s => !s.isUpcoming).map(s => '<option value="' + esc(s.subject) + '"' + (s.subject === S.p1HmSubj ? ' selected' : '') + '>' + esc(s.subject) + '</option>').join('');
+    const hmTargetSub = S.p1HmSubj === 'ALL' ? ((ov.subjects && ov.subjects[0] && ov.subjects[0].subject) || 'EDUCATION (PG)') : S.p1HmSubj;
+    const hmTilesHtml = hmRows.length ? ('<div class="p1m-hm-grid">' + hmRows.map(r => {
+      const ico = r.tier === 'safe' ? '🟢' : (r.tier === 'tight' ? '🟡' : (r.tier === 'crit' ? '🔴' : '⚫'));
+      return '<button class="p1m-hm-tile st-' + r.tier + '" onclick="APP.openP1DistOpen(\'' + esc(hmTargetSub) + '\',\'' + esc(r.d) + '\')">' +
+        '<div style="display:flex;justify-content:space-between;gap:4px;align-items:center"><strong style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + ico + ' ' + esc(r.d) + '</strong><span class="mono strong" style="font-size:10.5px">' + r.pct + '%</span></div>' +
+        '<div class="mono" style="font-size:10.6px;margin-top:2px"><strong>' + r.open + '</strong>/' + r.tot + ' open' + (r.taken ? (' (−' + r.taken + ')') : '') + '</div></button>';
+    }).join('') + '</div>') : '<div class="muted" style="font-size:11.5px;margin-top:6px">Tap Refresh to sync district heatmap.</div>';
+    S._lastMobHmRows = hmRows;
+
     box.innerHTML = `
+      <div class="card" style="border-color:rgba(52,211,153,0.52)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+          <div class="strong" style="font-size:14.2px;color:var(--em)">🔥 জেলাভিত্তিক বাকি সিট হিটম্যাপ</div>
+          <button class="btn btn-em btn-sm" style="min-height:30px;padding:3px 8px;font-size:10.8px" onclick="APP.shareMobHmWa()">📲 5PM WA</button>
+        </div>
+        <div class="muted" style="font-size:11px;margin-bottom:7px">Day-2/3 প্রার্থীদের জন্য — যেকোনো জেলায় ট্যাপ করলে শুধু <strong>Open</strong> স্কুল খুলবে!</div>
+        <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px">
+          <select style="min-height:36px;padding:4px 8px;font-size:11.8px" onchange="APP.setMobHmF('subj',this.value)"><option value="ALL" ${S.p1HmSubj==='ALL'?'selected':''}>All 14 Subjects</option>${hmSubOpts}</select>
+          <select style="min-height:36px;padding:4px 8px;font-size:11.8px" onchange="APP.setMobHmF('gen',this.value)"><option value="ALL" ${S.p1HmGen==='ALL'?'selected':''}>All</option><option value="MF" ${S.p1HmGen==='MF'?'selected':''}>M/F</option><option value="FEMALE" ${S.p1HmGen==='FEMALE'?'selected':''}>Girls</option></select>
+        </div>
+        ${hmTilesHtml}
+      </div>
       <div class="card">
         <div class="strong" style="font-size:14.4px;color:var(--amb);margin-bottom:7px">🗺️ 5-Region Seat vs Merit Balance</div>
         <table class="mtbl"><thead><tr><th>Region</th><th class="num">Merit</th><th class="num">Posts</th><th class="num">Buffer</th></tr></thead><tbody>${regRows}</tbody></table>
@@ -3689,6 +3769,9 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       else if (k === 'hw') S.p1HwMax = Number(v) || 0;
       else if (k === 'only2x') S.p1Only2x = Boolean(v);
       else if (k === 'noFerry') S.p1NoFerry = Boolean(v);
+      else if (k === 'railLine') S.p1RailLine = v || 'ALL';
+      else if (k === 'shift') S.p1ShiftF = v || 'ALL';
+      else if (k === 'femaleSafe') S.p1FemaleSafe = Boolean(v);
       S.p1SchPage = 1;
       renderP1SchoolsDynamic_();
     },
@@ -3913,6 +3996,51 @@ html[data-theme="sunlight"] .bn-m-banner{background:#fff !important;border:2px s
       renderP1SubBody_();
     },
     setP1SchedDay(d) { S.p1SchedDay = d; renderP1SubBody_(); },
+    setMobHmF(k, v) { if (k === 'subj') S.p1HmSubj = v; else S.p1HmGen = v; renderP1SubBody_(); },
+    openP1DistOpen(subjName, distName) {
+      S.p1Subj = String(subjName || 'EDUCATION (PG)');
+      S.p1Dist = distName || 'ALL';
+      S.p1Stat = 'OPEN';
+      S.p1Med = 'ALL'; S.p1Gen = S.p1HmGen === 'MF' ? 'MALE/FEMALE' : (S.p1HmGen === 'FEMALE' ? 'FEMALE' : 'ALL');
+      S.p1SubTab = 'schools';
+      renderSectionView();
+      window.scrollTo(0, 0);
+    },
+    shareMobHmWa() {
+      const rows = S._lastMobHmRows || [];
+      if (!rows.length) { toast('No heatmap data'); return; }
+      const lines = ['🔥 WBSSC Phase-1 District Survival (' + (S.p1HmSubj === 'ALL' ? 'All 14 Subjects' : S.p1HmSubj) + '):'];
+      rows.forEach(r => {
+        const ico = r.tier === 'safe' ? '🟢' : (r.tier === 'tight' ? '🟡' : (r.tier === 'crit' ? '🔴' : '⚫'));
+        lines.push(ico + ' ' + r.d + ': ' + r.open + '/' + r.tot + ' open (' + r.pct + '%)');
+      });
+      lines.push('Live Tracker: https://tinyurl.com/slst2025phy');
+      window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+    },
+    openP1TipSheet(idx) {
+      if (!requireP1Pro_('Add Safety / Shift / Mess Tip')) return;
+      const s = (S._curP1Schools || [])[idx];
+      if (!s) return;
+      const chips = ["👩 Women's Mess/Hostel", '🛡️ Main-Road Girls Safe', '🚓 PS/Hospital ≤3km', '🌅 Morning Shift', '☀️ Day Shift', '🛺 Frequent Auto/Toto', '🌙 Late-Evening Safe', '🌧️ Monsoon Waterlogging'];
+      openSheet(
+        '<div class="sheet-head"><div><div class="strong" style="font-size:15.5px;color:var(--vio)">💬 Add Safety, Shift &amp; Stay Tip</div><div class="muted" style="font-size:11.2px">' + esc(s.code) + ' · ' + esc(s.school) + '</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        '<input type="hidden" id="mTipCode" value="' + esc(s.code) + '">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px" id="mTipChips">' + chips.map(c => '<button type="button" class="p1m-tip-chip" onclick="this.classList.toggle(\'active\')">' + esc(c) + '</button>').join('') + '</div>' +
+        '<textarea id="mTipNote" rows="3" maxlength="200" placeholder="Optional local tip (e.g., Girls mess 300m away, 10m Toto from station)…" style="margin-bottom:9px"></textarea>' +
+        '<button class="btn btn-primary btn-block" onclick="APP.saveP1Tip()">✅ Save Ground-Reality Tip</button>'
+      );
+    },
+    saveP1Tip() {
+      const code = String(($('mTipCode')||{}).value || '').trim();
+      const note = String(($('mTipNote')||{}).value || '').trim();
+      const tags = Array.from(document.querySelectorAll('#mTipChips .p1m-tip-chip.active')).map(b => b.textContent.trim()).join(', ');
+      if (!tags && !note) { toast('Select a tag or write a tip'); return; }
+      rpc('submitP1SchoolNote', [{ code, tags, note, aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
+        toast((res && res.message) || '✅ Tip saved!');
+        closeSheet();
+        ensureP1Schools_(true);
+      }).catch(e => toast(e.message));
+    },
     refreshP1Hall() { toast('🔄 Refreshing live DK-7/2 feed…'); ensureP1Overview_(true); ensureP1Community_(true); },
     submitP1TakenForm() {
       const code = String(($('p1TknCode')||{}).value||'').replace(/\D/g, '');
