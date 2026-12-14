@@ -306,6 +306,11 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .xi-ov-tag.wl{background:var(--amb-bg);color:var(--amb);border-color:rgba(251,191,36,0.45)}
 .ov-boost-box{padding:11px 12px;border-radius:14px;border:1.4px solid rgba(52,211,153,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(56,189,248,0.08));margin-bottom:10px}
 .ov-boost-box.is-p{border-color:rgba(192,132,252,0.58);background:linear-gradient(135deg,rgba(124,58,237,0.18),rgba(56,189,248,0.08))}
+
+.p1m-lock-zone{position:relative}
+.p1m-lock-zone.is-locked>.p1m-lock-inner{filter:blur(2.5px);opacity:0.42;pointer-events:none;user-select:none}
+.p1m-lock-veil{position:absolute;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:12px;background:rgba(10,15,28,0.58);cursor:pointer}
+.p1m-lock-pill{padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#e11d48);color:#fff;font-weight:800;font-size:11.8px;text-align:center;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,0.42)}
 </style>
 </head>
 <body>
@@ -316,7 +321,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.0 XI–XII Overlap Intel</div>
+    <div class="sp-ver">v10.4.2 Pro Counselling Gate</div>
   </div>
 
   <main id="homeView"></main>
@@ -1083,7 +1088,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.0</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1196,18 +1201,39 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   function ensureIxOverlap_(subKey, forceReload) {
     if (!subKey || S.section !== 'IX–X') return;
     if (!forceReload && S.ixOvCache[subKey] && S.ixOvCache[subKey].ok) return;
+    if (!forceReload) {
+      try {
+        const raw = sessionStorage.getItem('slst_m_ix_ov_v3_' + subKey);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.ok && parsed._ts && (Date.now() - parsed._ts) < 3600000) {
+            S.ixOvCache[subKey] = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+    }
     if (S.ixOvLoading[subKey]) return;
     S.ixOvLoading[subKey] = true;
-    rpc('getIxXXiXiiOverlap', [subKey]).then(res => {
+    S.ixOvErr = '';
+    rpc('getIxXXiXiiOverlap', [subKey, Boolean(forceReload)]).then(res => {
       S.ixOvLoading[subKey] = false;
       if (res && res.ok) {
+        res._ts = Date.now();
         S.ixOvCache[subKey] = res;
-        if (S.section === 'IX–X' && S.activeSubject && S.activeSubject.key === subKey) {
-          applyFilters();
-          if (S.tab === 'list') renderSectionView();
-        }
+        try { sessionStorage.setItem('slst_m_ix_ov_v3_' + subKey, JSON.stringify(res)); } catch (e) {}
+      } else {
+        S.ixOvErr = (res && res.error) || 'Unavailable';
       }
-    }).catch(() => { S.ixOvLoading[subKey] = false; });
+      if (S.section === 'IX–X' && S.activeSubject && S.activeSubject.key === subKey) {
+        applyFilters();
+        if (S.tab === 'list') renderSectionView();
+      }
+    }).catch(e => {
+      S.ixOvLoading[subKey] = false;
+      S.ixOvErr = (e && e.message) || 'Network timeout';
+      if (S.section === 'IX–X' && S.activeSubject && S.activeSubject.key === subKey && S.tab === 'list') renderSectionView();
+    });
   }
 
   function getCurIxOv_() {
@@ -1354,7 +1380,9 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
           </div>
         </div>`;
       } else if (S.ixOvLoading[S.activeSubject.key]) {
-        ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px"><div class="strong" style="font-size:12.4px;color:var(--vio)">⏳ Scanning XI–XII Final Panel Overlap…</div><div class="muted" style="font-size:11px">Matching Name + DOB across all LIVE XI–XII PG sheets</div></div>';
+        ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px"><div class="strong" style="font-size:12.4px;color:var(--vio)">⏳ Checking XI–XII Final Panel Overlap…</div><div class="muted" style="font-size:11px">Matching Name + DOB against linked XI–XII PG sheets (~2s)</div></div>';
+      } else if (S.ixOvErr) {
+        ixOvCardHtml = '<div class="ix-ov-card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="muted" style="font-size:11.4px">⚠️ XI–XII Overlap: ' + esc(S.ixOvErr) + '</div><button class="btn btn-sm" onclick="APP.retryIxOv()">🔄 Retry</button></div>';
       }
     }
 
@@ -1578,6 +1606,20 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     `;
   }
 
+  function isP1Pro_() {
+    if (S.proUnlocked) return true;
+    if (S.p1SchoolsData && S.p1SchoolsData.proUnlocked) return true;
+    if (S.aiStatus && S.aiStatus.counsellingPaywall === false) return true;
+    return false;
+  }
+
+  function requireP1Pro_(label) {
+    if (isP1Pro_()) return true;
+    toast('🔒 ' + (label || 'Counselling Pro feature') + ' requires an active Pro Pass (₹25+ UPI)');
+    openProPassSheet('buy');
+    return false;
+  }
+
   function ensureP1Overview_(forceReload) {
     if (S.p1Overview && !forceReload) return;
     if (S.p1OvLoading) return;
@@ -1609,6 +1651,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if (res && res.ok) {
         res._med = S.p1Med; res._gen = S.p1Gen;
         S.p1SchoolsData = res;
+        if (typeof res.proUnlocked === 'boolean') S.proUnlocked = S.proUnlocked || res.proUnlocked;
         S.p1SchPage = 1;
       } else {
         S.p1SchoolsData = { ok: false, error: (res && res.error) || 'Subject unavailable', schools: [] };
@@ -2129,8 +2172,10 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     const cmpBadge = $('p1mCmpCnt');
     if (cmpBadge) cmpBadge.textContent = String(S.p1CmpList.length);
 
+    const proOk = isP1Pro_();
+    if (!proOk && S.p1ViewMode !== 'list') S.p1ViewMode = 'list';
     if (S.p1SchLoading) {
-      if (S.p1ViewMode !== 'list') {
+      if (proOk && S.p1ViewMode !== 'list') {
         renderP1LeafletMap_('p1mMapCanvas', [], { homeLoc: S.p1HomeLoc, spouseLoc: S.p1SpouseLoc, radiusKm: S.p1RadiusKm, allowTapPin: true });
       }
       dyn.innerHTML = [1,2,3].map(() => '<div class="sk-card"><div class="sk-line" style="width:40%"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:65%;margin-bottom:0"></div></div>').join('');
@@ -2144,7 +2189,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       const mw = $('p1mMapBox'); if (mw) mw.classList.add('hidden');
       dyn.innerHTML = '<div class="card" style="text-align:center;border-color:var(--amb)">' +
         '<div class="strong" style="color:var(--amb);font-size:14.5px;margin-bottom:5px">🔒 ' + esc(data.subject) + ' (' + data.total + ' Schools — Phase-2 Preview)</div>' +
-        '<div class="muted" style="font-size:12px;margin-bottom:9px">Part-I (14 subjects · 3,460 schools) are 100% Free with Interactive Map. Unlock Phase-2 school preview with your Pass.</div>' +
+        '<div class="muted" style="font-size:12px;margin-bottom:9px">Part-I basic school list is Free (read-only). Unlock Counselling Pro Pass (₹25+ UPI) for Interactive Map, GPS/PIN Radius, Rail/Highway Filters &amp; Phase-2 school lists.</div>' +
         '<button class="btn btn-amb btn-sm" onclick="APP.openProPass(\'buy\')">🔑 Unlock via UPI QR</button></div>';
       return;
     }
@@ -2158,7 +2203,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     const mapBox = $('p1mMapBox');
     const mapLeg = $('p1mMapLegend');
     if (mapBox) {
-      const showMap = S.p1ViewMode !== 'list';
+      const showMap = proOk && S.p1ViewMode !== 'list';
       mapBox.classList.toggle('hidden', !showMap);
       mapBox.classList.toggle('is-full', S.p1ViewMode === 'map');
       if (mapLeg) mapLeg.classList.toggle('hidden', !showMap);
@@ -2190,20 +2235,24 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       const cls = isT ? 'taken' : (isP ? 'pending' : '');
       const stPill = isT ? '<span class="pill p-rose">🚩 TAKEN</span>' : (isP ? '<span class="pill p-amb">⏳ PENDING</span>' : '<span class="pill p-em">🟢 OPEN</span>');
       const multiPill = s.multi > 1 ? ('<span class="pill p-vio">×' + s.multi + ' Posts</span>') : '';
-      const kmPill = s._km != null ? ('<span class="pill p-cyan mono">' + s._km.toFixed(1) + ' km</span>') : '';
-      const matchPill = S.p1HomeLoc ? ('<span class="pill p-em mono">⭐ ' + s._match + '%</span>') : '';
+      const kmPill = (proOk && s._km != null) ? ('<span class="pill p-cyan mono">' + s._km.toFixed(1) + ' km</span>') : '';
+      const matchPill = (proOk && S.p1HomeLoc) ? ('<span class="pill p-em mono">⭐ ' + s._match + '%</span>') : '';
       const tags = [];
-      if (s._km != null) tags.push(commuteTagHtml_(s._km));
-      if (s.stn) tags.push('<span class="p1m-tag">🚆 ' + esc(s.stn) + ' (' + s.stnKm + ' km)</span>');
-      if (s.hw) tags.push('<span class="p1m-tag">🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)</span>');
-      if (s.area != null) tags.push('<span class="p1m-tag">' + P1_AREA_LBL[s.area] + '</span>');
-      if (s.hsStudents) tags.push('<span class="p1m-tag">👨‍🎓 HS ' + s.hsStudents + '</span>');
-      const origQ = S.p1HomeLoc ? ('origin=' + S.p1HomeLoc.lat + ',' + S.p1HomeLoc.lng + '&') : '';
+      if (proOk) {
+        if (s._km != null) tags.push(commuteTagHtml_(s._km));
+        if (s.stn) tags.push('<span class="p1m-tag">🚆 ' + esc(s.stn) + ' (' + s.stnKm + ' km)</span>');
+        if (s.hw) tags.push('<span class="p1m-tag">🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)</span>');
+        if (s.area != null) tags.push('<span class="p1m-tag">' + P1_AREA_LBL[s.area] + '</span>');
+        if (s.hsStudents) tags.push('<span class="p1m-tag">👨‍🎓 HS ' + s.hsStudents + '</span>');
+      }
+      const origQ = (proOk && S.p1HomeLoc) ? ('origin=' + S.p1HomeLoc.lat + ',' + S.p1HomeLoc.lng + '&') : '';
       const destQ = encodeURIComponent(s.school + ', ' + s.district + ', West Bengal ' + s.pin);
       const savedAlready = S.top15.some(x => x.code && x.code === s.code);
       const inCmp = S.p1CmpList.some(x => x.code === s.code);
       const takenBtn = !isT ? ('<button class="btn btn-sm" style="color:var(--rose);padding:0 9px" onclick="APP.quickReportTakenIdx(' + absIdx + ')" title="Report Taken">🚩</button>') : '';
-      const locBtn = s._lat ? ('<button class="btn btn-sm" style="padding:0 10px" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>') : '';
+      const locBtn = proOk
+        ? (s._lat ? ('<button class="btn btn-sm" style="padding:0 10px" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>') : '')
+        : '<button class="btn btn-sm" style="padding:0 10px;color:var(--amb)" onclick="APP.openProPass(\'buy\')">🔒 Map</button>';
       return '<div class="p1-sch-card ' + cls + '">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px">' +
         '<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><span class="pill p-cyan mono">' + esc(s.code) + '</span>' + stPill + multiPill + kmPill + matchPill + '</div>' +
@@ -2215,7 +2264,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         '<div style="display:flex;gap:5px;margin-top:8px;flex-wrap:wrap">' +
         '<button class="btn ' + (savedAlready ? 'btn-em' : 'btn-primary') + ' btn-sm" style="flex:1;min-width:92px" onclick="APP.addP1SchTop15(' + absIdx + ')">' + (savedAlready ? '✓ Top-15' : '+ Top-15') + '</button>' +
         locBtn +
-        '<button class="btn ' + (inCmp ? 'btn-amb' : '') + ' btn-sm" style="padding:0 9px" onclick="APP.toggleP1CmpIdx(' + absIdx + ')">⚖️ ' + (inCmp ? '✓' : 'Cmp') + '</button>' +
+        (proOk ? ('<button class="btn ' + (inCmp ? 'btn-amb' : '') + ' btn-sm" style="padding:0 9px" onclick="APP.toggleP1CmpIdx(' + absIdx + ')">⚖️ ' + (inCmp ? '✓' : 'Cmp') + '</button>') : '<button class="btn btn-sm" style="padding:0 9px;color:var(--amb)" onclick="APP.openProPass(\'buy\')">🔒 Cmp</button>') +
         '<a class="btn btn-sm" style="padding:0 9px" target="_blank" href="https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + destQ + '">🚗</a>' +
         takenBtn + '</div></div>';
     }).join('') +
@@ -2231,6 +2280,8 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   function renderP1SchoolsExplorer_(box) {
     destroyP1Map_();
     ensureP1Schools_(false);
+    const proOk = isP1Pro_();
+    if (!proOk && S.p1ViewMode !== 'list') S.p1ViewMode = 'list';
     const ov = S.p1Overview;
     const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
       ? ov.vacancySubjects
@@ -2244,20 +2295,36 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     const mOpts = meds.map(m => '<option value="' + esc(m) + '"' + (m===S.p1Med?' selected':'') + '>' + esc(m) + '</option>').join('');
     const dOpts = dists.map(d => '<option value="' + esc(d) + '"' + (d===S.p1Dist?' selected':'') + '>' + esc(d) + '</option>').join('');
     const pOpts = places.map(p => '<option value="' + esc(p[0]) + '"></option>').join('');
-    const proTag = (data && data.proUnlocked)
-      ? '<span class="pill p-em" style="font-size:9.8px">⭐ PRO GPS + RAIL</span>'
-      : '<span class="pill p-cyan" style="font-size:9.8px">🗺️ LIVE MAP · FREE</span>';
+    const proTag = proOk
+      ? '<span class="pill p-em" style="font-size:9.8px">⭐ PRO GPS + MAP</span>'
+      : '<span class="pill p-amb" style="font-size:9.8px">🔒 PRO CONTROLS LOCKED</span>';
+
+    const proBannerHtml = !proOk ? `
+      <div class="card" style="padding:11px;border-color:rgba(245,158,11,0.6);background:linear-gradient(135deg,rgba(245,158,11,0.16),var(--card) 65%)">
+        <div class="strong" style="font-size:13px;color:var(--amb);margin-bottom:3px">🔒 Free Read-Only School View — Pro Controls Locked</div>
+        <div class="muted" style="font-size:11.3px;line-height:1.48;margin-bottom:8px">
+          Free users can view the basic Phase-1 school list below. Unlock <strong>Counselling Pro Pass (₹25+ UPI)</strong> to use the <strong>Interactive Map, 5–25 km Radius, GPS/PIN Finder, Railway/Highway Filters, Spouse Mode, 3-School Comparator, Auto Top-15 &amp; Phase-2 Upcoming Lists</strong>!
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="btn btn-primary btn-sm" style="flex:1;background:linear-gradient(135deg,#f59e0b,#e11d48)" onclick="APP.openProPass('buy')">💳 Unlock Pro (₹25+)</button>
+          <button class="btn btn-sm" onclick="APP.openProPass('code')">🔑 Pass Code</button>
+        </div>
+        <div style="padding-top:7px;border-top:1px dashed var(--border)">
+          <div class="strong" style="font-size:11.2px;color:var(--amb);margin-bottom:5px">🔎 Free Home-Radius Check (${esc(S.p1Subj)}):</div>
+          <div style="display:flex;gap:5px">
+            <input id="p1mTeaserInp" value="${esc(S.p1PinQ)}" placeholder="6-digit WB PIN or Town…" style="flex:1;min-height:36px;padding:6px 10px;font-size:13px" onkeydown="if(event.key==='Enter')APP.runP1PinTeaser('p1mTeaserInp','p1mTeaserOut')">
+            <button class="btn btn-amb btn-sm" onclick="APP.runP1PinTeaser('p1mTeaserInp','p1mTeaserOut')">Check Count</button>
+          </div>
+          <div id="p1mTeaserOut" style="font-size:11.5px;margin-top:5px">${S.p1Teaser && S.p1Teaser.ok ? ('<strong style="color:var(--em)">📍 Near ' + esc(S.p1Teaser.label) + ':</strong> ≤6 km: <strong>' + S.p1Teaser.in6 + '</strong> · ≤10 km: <strong>' + S.p1Teaser.in10 + '</strong> · ≤20 km: <strong>' + S.p1Teaser.in20 + '</strong> (🚆 ' + S.p1Teaser.nearRail + ' Rail · 🛣️ ' + S.p1Teaser.nearHw + ' Hwy)') : ''}</div>
+        </div>
+      </div>` : '';
 
     box.innerHTML = `
+      ${proBannerHtml}
       <div class="card" style="padding:11px;border-color:rgba(56,189,248,0.45)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px">
-          <div class="strong" style="font-size:13.4px;color:var(--accent)">🗺️ Interactive School Map &amp; Geo-Finder</div>
+          <div class="strong" style="font-size:13.4px;color:var(--accent)">🏫 Phase-1 School Explorer &amp; Geo-Finder</div>
           ${proTag}
-        </div>
-        <div class="p1m-seg" style="margin-bottom:8px">
-          <button class="${S.p1ViewMode==='split'?'active':''}" onclick="APP.setP1ViewMode('split')">⚡ Split</button>
-          <button class="${S.p1ViewMode==='map'?'active':''}" onclick="APP.setP1ViewMode('map')">🗺️ Full Map</button>
-          <button class="${S.p1ViewMode==='list'?'active':''}" onclick="APP.setP1ViewMode('list')">📋 List</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
@@ -2269,62 +2336,73 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
           <select onchange="APP.setP1SchF('gen',this.value)"><option value="ALL" ${S.p1Gen==='ALL'?'selected':''}>All Gender</option><option value="MALE/FEMALE" ${S.p1Gen==='MALE/FEMALE'?'selected':''}>M/F</option><option value="FEMALE" ${S.p1Gen==='FEMALE'?'selected':''}>Girls Only</option></select>
           <select onchange="APP.setP1SchF('stat',this.value)"><option value="ALL" ${S.p1Stat==='ALL'?'selected':''}>All</option><option value="OPEN" ${S.p1Stat==='OPEN'?'selected':''}>🟢 Open</option><option value="TAKEN" ${S.p1Stat==='TAKEN'?'selected':''}>🚩 Taken</option></select>
         </div>
+        <input id="p1SchSearchInp" style="margin-bottom:8px" value="${esc(S.p1SchQ)}" placeholder="Search School Name, 8-digit Code, PIN…" oninput="APP.setP1SchQ(this.value)">
 
-        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
-          <button class="btn btn-primary btn-sm" onclick="APP.useP1Gps(false)">📍 GPS</button>
-          <input id="p1mPlaceInp" list="p1mPlaceList" style="flex:1;min-width:130px" placeholder="🏙️ Town / Station…" onchange="APP.applyP1Place(false)">
-          <datalist id="p1mPlaceList">${pOpts}</datalist>
-          <input id="p1mPinInp" maxlength="6" style="width:94px" class="mono" placeholder="📮 PIN" oninput="APP.onP1Pin(false)">
-          <button class="btn btn-sm" style="padding:0 9px;color:var(--rose)" onclick="APP.clearP1HomeLoc()" title="Clear Home Pin">✕</button>
-        </div>
+        <div class="p1m-lock-zone ${proOk ? '' : 'is-locked'}">
+          ${!proOk ? '<div class="p1m-lock-veil" onclick="APP.openProPass('buy')"><div class="p1m-lock-pill">🔒 PRO CONTROLS LOCKED<br>Tap to Unlock Interactive Map, 5–25 km Radius, GPS/PIN, Rail/Hwy &amp; Comparator →</div></div>' : ''}
+          <div class="p1m-lock-inner">
+            <div class="p1m-seg" style="margin-bottom:8px">
+              <button class="${S.p1ViewMode==='split'?'active':''}" onclick="APP.setP1ViewMode('split')">⚡ Split</button>
+              <button class="${S.p1ViewMode==='map'?'active':''}" onclick="APP.setP1ViewMode('map')">🗺️ Full Map</button>
+              <button class="${S.p1ViewMode==='list'?'active':''}" onclick="APP.setP1ViewMode('list')">📋 List</button>
+            </div>
 
-        <div id="p1mHomeStatus" class="muted" style="font-size:11px;margin-bottom:6px"></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+              <button class="btn btn-primary btn-sm" onclick="APP.useP1Gps(false)">📍 GPS</button>
+              <input id="p1mPlaceInp" list="p1mPlaceList" style="flex:1;min-width:130px" placeholder="🏙️ Town / Station…" onchange="APP.applyP1Place(false)">
+              <datalist id="p1mPlaceList">${pOpts}</datalist>
+              <input id="p1mPinInp" maxlength="6" style="width:94px" class="mono" placeholder="📮 PIN" oninput="APP.onP1Pin(false)">
+              <button class="btn btn-sm" style="padding:0 9px;color:var(--rose)" onclick="APP.clearP1HomeLoc()" title="Clear Home Pin">✕</button>
+            </div>
 
-        <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
-          <span class="strong" style="font-size:11.2px;white-space:nowrap">📏 <span id="p1mRadVal" class="mono" style="color:var(--amb)">All WB</span></span>
-          <input type="range" id="p1mRadSlider" min="2" max="55" value="${S.p1RadiusKm>0?S.p1RadiusKm:55}" step="1" style="flex:1;min-height:24px;padding:0;border:0;background:transparent" oninput="APP.onP1RadSlide(this.value)">
-        </div>
-        <div class="rail" style="margin-bottom:7px">
-          <button class="rpill ${S.p1RadiusKm===5?'active':''}" data-mrad="5" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(5)">5 km</button>
-          <button class="rpill ${S.p1RadiusKm===6?'active':''}" data-mrad="6" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(6)">6 km</button>
-          <button class="rpill ${S.p1RadiusKm===10?'active':''}" data-mrad="10" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(10)">10 km</button>
-          <button class="rpill ${S.p1RadiusKm===15?'active':''}" data-mrad="15" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(15)">15 km</button>
-          <button class="rpill ${S.p1RadiusKm===25?'active':''}" data-mrad="25" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(25)">25 km</button>
-          <button class="rpill ${!S.p1RadiusKm?'active':''}" data-mrad="0" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(0)">All WB</button>
-        </div>
+            <div id="p1mHomeStatus" class="muted" style="font-size:11px;margin-bottom:6px"></div>
 
-        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
-          <input id="p1SchSearchInp" style="flex:1;min-width:160px" value="${esc(S.p1SchQ)}" placeholder="Search School, 8-digit Code, PIN, Station…" oninput="APP.setP1SchQ(this.value)">
-          <button class="btn btn-sm ${S.p1ShowAdvF?'btn-primary':''}" onclick="APP.toggleP1AdvF()">🎛️ Filters</button>
-          <button class="btn btn-sm ${S.p1ShowSpouse?'btn-amb':''}" onclick="APP.toggleP1Spouse()">💑</button>
-          <button class="btn btn-sm" style="color:var(--amb)" onclick="APP.openP1NetComparator()">⚖️ (<span id="p1mCmpCnt">${S.p1CmpList.length}</span>)</button>
-        </div>
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+              <span class="strong" style="font-size:11.2px;white-space:nowrap">📏 <span id="p1mRadVal" class="mono" style="color:var(--amb)">All WB</span></span>
+              <input type="range" id="p1mRadSlider" min="2" max="55" value="${S.p1RadiusKm>0?S.p1RadiusKm:55}" step="1" style="flex:1;min-height:24px;padding:0;border:0;background:transparent" oninput="APP.onP1RadSlide(this.value)">
+            </div>
+            <div class="rail" style="margin-bottom:7px">
+              <button class="rpill ${S.p1RadiusKm===5?'active':''}" data-mrad="5" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(5)">5 km</button>
+              <button class="rpill ${S.p1RadiusKm===6?'active':''}" data-mrad="6" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(6)">6 km</button>
+              <button class="rpill ${S.p1RadiusKm===10?'active':''}" data-mrad="10" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(10)">10 km</button>
+              <button class="rpill ${S.p1RadiusKm===15?'active':''}" data-mrad="15" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(15)">15 km</button>
+              <button class="rpill ${S.p1RadiusKm===25?'active':''}" data-mrad="25" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(25)">25 km</button>
+              <button class="rpill ${!S.p1RadiusKm?'active':''}" data-mrad="0" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setP1Rad(0)">All WB</button>
+            </div>
 
-        <div id="p1mSpouseBar" class="${S.p1ShowSpouse?'':'hidden'}" style="padding:8px;border-radius:11px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.4);margin-bottom:6px">
-          <div class="strong" style="font-size:11.2px;color:var(--vio);margin-bottom:5px">💑 2nd / Spouse Anchor (Midpoint Distance)</div>
-          <div style="display:flex;gap:5px;flex-wrap:wrap">
-            <button class="btn btn-sm" onclick="APP.useP1Gps(true)">📍 GPS</button>
-            <input id="p1mSpousePlaceInp" list="p1mPlaceList" style="flex:1;min-width:120px" placeholder="Spouse Town/Station…" onchange="APP.applyP1Place(true)">
-            <input id="p1mSpousePinInp" maxlength="6" style="width:90px" class="mono" placeholder="PIN" oninput="APP.onP1Pin(true)">
-          </div>
-        </div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">
+              <button class="btn btn-sm ${S.p1ShowAdvF?'btn-primary':''}" style="flex:1" onclick="APP.toggleP1AdvF()">🎛️ Rail/Hwy Filters</button>
+              <button class="btn btn-sm ${S.p1ShowSpouse?'btn-amb':''}" onclick="APP.toggleP1Spouse()">💑 Spouse</button>
+              <button class="btn btn-sm" style="color:var(--amb)" onclick="APP.openP1NetComparator()">⚖️ (<span id="p1mCmpCnt">${S.p1CmpList.length}</span>)</button>
+            </div>
 
-        <div id="p1mAdvBar" class="${S.p1ShowAdvF?'':'hidden'}" style="padding:8px;border-radius:11px;background:var(--card2);border:1px solid var(--border);margin-bottom:4px">
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
-            <select onchange="APP.setP1Adv('sort',this.value)"><option value="match" ${S.p1SortBy==='match'?'selected':''}>⚖️ Best Match</option><option value="dist" ${S.p1SortBy==='dist'?'selected':''}>📍 Nearest km</option><option value="rail" ${S.p1SortBy==='rail'?'selected':''}>🚆 Nearest Rail</option><option value="hw" ${S.p1SortBy==='hw'?'selected':''}>🛣️ Nearest Hwy</option><option value="students" ${S.p1SortBy==='students'?'selected':''}>👨‍🎓 Largest HS</option></select>
-            <select onchange="APP.setP1Adv('area',this.value)"><option value="ALL" ${S.p1AreaF==='ALL'?'selected':''}>🏙️ All Areas</option><option value="2" ${S.p1AreaF==='2'?'selected':''}>🏙️ Urban/Metro</option><option value="1" ${S.p1AreaF==='1'?'selected':''}>🏘️ Semi-Urban</option><option value="0" ${S.p1AreaF==='0'?'selected':''}>🌾 Rural</option></select>
-            <select onchange="APP.setP1Adv('rail',this.value)"><option value="0" ${S.p1RailMax===0?'selected':''}>🚆 Rail: Any</option><option value="2" ${S.p1RailMax===2?'selected':''}>🚆 Rail ≤ 2 km</option><option value="5" ${S.p1RailMax===5?'selected':''}>🚆 Rail ≤ 5 km</option></select>
-            <select onchange="APP.setP1Adv('hw',this.value)"><option value="0" ${S.p1HwMax===0?'selected':''}>🛣️ Hwy: Any</option><option value="2" ${S.p1HwMax===2?'selected':''}>🛣️ Hwy ≤ 2 km</option><option value="5" ${S.p1HwMax===5?'selected':''}>🛣️ Hwy ≤ 5 km</option></select>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.6px">
-            <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1Only2x?'checked':''} onchange="APP.setP1Adv('only2x',this.checked)"> Only 2× Posts</label>
-            <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1NoFerry?'checked':''} onchange="APP.setP1Adv('noFerry',this.checked)"> 🚫 No Ferry/Island</label>
-            <button class="btn btn-em btn-sm" style="margin-left:auto" onclick="APP.autoFillP1Top15()">✨ Auto Top-15</button>
+            <div id="p1mSpouseBar" class="${S.p1ShowSpouse?'':'hidden'}" style="padding:8px;border-radius:11px;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.4);margin-bottom:6px">
+              <div class="strong" style="font-size:11.2px;color:var(--vio);margin-bottom:5px">💑 2nd / Spouse Anchor (Midpoint Distance)</div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap">
+                <button class="btn btn-sm" onclick="APP.useP1Gps(true)">📍 GPS</button>
+                <input id="p1mSpousePlaceInp" list="p1mPlaceList" style="flex:1;min-width:120px" placeholder="Spouse Town/Station…" onchange="APP.applyP1Place(true)">
+                <input id="p1mSpousePinInp" maxlength="6" style="width:90px" class="mono" placeholder="PIN" oninput="APP.onP1Pin(true)">
+              </div>
+            </div>
+
+            <div id="p1mAdvBar" class="${S.p1ShowAdvF?'':'hidden'}" style="padding:8px;border-radius:11px;background:var(--card2);border:1px solid var(--border);margin-bottom:4px">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+                <select onchange="APP.setP1Adv('sort',this.value)"><option value="match" ${S.p1SortBy==='match'?'selected':''}>⚖️ Best Match</option><option value="dist" ${S.p1SortBy==='dist'?'selected':''}>📍 Nearest km</option><option value="rail" ${S.p1SortBy==='rail'?'selected':''}>🚆 Nearest Rail</option><option value="hw" ${S.p1SortBy==='hw'?'selected':''}>🛣️ Nearest Hwy</option><option value="students" ${S.p1SortBy==='students'?'selected':''}>👨‍🎓 Largest HS</option></select>
+                <select onchange="APP.setP1Adv('area',this.value)"><option value="ALL" ${S.p1AreaF==='ALL'?'selected':''}>🏙️ All Areas</option><option value="2" ${S.p1AreaF==='2'?'selected':''}>🏙️ Urban/Metro</option><option value="1" ${S.p1AreaF==='1'?'selected':''}>🏘️ Semi-Urban</option><option value="0" ${S.p1AreaF==='0'?'selected':''}>🌾 Rural</option></select>
+                <select onchange="APP.setP1Adv('rail',this.value)"><option value="0" ${S.p1RailMax===0?'selected':''}>🚆 Rail: Any</option><option value="2" ${S.p1RailMax===2?'selected':''}>🚆 Rail ≤ 2 km</option><option value="5" ${S.p1RailMax===5?'selected':''}>🚆 Rail ≤ 5 km</option></select>
+                <select onchange="APP.setP1Adv('hw',this.value)"><option value="0" ${S.p1HwMax===0?'selected':''}>🛣️ Hwy: Any</option><option value="2" ${S.p1HwMax===2?'selected':''}>🛣️ Hwy ≤ 2 km</option><option value="5" ${S.p1HwMax===5?'selected':''}>🛣️ Hwy ≤ 5 km</option></select>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:11.6px">
+                <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1Only2x?'checked':''} onchange="APP.setP1Adv('only2x',this.checked)"> Only 2× Posts</label>
+                <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" style="width:16px;height:16px;min-height:16px" ${S.p1NoFerry?'checked':''} onchange="APP.setP1Adv('noFerry',this.checked)"> 🚫 No Ferry/Island</label>
+                <button class="btn btn-em btn-sm" style="margin-left:auto" onclick="APP.autoFillP1Top15()">✨ Auto Top-15</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div id="p1mMapBox" class="p1m-map-wrap ${S.p1ViewMode==='list'?'hidden':''} ${S.p1ViewMode==='map'?'is-full':''}">
+      <div id="p1mMapBox" class="p1m-map-wrap ${(!proOk || S.p1ViewMode==='list')?'hidden':''} ${S.p1ViewMode==='map'?'is-full':''}">
         <div id="p1mMapCanvas" class="p1m-map-canvas"></div>
         <div id="p1mMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Interactive West Bengal Map…</div>
         <div class="p1m-tile-bar">
@@ -2333,7 +2411,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
           <button type="button" data-mtile="sat" class="${S.p1TileMode==='sat'?'active':''}" onclick="APP.setP1Tile('sat')">🛰️ Sat</button>
         </div>
       </div>
-      <div id="p1mMapLegend" class="p1m-legend ${S.p1ViewMode==='list'?'hidden':''}">
+      <div id="p1mMapLegend" class="p1m-legend ${(!proOk || S.p1ViewMode==='list')?'hidden':''}">
         <span><i class="p1m-dot" style="background:#0284c7"></i>Home</span>
         <span><i class="p1m-dot" style="background:#10b981"></i>Open M/F</span>
         <span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span>
@@ -2349,11 +2427,49 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 
   function renderP1PinCommute_(box) {
     destroyP1Map_();
+    const proOk = isP1Pro_();
     const ov = S.p1Overview;
     const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
       ? ov.vacancySubjects
       : ['BENGALI','CHEMISTRY','ENGLISH','GEOGRAPHY','HISTORY','MATHEMATICS','PHYSICS'];
     const hubs = ['700091','Barasat','Howrah','Burdwan','Midnapore','Malda','Siliguri'];
+
+    if (!proOk) {
+      const tSubj = (S.p1PinSubj && S.p1PinSubj !== 'ALL') ? S.p1PinSubj : (S.p1Subj || 'PHYSICS');
+      const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s===tSubj?' selected':'') + '>' + esc(s) + '</option>').join('');
+      const teaserHtml = (S.p1Teaser && S.p1Teaser.ok)
+        ? '<div class="card" style="padding:11px 12px;border-color:rgba(52,211,153,0.5);background:var(--em-bg)">' +
+          '<div class="strong" style="font-size:13px;color:var(--em);margin-bottom:4px">📍 ' + esc(S.p1Teaser.subject) + ' Near ' + esc(S.p1Teaser.label) + ' (Free Count)</div>' +
+          '<div style="font-size:12px;line-height:1.55">≤6 km: <strong class="mono">' + S.p1Teaser.in6 + '</strong> · ≤10 km: <strong class="mono">' + S.p1Teaser.in10 + '</strong> · ≤20 km: <strong class="mono">' + S.p1Teaser.in20 + '</strong><br>🚆 Near Rail: <strong class="mono">' + S.p1Teaser.nearRail + '</strong> · 🛣️ Near Highway: <strong class="mono">' + S.p1Teaser.nearHw + '</strong></div></div>'
+        : '';
+      box.innerHTML = `
+        <div class="card" style="border-color:rgba(245,158,11,0.6);background:linear-gradient(135deg,rgba(245,158,11,0.16),var(--card) 62%)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">
+            <span class="pill p-amb">🔒 PRO FEATURE</span>
+            <span class="pill p-cyan">UPI ₹25+</span>
+          </div>
+          <div class="strong" style="font-size:15px;color:var(--amb);margin-bottom:4px">🗺️ Interactive Pin Commute Map Locked</div>
+          <div class="muted" style="font-size:12px;line-height:1.5;margin-bottom:10px">
+            Plotting exact school pins, km distances, radius rings &amp; Google Maps routes across all 3,460 geocoded West Bengal schools requires an active <strong>Counselling Pro Pass</strong>.
+          </div>
+          <div style="display:flex;gap:7px">
+            <button class="btn btn-primary btn-sm" style="flex:1;background:linear-gradient(135deg,#f59e0b,#e11d48)" onclick="APP.openProPass('buy')">💳 Unlock Pro (₹25+)</button>
+            <button class="btn btn-sm" onclick="APP.openProPass('code')">🔑 Enter Pass Code</button>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(56,189,248,0.45)">
+          <div class="strong" style="font-size:13.8px;color:var(--accent);margin-bottom:4px">🔎 Free Home-Radius School Count Check</div>
+          <div class="muted" style="font-size:11.3px;margin-bottom:8px">Check how many Phase-1 schools exist within 6 / 10 / 20 km of your PIN or Town for free:</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px">
+            <select id="pinTeaserSubjSel" onchange="S.p1PinSubj=this.value">${sOpts}</select>
+            <input id="pinTeaserQInp" value="${esc(S.p1PinQ)}" placeholder="6-digit PIN or Town…" onkeydown="if(event.key==='Enter')APP.runP1PinTeaser('pinTeaserQInp','pinTeaserOutBox','pinTeaserSubjSel')">
+          </div>
+          <button class="btn btn-primary btn-block btn-sm" onclick="APP.runP1PinTeaser('pinTeaserQInp','pinTeaserOutBox','pinTeaserSubjSel')">🔎 Check Free Count Near Me</button>
+        </div>
+        <div id="pinTeaserOutBox">${teaserHtml}</div>
+      `;
+      return;
+    }
 
     let resHtml = '';
     if (S.p1Teaser && S.p1Teaser.ok) {
@@ -2365,12 +2481,14 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     let hasPinMap = false;
     if (S.p1PinRes) {
       const pr = S.p1PinRes;
-      if (!pr.ok || !pr.schools || !pr.schools.length) {
+      if (pr.locked) {
+        resHtml += '<div class="card" style="text-align:center;border-color:var(--amb)"><div class="strong" style="color:var(--amb);margin-bottom:6px">🔒 Pro Pass Required</div><div class="muted" style="font-size:12px;margin-bottom:8px">' + esc(pr.error || 'Unlock Pro Pass to view Pin Commute Map.') + '</div><button class="btn btn-amb btn-sm" onclick="APP.openProPass('buy')">💳 Unlock Pro (₹25+)</button></div>';
+      } else if (!pr.ok || !pr.schools || !pr.schools.length) {
         resHtml += '<div class="card muted" style="text-align:center">' + esc(pr.error || ('No schools found within ' + S.p1PinRad + ' km. Try 50 km!')) + '</div>';
       } else {
         hasPinMap = true;
         S.lastMapSchools = pr.schools;
-        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="osm" class="' + (S.p1TileMode==='osm'?'active':'') + '" onclick="APP.setP1Tile(\'osm\')">🗺️ OSM</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile(\'esri\')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile(\'sat\')">🛰️ Sat</button></div></div>' +
+        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="osm" class="' + (S.p1TileMode==='osm'?'active':'') + '" onclick="APP.setP1Tile('osm')">🗺️ OSM</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile('esri')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile('sat')">🛰️ Sat</button></div></div>' +
           '<div class="p1m-legend"><span><i class="p1m-dot" style="background:#0284c7"></i>' + esc((pr.origin && pr.origin.label) || 'Origin') + '</span><span><i class="p1m-dot" style="background:#10b981"></i>M/F</span><span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span><span style="margin-left:auto" class="mono">' + pr.totalMatched + ' schools</span></div>' +
           '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
           pr.schools.slice(0, 40).map((s, i) => {
@@ -2383,18 +2501,21 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
               '<div class="muted" style="font-size:11px;margin:2px 0 6px">' + esc(s.subj) + ' (' + esc(s.med) + ' · ' + esc(s.gen) + ') · ' + esc(s.dist) + ' ' + esc(s.pin) + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div>' +
               '<div style="display:flex;gap:6px">' +
               '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.addMapTop15(' + i + ')">+ Top-15</button>' +
-              '<button class="btn btn-sm" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>' +
+              '<button class="btn btn-sm" onclick="APP.focusSchoolOnMap('' + esc(s.code) + '')">📍 Map</button>' +
               '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Route</a></div></div>';
           }).join('');
       }
     }
 
     const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s===S.p1PinSubj?' selected':'') + '>' + esc(s) + '</option>').join('');
-    const hubBtns = hubs.map(h => '<button class="rpill" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.quickPinHub(\'' + h + '\')">📍 ' + h + '</button>').join('');
+    const hubBtns = hubs.map(h => '<button class="rpill" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.quickPinHub('' + h + '')">📍 ' + h + '</button>').join('');
 
     box.innerHTML = `
       <div class="card" style="border-color:rgba(56,189,248,0.45)">
-        <div class="strong" style="font-size:14.2px;color:var(--accent);margin-bottom:4px">🗺️ Home PIN / Station Interactive Commute Map</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+          <div class="strong" style="font-size:14.2px;color:var(--accent)">🗺️ Home PIN / Station Commute Map</div>
+          <span class="pill p-em" style="font-size:9.8px">⭐ PRO</span>
+        </div>
         <div class="muted" style="font-size:11.2px;margin-bottom:8px">Plot nearest schools on an interactive map among all 3,460 geocoded WB schools with exact radius ring &amp; rail info.</div>
         <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
           <input id="pinMapInp" value="${esc(S.p1PinQ)}" placeholder="6-digit WB PIN or Station…">
@@ -3242,6 +3363,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     openProPass: openProPassSheet, openRadarSheet, openPulseSheet, openAlertSheet,
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
     openIxOvSheet,
+    retryIxOv() { if (S.activeSubject) { delete S.ixOvCache[S.activeSubject.key]; ensureIxOverlap_(S.activeSubject.key, true); renderSectionView(); } },
     setIxOvMode(m) {
       S.ixOvMode = m || 'all';
       S.page = 1;
@@ -3378,6 +3500,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       applyP1TileLayer_(mode);
     },
     setP1ViewMode(m) {
+      if (m !== 'list' && !requireP1Pro_('Interactive Map View')) return;
       S.p1ViewMode = m;
       try { localStorage.setItem('slst_p1_view_v10', m); } catch (e) {}
       document.querySelectorAll('.p1m-seg button').forEach((b, i) => {
@@ -3387,12 +3510,14 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     setP1Rad(km) {
+      if (!requireP1Pro_('5–25 km Radius Filter')) return;
       S.p1RadiusKm = Number(km) || 0;
       saveP1HomeLoc_();
       S.p1SchPage = 1;
       renderP1SchoolsDynamic_();
     },
     onP1RadSlide(v) {
+      if (!requireP1Pro_('Distance Radius Slider')) return;
       const n = Number(v);
       S.p1RadiusKm = n >= 55 ? 0 : n;
       saveP1HomeLoc_();
@@ -3400,6 +3525,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     useP1Gps(isSpouse) {
+      if (!requireP1Pro_('GPS Location Finder')) return;
       if (!navigator.geolocation) { toast('GPS unavailable — type Town or 6-digit PIN'); return; }
       toast('📍 Detecting your GPS location…');
       navigator.geolocation.getCurrentPosition(pos => {
@@ -3411,6 +3537,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       }, () => toast('GPS permission denied — type 6-digit PIN or Town instead!'), { timeout: 9000 });
     },
     applyP1Place(isSpouse) {
+      if (!requireP1Pro_('Town / Station Distance Filter')) return;
       const inp = $(isSpouse ? 'p1mSpousePlaceInp' : 'p1mPlaceInp');
       const v = String((inp && inp.value) || '').trim().toLowerCase();
       const places = (S.p1Overview && S.p1Overview.places) || [];
@@ -3423,6 +3550,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     onP1Pin(isSpouse) {
+      if (!requireP1Pro_('PIN Code Distance Filter')) return;
       const inp = $(isSpouse ? 'p1mSpousePinInp' : 'p1mPinInp');
       const pin = String((inp && inp.value) || '').replace(/\D/g, '').slice(0, 6);
       if (pin.length !== 6) return;
@@ -3446,14 +3574,17 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     toggleP1Spouse() {
+      if (!requireP1Pro_('Spouse 2nd Anchor Mode')) return;
       S.p1ShowSpouse = !S.p1ShowSpouse;
       const b = $('p1mSpouseBar'); if (b) b.classList.toggle('hidden', !S.p1ShowSpouse);
     },
     toggleP1AdvF() {
+      if (!requireP1Pro_('Railway & Highway Smart Filters')) return;
       S.p1ShowAdvF = !S.p1ShowAdvF;
       const b = $('p1mAdvBar'); if (b) b.classList.toggle('hidden', !S.p1ShowAdvF);
     },
     setP1Adv(k, v) {
+      if (!requireP1Pro_('Smart Transit & Area Filters')) return;
       if (k === 'sort') S.p1SortBy = v;
       else if (k === 'area') S.p1AreaF = v;
       else if (k === 'rail') S.p1RailMax = Number(v) || 0;
@@ -3464,6 +3595,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     focusSchoolOnMap(code) {
+      if (!requireP1Pro_('Interactive School Map')) return;
       if (S.p1SubTab === 'schools' && S.p1ViewMode === 'list') {
         APP.setP1ViewMode('split');
       }
@@ -3510,6 +3642,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if (S.p1SubTab === 'schools') renderP1SchoolsDynamic_();
     },
     autoFillP1Top15() {
+      if (!requireP1Pro_('Auto-Fill Top-15 Preferences')) return;
       const pool = (S._curP1Schools || []).filter(s => s.takenStatus !== 'VERIFIED');
       if (!pool.length) { toast('No open schools in current filter'); return; }
       let added = 0;
@@ -3525,6 +3658,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     toggleP1CmpIdx(idx) {
+      if (!requireP1Pro_('3-School Net Comparator')) return;
       const s = (S._curP1Schools || [])[idx];
       if (!s) return;
       const pos = S.p1CmpList.findIndex(x => x.code === s.code);
@@ -3539,6 +3673,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1SchoolsDynamic_();
     },
     openP1NetComparator() {
+      if (!requireP1Pro_('3-School Net Comparator')) return;
       let items = S.p1CmpList.slice(0, 3);
       if (!items.length && S.top15.length) {
         items = S.top15.slice(0, 3).map(pf => (S._curP1Schools || []).find(x => x.code === pf.code) || {
@@ -3601,7 +3736,25 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if ($('pinMapInp')) $('pinMapInp').value = h;
       APP.searchPinMap();
     },
+    runP1PinTeaser(inpId, outId, subjSelId) {
+      const q = String(($(inpId)||{}).value || S.p1PinQ || '').trim();
+      const subj = subjSelId && $(subjSelId) ? $(subjSelId).value : (S.p1Subj || 'PHYSICS');
+      const out = $(outId);
+      if (q.length < 3) { toast('Enter a 6-digit WB PIN or Town name'); return; }
+      S.p1PinQ = q;
+      try { localStorage.setItem('slst_p1_last_pin_v10', q); } catch (e) {}
+      if (out) out.innerHTML = '<div class="muted" style="font-size:11.5px">⏳ Checking school count near ' + esc(q) + '…</div>';
+      rpc('getP1PinTeaserCounts', [subj, q]).then(t => {
+        if (t && t.ok) {
+          S.p1Teaser = t;
+          if (out) out.innerHTML = '<div style="padding:8px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.45);font-size:11.8px"><strong style="color:var(--em)">📍 ' + esc(t.subject) + ' Near ' + esc(t.label) + ':</strong> ≤6 km: <strong>' + t.in6 + '</strong> · ≤10 km: <strong>' + t.in10 + '</strong> · ≤20 km: <strong>' + t.in20 + '</strong> (🚆 ' + t.nearRail + ' Rail · 🛣️ ' + t.nearHw + ' Hwy)</div>';
+        } else if (out) {
+          out.innerHTML = '<span style="color:var(--amb)">' + esc((t && t.error) || 'Location not found — try a nearby Town or 6-digit WB PIN.') + '</span>';
+        }
+      }).catch(e => { if (out) out.innerHTML = '<span style="color:var(--rose)">' + esc(e.message) + '</span>'; });
+    },
     searchPinMap() {
+      if (!requireP1Pro_('Interactive Pin Commute Map')) return;
       const q = String(($('pinMapInp')||{}).value || S.p1PinQ || '').trim();
       const rad = Number(($('pinMapRad')||{}).value) || S.p1PinRad || 25;
       const subj = ($('pinMapSubj')||{}).value || S.p1PinSubj || 'ALL';
@@ -3613,7 +3766,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       if (subj !== 'ALL' && q.length >= 3) {
         rpc('getP1PinTeaserCounts', [subj, q]).then(t => { if (t && t.ok) { S.p1Teaser = t; if (S.tab==='phase1'&&S.p1SubTab==='pinmap') renderP1SubBody_(); } }).catch(() => {});
       }
-      rpc('getP1SchoolPinMapData', [q, rad, subj, 'ALL']).then(res => {
+      rpc('getP1SchoolPinMapData', [q, rad, subj, 'ALL', { aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
         S.p1PinRes = res || { ok: false, error: 'No results' };
         if (S.tab === 'phase1' && S.p1SubTab === 'pinmap') renderP1SubBody_();
       }).catch(e => {
@@ -3928,8 +4081,9 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       rpc('verifySubhaAiPass', [code, S.devId]).then(res => {
         if (res && res.ok) {
           S.aiPass = code; S.proUnlocked = true;
-          try { localStorage.setItem('slst_ai_pass_v1', code); } catch (e) {}
-          toast('👑 Unified Pro Pass Activated!'); closeSheet(); renderHome(); if (S.section) renderSectionView();
+          S.p1SchoolsData = null; S.p1PinRes = null; S.p1ViewMode = 'split';
+          try { localStorage.setItem('slst_ai_pass_v1', code); localStorage.setItem('slst_p1_view_v10', 'split'); } catch (e) {}
+          toast('👑 Unified Pro Pass Activated — Map & Pro Controls Unlocked!'); closeSheet(); renderHome(); if (S.section) renderSectionView();
         } else toast((res && res.error) || 'Invalid Pass Code');
       }).catch(e => toast(e.message));
     },
