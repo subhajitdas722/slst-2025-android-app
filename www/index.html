@@ -2339,7 +2339,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         <input id="p1SchSearchInp" style="margin-bottom:8px" value="${esc(S.p1SchQ)}" placeholder="Search School Name, 8-digit Code, PIN…" oninput="APP.setP1SchQ(this.value)">
 
         <div class="p1m-lock-zone ${proOk ? '' : 'is-locked'}">
-          ${!proOk ? '<div class="p1m-lock-veil" onclick="APP.openProPass('buy')"><div class="p1m-lock-pill">🔒 PRO CONTROLS LOCKED<br>Tap to Unlock Interactive Map, 5–25 km Radius, GPS/PIN, Rail/Hwy &amp; Comparator →</div></div>' : ''}
+          ${!proOk ? '<div class="p1m-lock-veil" onclick="APP.openProPass(\'buy\')"><div class="p1m-lock-pill">🔒 PRO CONTROLS LOCKED<br>Tap to Unlock Interactive Map, 5–25 km Radius, GPS/PIN, Rail/Hwy &amp; Comparator →</div></div>' : ''}
           <div class="p1m-lock-inner">
             <div class="p1m-seg" style="margin-bottom:8px">
               <button class="${S.p1ViewMode==='split'?'active':''}" onclick="APP.setP1ViewMode('split')">⚡ Split</button>
@@ -2482,13 +2482,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     if (S.p1PinRes) {
       const pr = S.p1PinRes;
       if (pr.locked) {
-        resHtml += '<div class="card" style="text-align:center;border-color:var(--amb)"><div class="strong" style="color:var(--amb);margin-bottom:6px">🔒 Pro Pass Required</div><div class="muted" style="font-size:12px;margin-bottom:8px">' + esc(pr.error || 'Unlock Pro Pass to view Pin Commute Map.') + '</div><button class="btn btn-amb btn-sm" onclick="APP.openProPass('buy')">💳 Unlock Pro (₹25+)</button></div>';
+        resHtml += '<div class="card" style="text-align:center;border-color:var(--amb)"><div class="strong" style="color:var(--amb);margin-bottom:6px">🔒 Pro Pass Required</div><div class="muted" style="font-size:12px;margin-bottom:8px">' + esc(pr.error || 'Unlock Pro Pass to view Pin Commute Map.') + '</div><button class="btn btn-amb btn-sm" onclick="APP.openProPass(\'buy\')">💳 Unlock Pro (₹25+)</button></div>';
       } else if (!pr.ok || !pr.schools || !pr.schools.length) {
         resHtml += '<div class="card muted" style="text-align:center">' + esc(pr.error || ('No schools found within ' + S.p1PinRad + ' km. Try 50 km!')) + '</div>';
       } else {
         hasPinMap = true;
         S.lastMapSchools = pr.schools;
-        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="osm" class="' + (S.p1TileMode==='osm'?'active':'') + '" onclick="APP.setP1Tile('osm')">🗺️ OSM</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile('esri')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile('sat')">🛰️ Sat</button></div></div>' +
+        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="osm" class="' + (S.p1TileMode==='osm'?'active':'') + '" onclick="APP.setP1Tile(\'osm\')">🗺️ OSM</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile(\'esri\')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile(\'sat\')">🛰️ Sat</button></div></div>' +
           '<div class="p1m-legend"><span><i class="p1m-dot" style="background:#0284c7"></i>' + esc((pr.origin && pr.origin.label) || 'Origin') + '</span><span><i class="p1m-dot" style="background:#10b981"></i>M/F</span><span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span><span style="margin-left:auto" class="mono">' + pr.totalMatched + ' schools</span></div>' +
           '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
           pr.schools.slice(0, 40).map((s, i) => {
@@ -2501,14 +2501,14 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
               '<div class="muted" style="font-size:11px;margin:2px 0 6px">' + esc(s.subj) + ' (' + esc(s.med) + ' · ' + esc(s.gen) + ') · ' + esc(s.dist) + ' ' + esc(s.pin) + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div>' +
               '<div style="display:flex;gap:6px">' +
               '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.addMapTop15(' + i + ')">+ Top-15</button>' +
-              '<button class="btn btn-sm" onclick="APP.focusSchoolOnMap('' + esc(s.code) + '')">📍 Map</button>' +
+              '<button class="btn btn-sm" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>' +
               '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Route</a></div></div>';
           }).join('');
       }
     }
 
     const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s===S.p1PinSubj?' selected':'') + '>' + esc(s) + '</option>').join('');
-    const hubBtns = hubs.map(h => '<button class="rpill" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.quickPinHub('' + h + '')">📍 ' + h + '</button>').join('');
+    const hubBtns = hubs.map(h => '<button class="rpill" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.quickPinHub(\'' + h + '\')">📍 ' + h + '</button>').join('');
 
     box.innerHTML = `
       <div class="card" style="border-color:rgba(56,189,248,0.45)">
