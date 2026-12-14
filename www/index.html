@@ -259,6 +259,20 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .chat-b-acts{display:flex;align-items:center;gap:6px;margin-top:6px;padding-top:5px;border-top:1px dashed var(--border)}
 .studio-audio-el{width:100%;height:42px;border-radius:12px;outline:none;margin-bottom:9px}
 
+
+.xi-subrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:9px}
+.xi-qbtn{min-height:38px;border-radius:10px;border:1.2px solid rgba(56,189,248,0.48);background:var(--accent-bg);color:var(--text);font-size:11.2px;font-weight:800;cursor:pointer}
+.p1-sch-card{background:var(--card);border:1.3px solid var(--border);border-left:4px solid var(--em);border-radius:15px;padding:11px 12px}
+.p1-sch-card.taken{border-left-color:var(--rose);opacity:0.78}
+.p1-sch-card.pending{border-left-color:var(--amb)}
+.dv-row{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:12px;background:var(--card2);border:1.2px solid var(--border);margin-bottom:6px;cursor:pointer}
+.dv-row.done{border-color:rgba(52,211,153,0.5);background:var(--em-bg)}
+.dv-row input[type="checkbox"]{width:18px;height:18px;min-height:18px;margin-top:1px;accent-color:#10b981;flex-shrink:0}
+.p1-buf-bar{padding:10px 12px;border-radius:13px;border:1.3px solid var(--border);margin:8px 0}
+.p1-buf-safe{background:var(--em-bg);border-color:rgba(52,211,153,0.55)}
+.p1-buf-tight{background:var(--amb-bg);border-color:rgba(251,191,36,0.55)}
+.p1-buf-crit{background:var(--rose-bg);border-color:rgba(251,113,133,0.55)}
+
 </style>
 </head>
 <body>
@@ -269,7 +283,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.1.0 Neural Voice Edition</div>
+    <div class="sp-ver">v10.2.0 Phase-1 Counselling Edition</div>
   </div>
 
   <main id="homeView"></main>
@@ -433,6 +447,20 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     { id: 'browser',    label: '📱 Device Offline Voice' }
   ];
 
+
+  const P1_DV_ITEMS = [
+    { id: 'intim',  lbl: '২ কপি WBSSC Counselling Intimation Letter (প্রিন্টআউট)', req: true },
+    { id: 'idcard', lbl: 'Original Photo ID (Aadhaar / Voter / Passport / PAN)', req: true },
+    { id: 'mpadm',  lbl: 'Madhyamik Admit Card / বয়সের প্রামাণ্য নথি (Original)', req: true },
+    { id: 'acad',   lbl: 'HS + Graduation + PG সমস্ত মার্কশিট ও সার্টিফিকেট', req: true },
+    { id: 'bed',    lbl: 'B.Ed. মার্কশিট, সার্টিফিকেট + পাসের বছরের NCTE কপি', req: true },
+    { id: 'citiz',  lbl: 'নাগরিকত্ব হলফনামা (04.12.2026 WBSSC নির্দেশিকা)', req: true },
+    { id: 'caste',  lbl: 'OBC-NCL (18.05.2026+ ও পুরোনো) / SC / ST / EWS (2025-26)', req: false },
+    { id: 'pwd',    lbl: 'বৈধ PwD / PH সার্টিফিকেট (প্রযোজ্য হলে)', req: false },
+    { id: 'xerox',  lbl: '৪ কপি পাসপোর্ট ছবি + ২ সেট Self-Attested জেরক্স সেট', req: true },
+    { id: 'top15',  lbl: 'প্রিন্ট করা Top-15 স্কুল তালিকা + কালো/নীল পেন', req: true }
+  ];
+
   const ZONE_MAP = {
     '1': { name: 'Eastern', hq: 'Burdwan' },
     '2': { name: 'Northern', hq: 'Malda' },
@@ -496,6 +524,30 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     mcqAns: {}, excelDone: {}, vivaCat: 'ALL', vivaQ: '',
     chatMsgs: [],
     lastMapSchools: [],
+    p1SubTab: 'card',
+    p1Overview: null,
+    p1OvLoading: false,
+    p1LastCard: (function() { try { return JSON.parse(localStorage.getItem('slst_p1_last_card_v10') || 'null'); } catch (e) { return null; } })(),
+    p1Matches: [],
+    p1Subj: 'PHYSICS',
+    p1Med: 'ALL',
+    p1Gen: 'ALL',
+    p1Dist: 'ALL',
+    p1Stat: 'ALL',
+    p1SchQ: '',
+    p1SchoolsData: null,
+    p1SchLoading: false,
+    p1SchPage: 1,
+    p1SchedDay: 'ALL',
+    p1PinQ: localStorage.getItem('slst_p1_last_pin_v10') || '700091',
+    p1PinRad: 25,
+    p1PinSubj: 'ALL',
+    p1PinDist: 'ALL',
+    p1PinRes: null,
+    p1Teaser: null,
+    p1CommData: null,
+    p1CommBoard: 'ALL',
+    p1DvChecks: (function() { try { return JSON.parse(localStorage.getItem('slst_p1_dv_checks_v10') || '{}'); } catch (e) { return {}; } })(),
     upiPlan: 'month49'
   };
 
@@ -924,7 +976,11 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
           <span class="pill p-em">16–28 Dec · DK-7/2</span>
         </div>
         <div class="sc-desc">${bn ? 'রিভাইজড প্যানেল ও ওয়েটিং লিস্ট, CMR র‍্যাঙ্ক, ৩,৪৬০ স্কুল পিনকোড ম্যাপ, Top-15 স্কুল বিল্ডার ও ডিস্ট্রিক্ট সিট রাডার।' : 'Final Panel & Waiting CMR, Cutoff Matrix, 3,460 Schools Pin-Code Map, Top-15 Builder & Counselling Pro.'}</div>
-        <div class="sc-foot" style="color:var(--accent)"><span>${bn ? 'XI–XII বিভাগে প্রবেশ করুন' : 'Open Class XI–XII'}</span><span>→</span></div>
+        <div class="xi-subrow">
+          <button class="xi-qbtn" onclick="event.stopPropagation();APP.enter('XI–XII')">🏆 Merit List</button>
+          <button class="xi-qbtn" style="background:var(--amb-bg);border-color:rgba(251,191,36,0.5)" onclick="event.stopPropagation();APP.enter('XI–XII','phase1')">🏛️ Phase-1 Hall</button>
+          <button class="xi-qbtn" style="background:var(--em-bg);border-color:rgba(52,211,153,0.5)" onclick="event.stopPropagation();APP.enter('XI–XII','p1schools')">🏫 3,460 Schools</button>
+        </div>
       </div>
 
       <div class="sec-card sc-ix" onclick="APP.enter('IX–X')">
@@ -975,7 +1031,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.1.0</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.2.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -998,14 +1054,17 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     S.page = 1;
     S.filters = { zone: 'ALL', cCat: 'ALL', vCat: 'ALL', gen: 'ALL', exp: 'ALL', min: '', max: '' };
     S.scope = sec === 'XI–XII' ? 'panel' : 'all';
-    S.tab = (opt === 'prep') ? 'prep' : 'list';
+    if (opt === 'prep') S.tab = 'prep';
+    else if (opt === 'phase1') { S.tab = 'phase1'; S.p1SubTab = 'card'; }
+    else if (opt === 'p1schools') { S.tab = 'phase1'; S.p1SubTab = 'schools'; }
+    else S.tab = 'list';
 
     $('homeView').classList.add('hidden');
     $('secView').classList.remove('hidden');
     $('bottomNav').classList.remove('hidden');
 
     const subs = getSectionSubjects(sec);
-    const targetKey = (opt && opt !== 'prep') ? opt : (subs[0] ? subs[0].key : (sec === 'NTS' ? 'group_c_nts' : 'physics_pg'));
+    const targetKey = (opt && opt !== 'prep' && opt !== 'phase1' && opt !== 'p1schools') ? opt : (subs[0] ? subs[0].key : (sec === 'NTS' ? 'group_c_nts' : 'physics_pg'));
     renderTopAndBottomNav();
     if (S.tab === 'list') loadSubject(targetKey);
     else { S.activeSubject = subs.find(x => x.key === targetKey) || subs[0]; renderSectionView(); }
@@ -1383,54 +1442,512 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     `;
   }
 
+  function ensureP1Overview_(forceReload) {
+    if (S.p1Overview && !forceReload) return;
+    if (S.p1OvLoading) return;
+    S.p1OvLoading = true;
+    rpc('getP1OverviewAndTaken', []).then(res => {
+      S.p1OvLoading = false;
+      if (res && res.ok) {
+        S.p1Overview = res;
+        if (S.tab === 'phase1') renderSectionView();
+      }
+    }).catch(() => { S.p1OvLoading = false; });
+  }
+
+  function ensureP1Schools_(forceReload) {
+    if (!forceReload && S.p1SchoolsData && S.p1SchoolsData.subject === S.p1Subj && S.p1SchoolsData._med === S.p1Med && S.p1SchoolsData._gen === S.p1Gen) return;
+    if (S.p1SchLoading) return;
+    S.p1SchLoading = true;
+    if (S.tab === 'phase1' && S.p1SubTab === 'schools') renderP1SubBody_();
+    rpc('getP1SchoolsForSubject', [S.p1Subj, S.p1Med, S.p1Gen, { aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
+      S.p1SchLoading = false;
+      if (res && res.ok) {
+        res._med = S.p1Med; res._gen = S.p1Gen;
+        S.p1SchoolsData = res;
+        S.p1SchPage = 1;
+      } else {
+        S.p1SchoolsData = { ok: false, error: (res && res.error) || 'Subject unavailable', schools: [] };
+      }
+      if (S.tab === 'phase1' && S.p1SubTab === 'schools') renderP1SubBody_();
+    }).catch(e => {
+      S.p1SchLoading = false;
+      S.p1SchoolsData = { ok: false, error: e.message, schools: [] };
+      if (S.tab === 'phase1' && S.p1SubTab === 'schools') renderP1SubBody_();
+    });
+  }
+
+  function ensureP1Community_(forceReload) {
+    if (S.p1CommData && !forceReload) return;
+    rpc('getP1CommunityBoard', []).then(res => {
+      if (res && res.ok) {
+        S.p1CommData = res;
+        if (S.tab === 'phase1' && S.p1SubTab === 'hall') renderP1SubBody_();
+      }
+    }).catch(() => {});
+  }
+
   function renderPhase1Tab(body) {
+    ensureP1Overview_(false);
+    const ov = S.p1Overview;
+    const m = (ov && ov.meta) || { uniqueCandidates: 3318, vacancyPosts: 3460, takenVerified: 0, takenTotal: 0 };
+    const sub = S.p1SubTab || 'card';
+
+    const startMs = new Date('2026-12-16T10:00:00+05:30').getTime();
+    const diffH = Math.round((startMs - Date.now()) / 3600000);
+    const cdTxt = diffH > 24 ? (Math.floor(diffH / 24) + 'd ' + (diffH % 24) + 'h to Start') : (diffH > 0 ? (diffH + 'h to Start') : '🟢 COUNSELLING LIVE');
+
+    const tabs = [
+      ['card',     '🎫 My Call Card'],
+      ['schools',  '🏫 3,460 Schools'],
+      ['pinmap',   '🗺️ Pin Commute'],
+      ['top15',    '📋 Top-15 & DV'],
+      ['schedule', '📅 Schedule'],
+      ['hall',     '📡 Live Hall']
+    ];
+    const tabBtns = tabs.map(([id, lbl]) => '<button class="rpill ' + (sub===id?'active':'') + '" onclick="APP.setP1Tab(\'' + id + '\')">' + lbl + '</button>').join('');
+
     body.innerHTML = `
-      <div class="card" style="border-color:rgba(251,191,36,0.5)">
-        <div class="strong" style="font-size:14.8px;color:var(--amb);margin-bottom:5px">🎫 Phase-1 Call Card &amp; Seat Buffer Lookup</div>
-        <div class="search-bar" style="margin-bottom:7px">
-          <input id="p1CallInp" placeholder="Roll No or Name (14 Part-I Subjects)…">
+      <div class="card" style="padding:12px 13px;border-color:rgba(251,191,36,0.55);background:linear-gradient(135deg,rgba(245,158,11,0.16),var(--card) 62%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">
+          <span class="pill p-amb">🏛️ PHASE-1 (MEMO 2337)</span>
+          <span class="pill p-em mono">${cdTxt}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div>
+            <div class="strong" style="font-size:15.2px">Salt Lake DK-7/2 Counselling Hub</div>
+            <div class="muted" style="font-size:11.2px">16–28 Dec · ${m.uniqueCandidates.toLocaleString('en-IN')} Merit · ${m.vacancyPosts.toLocaleString('en-IN')} Schools · 🚩 ${m.takenTotal} Taken</div>
+          </div>
+          <a class="btn btn-em btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=22.5839,88.4192" title="Directions to WBSSC DK-7/2">🧭 Hall</a>
+        </div>
+      </div>
+
+      <div class="rail">${tabBtns}</div>
+      <div id="p1SubBody" style="display:flex;flex-direction:column;gap:10px"></div>
+    `;
+    renderP1SubBody_();
+  }
+
+  function renderP1SubBody_() {
+    const box = $('p1SubBody');
+    if (!box) return;
+    const sub = S.p1SubTab || 'card';
+    if (sub === 'card') renderP1CallCard_(box);
+    else if (sub === 'schools') renderP1SchoolsExplorer_(box);
+    else if (sub === 'pinmap') renderP1PinCommute_(box);
+    else if (sub === 'top15') renderP1Top15AndDv_(box);
+    else if (sub === 'schedule') renderP1ScheduleAndRegions_(box);
+    else if (sub === 'hall') renderP1LiveHall_(box);
+  }
+
+  function renderP1CallCard_(box) {
+    const c = S.p1LastCard;
+    let cardHtml = '';
+    if (S.p1Matches && S.p1Matches.length > 1) {
+      cardHtml = '<div class="card"><div class="strong" style="font-size:13.5px;margin-bottom:7px">🔍 Select Your Candidate (' + S.p1Matches.length + ' matches)</div>' +
+        S.p1Matches.map(m =>
+          '<button class="btn btn-block" style="justify-content:space-between;margin-bottom:6px;text-align:left" onclick="APP.lookupP1Card(\'' + esc(m.roll) + '\')">' +
+          '<span><strong>' + esc(m.name) + '</strong><br><span class="muted mono" style="font-size:10.8px">' + esc(m.roll) + ' · ' + esc(m.subject) + '</span></span>' +
+          '<span class="pill p-cyan mono">' + m.marks + '</span></button>'
+        ).join('') + '</div>';
+    } else if (c) {
+      const it = c.intel || {};
+      const buf = Number(it.homeBuffer || 0);
+      const bufCls = buf >= 15 ? 'p1-buf-safe' : (buf > 0 ? 'p1-buf-tight' : 'p1-buf-crit');
+      const bufLbl = buf >= 15 ? '🟢 COMFORTABLE HOME-REGION BUFFER' : (buf > 0 ? '🟡 TIGHT HOME-REGION BUFFER (Plan 15 Backups!)' : '🔴 HIGH COMPETITION — Prepare Neighbouring Regions!');
+      const distRows = (it.homeDistricts || []).slice(0, 8).map(d =>
+        '<span class="pill p-cyan" style="font-size:10.5px">' + esc(d.district) + ': <strong>' + d.posts + '</strong></span>'
+      ).join('');
+      const entryPills = (c.entries || []).map(e =>
+        '<span class="pill p-vio" style="font-size:10px">' + esc(e.cat) + ' (' + esc(e.gender) + ') · ' + esc(e.rank || ('SL ' + e.sl)) + '</span>'
+      ).join(' ');
+      const distBlock = distRows ? ('<div style="margin-bottom:9px"><div class="muted" style="font-size:10.8px;font-weight:700;margin-bottom:5px">HOME-REGION DISTRICT POSTS BREAKDOWN:</div><div style="display:flex;gap:5px;flex-wrap:wrap">' + distRows + '</div></div>') : '';
+
+      cardHtml = `
+        <div class="card" style="border-color:rgba(52,211,153,0.55)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+            <div>
+              <span class="pill p-em">🎫 OFFICIAL CALL CARD</span>
+              <div class="strong" style="font-size:17px;margin-top:4px">${esc(c.name)}</div>
+              <div class="muted mono" style="font-size:11.5px">Roll: ${esc(c.roll)} · DOB: ${esc(c.dob || '—')}</div>
+            </div>
+            <span class="score-chip mono">${c.marks}</span>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px">
+            <span class="pill p-cyan">${esc(c.subject)} (${esc(c.medium)})</span>
+            ${entryPills}
+          </div>
+          <div class="kpi-strip" style="margin-bottom:8px">
+            <div class="kpi-box"><div class="kpi-l">Reporting</div><div class="strong mono" style="font-size:13px;color:var(--amb);margin-top:3px">${esc(c.cdate)}</div><div class="kpi-s">${esc(c.ctime)}</div></div>
+            <div class="kpi-box"><div class="kpi-l">Day Queue</div><div class="kpi-v mono" style="font-size:16px;color:var(--accent)">#${c.dayQueuePos}</div><div class="kpi-s">of ${c.dayTotalCands}</div></div>
+            <div class="kpi-box"><div class="kpi-l">Est. Table</div><div class="strong mono" style="font-size:11.5px;color:var(--em);margin-top:4px">${esc(c.estCallWindow)}</div><div class="kpi-s">Approx.</div></div>
+          </div>
+          <div class="p1-buf-bar ${bufCls}">
+            <div class="strong" style="font-size:12.2px;margin-bottom:4px">${bufLbl}</div>
+            <div style="font-size:11.8px;line-height:1.55">
+              📍 <strong>${esc(c.homeRegion)}</strong> · Eligible Home Posts: <strong class="mono">${it.eligibleHomePosts || 0}</strong> · Remaining: <strong class="mono">${it.remainingHomePosts || 0}</strong> · Buffer: <strong class="mono">${buf >= 0 ? ('+' + buf) : buf}</strong><br>
+              👥 Ahead in Home Zone: <strong class="mono">${it.mfAheadHome || 0}</strong> (All-WB: ${it.mfAheadAll || 0}) · 🚩 Taken Home: <strong class="mono">${it.takenHome || 0}</strong> · Live Absentees: <strong class="mono">${it.liveAbsentees || 0}</strong>
+            </div>
+          </div>
+          ${distBlock}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+            <button class="btn btn-primary btn-sm" onclick="APP.openP1SubjectSchools('${esc(c.subject)}')">🏫 Browse ${esc(c.subject)}</button>
+            <button class="btn btn-em btn-sm" onclick="APP.speakP1CallCard()">🔊 Voice Briefing</button>
+            <a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=22.5839,88.4192">🧭 DK-7/2 Directions</a>
+            <button class="btn btn-sm" onclick="APP.setP1Tab('top15')">📋 Open DV Checklist</button>
+          </div>
+        </div>
+      `;
+    } else {
+      cardHtml = '<div class="card" style="text-align:center"><div class="muted" style="font-size:12.4px;line-height:1.55">Enter your <strong>12-digit Roll Number</strong> or <strong>Candidate Name</strong> above to unlock your Reporting Date, Queue Position, Estimated Table Call Window &amp; Home-Region Seat Buffer.<br><br><em>Saved automatically offline once searched!</em></div></div>';
+    }
+
+    const pinQuick = S.pinned && S.pinned.Roll_No
+      ? ('<button class="btn btn-sm" style="margin-top:7px" onclick="APP.lookupP1Card(\'' + esc(S.pinned.Roll_No) + '\')">📌 Use My Pinned Roll (' + esc(S.pinned.Roll_No) + ')</button>') : '';
+
+    box.innerHTML = `
+      <div class="card" style="border-color:rgba(251,191,36,0.45)">
+        <div class="strong" style="font-size:14.2px;color:var(--amb);margin-bottom:6px">🎫 Instant Phase-1 Call Card &amp; Seat Buffer</div>
+        <div class="search-bar">
+          <input id="p1CallInp" placeholder="12-digit Roll or Name (14 Part-I PG Subjects)…" onkeydown="if(event.key==='Enter')APP.lookupP1Card()">
           <button class="btn btn-amb btn-sm" onclick="APP.lookupP1Card()">Find</button>
         </div>
-        <div id="p1CallOut" class="muted" style="font-size:11.8px">Enter your Roll No to see Reporting Date, Queue Position, Est. Table Call Time &amp; Home-Region Buffer.</div>
+        ${pinQuick}
       </div>
-      <div class="card" style="border-color:rgba(56,189,248,0.45)">
-        <div class="strong" style="font-size:14.8px;color:var(--accent);margin-bottom:4px">🗺️ WB Pin-Code School Commute Finder (3,460 Schools)</div>
-        <div class="muted" style="font-size:11.4px;margin-bottom:8px">Type any 6-digit WB PIN (e.g. 700091, 713101) or Station (Howrah, Burdwan, Malda)</div>
-        <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:7px;margin-bottom:7px">
-          <input id="pinMapInp" placeholder="PIN or Station…" value="700091">
-          <select id="pinMapRad"><option value="10">≤ 10 km</option><option value="25" selected>≤ 25 km</option><option value="50">≤ 50 km</option></select>
+      <div id="p1CallStatus" class="muted" style="font-size:12px"></div>
+      ${cardHtml}
+    `;
+  }
+
+  function renderP1SchoolsExplorer_(box) {
+    ensureP1Schools_(false);
+    const ov = S.p1Overview;
+    const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
+      ? ov.vacancySubjects
+      : ['BENGALI','CHEMISTRY','COMPUTER SCIENCE','ECONOMICS','EDUCATION','ENGLISH','GEOGRAPHY','HISTORY','MATHEMATICS','PHILOSOPHY','PHYSICS','POLITICAL SCIENCE','SANSKRIT','SOCIOLOGY'];
+    const data = S.p1SchoolsData;
+    const meds = (data && data.mediums && data.mediums.length) ? data.mediums : ['BENGALI','ENGLISH','HINDI','URDU','NEPALI'];
+    const dists = (data && data.districts && data.districts.length) ? data.districts : [];
+
+    let listHtml = '';
+    if (S.p1SchLoading) {
+      listHtml = [1,2,3].map(() => '<div class="sk-card"><div class="sk-line" style="width:40%"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:65%;margin-bottom:0"></div></div>').join('');
+    } else if (!data || !data.ok) {
+      listHtml = '<div class="card muted" style="text-align:center">' + esc((data && data.error) || 'Select a subject above to load official schools.') + '</div>';
+    } else if (data.isUpcomingLocked) {
+      listHtml = '<div class="card" style="text-align:center;border-color:var(--amb)">' +
+        '<div class="strong" style="color:var(--amb);font-size:14.5px;margin-bottom:5px">🔒 ' + esc(data.subject) + ' (' + data.total + ' Schools — Phase-2 Preview)</div>' +
+        '<div class="muted" style="font-size:12px;margin-bottom:9px">Part-I (14 subjects · 3,460 schools) are 100% Free. Unlock Phase-2 school preview with your Counselling Pass.</div>' +
+        '<button class="btn btn-amb btn-sm" onclick="APP.openProPass(\'buy\')">🔑 Unlock via UPI QR</button></div>';
+    } else {
+      const q = (S.p1SchQ || '').trim().toLowerCase();
+      const filtered = (data.schools || []).filter(s => {
+        if (S.p1Dist !== 'ALL' && s.district !== S.p1Dist) return false;
+        if (S.p1Stat === 'OPEN' && s.takenStatus) return false;
+        if (S.p1Stat === 'TAKEN' && !s.takenStatus) return false;
+        if (q) {
+          const hay = (s.school + ' ' + s.code + ' ' + s.address + ' ' + s.district + ' ' + s.pin + ' ' + (s.stn || '')).toLowerCase();
+          if (hay.indexOf(q) < 0) return false;
+        }
+        return true;
+      });
+      const openCnt = filtered.filter(s => !s.takenStatus).length;
+      const takenCnt = filtered.length - openCnt;
+      const totP = Math.max(1, Math.ceil(filtered.length / 30));
+      if (S.p1SchPage > totP) S.p1SchPage = totP;
+      const st = (S.p1SchPage - 1) * 30;
+      const sl = filtered.slice(st, st + 30);
+      S._curP1Schools = filtered;
+
+      const cardsHtml = sl.length ? sl.map((s, idx) => {
+        const absIdx = st + idx;
+        const isT = s.takenStatus === 'VERIFIED', isP = s.takenStatus === 'PENDING';
+        const cls = isT ? 'taken' : (isP ? 'pending' : '');
+        const stPill = isT ? '<span class="pill p-rose">🚩 TAKEN</span>' : (isP ? '<span class="pill p-amb">⏳ PENDING</span>' : '<span class="pill p-em">🟢 OPEN</span>');
+        const multiPill = s.multi > 1 ? ('<span class="pill p-vio">×' + s.multi + ' Posts</span>') : '';
+        const proMeta = s.stn
+          ? ('<div class="muted" style="font-size:11px;margin-top:4px">🚆 ' + esc(s.stn) + ' (' + s.stnKm + ' km)' + (s.hw ? (' · 🛣️ ' + esc(s.hw) + ' (' + s.hwKm + ' km)') : '') + (s.hsStudents ? (' · 👨‍🎓 HS ' + s.hsStudents) : '') + '</div>') : '';
+        const mapQ = (s.lat && s.lng) ? (s.lat + ',' + s.lng) : encodeURIComponent(s.school + ', ' + s.district + ', West Bengal ' + s.pin);
+        const savedAlready = S.top15.some(x => x.code && x.code === s.code);
+        const takenBtn = !isT ? ('<button class="btn btn-sm" style="color:var(--rose)" onclick="APP.quickReportTakenIdx(' + absIdx + ')">🚩 Taken</button>') : '';
+        return '<div class="p1-sch-card ' + cls + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px">' +
+          '<div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap"><span class="pill p-cyan mono">' + esc(s.code) + '</span>' + stPill + multiPill + '</div>' +
+          '<span class="pill p-muted" style="font-size:10px">' + esc(s.gender) + '</span></div>' +
+          '<div class="strong" style="font-size:13.8px;line-height:1.3">' + esc(s.school) + '</div>' +
+          '<div class="muted" style="font-size:11.2px;margin-top:2px">📍 ' + esc(s.district) + ' · PIN ' + esc(s.pin) + ' · ' + esc(s.medium) + '</div>' +
+          '<div class="muted" style="font-size:10.8px">' + esc(s.address) + '</div>' + proMeta +
+          '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' +
+          '<button class="btn ' + (savedAlready ? 'btn-em' : 'btn-primary') + ' btn-sm" style="flex:1" onclick="APP.addP1SchTop15(' + absIdx + ')">' + (savedAlready ? '✓ In Top-15' : '+ Top-15') + '</button>' +
+          '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/search/?api=1&query=' + mapQ + '">🗺️ Map</a>' + takenBtn + '</div></div>';
+      }).join('') +
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">' +
+      '<button class="btn btn-sm" ' + (S.p1SchPage<=1?'disabled':'') + ' onclick="APP.stepP1SchPage(-1)">← Prev</button>' +
+      '<span class="muted mono" style="font-size:11.8px">Page ' + S.p1SchPage + '/' + totP + ' (' + filtered.length + ')</span>' +
+      '<button class="btn btn-sm" ' + (S.p1SchPage>=totP?'disabled':'') + ' onclick="APP.stepP1SchPage(1)">Next →</button></div>'
+      : '<div class="card muted" style="text-align:center">No schools match this filter.</div>';
+
+      listHtml = '<div class="kpi-strip">' +
+        '<div class="kpi-box"><div class="kpi-l">Matching</div><div class="kpi-v mono" style="color:var(--accent)">' + filtered.length + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">🟢 Open</div><div class="kpi-v mono" style="color:var(--em)">' + openCnt + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">🚩 Taken</div><div class="kpi-v mono" style="color:var(--rose)">' + takenCnt + '</div></div></div>' + cardsHtml;
+    }
+
+    const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s===S.p1Subj?' selected':'') + '>' + esc(s) + '</option>').join('');
+    const mOpts = meds.map(m => '<option value="' + esc(m) + '"' + (m===S.p1Med?' selected':'') + '>' + esc(m) + '</option>').join('');
+    const dOpts = dists.map(d => '<option value="' + esc(d) + '"' + (d===S.p1Dist?' selected':'') + '>' + esc(d) + '</option>').join('');
+
+    box.innerHTML = `
+      <div class="card" style="padding:11px">
+        <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
+          <select onchange="APP.setP1SchF('subj',this.value)">${sOpts}</select>
+          <select onchange="APP.setP1SchF('med',this.value)"><option value="ALL">All Med</option>${mOpts}</select>
         </div>
-        <button class="btn btn-primary btn-block btn-sm" onclick="APP.searchPinMap()">🔍 Find Nearest Schools &amp; Directions</button>
-        <div id="pinMapOut" style="margin-top:9px;display:flex;flex-direction:column;gap:7px"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:6px;margin-bottom:6px">
+          <select onchange="APP.setP1SchF('dist',this.value)"><option value="ALL">All Districts</option>${dOpts}</select>
+          <select onchange="APP.setP1SchF('gen',this.value)"><option value="ALL" ${S.p1Gen==='ALL'?'selected':''}>All Gender</option><option value="MALE/FEMALE" ${S.p1Gen==='MALE/FEMALE'?'selected':''}>M/F</option><option value="FEMALE" ${S.p1Gen==='FEMALE'?'selected':''}>Female Only</option></select>
+          <select onchange="APP.setP1SchF('stat',this.value)"><option value="ALL" ${S.p1Stat==='ALL'?'selected':''}>All</option><option value="OPEN" ${S.p1Stat==='OPEN'?'selected':''}>🟢 Open</option><option value="TAKEN" ${S.p1Stat==='TAKEN'?'selected':''}>🚩 Taken</option></select>
+        </div>
+        <input id="p1SchSearchInp" value="${esc(S.p1SchQ)}" placeholder="Search School Name, 8-digit Code, PIN, Address…" oninput="APP.setP1SchQ(this.value)">
       </div>
-      <div class="card" style="border-color:rgba(52,211,153,0.45)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
-          <div class="strong" style="font-size:14.5px;color:var(--em)">📋 My Top-15 School Preferences (${S.top15.length}/15)</div>
-          <button class="btn btn-em btn-sm" onclick="APP.printTop15()">🖨️ A4 Sheet</button>
+      ${listHtml}
+    `;
+  }
+
+  function renderP1PinCommute_(box) {
+    const ov = S.p1Overview;
+    const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
+      ? ov.vacancySubjects
+      : ['BENGALI','CHEMISTRY','ENGLISH','GEOGRAPHY','HISTORY','MATHEMATICS','PHYSICS'];
+    const hubs = ['700091','Barasat','Howrah','Burdwan','Midnapore','Malda','Siliguri'];
+
+    let resHtml = '';
+    if (S.p1Teaser && S.p1Teaser.ok) {
+      const t = S.p1Teaser;
+      resHtml += '<div class="card" style="padding:10px 12px;border-color:rgba(52,211,153,0.45);background:var(--em-bg)">' +
+        '<div class="strong" style="font-size:12.4px;color:var(--em);margin-bottom:4px">📍 ' + esc(t.subject) + ' Near ' + esc(t.label) + '</div>' +
+        '<div style="font-size:11.8px">≤6 km: <strong>' + t.in6 + '</strong> · ≤10 km: <strong>' + t.in10 + '</strong> · ≤20 km: <strong>' + t.in20 + '</strong> (🚆 ' + t.nearRail + ' Rail · 🛣️ ' + t.nearHw + ' Hwy)</div></div>';
+    }
+    if (S.p1PinRes) {
+      const pr = S.p1PinRes;
+      if (!pr.ok || !pr.schools || !pr.schools.length) {
+        resHtml += '<div class="card muted" style="text-align:center">' + esc(pr.error || ('No schools found within ' + S.p1PinRad + ' km. Try 50 km!')) + '</div>';
+      } else {
+        S.lastMapSchools = pr.schools;
+        resHtml += '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
+          pr.schools.slice(0, 40).map((s, i) => {
+            const kmCol = s.km != null ? (s.km <= 10 ? 'p-em' : (s.km <= 25 ? 'p-cyan' : 'p-amb')) : 'p-muted';
+            return '<div class="p1-sch-card">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px">' +
+              '<span class="pill p-cyan mono">' + esc(s.code) + '</span>' +
+              '<span class="pill ' + kmCol + ' mono">' + (s.km != null ? (s.km + ' km') : esc(s.dist)) + '</span></div>' +
+              '<div class="strong" style="font-size:13.4px">' + esc(s.name) + '</div>' +
+              '<div class="muted" style="font-size:11px;margin:2px 0 6px">' + esc(s.subj) + ' (' + esc(s.med) + ' · ' + esc(s.gen) + ') · ' + esc(s.dist) + ' ' + esc(s.pin) + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div>' +
+              '<div style="display:flex;gap:6px">' +
+              '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.addMapTop15(' + i + ')">+ Top-15</button>' +
+              '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Directions</a></div></div>';
+          }).join('');
+      }
+    }
+
+    const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s===S.p1PinSubj?' selected':'') + '>' + esc(s) + '</option>').join('');
+    const hubBtns = hubs.map(h => '<button class="rpill" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.quickPinHub(\'' + h + '\')">📍 ' + h + '</button>').join('');
+
+    box.innerHTML = `
+      <div class="card" style="border-color:rgba(56,189,248,0.45)">
+        <div class="strong" style="font-size:14.2px;color:var(--accent);margin-bottom:4px">🗺️ Home PIN / Station Commute Finder</div>
+        <div class="muted" style="font-size:11.2px;margin-bottom:8px">Find closest schools among 3,460 geocoded WB schools with road distance &amp; rail info.</div>
+        <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
+          <input id="pinMapInp" value="${esc(S.p1PinQ)}" placeholder="6-digit WB PIN or Station…">
+          <select id="pinMapRad" onchange="APP.setPinOpt('rad',this.value)"><option value="10" ${S.p1PinRad===10?'selected':''}>≤ 10 km</option><option value="25" ${S.p1PinRad===25?'selected':''}>≤ 25 km</option><option value="50" ${S.p1PinRad===50?'selected':''}>≤ 50 km</option><option value="100" ${S.p1PinRad===100?'selected':''}>≤ 100 km</option></select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+          <select id="pinMapSubj" onchange="APP.setPinOpt('subj',this.value)"><option value="ALL">All 14 Subjects</option>${sOpts}</select>
+          <button class="btn btn-primary btn-sm" onclick="APP.searchPinMap()">🔍 Find Nearest</button>
+        </div>
+        <div class="rail">${hubBtns}</div>
+      </div>
+      <div id="pinMapOut" style="display:flex;flex-direction:column;gap:8px">${resHtml}</div>
+    `;
+  }
+
+  function renderP1Top15AndDv_(box) {
+    const takenMap = {};
+    if (S.p1Overview && Array.isArray(S.p1Overview.takenList)) {
+      S.p1Overview.takenList.forEach(t => { takenMap[t.code] = t; });
+    }
+    const dvDone = P1_DV_ITEMS.filter(x => S.p1DvChecks[x.id]).length;
+    const dvPct = Math.round(100 * dvDone / P1_DV_ITEMS.length);
+    const dvRows = P1_DV_ITEMS.map(item => {
+      const chk = Boolean(S.p1DvChecks[item.id]);
+      const tag = item.req ? '<span class="pill p-rose" style="font-size:9px;margin-left:4px">MUST</span>' : '<span class="pill p-muted" style="font-size:9px;margin-left:4px">IF APP.</span>';
+      return '<label class="dv-row ' + (chk?'done':'') + '">' +
+        '<input type="checkbox" ' + (chk?'checked':'') + ' onchange="APP.toggleP1Dv(\'' + item.id + '\',this.checked)">' +
+        '<div style="font-size:12.2px;line-height:1.4"><span>' + esc(item.lbl) + '</span>' + tag + '</div></label>';
+    }).join('');
+
+    box.innerHTML = `
+      <div class="card" style="border-color:rgba(52,211,153,0.48)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px">
+          <div class="strong" style="font-size:14.4px;color:var(--em)">📋 My Top-15 Schools (${S.top15.length}/15)</div>
+          <div style="display:flex;gap:5px">
+            <button class="btn btn-sm" onclick="APP.syncTop15Taken()" title="Check Live Taken">🔄 Sync</button>
+            <button class="btn btn-sm" onclick="APP.shareTop15Wa()">💬 WA</button>
+            <button class="btn btn-em btn-sm" onclick="APP.printTop15()">🖨️ A4</button>
+          </div>
         </div>
         <div class="search-bar" style="margin-bottom:8px">
-          <input id="top15AddInp" placeholder="Add school manually…">
+          <input id="top15AddInp" placeholder="Add school name manually…">
           <button class="btn btn-primary btn-sm" onclick="APP.addManualTop15()">+ Add</button>
         </div>
-        <div id="top15Wrap">${renderTop15Html()}</div>
+        <div id="top15Wrap">${renderTop15Html(takenMap)}</div>
+      </div>
+
+      <div class="card" style="border-color:rgba(56,189,248,0.45)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <div class="strong" style="font-size:14.2px;color:var(--accent)">✅ Counselling Hall DV Checklist</div>
+          <span class="pill ${dvPct===100?'p-em':'p-amb'} mono">${dvDone}/${P1_DV_ITEMS.length} (${dvPct}%)</span>
+        </div>
+        <div class="bar-bg" style="margin-bottom:10px"><div class="bar-fg" style="width:${dvPct}%"></div></div>
+        ${dvRows}
       </div>
     `;
   }
 
-  function renderTop15Html() {
-    if (!S.top15.length) return '<div class="muted" style="font-size:12px">Tap <strong>+ Top-15</strong> on any school from the Pin-Code Finder above or add manually.</div>';
-    return S.top15.map((s, i) => `<div class="pref-item ${s.struck ? 'struck' : ''}">
-      <div style="min-width:0;flex:1">
-        <div class="strong" style="font-size:12.6px">#${i + 1}. ${esc(s.name)}</div>
-        <div class="muted" style="font-size:11px">${esc(s.dist || '')}${s.km != null ? (' · ' + s.km + ' km') : ''}${s.code ? (' · [' + esc(s.code) + ']') : ''}</div>
+  function renderP1ScheduleAndRegions_(box) {
+    const ov = S.p1Overview;
+    if (!ov) {
+      box.innerHTML = '<div class="sk-card"><div class="sk-line" style="width:55%"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:75%;margin-bottom:0"></div></div>';
+      ensureP1Overview_(true);
+      return;
+    }
+    const dates = [...new Set((ov.schedule || []).map(x => x.date))];
+    const schedFiltered = (ov.schedule || []).filter(x => S.p1SchedDay === 'ALL' || x.date === S.p1SchedDay);
+
+    const regRows = (ov.regions || []).map(r => {
+      const col = r.delta >= 0 ? 'var(--em)' : 'var(--rose)';
+      return '<tr><td><strong>' + esc(r.region.replace(' REGION','')) + '</strong></td><td class="num mono">' + r.candidates + '</td><td class="num mono">' + r.posts + '</td><td class="num mono strong" style="color:' + col + '">' + (r.delta>=0?('+'+r.delta):r.delta) + '</td></tr>';
+    }).join('');
+
+    const dOpts = dates.map(d => '<option value="' + esc(d) + '"' + (d===S.p1SchedDay?' selected':'') + '>' + esc(d) + '</option>').join('');
+    const schedRows = schedFiltered.map(s =>
+      '<tr onclick="APP.openP1SubjectSchools(\'' + esc(s.subject) + '\')" style="cursor:pointer">' +
+      '<td class="mono" style="font-size:11px"><strong>' + esc(s.date) + '</strong><div class="muted">' + esc(s.time) + '</div></td>' +
+      '<td><strong>' + esc(s.subject) + '</strong><div class="muted" style="font-size:10.5px">' + esc(s.medium) + ' · ' + s.uniqueCands + ' cands</div></td>' +
+      '<td class="num mono">' + s.minSl + '–' + s.maxSl + '</td></tr>'
+    ).join('');
+
+    const subjBtns = (ov.subjects || []).filter(s => !s.isUpcoming).map(s =>
+      '<button class="btn btn-block" style="justify-content:space-between;padding:8px 11px" onclick="APP.openP1SubjectSchools(\'' + esc(s.subject) + '\')">' +
+      '<span style="text-align:left"><strong>' + esc(s.subject) + '</strong><div class="muted" style="font-size:10.5px">' + s.candidates + ' Merit · ' + s.posts + ' Posts</div></span>' +
+      '<span class="pill ' + (s.buffer>=0?'p-em':'p-rose') + ' mono">' + (s.buffer>=0?('+'+s.buffer):s.buffer) + ' →</span></button>'
+    ).join('');
+
+    box.innerHTML = `
+      <div class="card">
+        <div class="strong" style="font-size:14.4px;color:var(--amb);margin-bottom:7px">🗺️ 5-Region Seat vs Merit Balance</div>
+        <table class="mtbl"><thead><tr><th>Region</th><th class="num">Merit</th><th class="num">Posts</th><th class="num">Buffer</th></tr></thead><tbody>${regRows}</tbody></table>
       </div>
-      <div style="display:flex;gap:4px;flex-shrink:0">
-        <button class="btn btn-sm" style="padding:4px 7px" onclick="APP.moveTop15(${i},-1)">▲</button>
-        <button class="btn btn-sm" style="padding:4px 7px" onclick="APP.moveTop15(${i},1)">▼</button>
-        <button class="btn btn-sm" style="padding:4px 7px;color:var(--amb)" onclick="APP.strikeTop15(${i})">${s.struck ? '↺' : '✕'}</button>
-        <button class="btn btn-sm" style="padding:4px 7px;color:var(--rose)" onclick="APP.delTop15(${i})">🗑</button>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px">
+          <div class="strong" style="font-size:14.4px;color:var(--accent)">📅 Official 16–28 Dec Schedule</div>
+          <select style="width:126px;min-height:34px;padding:4px 8px;font-size:11.5px" onchange="APP.setP1SchedDay(this.value)"><option value="ALL">All Dates (${dates.length})</option>${dOpts}</select>
+        </div>
+        <div style="max-height:300px;overflow-y:auto"><table class="mtbl"><thead><tr><th>Date · Shift</th><th>Subject · Med</th><th class="num">SL Range</th></tr></thead><tbody>${schedRows}</tbody></table></div>
       </div>
-    </div>`).join('');
+      <div class="card">
+        <div class="strong" style="font-size:14.4px;color:var(--em);margin-bottom:6px">📚 Subject-Wise Posts &amp; Buffer (Tap to Open)</div>
+        <div style="display:flex;flex-direction:column;gap:6px">${subjBtns}</div>
+      </div>
+    `;
+  }
+
+  function renderP1LiveHall_(box) {
+    ensureP1Community_(false);
+    const ov = S.p1Overview;
+    const taken = (ov && ov.takenList) || [];
+    const evs = (ov && ov.hallEvents && ov.hallEvents.list) || [];
+    const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length) ? ov.vacancySubjects : ['PHYSICS','MATHEMATICS','BENGALI','ENGLISH','HISTORY','GEOGRAPHY','CHEMISTRY'];
+    const posts = ((S.p1CommData && S.p1CommData.posts) || []).filter(p => S.p1CommBoard === 'ALL' || p.board === S.p1CommBoard);
+
+    const takenHtml = taken.length ? taken.slice(0, 15).map(t =>
+      '<div style="padding:7px 9px;border-radius:10px;background:var(--card2);margin-bottom:5px;font-size:11.6px">' +
+      '<div style="display:flex;justify-content:space-between;gap:5px"><strong class="mono">' + esc(t.code) + ' · ' + esc(t.subject) + '</strong><span class="pill ' + (t.status==='VERIFIED'?'p-rose':'p-amb') + '" style="font-size:9.5px">' + esc(t.status) + '</span></div>' +
+      '<div>' + esc(t.school) + ' (' + esc(t.district) + ')</div>' +
+      '<div class="muted" style="font-size:10.3px">' + esc(t.note) + ' · ' + esc(t.reportedAt) + '</div></div>'
+    ).join('') : '<div class="muted" style="font-size:11.8px">No schools reported taken yet — counselling starts 16 Dec 2026.</div>';
+
+    const evHtml = evs.length ? evs.slice(0, 8).map(e =>
+      '<div style="padding:6px 9px;border-radius:9px;background:var(--card2);margin-bottom:4px;font-size:11.4px"><strong>' + esc(e.subject) + '</strong> · ' + esc(e.type.split('_').join(' ')) + ' — ' + esc(e.note) + ' <span class="muted">(' + esc(e.at) + ')</span></div>'
+    ).join('') : '<div class="muted" style="font-size:11.5px">No live hall events logged yet.</div>';
+
+    const sOpts = subjs.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+    const commTabs = [['ALL','All'],['TRAVEL','🚌 Travel'],['STAY','🏨 Hotel/Stay'],['SWAP','🔄 Mutual']].map(([id,l]) =>
+      '<button class="rpill em ' + (S.p1CommBoard===id?'active':'') + '" style="min-height:32px;padding:4px 11px;font-size:11.5px" onclick="APP.setP1CommBoard(\'' + id + '\')">' + l + '</button>'
+    ).join('');
+
+    const commHtml = posts.length ? posts.slice(0, 15).map(p =>
+      '<div style="padding:9px;border-radius:11px;background:var(--card2);margin-bottom:6px;font-size:12px">' +
+      '<div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:3px"><span><span class="pill p-em" style="font-size:9.5px">' + esc(p.board) + '</span> <strong>' + esc(p.name) + '</strong></span><span class="muted" style="font-size:10px">' + esc(p.at) + '</span></div>' +
+      '<div>' + esc(p.fromDist) + (p.toVal ? (' → ' + esc(p.toVal)) : '') + ' · ' + esc(p.subject) + '</div>' +
+      (p.extra ? ('<div class="muted" style="font-size:11.3px;margin-top:2px">' + esc(p.extra) + '</div>') : '') +
+      (p.contact ? ('<div class="mono" style="font-size:11px;color:var(--accent);margin-top:3px">📞 ' + esc(p.contact) + '</div>') : '') + '</div>'
+    ).join('') : '<div class="muted" style="font-size:11.8px">No travel/stay posts yet — tap + Post to find co-travellers to Salt Lake DK-7/2!</div>';
+
+    box.innerHTML = `
+      <div class="card" style="border-color:rgba(251,113,133,0.48)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <div class="strong" style="font-size:14.2px;color:var(--rose)">🚩 Report School Taken (Live Hall)</div>
+          <button class="btn btn-sm" onclick="APP.refreshP1Hall()">🔄 Refresh</button>
+        </div>
+        <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:6px;margin-bottom:7px">
+          <input id="p1TknCode" placeholder="8-digit Code" maxlength="8" style="font-family:monospace">
+          <input id="p1TknNote" placeholder="Optional note (e.g. Taken SL #12)">
+        </div>
+        <button class="btn btn-amb btn-block btn-sm" onclick="APP.submitP1TakenForm()">🚩 Mark Vacancy Code TAKEN</button>
+        <div style="margin-top:9px;max-height:170px;overflow-y:auto">${takenHtml}</div>
+      </div>
+
+      <div class="card" style="border-color:rgba(192,132,252,0.45)">
+        <div class="strong" style="font-size:14.2px;color:var(--vio);margin-bottom:6px">📊 Log Absentee / Pool Switch</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">
+          <select id="p1EvType"><option value="ABSENT_OPTOUT">🚫 Absent / Opt-Out</option><option value="SWITCH_TO_GIRLS">♀️ Female → Girls Seat</option><option value="SWITCH_TO_MF">↔️ Female → M/F Seat</option></select>
+          <select id="p1EvSubj">${sOpts}</select>
+        </div>
+        <div class="search-bar" style="margin-bottom:8px">
+          <input id="p1EvNote" placeholder="Short note (e.g. SL 14 Absent)…">
+          <button class="btn btn-ai btn-sm" onclick="APP.submitP1HallEvent()">Log</button>
+        </div>
+        ${evHtml}
+      </div>
+
+      <div class="card" style="border-color:rgba(52,211,153,0.45)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+          <div class="strong" style="font-size:14.2px;color:var(--em)">🤝 Salt Lake Travel &amp; Stay Board</div>
+          <button class="btn btn-em btn-sm" onclick="APP.openP1CommPostSheet()">+ Post</button>
+        </div>
+        <div class="rail" style="margin-bottom:8px">${commTabs}</div>
+        ${commHtml}
+      </div>
+    `;
+  }
+
+  function renderTop15Html(takenMapOpt) {
+    const tMap = takenMapOpt || {};
+    if (!S.top15.length) return '<div class="muted" style="font-size:12px">Tap <strong>+ Top-15</strong> on any school in <strong>🏫 3,460 Schools</strong> or <strong>🗺️ Pin Commute</strong>, or add manually above.</div>';
+    return S.top15.map((s, i) => {
+      const liveT = s.code && tMap[s.code];
+      const isStruck = Boolean(s.struck || (liveT && liveT.status === 'VERIFIED'));
+      const tBadge = liveT ? (' <span class="pill p-rose" style="font-size:9px">🚩 ' + esc(liveT.status) + '</span>') : '';
+      return '<div class="pref-item ' + (isStruck ? 'struck' : '') + '">' +
+        '<div style="min-width:0;flex:1"><div class="strong" style="font-size:12.6px">#' + (i + 1) + '. ' + esc(s.name) + tBadge + '</div>' +
+        '<div class="muted" style="font-size:11px">' + esc(s.dist || '') + (s.km != null ? (' · ' + s.km + ' km') : '') + (s.code ? (' · [' + esc(s.code) + ']') : '') + '</div></div>' +
+        '<div style="display:flex;gap:4px;flex-shrink:0">' +
+        '<button class="btn btn-sm" style="padding:4px 7px" onclick="APP.moveTop15(' + i + ',-1)">▲</button>' +
+        '<button class="btn btn-sm" style="padding:4px 7px" onclick="APP.moveTop15(' + i + ',1)">▼</button>' +
+        '<button class="btn btn-sm" style="padding:4px 7px;color:var(--amb)" onclick="APP.strikeTop15(' + i + ')">' + (s.struck ? '↺' : '✕') + '</button>' +
+        '<button class="btn btn-sm" style="padding:4px 7px;color:var(--rose)" onclick="APP.delTop15(' + i + ')">🗑</button></div></div>';
+    }).join('');
   }
 
   function renderIxReportsTab(body) {
@@ -2030,63 +2547,205 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       const txt = 'WBSSC SLST 2025 Result: ' + r.Name + ' (Roll ' + r.Roll_No + ') | Score: ' + r.Total + ' | ' + r.Zone_Name + ' · ' + (r.Official_Rank || ('#' + r.SL_No)) + ' — Check yours: https://tinyurl.com/slst2025phy';
       window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
     },
-    lookupP1Card() {
-      const q = String(($('p1CallInp')||{}).value||'').trim();
-      const out = $('p1CallOut');
-      if (q.length < 3) { toast('Enter Roll No or Name'); return; }
-      if (out) out.textContent = '⏳ Searching 3,318 Phase-1 Merit records…';
+    setP1Tab(t) {
+      S.p1SubTab = t;
+      renderSectionView();
+      window.scrollTo(0, 0);
+    },
+    setPinOpt(k, v) {
+      if (k === 'rad') S.p1PinRad = Number(v) || 25;
+      else if (k === 'subj') S.p1PinSubj = v || 'ALL';
+    },
+    openP1SubjectSchools(subjName) {
+      S.p1Subj = String(subjName || 'PHYSICS').toUpperCase();
+      S.p1Med = 'ALL'; S.p1Gen = 'ALL'; S.p1Dist = 'ALL'; S.p1Stat = 'ALL'; S.p1SchQ = '';
+      S.p1SubTab = 'schools';
+      S.tab = 'phase1';
+      renderTopAndBottomNav();
+      renderSectionView();
+      window.scrollTo(0, 0);
+    },
+    lookupP1Card(overrideQ) {
+      const inp = $('p1CallInp');
+      const q = String(overrideQ || (inp && inp.value) || '').trim();
+      const st = $('p1CallStatus');
+      if (q.length < 3) { toast('Enter at least 3 chars of Name or 12-digit Roll'); return; }
+      if (inp) inp.value = q;
+      if (st) st.textContent = '⏳ Searching 3,318 Phase-1 Merit records…';
       rpc('lookupP1CandidateCard', [q]).then(res => {
-        if (!out) return;
-        if (!res || !res.ok || !res.card) { out.innerHTML = '<span style="color:var(--amb)">' + esc((res && res.error) || 'Not found in Phase-1 Part-I (14 subjects).') + '</span>'; return; }
-        const c = res.card;
-        out.innerHTML = '<div style="padding:10px;border-radius:11px;background:var(--card2);line-height:1.55">' +
-          '<div class="strong" style="color:var(--em)">' + esc(c.name) + ' (' + esc(c.roll) + ')</div>' +
-          '<div>📅 <strong>' + esc(c.cdate) + ' · ' + esc(c.ctime) + '</strong> · Queue #' + c.dayQueuePos + '/' + c.dayTotalCands + '</div>' +
-          '<div>⏱️ Est. Table Call: <strong>' + esc(c.estCallWindow) + '</strong> · Marks: <strong>' + c.marks + '</strong></div>' +
-          '<div>📍 ' + esc(c.homeRegion) + ' · Home Seat Buffer: <strong>' + (c.intel ? c.intel.homeBuffer : '—') + '</strong></div></div>';
-      }).catch(e => { if (out) out.textContent = 'Error: ' + e.message; });
+        if (st) st.textContent = '';
+        if (!res || !res.ok) {
+          toast((res && res.error) || 'Not found in Part-I (14 subjects)');
+          if (st) st.innerHTML = '<span style="color:var(--amb)">' + esc((res && res.error) || 'Not found in Phase-1 Part-I.') + '</span>';
+          return;
+        }
+        if (res.multiple && Array.isArray(res.matches) && res.matches.length > 1) {
+          S.p1Matches = res.matches;
+          renderP1SubBody_();
+          return;
+        }
+        if (res.card) {
+          S.p1Matches = [];
+          S.p1LastCard = res.card;
+          try { localStorage.setItem('slst_p1_last_card_v10', JSON.stringify(res.card)); } catch (e) {}
+          toast('🎫 Call Card loaded & saved offline!');
+          renderP1SubBody_();
+        }
+      }).catch(e => { if (st) st.textContent = 'Error: ' + e.message; });
+    },
+    speakP1CallCard() {
+      const c = S.p1LastCard;
+      if (!c) return;
+      const it = c.intel || {};
+      const msg = c.name + ', আপনার প্রথম পর্যায়ের কাউন্সেলিং তারিখ ' + c.cdate + ', সময় ' + c.ctime + ', স্থান সল্টলেক ডিকে সেভেন বাই টু। আপনার দিনের কিউ পজিশন ' + c.dayQueuePos + ' এবং আনুমানিক টেবিল কল সময় ' + c.estCallWindow + '। আপনার হোম জোন ' + c.homeRegion + '-এ যোগ্য পদ ' + (it.eligibleHomePosts || 0) + 'টি এবং বর্তমান সিট বাফার ' + (it.homeBuffer || 0) + '। শুভকামনা!';
+      playNeuralVoice(msg, { label: 'Phase-1 Call Briefing' });
+    },
+    setP1SchF(kind, val) {
+      if (kind === 'subj') { S.p1Subj = val; S.p1Dist = 'ALL'; S.p1SchPage = 1; ensureP1Schools_(true); return; }
+      if (kind === 'med')  { S.p1Med = val; S.p1SchPage = 1; ensureP1Schools_(true); return; }
+      if (kind === 'gen')  { S.p1Gen = val; S.p1SchPage = 1; ensureP1Schools_(true); return; }
+      if (kind === 'dist') { S.p1Dist = val; S.p1SchPage = 1; renderP1SubBody_(); return; }
+      if (kind === 'stat') { S.p1Stat = val; S.p1SchPage = 1; renderP1SubBody_(); return; }
+    },
+    setP1SchQ(v) {
+      S.p1SchQ = v; S.p1SchPage = 1; renderP1SubBody_();
+      const inp = $('p1SchSearchInp');
+      if (inp) { inp.focus(); inp.setSelectionRange(v.length, v.length); }
+    },
+    stepP1SchPage(d) { S.p1SchPage += d; renderP1SubBody_(); window.scrollTo(0, 0); },
+    addP1SchTop15(idx) {
+      const s = (S._curP1Schools || [])[idx];
+      if (!s) return;
+      if (S.top15.some(x => x.code && x.code === s.code)) { toast('Already in Top-15!'); return; }
+      if (S.top15.length >= 15) { toast('Top-15 list is full (15/15)'); return; }
+      S.top15.push({ code: s.code, name: s.school, dist: s.district, km: null, struck: false });
+      saveTop15();
+      toast('✅ Added ' + s.school.slice(0, 24) + ' to Top-15!');
+      renderP1SubBody_();
+    },
+    quickReportTakenIdx(idx) {
+      const s = (S._curP1Schools || [])[idx];
+      if (!s) return;
+      if (!confirm('Report school TAKEN in Salt Lake DK-7/2 Hall?\n\n' + s.code + ' — ' + s.school)) return;
+      rpc('reportP1SchoolTaken', [{ code: s.code, note: 'Reported via Mobile App' }]).then(res => {
+        toast((res && res.message) || '🚩 Reported TAKEN!');
+        ensureP1Overview_(true);
+        ensureP1Schools_(true);
+      }).catch(e => toast(e.message));
+    },
+    quickPinHub(h) {
+      S.p1PinQ = h;
+      if ($('pinMapInp')) $('pinMapInp').value = h;
+      APP.searchPinMap();
     },
     searchPinMap() {
-      const q = String(($('pinMapInp')||{}).value||'').trim();
-      const rad = Number(($('pinMapRad')||{}).value) || 25;
+      const q = String(($('pinMapInp')||{}).value || S.p1PinQ || '').trim();
+      const rad = Number(($('pinMapRad')||{}).value) || S.p1PinRad || 25;
+      const subj = ($('pinMapSubj')||{}).value || S.p1PinSubj || 'ALL';
+      S.p1PinQ = q; S.p1PinRad = rad; S.p1PinSubj = subj;
+      try { localStorage.setItem('slst_p1_last_pin_v10', q); } catch (e) {}
       const out = $('pinMapOut');
-      if (out) out.innerHTML = '<div class="muted">⏳ Finding nearest schools…</div>';
-      rpc('getP1SchoolPinMapData', [q, rad, 'ALL', 'ALL']).then(res => {
-        if (!out) return;
-        if (!res || !res.ok || !res.schools.length) { out.innerHTML = '<div class="muted">No schools within ' + rad + ' km. Try 50 km!</div>'; return; }
-        S.lastMapSchools = res.schools;
-        out.innerHTML = res.schools.slice(0, 25).map((s, i) =>
-          '<div style="padding:9px;border-radius:12px;background:var(--card2);border:1px solid var(--border)">' +
-          '<div style="display:flex;justify-content:space-between;gap:6px"><strong style="font-size:12.4px">' + esc(s.name) + '</strong><span class="pill p-em mono">' + (s.km != null ? s.km + ' km' : '') + '</span></div>' +
-          '<div class="muted" style="font-size:11px;margin:2px 0 6px">' + esc(s.dist) + ' · ' + esc(s.subj) + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div>' +
-          '<div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" onclick="APP.addMapTop15(' + i + ')">+ Top-15</button><a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Maps</a></div></div>'
-        ).join('');
-      }).catch(e => { if (out) out.textContent = 'Error: ' + e.message; });
+      if (out) out.innerHTML = '<div class="sk-card"><div class="sk-line" style="width:50%"></div><div class="sk-line" style="width:85%;margin-bottom:0"></div></div>';
+      S.p1Teaser = null;
+      if (subj !== 'ALL' && q.length >= 3) {
+        rpc('getP1PinTeaserCounts', [subj, q]).then(t => { if (t && t.ok) { S.p1Teaser = t; if (S.tab==='phase1'&&S.p1SubTab==='pinmap') renderP1SubBody_(); } }).catch(() => {});
+      }
+      rpc('getP1SchoolPinMapData', [q, rad, subj, 'ALL']).then(res => {
+        S.p1PinRes = res || { ok: false, error: 'No results' };
+        if (S.tab === 'phase1' && S.p1SubTab === 'pinmap') renderP1SubBody_();
+      }).catch(e => {
+        S.p1PinRes = { ok: false, error: e.message };
+        if (S.tab === 'phase1' && S.p1SubTab === 'pinmap') renderP1SubBody_();
+      });
     },
     addMapTop15(i) {
       const s = S.lastMapSchools[i];
       if (!s) return;
+      if (S.top15.some(x => x.code && x.code === s.code)) { toast('Already in Top-15!'); return; }
       if (S.top15.length >= 15) { toast('Top-15 full!'); return; }
       S.top15.push({ code: s.code, name: s.name, dist: s.dist, km: s.km, struck: false });
       saveTop15();
-      if ($('top15Wrap')) $('top15Wrap').innerHTML = renderTop15Html();
-      toast('✅ Added to Top-15!');
+      toast('✅ Added to Top-15 (' + S.top15.length + '/15)!');
     },
     addManualTop15() {
       const nm = String(($('top15AddInp')||{}).value||'').trim();
       if (!nm) return;
+      if (S.top15.length >= 15) { toast('Top-15 full!'); return; }
       S.top15.push({ name: nm, struck: false });
       saveTop15();
       $('top15AddInp').value = '';
-      if ($('top15Wrap')) $('top15Wrap').innerHTML = renderTop15Html();
+      renderP1SubBody_();
     },
-    moveTop15(i, d) { const j = i + d; if (j < 0 || j >= S.top15.length) return; const t = S.top15[i]; S.top15[i] = S.top15[j]; S.top15[j] = t; saveTop15(); if ($('top15Wrap')) $('top15Wrap').innerHTML = renderTop15Html(); },
-    strikeTop15(i) { if (S.top15[i]) { S.top15[i].struck = !S.top15[i].struck; saveTop15(); if ($('top15Wrap')) $('top15Wrap').innerHTML = renderTop15Html(); } },
-    delTop15(i) { S.top15.splice(i, 1); saveTop15(); if ($('top15Wrap')) $('top15Wrap').innerHTML = renderTop15Html(); },
+    moveTop15(i, d) { const j = i + d; if (j < 0 || j >= S.top15.length) return; const t = S.top15[i]; S.top15[i] = S.top15[j]; S.top15[j] = t; saveTop15(); renderP1SubBody_(); },
+    strikeTop15(i) { if (S.top15[i]) { S.top15[i].struck = !S.top15[i].struck; saveTop15(); renderP1SubBody_(); } },
+    delTop15(i) { S.top15.splice(i, 1); saveTop15(); renderP1SubBody_(); },
+    syncTop15Taken() {
+      toast('🔄 Syncing live TAKEN schools…');
+      ensureP1Overview_(true);
+    },
+    shareTop15Wa() {
+      if (!S.top15.length) { toast('Add schools to Top-15 first'); return; }
+      const txt = 'My WBSSC Phase-1 Top-15 Schools:\n' + S.top15.map((s, i) => (i + 1) + '. ' + s.name + (s.code ? (' [' + s.code + ']') : '') + (s.struck ? ' (TAKEN)' : '')).join('\n');
+      window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    },
     printTop15() {
       const w = window.open('', '_blank'); if (!w) { toast('Allow popup'); return; }
-      w.document.write('<html><body style="font-family:sans-serif;padding:20px"><h2>WBSSC Top-15 School Preferences</h2><ol>' + S.top15.map(s => '<li><strong>' + esc(s.name) + '</strong> (' + esc(s.dist || '') + ') ' + (s.struck ? '[TAKEN]' : '') + '</li>').join('') + '</ol><script>window.print();<\/script><\/body><\/html>');
+      w.document.write('<html><body style="font-family:sans-serif;padding:20px"><h2>WBSSC Phase-1 Top-15 School Preferences</h2><ol>' + S.top15.map(s => '<li><strong>' + esc(s.name) + '</strong> ' + (s.code ? ('[' + esc(s.code) + '] ') : '') + '(' + esc(s.dist || '') + ') ' + (s.struck ? '[TAKEN]' : '') + '</li>').join('') + '</ol><script>window.print();<\/script><\/body><\/html>');
       w.document.close();
+    },
+    toggleP1Dv(id, checked) {
+      S.p1DvChecks[id] = Boolean(checked);
+      try { localStorage.setItem('slst_p1_dv_checks_v10', JSON.stringify(S.p1DvChecks)); } catch (e) {}
+      renderP1SubBody_();
+    },
+    setP1SchedDay(d) { S.p1SchedDay = d; renderP1SubBody_(); },
+    refreshP1Hall() { toast('🔄 Refreshing live DK-7/2 feed…'); ensureP1Overview_(true); ensureP1Community_(true); },
+    submitP1TakenForm() {
+      const code = String(($('p1TknCode')||{}).value||'').replace(/\D/g, '');
+      const note = String(($('p1TknNote')||{}).value||'').trim();
+      if (code.length !== 8) { toast('Enter valid 8-digit Vacancy Code'); return; }
+      rpc('reportP1SchoolTaken', [{ code: code, note: note }]).then(res => {
+        toast((res && res.message) || '🚩 Reported TAKEN!');
+        if ($('p1TknCode')) $('p1TknCode').value = '';
+        if ($('p1TknNote')) $('p1TknNote').value = '';
+        ensureP1Overview_(true);
+      }).catch(e => toast(e.message));
+    },
+    submitP1HallEvent() {
+      const type = ($('p1EvType')||{}).value || 'ABSENT_OPTOUT';
+      const subject = ($('p1EvSubj')||{}).value || 'PHYSICS';
+      const note = String(($('p1EvNote')||{}).value||'').trim();
+      rpc('reportP1HallEvent', [{ type, subject, note }]).then(res => {
+        toast((res && res.message) || '✅ Logged!');
+        if ($('p1EvNote')) $('p1EvNote').value = '';
+        ensureP1Overview_(true);
+      }).catch(e => toast(e.message));
+    },
+    setP1CommBoard(b) { S.p1CommBoard = b; renderP1SubBody_(); },
+    openP1CommPostSheet() {
+      openSheet(`
+        <div class="sheet-head"><div class="strong" style="font-size:16px;color:var(--em)">🤝 Post to Salt Lake Travel / Stay Board</div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>
+        <select id="p1cB" style="margin-bottom:7px"><option value="TRAVEL">🚌 Travel Buddy to DK-7/2</option><option value="STAY">🏨 Salt Lake Hotel / Stay Share</option><option value="SWAP">🔄 Mutual Transfer Interest</option></select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px"><input id="p1cN" placeholder="Your Name"><input id="p1cS" value="${esc(S.p1Subj)}" placeholder="Subject"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px"><input id="p1cF" placeholder="From District (e.g. Malda)"><input id="p1cT" placeholder="Date / To (e.g. 16 Dec)"></div>
+        <input id="p1cE" placeholder="Details (train / hotel / preference)…" style="margin-bottom:7px">
+        <input id="p1cC" placeholder="Contact (WhatsApp / Telegram optional)" style="margin-bottom:9px">
+        <button class="btn btn-em btn-block" onclick="APP.submitP1CommPost()">✅ Post Now</button>
+      `);
+    },
+    submitP1CommPost() {
+      const name = String(($('p1cN')||{}).value||'').trim(), fromDist = String(($('p1cF')||{}).value||'').trim();
+      if (!name || !fromDist) { toast('Enter your Name & District'); return; }
+      rpc('submitP1CommunityPost', [{
+        board: $('p1cB').value, name, subject: $('p1cS').value, fromDist,
+        toVal: $('p1cT').value, extra: $('p1cE').value, contact: $('p1cC').value,
+        aiPass: S.aiPass, deviceId: S.devId
+      }]).then(res => {
+        toast((res && res.message) || '✅ Posted!');
+        if (res && res.boardData) S.p1CommData = res.boardData;
+        closeSheet();
+        if (S.tab === 'phase1' && S.p1SubTab === 'hall') renderP1SubBody_();
+      }).catch(e => toast(e.message));
     },
     filterIxReports(v) { S.ixRepQ = v; renderSectionView(); },
     submitExp() {
