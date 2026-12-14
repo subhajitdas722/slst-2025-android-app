@@ -1,48 +1,70 @@
-name: Deploy Web App to GitHub Pages
+name: Build Android APK
 
 on:
   push:
     branches: ["main"]
     paths:
       - "www/**"
-      - ".github/workflows/deploy-web.yml"
+      - "scripts/**"
+      - "capacitor.config.json"
+      - "package.json"
+      - ".github/workflows/build-apk.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  actions: read
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: "build-apk"
+  cancel-in-progress: true
 
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload www artifact
-        uses: actions/upload-pages-artifact@v5
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
         with:
-          path: "./www"
+          node-version: "22"
 
-  deploy:
-    needs: build
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Wait for artifact indexing
-        run: sleep 10
+      - name: Setup Java (JDK 21)
+        uses: actions/setup-java@v5
+        with:
+          distribution: "temurin"
+          java-version: "21"
 
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Generate & sync Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      # If your scripts/ folder contains an Android patch script (icons, manifest, back button),
+      # uncomment and match the exact filename below:
+      # - name: Run Android customization script
+      #   run: node scripts/patch-android.js
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/WBSSC-SLST-2025.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: WBSSC-SLST-2025-APK
+          path: release-apk/WBSSC-SLST-2025.apk
+          retention-days: 30
