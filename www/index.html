@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Hind+Siliguri:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <link id="p1LeafCss" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" defer></script>
   <style>
 :root{
   --bg:#060a14;--bg2:#0c1324;--card:#10192e;--card2:#16223d;--border:rgba(148,163,184,0.18);
@@ -272,9 +274,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .p1-buf-safe{background:var(--em-bg);border-color:rgba(52,211,153,0.55)}
 .p1-buf-tight{background:var(--amb-bg);border-color:rgba(251,191,36,0.55)}
 .p1-buf-crit{background:var(--rose-bg);border-color:rgba(251,113,133,0.55)}
-.p1m-map-wrap{position:relative;border-radius:15px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.5);background:#0b1324;height:290px;z-index:1}
+.p1m-map-wrap{position:relative;border-radius:15px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.5);background:#0f172a;height:310px;min-height:310px;width:100%;z-index:1}
 .p1m-map-wrap.is-full{height:60vh;min-height:400px}
-.p1m-map-canvas{width:100%;height:100%;z-index:1}
+.p1m-map-canvas{position:relative;width:100%;height:100%;min-height:310px;z-index:1}
+.p1m-tile-bar{position:absolute;top:8px;right:8px;z-index:500;display:flex;gap:4px;background:rgba(15,23,42,0.88);padding:3px;border-radius:10px;border:1px solid rgba(148,163,184,0.35);backdrop-filter:blur(4px)}
+.p1m-tile-bar button{border:0;background:transparent;color:#cbd5e1;font-size:10.5px;font-weight:800;padding:4px 7px;border-radius:7px;cursor:pointer}
+.p1m-tile-bar button.active{background:#0284c7;color:#fff}
+.p1m-map-msg{position:absolute;inset:0;z-index:450;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(11,19,36,0.78);color:#e2e8f0;font-size:12px;font-weight:700;text-align:center;padding:12px;pointer-events:none}
 .p1m-legend{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:6px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--border);font-size:10.6px;color:var(--muted)}
 .p1m-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:middle}
 .p1m-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px;border-radius:12px;background:var(--card2);border:1px solid var(--border)}
@@ -304,7 +310,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.3.0 Interactive Map Edition</div>
+    <div class="sp-ver">v10.3.1 Map Fix Edition</div>
   </div>
 
   <main id="homeView"></main>
@@ -582,6 +588,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     p1Only2x: false,
     p1NoFerry: false,
     p1CmpList: [],
+    p1TileMode: localStorage.getItem('slst_p1_tile_v10') || 'voyager',
     upiPlan: 'month49'
   };
 
@@ -1065,7 +1072,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.3.0</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.3.1</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1231,13 +1238,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   function renderSectionView(isLoading) {
     const body = $('secBody');
     if (!body) return;
+    if (S.tab !== 'phase1') destroyP1Map_();
     if (S.tab === 'list') renderListTab(body, isLoading);
     else if (S.tab === 'cutoffs') {
       if (S.section === 'NTS') renderNtsCutoffsTab(body);
       else renderXiCutoffsTab(body);
     }
     else if (S.tab === 'phase1') renderPhase1Tab(body);
-    if (S.tab !== 'phase1') destroyP1Map_();
     else if (S.tab === 'reports') renderIxReportsTab(body);
     else if (S.tab === 'audio') renderIxAudioTab(body);
     else if (S.tab === 'prep') renderNtsPrepTab(body);
@@ -1485,7 +1492,15 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       S.p1OvLoading = false;
       if (res && res.ok) {
         S.p1Overview = res;
-        if (S.tab === 'phase1') renderSectionView();
+        if (S.tab === 'phase1') {
+          if (S.p1SubTab === 'schools' && $('p1SchDynamic')) {
+            const dl = $('p1mPlaceList');
+            if (dl && Array.isArray(res.places)) dl.innerHTML = res.places.map(p => '<option value="' + esc(p[0]) + '"></option>').join('');
+            renderP1SchoolsDynamic_();
+          } else if (S.p1SubTab !== 'pinmap') {
+            renderSectionView();
+          }
+        }
       }
     }).catch(() => { S.p1OvLoading = false; });
   }
@@ -1494,7 +1509,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     if (!forceReload && S.p1SchoolsData && S.p1SchoolsData.subject === S.p1Subj && S.p1SchoolsData._med === S.p1Med && S.p1SchoolsData._gen === S.p1Gen) return;
     if (S.p1SchLoading) return;
     S.p1SchLoading = true;
-    if (S.tab === 'phase1' && S.p1SubTab === 'schools') renderP1SubBody_();
+    if (S.tab === 'phase1' && S.p1SubTab === 'schools' && $('p1SchDynamic')) renderP1SchoolsDynamic_();
     rpc('getP1SchoolsForSubject', [S.p1Subj, S.p1Med, S.p1Gen, { aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
       S.p1SchLoading = false;
       if (res && res.ok) {
@@ -1504,11 +1519,25 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       } else {
         S.p1SchoolsData = { ok: false, error: (res && res.error) || 'Subject unavailable', schools: [] };
       }
-      if (S.tab === 'phase1' && S.p1SubTab === 'schools') renderP1SubBody_();
+      if (S.tab === 'phase1' && S.p1SubTab === 'schools') {
+        const dSel = $('p1mDistSel');
+        if (dSel && res && Array.isArray(res.districts)) {
+          dSel.innerHTML = '<option value="ALL">All Districts</option>' + res.districts.map(d => '<option value="' + esc(d) + '"' + (d===S.p1Dist?' selected':'') + '>' + esc(d) + '</option>').join('');
+        }
+        const mSel = $('p1mMedSel');
+        if (mSel && res && Array.isArray(res.mediums) && res.mediums.length) {
+          mSel.innerHTML = '<option value="ALL">All Med</option>' + res.mediums.map(m => '<option value="' + esc(m) + '"' + (m===S.p1Med?' selected':'') + '>' + esc(m) + '</option>').join('');
+        }
+        if ($('p1SchDynamic')) renderP1SchoolsDynamic_();
+        else renderP1SubBody_();
+      }
     }).catch(e => {
       S.p1SchLoading = false;
       S.p1SchoolsData = { ok: false, error: e.message, schools: [] };
-      if (S.tab === 'phase1' && S.p1SubTab === 'schools') renderP1SubBody_();
+      if (S.tab === 'phase1' && S.p1SubTab === 'schools') {
+        if ($('p1SchDynamic')) renderP1SchoolsDynamic_();
+        else renderP1SubBody_();
+      }
     });
   }
 
@@ -1658,13 +1687,52 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   const P1_EST_LBL = ['Compact H.S. (~250–550)', 'Medium H.S. (~550–950)', 'Large H.S. (~900–1,600)'];
   const P1_FERRY_KEYS = ['GOSABA','SAGAR','PATHARPRATIMA','SANDESHKHALI','HINGALGANJ','SUNDARBAN','KULTALI','NAMKHANA','BASANTI','KAKDWIP','NAYAGRAM','BELPAHARI','BANDWAN','JHALDA','BAGHMUNDI','ARSHA','JAIGAON','KALCHINI','KUMARGRAM','SITAI'];
   let p1LeafLoaded = false, p1LeafLoading = false;
-  let p1MapInst = null, p1MapCanvasEl = null, p1MarkerLayer = null, p1CircleLayer = null, p1MarkerByCode = {};
+  let p1MapInst = null, p1MapCanvasEl = null, p1TileLayer = null, p1MarkerLayer = null, p1CircleLayer = null, p1MarkerByCode = {};
+  let p1LastMapArgs = null;
+
+  const P1_TILE_PROVIDERS = {
+    voyager: {
+      url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+      opts: { subdomains: 'abcd', maxZoom: 19, attribution: '© OpenStreetMap · CARTO' }
+    },
+    esri: {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      opts: { maxZoom: 18, attribution: '© Esri · OpenStreetMap' }
+    },
+    sat: {
+      url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      opts: { maxZoom: 18, attribution: '© Esri World Imagery' }
+    }
+  };
 
   function destroyP1Map_() {
     if (p1MapInst) {
       try { p1MapInst.remove(); } catch (e) {}
     }
-    p1MapInst = null; p1MapCanvasEl = null; p1MarkerLayer = null; p1CircleLayer = null; p1MarkerByCode = {};
+    p1MapInst = null; p1MapCanvasEl = null; p1TileLayer = null; p1MarkerLayer = null; p1CircleLayer = null; p1MarkerByCode = {};
+  }
+
+  function applyP1TileLayer_(mode) {
+    if (!p1MapInst || !window.L) return;
+    const key = P1_TILE_PROVIDERS[mode] ? mode : 'voyager';
+    S.p1TileMode = key;
+    try { localStorage.setItem('slst_p1_tile_v10', key); } catch (e) {}
+    if (p1TileLayer) {
+      try { p1MapInst.removeLayer(p1TileLayer); } catch (e) {}
+    }
+    const spec = P1_TILE_PROVIDERS[key];
+    let tileErrCnt = 0;
+    p1TileLayer = window.L.tileLayer(spec.url, spec.opts);
+    p1TileLayer.on('tileerror', () => {
+      tileErrCnt++;
+      if (tileErrCnt === 3 && key === 'voyager') {
+        applyP1TileLayer_('esri');
+      }
+    });
+    p1TileLayer.addTo(p1MapInst);
+    document.querySelectorAll('[data-mtile]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-mtile') === key);
+    });
   }
 
   function haversineKm_(aLat, aLng, bLat, bLng) {
@@ -1743,17 +1811,19 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     } catch (e) {}
   }
 
-  function ensureP1Leaflet_(cb) {
-    if (p1LeafLoaded && window.L) { cb(); return; }
-    if (p1LeafLoading) { setTimeout(() => ensureP1Leaflet_(cb), 220); return; }
+  function ensureP1Leaflet_(cb, msgElId) {
+    if (window.L) { p1LeafLoaded = true; p1LeafLoading = false; cb(); return; }
+    if (p1LeafLoading) { setTimeout(() => ensureP1Leaflet_(cb, msgElId), 200); return; }
     p1LeafLoading = true;
     const cssUrls = [
-      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'
+      'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
+      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css',
+      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
     ];
     const jsUrls = [
-      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
-      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'
+      'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
+      'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+      'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
     ];
     if (!document.getElementById('p1LeafCss')) {
       const link = document.createElement('link');
@@ -1764,13 +1834,24 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       document.head.appendChild(link);
     }
     const loadJs = idx => {
+      if (window.L) { p1LeafLoaded = true; p1LeafLoading = false; cb(); return; }
       const scr = document.createElement('script');
-      scr.src = jsUrls[idx];
-      scr.onload = () => { p1LeafLoaded = true; p1LeafLoading = false; cb(); };
-      scr.onerror = () => {
+      let settled = false;
+      const fail = () => {
+        if (settled) return;
+        settled = true;
         if (idx + 1 < jsUrls.length) loadJs(idx + 1);
-        else { p1LeafLoading = false; toast('Map library unavailable offline — using List view.'); }
+        else {
+          p1LeafLoading = false;
+          const m = msgElId ? $(msgElId) : null;
+          if (m) m.innerHTML = '⚠️ Map library blocked offline.<br><span style="font-size:11px;opacity:.8">Check internet or tap Google Maps on any school card.</span>';
+          toast('Map CDN blocked — check internet connection');
+        }
       };
+      const timer = setTimeout(fail, 6500);
+      scr.src = jsUrls[idx];
+      scr.onload = () => { clearTimeout(timer); if (!settled) { settled = true; p1LeafLoaded = true; p1LeafLoading = false; cb(); } };
+      scr.onerror = () => { clearTimeout(timer); fail(); };
       document.head.appendChild(scr);
     };
     loadJs(0);
@@ -1779,9 +1860,13 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
   function renderP1LeafletMap_(canvasId, schools, opts) {
     const canvas = $(canvasId);
     if (!canvas) return;
+    const msgId = canvasId + 'Msg';
+    p1LastMapArgs = { canvasId, schools, opts };
     ensureP1Leaflet_(() => {
       const elNow = $(canvasId);
       if (!elNow || !window.L) return;
+      const msgEl = $(msgId);
+      if (msgEl) msgEl.classList.add('hidden');
       if (p1MapInst && p1MapCanvasEl !== elNow) destroyP1Map_();
 
       const home = opts.homeLoc || null;
@@ -1792,12 +1877,9 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         const initLat = home ? home.lat : 22.9868;
         const initLng = home ? home.lng : 87.8550;
         const initZoom = home ? (radKm > 0 && radKm <= 6 ? 12 : (radKm > 0 && radKm <= 15 ? 11 : 10)) : 7;
-        p1MapInst = window.L.map(elNow, { zoomControl: true, tap: true }).setView([initLat, initLng], initZoom);
+        p1MapInst = window.L.map(elNow, { zoomControl: true, preferCanvas: true }).setView([initLat, initLng], initZoom);
         p1MapCanvasEl = elNow;
-        window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          maxZoom: 18,
-          attribution: '© OpenStreetMap'
-        }).addTo(p1MapInst);
+        applyP1TileLayer_(S.p1TileMode || 'voyager');
         p1CircleLayer = window.L.layerGroup().addTo(p1MapInst);
         p1MarkerLayer = window.L.layerGroup().addTo(p1MapInst);
 
@@ -1812,7 +1894,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
         }
       }
 
-      setTimeout(() => { try { if (p1MapInst) p1MapInst.invalidateSize(); } catch (e) {} }, 90);
+      [100, 380, 900].forEach(ms => setTimeout(() => { try { if (p1MapInst) p1MapInst.invalidateSize(); } catch (e) {} }, ms));
       p1MarkerLayer.clearLayers();
       p1CircleLayer.clearLayers();
       p1MarkerByCode = {};
@@ -1881,7 +1963,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
           p1MapInst.setView(bounds[0], 11);
         }
       }
-    });
+    }, msgId);
   }
 
   function getFilteredP1Schools_() {
@@ -1954,6 +2036,9 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
     if (cmpBadge) cmpBadge.textContent = String(S.p1CmpList.length);
 
     if (S.p1SchLoading) {
+      if (S.p1ViewMode !== 'list') {
+        renderP1LeafletMap_('p1mMapCanvas', [], { homeLoc: S.p1HomeLoc, spouseLoc: S.p1SpouseLoc, radiusKm: S.p1RadiusKm, allowTapPin: true });
+      }
       dyn.innerHTML = [1,2,3].map(() => '<div class="sk-card"><div class="sk-line" style="width:40%"></div><div class="sk-line" style="width:90%"></div><div class="sk-line" style="width:65%;margin-bottom:0"></div></div>').join('');
       return;
     }
@@ -2083,10 +2168,10 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 
         <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:6px;margin-bottom:6px">
           <select onchange="APP.setP1SchF('subj',this.value)">${sOpts}</select>
-          <select onchange="APP.setP1SchF('med',this.value)"><option value="ALL">All Med</option>${mOpts}</select>
+          <select id="p1mMedSel" onchange="APP.setP1SchF('med',this.value)"><option value="ALL">All Med</option>${mOpts}</select>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:6px;margin-bottom:7px">
-          <select onchange="APP.setP1SchF('dist',this.value)"><option value="ALL">All Districts</option>${dOpts}</select>
+          <select id="p1mDistSel" onchange="APP.setP1SchF('dist',this.value)"><option value="ALL">All Districts</option>${dOpts}</select>
           <select onchange="APP.setP1SchF('gen',this.value)"><option value="ALL" ${S.p1Gen==='ALL'?'selected':''}>All Gender</option><option value="MALE/FEMALE" ${S.p1Gen==='MALE/FEMALE'?'selected':''}>M/F</option><option value="FEMALE" ${S.p1Gen==='FEMALE'?'selected':''}>Girls Only</option></select>
           <select onchange="APP.setP1SchF('stat',this.value)"><option value="ALL" ${S.p1Stat==='ALL'?'selected':''}>All</option><option value="OPEN" ${S.p1Stat==='OPEN'?'selected':''}>🟢 Open</option><option value="TAKEN" ${S.p1Stat==='TAKEN'?'selected':''}>🚩 Taken</option></select>
         </div>
@@ -2147,6 +2232,12 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 
       <div id="p1mMapBox" class="p1m-map-wrap ${S.p1ViewMode==='list'?'hidden':''} ${S.p1ViewMode==='map'?'is-full':''}">
         <div id="p1mMapCanvas" class="p1m-map-canvas"></div>
+        <div id="p1mMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Interactive West Bengal Map…</div>
+        <div class="p1m-tile-bar">
+          <button type="button" data-mtile="voyager" class="${S.p1TileMode==='voyager'?'active':''}" onclick="APP.setP1Tile('voyager')">🗺️ Map</button>
+          <button type="button" data-mtile="esri" class="${S.p1TileMode==='esri'?'active':''}" onclick="APP.setP1Tile('esri')">🛣️ Street</button>
+          <button type="button" data-mtile="sat" class="${S.p1TileMode==='sat'?'active':''}" onclick="APP.setP1Tile('sat')">🛰️ Sat</button>
+        </div>
       </div>
       <div id="p1mMapLegend" class="p1m-legend ${S.p1ViewMode==='list'?'hidden':''}">
         <span><i class="p1m-dot" style="background:#0284c7"></i>Home</span>
@@ -2185,7 +2276,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       } else {
         hasPinMap = true;
         S.lastMapSchools = pr.schools;
-        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div></div>' +
+        resHtml += '<div class="p1m-map-wrap"><div id="p1PinMapCanvas" class="p1m-map-canvas"></div><div id="p1PinMapCanvasMsg" class="p1m-map-msg">🗺️ Loading Commute Map…</div><div class="p1m-tile-bar"><button type="button" data-mtile="voyager" class="' + (S.p1TileMode==='voyager'?'active':'') + '" onclick="APP.setP1Tile(\'voyager\')">🗺️ Map</button><button type="button" data-mtile="esri" class="' + (S.p1TileMode==='esri'?'active':'') + '" onclick="APP.setP1Tile(\'esri\')">🛣️ Street</button><button type="button" data-mtile="sat" class="' + (S.p1TileMode==='sat'?'active':'') + '" onclick="APP.setP1Tile(\'sat\')">🛰️ Sat</button></div></div>' +
           '<div class="p1m-legend"><span><i class="p1m-dot" style="background:#0284c7"></i>' + esc((pr.origin && pr.origin.label) || 'Origin') + '</span><span><i class="p1m-dot" style="background:#10b981"></i>M/F</span><span><i class="p1m-dot" style="background:#a855f7"></i>Girls</span><span style="margin-left:auto" class="mono">' + pr.totalMatched + ' schools</span></div>' +
           '<div class="muted" style="font-size:11.6px;padding:0 2px">Showing nearest <strong>' + Math.min(40, pr.schools.length) + '</strong> of <strong>' + pr.totalMatched + '</strong> schools' + (pr.origin ? (' from <strong>' + esc(pr.origin.label) + '</strong>') : '') + ':</div>' +
           pr.schools.slice(0, 40).map((s, i) => {
@@ -2231,6 +2322,8 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       renderP1LeafletMap_('p1PinMapCanvas', pr.schools, {
         homeLoc: origLoc, spouseLoc: null, radiusKm: origLoc ? S.p1PinRad : 0, allowTapPin: false
       });
+    } else if (!S.p1PinRes) {
+      setTimeout(() => APP.searchPinMap(), 60);
     }
   }
 
@@ -3062,6 +3155,9 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
       const it = c.intel || {};
       const msg = c.name + ', আপনার প্রথম পর্যায়ের কাউন্সেলিং তারিখ ' + c.cdate + ', সময় ' + c.ctime + ', স্থান সল্টলেক ডিকে সেভেন বাই টু। আপনার দিনের কিউ পজিশন ' + c.dayQueuePos + ' এবং আনুমানিক টেবিল কল সময় ' + c.estCallWindow + '। আপনার হোম জোন ' + c.homeRegion + '-এ যোগ্য পদ ' + (it.eligibleHomePosts || 0) + 'টি এবং বর্তমান সিট বাফার ' + (it.homeBuffer || 0) + '। শুভকামনা!';
       playNeuralVoice(msg, { label: 'Phase-1 Call Briefing' });
+    },
+    setP1Tile(mode) {
+      applyP1TileLayer_(mode);
     },
     setP1ViewMode(m) {
       S.p1ViewMode = m;
