@@ -355,6 +355,11 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .mct-tl-it{padding:8px 10px;border-radius:11px;background:var(--card2);border:1px solid var(--border)}
 .mct-tl-it.a-TODAY{border-color:rgba(251,113,133,0.65);background:var(--rose-bg)}
 
+
+.p1m-gmap-box{position:relative;width:100%;height:300px;border-radius:14px;overflow:hidden;border:1.4px solid rgba(56,189,248,0.48);background:#0b1324;margin:8px 0}
+.p1m-gmap-box iframe{width:100%;height:100%;border:0;display:block}
+.p1m-gmap-nokey{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;text-align:center;background:linear-gradient(145deg,#0f172a,#1e1b4b);color:#e2e8f0;gap:8px}
+
 </style>
 </head>
 <body>
@@ -365,7 +370,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.6 Live Court Tracker</div>
+    <div class="sp-ver">v10.4.7 Live Street View & Court</div>
   </div>
 
   <main id="homeView"></main>
@@ -652,6 +657,9 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     courtSheetTab: 'cases',
     courtFilter: 'all',
     courtTlNewest: true,
+    mapsEmbedKey: '',
+    p1PhotoSchool: null,
+    p1PhotoMode: 'place',
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
     ixOvCache: {},
@@ -1028,6 +1036,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         if (res.interviewAudio && Array.isArray(res.interviewAudio.chapters) && res.interviewAudio.chapters.length) S.audioChapters = res.interviewAudio.chapters;
         if (res.aiStatus) S.aiStatus = res.aiStatus;
         S.proUnlocked = Boolean(res.counsellingProUnlocked);
+        if (res.mapsEmbedKey) S.mapsEmbedKey = String(res.mapsEmbedKey).trim();
         const wait = Math.max(0, 950 - (Date.now() - t0));
         setTimeout(() => closeSplash(), wait);
       })
@@ -1191,7 +1200,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.6</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.7</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1753,6 +1762,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       S.p1OvLoading = false;
       if (res && res.ok) {
         S.p1Overview = res;
+        if (res.mapsEmbedKey) S.mapsEmbedKey = String(res.mapsEmbedKey).trim();
         if (S.tab === 'phase1') {
           if (S.p1SubTab === 'schools' && $('p1SchDynamic')) {
             const dl = $('p1mPlaceList');
@@ -2208,6 +2218,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
           '<div style="opacity:.8;font-size:11px;margin-bottom:6px">📍 ' + esc(dist) + ' · PIN ' + esc(s.pin || '—') + '</div>' +
           '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
           '<button type="button" onclick="APP.addP1SchCodeTop15(\'' + esc(s.code) + '\')" style="flex:1;padding:5px 8px;border-radius:8px;border:0;background:' + (saved ? '#059669' : '#10b981') + ';color:#fff;font-weight:800;font-size:11px;cursor:pointer">' + (saved ? '✓ In Top-15' : '+ Top-15') + '</button>' +
+          '<button type="button" onclick="APP.openP1PhotoSheet(\'' + esc(s.code) + '\')" style="padding:5px 8px;border-radius:8px;border:0;background:#7c3aed;color:#fff;font-weight:800;font-size:11px;cursor:pointer">📸 View</button>' +
           '<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + destQ + '" style="padding:5px 9px;border-radius:8px;background:#0284c7;color:#fff;text-decoration:none;font-weight:800;font-size:11px">🚗 Route</a>' +
           '</div></div>';
         m.bindPopup(popHtml).addTo(p1MarkerLayer);
@@ -2403,7 +2414,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         locBtn +
         (proOk ? ('<button class="btn ' + (inCmp ? 'btn-amb' : '') + ' btn-sm" style="padding:0 9px" onclick="APP.toggleP1CmpIdx(' + absIdx + ')">⚖️ ' + (inCmp ? '✓' : 'Cmp') + '</button>') : '<button class="btn btn-sm" style="padding:0 9px;color:var(--amb)" onclick="APP.openProPass(\'buy\')">🔒 Cmp</button>') +
         '<a class="btn btn-sm" style="padding:0 9px" target="_blank" href="https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + destQ + '">🚗</a>' +
-        tipBtn + takenBtn + '</div></div>';
+        '<button class="btn btn-sm" style="padding:0 8px;color:var(--em)" onclick="APP.openP1PhotoSheet(\'' + esc(s.code) + '\')" title="Live Google Maps &amp; 360° Street View">📸</button>' + tipBtn + takenBtn + '</div></div>';
     }).join('') +
     '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">' +
     '<button class="btn btn-sm" ' + (S.p1SchPage<=1?'disabled':'') + ' onclick="APP.stepP1SchPage(-1)">← Prev</button>' +
@@ -2642,6 +2653,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
               '<div style="display:flex;gap:6px">' +
               '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.addMapTop15(' + i + ')">+ Top-15</button>' +
               '<button class="btn btn-sm" onclick="APP.focusSchoolOnMap(\'' + esc(s.code) + '\')">📍 Map</button>' +
+              '<button class="btn btn-sm" style="color:var(--em)" onclick="APP.openP1PhotoSheet(\'' + esc(s.code) + '\')">📸</button>' +
               '<a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '">🧭 Route</a></div></div>';
           }).join('');
       }
@@ -4133,6 +4145,63 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px" id="mTipChips">' + chips.map(c => '<button type="button" class="p1m-tip-chip" onclick="this.classList.toggle(\'active\')">' + esc(c) + '</button>').join('') + '</div>' +
         '<textarea id="mTipNote" rows="3" maxlength="200" placeholder="Optional local tip (e.g., Girls mess 300m away, 10m Toto from station)…" style="margin-bottom:9px"></textarea>' +
         '<button class="btn btn-primary btn-block" onclick="APP.saveP1Tip()">✅ Save Ground-Reality Tip</button>'
+      );
+    },
+    openP1PhotoSheet(code) {
+      const s = (S._curP1Schools || []).find(x => x.code === code) || (S.lastMapSchools || []).find(x => x.code === code);
+      if (!s) { toast('School not loaded'); return; }
+      S.p1PhotoSchool = s;
+      if (!S.p1PhotoMode) S.p1PhotoMode = 'place';
+      APP.setP1PhotoTab(S.p1PhotoMode);
+    },
+    setP1PhotoTab(mode) {
+      S.p1PhotoMode = mode || 'place';
+      const s = S.p1PhotoSchool;
+      if (!s) return;
+      const nm = s.school || s.name || '';
+      const dist = s.district || s.dist || '';
+      const qStr = nm + ', ' + dist + ', West Bengal ' + (s.pin || '');
+      const qEnc = encodeURIComponent(qStr);
+      const pt = (s._lat && s._lng) ? { lat: s._lat, lng: s._lng } : resolveSchoolCoords_(s);
+      const key = String(S.mapsEmbedKey || (S.p1Overview && S.p1Overview.mapsEmbedKey) || '').trim();
+      const gMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + qEnc;
+      const gPanoUrl = pt ? ('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + pt.lat + ',' + pt.lng) : gMapsUrl;
+      const origQ = S.p1HomeLoc ? ('origin=' + S.p1HomeLoc.lat + ',' + S.p1HomeLoc.lng + '&') : '';
+      const gRouteUrl = 'https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + qEnc;
+
+      let frameHtml = '';
+      if (S.p1PhotoMode === 'streetview') {
+        if (key && pt) {
+          const svUrl = 'https://www.google.com/maps/embed/v1/streetview?key=' + encodeURIComponent(key) + '&location=' + pt.lat + ',' + pt.lng + '&heading=0&pitch=0&fov=90';
+          frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + svUrl + '"></iframe>';
+        } else {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🛣️</div><div class="strong" style="font-size:13.2px">360° Street View Panorama</div><div style="font-size:11.3px;opacity:.85;line-height:1.45">' +
+            (key ? 'Exact rooftop coordinates unavailable for Street View.' : 'Admin can add the free Google Maps Embed API key once in Website Admin Dashboard to unlock inline 360° Street View here.') +
+            '</div><a class="btn btn-primary btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Open 360° Street View</a></div>';
+        }
+      } else if (S.p1PhotoMode === 'satellite') {
+        const satUrl = key
+          ? ('https://www.google.com/maps/embed/v1/place?key=' + encodeURIComponent(key) + '&q=' + qEnc + '&maptype=satellite&zoom=17')
+          : ('https://maps.google.com/maps?q=' + qEnc + '&t=k&z=17&ie=UTF8&iwloc=B&output=embed');
+        frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + satUrl + '"></iframe>';
+      } else {
+        const plUrl = key
+          ? ('https://www.google.com/maps/embed/v1/place?key=' + encodeURIComponent(key) + '&q=' + qEnc + '&maptype=roadmap&zoom=16')
+          : ('https://maps.google.com/maps?q=' + qEnc + '&t=m&z=16&ie=UTF8&iwloc=B&output=embed');
+        frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + plUrl + '"></iframe>';
+      }
+
+      openSheet(
+        '<div class="sheet-head"><div><span class="pill p-em" style="font-size:9.5px">🗺️ GOOGLE MAPS LIVE PREVIEW</span><div class="strong" style="font-size:14.8px;margin-top:3px">' + esc(nm) + '</div><div class="muted mono" style="font-size:10.8px">' + esc(s.code) + ' · ' + esc(dist) + ' ' + esc(s.pin || '') + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        '<div class="seg-bar" style="margin-bottom:8px">' +
+        '<button class="seg-btn ' + (S.p1PhotoMode==='place'?'active':'') + '" onclick="APP.setP1PhotoTab(\'place\')">🗺️ Place</button>' +
+        '<button class="seg-btn ' + (S.p1PhotoMode==='streetview'?'active':'') + '" onclick="APP.setP1PhotoTab(\'streetview\')">🛣️ 360° Street</button>' +
+        '<button class="seg-btn ' + (S.p1PhotoMode==='satellite'?'active':'') + '" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Satellite</button></div>' +
+        '<div class="p1m-gmap-box">' + frameHtml + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">' +
+        '<a class="btn btn-primary btn-sm" target="_blank" href="' + gMapsUrl + '">📸 Photos &amp; Reviews</a>' +
+        '<a class="btn btn-em btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Full Street View</a>' +
+        '<a class="btn btn-sm" style="grid-column:1/-1" target="_blank" href="' + gRouteUrl + '">🚗 Open Directions in Google Maps</a></div>'
       );
     },
     saveP1Tip() {
