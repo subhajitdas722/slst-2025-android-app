@@ -360,6 +360,12 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .p1m-gmap-box iframe{width:100%;height:100%;border:0;display:block}
 .p1m-gmap-nokey{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;text-align:center;background:linear-gradient(145deg,#0f172a,#1e1b4b);color:#e2e8f0;gap:8px}
 
+
+.ix-m-dual{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}
+.ix-m-dbox{padding:8px 9px;border-radius:11px;background:var(--card2);border:1.3px solid var(--border)}
+.ix-m-dbox.is-own{border-color:rgba(52,211,153,0.55);background:var(--em-bg)}
+.ix-m-dbox.is-gen{border-color:rgba(192,132,252,0.52);background:var(--vio-bg)}
+
 </style>
 </head>
 <body>
@@ -370,7 +376,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.7 Live Street View & Court</div>
+    <div class="sp-ver">v10.4.8 Dual-Path IX-X Predictor</div>
   </div>
 
   <main id="homeView"></main>
@@ -660,6 +666,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     mapsEmbedKey: '',
     p1PhotoSchool: null,
     p1PhotoMode: 'place',
+    ixBoardAvg: 17.5,
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
     ixOvCache: {},
@@ -1200,7 +1207,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.7</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.8</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1548,10 +1555,9 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         if (S.section === 'XI–XII') {
           if (r.List_Type === 'WAITING') { cls = 'st-wait'; badge = '🟡 WAITING'; }
         } else if (S.section === 'IX–X') {
-          const rat = r.Vacancies > 0 ? (r.SL_No / r.Vacancies) : 1;
-          if (rat <= 0.85) { cls = 'st-safe'; badge = '🟢 Safe ≤0.85×'; }
-          else if (rat <= 1.15) { cls = 'st-wait'; badge = '🟡 Decider 1.0×'; }
-          else { cls = 'st-tie'; badge = '🟠 Comeback'; }
+          const ixT = computeMobIxTarget_(r);
+          cls = ixT.cls;
+          badge = ixT.badge + ' · ' + ixT.needPill;
         } else {
           if (r.Cutoff > 0 && r.Total > r.Cutoff) { cls = 'st-safe'; badge = '🟢 Above Cutoff'; }
           else { cls = 'st-tie'; badge = '🟠 Cutoff Tie'; }
@@ -1600,6 +1606,133 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     }
 
     body.innerHTML = subjRail + medRail + segHtml + kpiHtml + searchHtml + `<div id="mobCardsWrap" style="display:flex;flex-direction:column;gap:9px">${listHtml}</div>`;
+  }
+
+  function getMobPoolMeta_(med, vCat, vGen, fallbackScore, fallbackVac) {
+    const pRows = S.panelRows
+      .filter(x => x.Medium === med && x.Vacancy_Category === vCat && x.Vacancy_Gender === vGen)
+      .slice()
+      .sort((a, b) => (b.Total - a.Total) || (b.OMR - a.OMR) || (b.Academic - a.Academic) || (b.Experience - a.Experience) || (a.SL_No - b.SL_No));
+    const vac = Number(fallbackVac) || (pRows[0] && Number(pRows[0].Vacancies)) || pRows.length || 1;
+    const called = pRows.length || vac;
+    const safeIdx = Math.min(vac, pRows.length) - 1;
+    const safe1x = safeIdx >= 0 ? pRows[safeIdx].Total : (Number(fallbackScore) || 0);
+    const cut80 = (pRows.length ? pRows[pRows.length - 1].Total : 0) || safe1x;
+    const spread = Math.max(0, safe1x - cut80);
+    const overRatio = vac > 0 ? (called / vac) : 1.6;
+    const belowNear = pRows.filter(x => x.Total <= safe1x && x.Total >= safe1x - 2).length;
+    const densityRatio = vac > 0 ? (belowNear / vac) : 0.6;
+    const isUnder = called > 0 && called <= vac;
+    const selShift = isUnder ? 0.15 : +Math.min(0.95, Math.max(0.25,
+      0.22 + (spread <= 1 ? 0.38 : spread === 2 ? 0.2 : 0.06) + Math.max(0, overRatio - 1.6) * 0.4 + Math.max(0, densityRatio - 0.5) * 0.25
+    )).toFixed(2);
+    return { vac, called, safe1x, cut80, spread, selShift, isUnder, hasRows: pRows.length > 0 };
+  }
+
+  function computeMobIxTarget_(r, customAvgOpt) {
+    const bm = getMobPoolMeta_(r.Medium, r.Vacancy_Category, r.Vacancy_Gender, Number(r.Cutoff) || r.Total, Number(r.Vacancies) || 0);
+    const sl = Number(r.SL_No) || 1;
+    const ratio = bm.vac > 0 ? (sl / bm.vac) : 1;
+    const typAvg = customAvgOpt != null ? Number(customAvgOpt) : (S.ixBoardAvg || 17.5);
+    const calcNeed = (pm, extra, avg) => {
+      const predCut = +(pm.safe1x + avg + pm.selShift + (extra || 0)).toFixed(2);
+      const req = Math.max(0, Math.min(20.5, +(predCut - r.Total).toFixed(2)));
+      return { predCut, req };
+    };
+    const gMod = calcNeed(bm, 0, 16.0);
+    const gReal = calcNeed(bm, 0, typAvg);
+    const gHigh = calcNeed(bm, 0, 18.5);
+
+    const cCat = String(r.Candidate_Category || '').trim().toUpperCase();
+    const vCat = String(r.Vacancy_Category || '').trim().toUpperCase();
+    const isUrMig = Boolean(vCat === 'GEN' && cCat && cCat !== 'GEN');
+
+    if (isUrMig) {
+      const candPools = [{ gen: r.Vacancy_Gender, meta: getMobPoolMeta_(r.Medium, cCat, r.Vacancy_Gender, bm.cut80, 0) }];
+      if (String(r.Candidate_Gender || '').toUpperCase() === 'FEMALE' && r.Vacancy_Gender !== 'FEMALE') {
+        const fm = getMobPoolMeta_(r.Medium, cCat, 'FEMALE', bm.cut80, 0);
+        if (fm.hasRows && fm.vac > 0) candPools.push({ gen: 'FEMALE', meta: fm });
+      }
+      const urPeers = S.panelRows.filter(x => x.Medium === r.Medium && String(x.Vacancy_Category || '').toUpperCase() === 'GEN' && String(x.Candidate_Category || '').toUpperCase() === cCat);
+      const estFb = Math.round(urPeers.length * 0.60);
+
+      let best = null;
+      candPools.forEach(cp => {
+        const om = cp.meta;
+        const urRatio = om.vac > 0 ? (estFb / om.vac) : 0;
+        const maxCap = Math.max(0, bm.safe1x - om.safe1x);
+        const urShift = om.isUnder ? 0.2 : +Math.min(maxCap, Math.max(0.35, Math.min(2.2, urRatio * 2.3))).toFixed(2);
+        const oMod = calcNeed(om, urShift, 16.0);
+        const oReal = calcNeed(om, urShift, typAvg);
+        const oHigh = calcNeed(om, urShift, 18.5);
+        if (!best || oReal.predCut < best.real.predCut) {
+          best = { gen: cp.gen, meta: om, urShift, mod: oMod, real: oReal, high: oHigh };
+        }
+      });
+
+      const om = best.meta;
+      const nReal = best.real.req;
+      const ownCushion = +(r.Total - (om.safe1x + best.urShift)).toFixed(1);
+      const badge = nReal <= 14.5 ? ('🛡️ Safe via ' + cCat) : (nReal <= 17.5 ? ('🟡 Decider (' + cCat + ')') : ('🟠 Tight (' + cCat + ')'));
+      const cls = nReal <= 14.5 ? 'st-safe' : (nReal <= 17.5 ? 'st-wait' : 'st-tie');
+      const needPill = (nReal <= 13.5 ? '≤' : '') + nReal.toFixed(1) + '/20 (' + cCat + ')';
+      return {
+        isUrMig: true, ownCat: cCat, ownGen: best.gen, ownVac: om.vac, ownSafe1x: om.safe1x, ownUrShift: best.urShift,
+        ownCushion, urPeersCount: urPeers.length,
+        nStrict: best.mod.req, nReal, nLenient: best.high.req,
+        predMod: best.mod.predCut, predReal: best.real.predCut, predHigh: best.high.predCut,
+        genSafe1x: bm.safe1x, genNeedMod: gMod.req, genNeedReal: gReal.req, genNeedHigh: gHigh.req,
+        genPredReal: gReal.predCut,
+        badge, cls, needPill
+      };
+    }
+
+    const nReal = gReal.req;
+    const badge = ratio <= 0.85 ? '🟢 Safe ≤0.85×' : (ratio <= 1.15 ? '🟡 Decider 1.0×' : '🟠 Comeback');
+    const cls = ratio <= 0.85 ? 'st-safe' : (ratio <= 1.15 ? 'st-wait' : 'st-tie');
+    const needPill = nReal > 20 ? '>20/20' : ((nReal <= 13 ? '≤' : '') + nReal.toFixed(1) + '/20');
+    return {
+      isUrMig: false, vac: bm.vac, called: bm.called, safe1x: bm.safe1x,
+      cushion: +(r.Total - bm.safe1x).toFixed(1),
+      nStrict: gMod.req, nReal, nLenient: gHigh.req,
+      predMod: gMod.predCut, predReal: gReal.predCut, predHigh: gHigh.predCut,
+      badge, cls, needPill
+    };
+  }
+
+  function renderMobIxTargetCardHtml_(r) {
+    const t = computeMobIxTarget_(r, S.ixBoardAvg);
+    const fmt = v => v > 20 ? '>20 (GEN WL)' : (v <= 0 ? 'Any Score 🔒' : (v.toFixed(1) + '/20'));
+    const fmtOwn = v => v > 20 ? '>20' : (v <= 0 ? 'Any 🔒' : ((v <= 12.5 ? '≤' : '') + v.toFixed(1) + '/20'));
+    if (t.isUrMig) {
+      return '<div class="card" style="padding:11px;margin-bottom:10px;border-color:rgba(52,211,153,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(124,58,237,0.1))">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">' +
+        '<span class="strong" style="font-size:12.8px;color:var(--em)">🎯 Dual-Path Interview Target (' + esc(t.ownCat) + ' in GEN)</span>' +
+        '<span class="pill p-em">' + esc(t.badge) + '</span></div>' +
+        '<div class="muted" style="font-size:11.2px;line-height:1.48;margin-bottom:6px">Called in <strong>GEN</strong>, so even if you miss the GEN final cutoff, you automatically fall back to your <strong>' + esc(t.ownCat) + ' (' + esc(t.ownGen) + ') Final Panel</strong> (+' + t.ownCushion + ' cushion above adj. ' + esc(t.ownCat) + ' 1.0×):</div>' +
+        '<div class="ix-m-dual">' +
+        '<div class="ix-m-dbox is-own"><div class="strong" style="font-size:11.2px;color:var(--em)">🛡️ ' + esc(t.ownCat) + ' Panel Safety</div>' +
+        '<div style="font-size:10.5px;margin-top:3px">Mod (16.0): <strong class="mono">' + fmtOwn(t.nStrict) + '</strong><br>' +
+        'Typ (' + S.ixBoardAvg.toFixed(1) + '): <strong class="mono" style="color:var(--em);font-size:12.5px">' + fmtOwn(t.nReal) + '</strong><br>' +
+        'High (18.5): <strong class="mono">' + fmtOwn(t.nLenient) + '</strong></div></div>' +
+        '<div class="ix-m-dbox is-gen"><div class="strong" style="font-size:11.2px;color:var(--vio)">★ GEN Seat Upgrade</div>' +
+        '<div style="font-size:10.5px;margin-top:3px">Mod (16.0): <strong class="mono">' + fmt(t.genNeedMod) + '</strong><br>' +
+        'Typ (' + S.ixBoardAvg.toFixed(1) + '): <strong class="mono" style="color:var(--vio);font-size:12.5px">' + fmt(t.genNeedReal) + '</strong><br>' +
+        'High (18.5): <strong class="mono">' + fmt(t.genNeedHigh) + '</strong></div></div></div>' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span class="muted" style="font-size:10.8px;white-space:nowrap">🎚️ Board Avg: <strong class="mono" style="color:var(--accent)">' + S.ixBoardAvg.toFixed(1) + '</strong></span>' +
+        '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div></div>';
+    }
+    return '<div class="card" style="padding:11px;margin-bottom:10px;border-color:rgba(56,189,248,0.45)">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">' +
+      '<span class="strong" style="font-size:12.8px;color:var(--accent)">🎯 IX–X Interview Marks Needed (/20)</span>' +
+      '<span class="pill ' + (t.cls==='st-safe'?'p-em':(t.cls==='st-wait'?'p-amb':'p-rose')) + '">' + esc(t.badge) + '</span></div>' +
+      '<div class="muted" style="font-size:11.2px;margin-bottom:6px">1.0× Boundary: <strong class="mono">' + t.safe1x + '/80</strong> · Est. Cutoff (' + S.ixBoardAvg.toFixed(1) + ' avg): <strong class="mono">' + t.predReal.toFixed(1) + '/100</strong></div>' +
+      '<div class="kpi-strip" style="margin-bottom:6px">' +
+      '<div class="kpi-box" style="padding:6px 4px"><div class="kpi-l">Mod (16.0)</div><div class="strong mono" style="font-size:13px;color:var(--em)">' + fmt(t.nStrict) + '</div></div>' +
+      '<div class="kpi-box" style="padding:6px 4px;border-color:var(--accent)"><div class="kpi-l">Typ (' + S.ixBoardAvg.toFixed(1) + ')</div><div class="strong mono" style="font-size:13.5px;color:var(--accent)">' + fmt(t.nReal) + '</div></div>' +
+      '<div class="kpi-box" style="padding:6px 4px"><div class="kpi-l">High (18.5)</div><div class="strong mono" style="font-size:13px;color:var(--amb)">' + fmt(t.nLenient) + '</div></div></div>' +
+      '<div style="display:flex;align-items:center;gap:8px"><span class="muted" style="font-size:10.8px;white-space:nowrap">🎚️ Board Avg: <strong class="mono" style="color:var(--accent)">' + S.ixBoardAvg.toFixed(1) + '</strong></span>' +
+      '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div></div>';
   }
 
   function openCandSheet(filteredIdx) {
@@ -1661,6 +1794,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <div class="strong" style="font-size:12.4px;margin-bottom:4px">📍 Pool: ${esc(r.Zone_Name)} · ${esc(r.Medium)} · ${esc(r.Vacancy_Category)} (${esc(r.Vacancy_Gender)})</div>
         <div class="muted" style="font-size:11.6px">Pool Listed: <strong>${samePool.length}</strong>${r.Vacancies ? (' · Vac: <strong>' + r.Vacancies + '</strong>') : ''}${r.Cutoff ? (' · Cutoff: <strong>' + r.Cutoff + '</strong>') : ''}</div>
       </div>
+      ${S.section === 'IX–X' ? ('<div id="mobIxTgtWrap">' + renderMobIxTargetCardHtml_(r) + '</div>') : ''}
       ${(function() {
         if (S.section !== 'IX–X') return '';
         const ov = getCurIxOv_();
@@ -3642,6 +3776,11 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       toast('আপডেট ব্যানার বন্ধ করা হয়েছে');
     },
     openCand: openCandSheet, closeSheet, openFilterSheet, openAiSheet,
+    onMobIxSlider(v) {
+      S.ixBoardAvg = Math.min(19.5, Math.max(14.0, Number(v) || 17.5));
+      const w = $('mobIxTgtWrap');
+      if (w && window.__curCand && S.section === 'IX–X') w.innerHTML = renderMobIxTargetCardHtml_(window.__curCand);
+    },
     openProPass: openProPassSheet, openRadarSheet, openPulseSheet, openAlertSheet,
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
     openCourtSheet,
