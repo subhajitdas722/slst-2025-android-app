@@ -208,7 +208,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .bnav-btn.active::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;border-radius:99px;background:var(--accent)}
 
 .sheet-bd{
-  position:fixed;inset:0;z-index:500;background:rgba(2,6,23,0.74);backdrop-filter:blur(5px);
+  position:fixed;inset:0;z-index:1200;background:rgba(2,6,23,0.74);backdrop-filter:blur(5px);
   display:flex;align-items:flex-end;justify-content:center;
 }
 .sheet-bd.hidden{display:none}
@@ -274,7 +274,7 @@ html[data-theme="sunlight"] .sec-card{background:#fff !important;border:2px soli
 .p1-buf-safe{background:var(--em-bg);border-color:rgba(52,211,153,0.55)}
 .p1-buf-tight{background:var(--amb-bg);border-color:rgba(251,191,36,0.55)}
 .p1-buf-crit{background:var(--rose-bg);border-color:rgba(251,113,133,0.55)}
-.p1m-map-wrap{position:relative;border-radius:15px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.5);background:#0f172a;height:310px;min-height:310px;width:100%;z-index:1}
+.p1m-map-wrap{position:relative;border-radius:15px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.5);background:#0f172a;height:310px;min-height:310px;width:100%;z-index:1;isolation:isolate}
 .p1m-map-wrap.is-full{height:60vh;min-height:400px}
 .p1m-map-canvas{position:relative;width:100%;height:100%;min-height:310px;z-index:1}
 .p1m-tile-bar{position:absolute;top:8px;right:8px;z-index:500;display:flex;gap:4px;background:rgba(15,23,42,0.88);padding:3px;border-radius:10px;border:1px solid rgba(148,163,184,0.35);backdrop-filter:blur(4px)}
@@ -376,7 +376,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.8 Dual-Path IX-X Predictor</div>
+    <div class="sp-ver">v10.4.10 Auto Rooftop 360° SV</div>
   </div>
 
   <main id="homeView"></main>
@@ -666,6 +666,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     mapsEmbedKey: '',
     p1PhotoSchool: null,
     p1PhotoMode: 'place',
+    p1SvCache: {},
     ixBoardAvg: 17.5,
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
@@ -1207,7 +1208,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.8</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.10</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -4301,22 +4302,42 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       const dist = s.district || s.dist || '';
       const qStr = nm + ', ' + dist + ', West Bengal ' + (s.pin || '');
       const qEnc = encodeURIComponent(qStr);
-      const pt = (s._lat && s._lng) ? { lat: s._lat, lng: s._lng } : resolveSchoolCoords_(s);
+      const svInfo = S.p1SvCache[s.code] || null;
+      const pt = (svInfo && svInfo.lat && svInfo.lng) ? { lat: svInfo.lat, lng: svInfo.lng } : ((s._lat && s._lng) ? { lat: s._lat, lng: s._lng } : resolveSchoolCoords_(s));
       const key = String(S.mapsEmbedKey || (S.p1Overview && S.p1Overview.mapsEmbedKey) || '').trim();
       const gMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + qEnc;
-      const gPanoUrl = pt ? ('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + pt.lat + ',' + pt.lng) : gMapsUrl;
+      const gPanoUrl = (svInfo && svInfo.panoLat && svInfo.panoLng)
+        ? ('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + svInfo.panoLat + ',' + svInfo.panoLng)
+        : (pt ? ('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + pt.lat + ',' + pt.lng) : gMapsUrl);
       const origQ = S.p1HomeLoc ? ('origin=' + S.p1HomeLoc.lat + ',' + S.p1HomeLoc.lng + '&') : '';
       const gRouteUrl = 'https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + qEnc;
 
       let frameHtml = '';
       if (S.p1PhotoMode === 'streetview') {
-        if (key && pt) {
+        if (!key) {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🛣️</div><div class="strong" style="font-size:13.2px">360° Street View Panorama</div><div style="font-size:11.3px;opacity:.85;line-height:1.45">Admin can add the free Google Maps Embed API key once in Website Admin Dashboard to unlock inline 360° Street View here.</div><a class="btn btn-primary btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Open 360° Street View</a></div>';
+        } else if (!svInfo) {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:26px">🛰️</div><div class="strong" style="font-size:13px">Locating Exact School Gate &amp; Nearest Road…</div><div style="font-size:11px;opacity:.82">Auto-upgrading to rooftop GPS &amp; snapping to nearest 360° panorama</div></div>';
+          const reqCode = s.code;
+          rpc('resolveP1SchoolStreetView', [reqCode]).then(res => {
+            const resolved = (res && res.ok) ? res : { ok: true, code: reqCode, lat: pt ? pt.lat : 0, lng: pt ? pt.lng : 0, svStatus: 'EMBED_ONLY' };
+            S.p1SvCache[reqCode] = resolved;
+            if (resolved.lat && resolved.lng && resolved.prec === 2) { s._lat = resolved.lat; s._lng = resolved.lng; s.lat = resolved.lat; s.lng = resolved.lng; }
+            if (S.p1PhotoSchool && S.p1PhotoSchool.code === reqCode && S.p1PhotoMode === 'streetview') APP.setP1PhotoTab('streetview');
+          }).catch(() => {
+            S.p1SvCache[reqCode] = { ok: true, code: reqCode, lat: pt ? pt.lat : 0, lng: pt ? pt.lng : 0, svStatus: 'EMBED_ONLY' };
+            if (S.p1PhotoSchool && S.p1PhotoSchool.code === reqCode && S.p1PhotoMode === 'streetview') APP.setP1PhotoTab('streetview');
+          });
+        } else if (svInfo.svStatus === 'NO_COVERAGE') {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🌾</div><div class="strong" style="font-size:13.2px">No Street View Car Coverage (1.5 km)</div><div style="font-size:11.2px;opacity:.85;line-height:1.45">Google has not photographed this interior village road yet. Tap Satellite for an overhead view or Photos for user-uploaded campus pictures!</div><button class="btn btn-primary btn-sm" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Open Satellite</button></div>';
+        } else if (svInfo.svStatus === 'PANO_OK' && svInfo.panoId) {
+          const svUrl = 'https://www.google.com/maps/embed/v1/streetview?key=' + encodeURIComponent(key) + '&pano=' + encodeURIComponent(svInfo.panoId) + '&heading=0&pitch=0&fov=90';
+          frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + svUrl + '"></iframe>';
+        } else if (pt && pt.lat && pt.lng) {
           const svUrl = 'https://www.google.com/maps/embed/v1/streetview?key=' + encodeURIComponent(key) + '&location=' + pt.lat + ',' + pt.lng + '&heading=0&pitch=0&fov=90';
           frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + svUrl + '"></iframe>';
         } else {
-          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🛣️</div><div class="strong" style="font-size:13.2px">360° Street View Panorama</div><div style="font-size:11.3px;opacity:.85;line-height:1.45">' +
-            (key ? 'Exact rooftop coordinates unavailable for Street View.' : 'Admin can add the free Google Maps Embed API key once in Website Admin Dashboard to unlock inline 360° Street View here.') +
-            '</div><a class="btn btn-primary btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Open 360° Street View</a></div>';
+          frameHtml = '<div class="p1m-gmap-nokey"><a class="btn btn-primary btn-sm" target="_blank" href="' + gMapsUrl + '">📸 Open Google Maps</a></div>';
         }
       } else if (S.p1PhotoMode === 'satellite') {
         const satUrl = key
@@ -4330,8 +4351,12 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + plUrl + '"></iframe>';
       }
 
+      const svTag = (S.p1PhotoMode === 'streetview' && svInfo && svInfo.svStatus === 'PANO_OK')
+        ? ('✅ 360° SNAPPED · ' + (svInfo.panoDistM || 0) + 'm')
+        : '🗺️ GOOGLE MAPS LIVE PREVIEW';
+
       openSheet(
-        '<div class="sheet-head"><div><span class="pill p-em" style="font-size:9.5px">🗺️ GOOGLE MAPS LIVE PREVIEW</span><div class="strong" style="font-size:14.8px;margin-top:3px">' + esc(nm) + '</div><div class="muted mono" style="font-size:10.8px">' + esc(s.code) + ' · ' + esc(dist) + ' ' + esc(s.pin || '') + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        '<div class="sheet-head"><div><span class="pill p-em" style="font-size:9.5px">' + svTag + '</span><div class="strong" style="font-size:14.8px;margin-top:3px">' + esc(nm) + '</div><div class="muted mono" style="font-size:10.8px">' + esc(s.code) + ' · ' + esc(dist) + ' ' + esc(s.pin || '') + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
         '<div class="seg-bar" style="margin-bottom:8px">' +
         '<button class="seg-btn ' + (S.p1PhotoMode==='place'?'active':'') + '" onclick="APP.setP1PhotoTab(\'place\')">🗺️ Place</button>' +
         '<button class="seg-btn ' + (S.p1PhotoMode==='streetview'?'active':'') + '" onclick="APP.setP1PhotoTab(\'streetview\')">🛣️ 360° Street</button>' +
