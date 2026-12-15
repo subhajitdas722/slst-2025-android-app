@@ -366,6 +366,21 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .ix-m-dbox.is-own{border-color:rgba(52,211,153,0.55);background:var(--em-bg)}
 .ix-m-dbox.is-gen{border-color:rgba(192,132,252,0.52);background:var(--vio-bg)}
 
+
+.p1m-ph-hero{position:relative;width:100%;height:230px;background:#050914;overflow:hidden}
+.p1m-ph-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.p1m-ph-attr{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:7px;background:rgba(2,6,23,0.78);color:#e2e8f0;font-size:9.8px;max-width:78%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p1m-ph-cnt{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:7px;background:rgba(2,6,23,0.78);color:#fbbf24;font-size:9.8px;font-weight:800}
+.p1m-ph-thumbs{display:flex;gap:5px;padding:6px;background:#0b1324;overflow-x:auto}
+.p1m-ph-th{width:64px;height:46px;border-radius:7px;overflow:hidden;border:2px solid transparent;padding:0;background:transparent;flex-shrink:0;opacity:.7;cursor:pointer}
+.p1m-ph-th.active{opacity:1;border-color:#38bdf8}
+.p1m-ph-th img{width:100%;height:100%;object-fit:cover;display:block}
+
+
+.adm-row{padding:9px 10px;border-radius:12px;background:var(--card2);border:1.2px solid var(--border);margin-bottom:7px;font-size:11.6px}
+.adm-row.is-pend{border-color:rgba(251,191,36,0.58);background:var(--amb-bg)}
+.adm-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+
 </style>
 </head>
 <body>
@@ -376,7 +391,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.10 Auto Rooftop 360° SV</div>
+    <div class="sp-ver">v10.4.12 Mobile Admin & 15 Dec Court</div>
   </div>
 
   <main id="homeView"></main>
@@ -528,7 +543,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
   const DEFAULT_IX_REPORTS  = [["IX-001","2026-12-08","IX-X","Bengali","Southern Zone (Kolkata)","দ্বিতীয়ার্ধ · ভেরিফিকেশন টেবিল নং ৫ · আন্তরিক প্যানেল","অভিষেক (মেঘনাদবধ কাব্য — সরাসরি পাঠদান)","Yes","৪–৫ মিনিট (প্রথমে ২ মি. বলেও পুরো সময় দেন)","১৩–১৪ মিনিট","টেবিল নং ৫-এ কর্মীরা অত্যন্ত সহযোগিতাপূর্ণ। প্রার্থীরা বাইরে সারিবদ্ধ হয়ে টেবিল অনুযায়ী ভেতরে ঢুকেছেন। একবার লাইনে ঢুকলে জেরক্সের জন্য বাইরে বেরোনো যায় না — অভিভাবক বাইরে থেকে কপি দিতে পারেন অথবা একা এলে ইন্টারভিউ শেষে জমা দেওয়া যায়।","পরিচিতি: নাম, এম.এ পাসের বছর, বিশ্ববিদ্যালয়, বর্তমান কাজ, স্পেশাল পেপার (মধ্যযুগ) | ডেমো (অভিষেক): ধাত্রী/ধাত্রীমাতার অর্থ কী; 'ছদ্মবেশে অম্বুরাশিসুতা'-য় দেবী লক্ষ্মী ছদ্মবেশ নিলেন কেন; মেঘনাদবধ কাব্যের নায়ক কে | ছন্দ ও বোর্ড-ওয়ার্ক: কবিতাটির ছন্দের নাম ও বৈশিষ্ট্য, বোর্ডে ২ লাইন লিখে হাতে-কলমে মাত্রা ও পর্বভাগ করে দেখানো; সনেটের বৈশিষ্ট্য ও বাংলা সনেট রচয়িতা | স্পেশাল পেপার (মধ্যযুগ): মধ্যযুগের প্রধান ছন্দ; মধ্যযুগের সময়সীমা; ভারতচন্দ্রের মৃত্যু (১৭৬০) দিয়েই কি মধ্যযুগের শেষ — সরাসরি 'হ্যাঁ বা না' বলে যুক্তি দিন; অষ্টাদশ শতকের সাহিত্যিক গুরুত্ব ও রচনা | বিশেষ প্রশ্ন: শাক্ত পদাবলী ও মঙ্গলকাব্য রচয়িতা মুসলিম কবিদের নাম | ব্যাকরণ: কোনো প্রশ্ন হয়নি।","ভদ্র ও মনোযোগী — আনুষ্ঠানিক B.Ed. ভূমিকা বাদ দিয়ে সরাসরি বিষয়ে ঢোকার পরামর্শ দিয়েছেন","BNGSAHITYA SIR (দক্ষিণ জোন কলকাতা — ৮ ডিসে বাস্তব অডিও)","http://www.youtube.com/watch?v=sBMjgaWHu1k","LIVE"],["IX-002","2026-12-08","IX-X","Bengali","Western Zone (Bankura)","৩ জন সদস্য · বোর্ড নং ৬ (শেষ প্রার্থী)","কারক (নিজ পছন্দের ডেমো)","Yes","১.৫–২ মিনিট","~৬–৮ মিনিট","ইন্টিমেশন লেটার, আধার কার্ড, মাধ্যমিক অ্যাডমিট ও স্নাতকের তিন বছরের মার্কশিট-সার্টিফিকেট খুঁটিয়ে পুনঃযাচাইয়ের পর বোর্ড রুমের বাইরে বসানো হয়েছে।","পরিচিতি: সংক্ষিপ্ত পরিচয় — স্নাতক ও স্নাতকোত্তর প্রতিষ্ঠান এবং বর্তমানে কী করছেন (কোনো জেলা প্রশ্ন হয়নি) | ব্যাকরণ: অধিকরণ কারক ও অপাদান কারকের পার্থক্য; কর্তৃ-কর্ম বাচ্য কী | মধ্যযুগের সাহিত্য: বৈষ্ণব পদাবলী কাকে বলে, প্রাক্-চৈতন্য ও উত্তর-চৈতন্য কবিদের নাম; শাক্ত পদাবলীর উদ্ভব কেন হলো | আধুনিক ও পাঠ্যবই-বহির্ভূত উপন্যাস: 'নীলকণ্ঠ পাখির খোঁজে' কার লেখা (অতীন বন্দ্যোপাধ্যায়); 'সেই সময়' উপন্যাসের লেখক কে (সুনীল গঙ্গোপাধ্যায়); রবীন্দ্রনাথের ৩টি উপন্যাসের নাম (গোরা, চতুরঙ্গ, ঘরে বাইরে) ও তাদের শ্রেণিবিভাগ (সামাজিক বনাম রাজনৈতিক) | সহপাঠী প্রশ্ন: পাঠ্যসূচির বাইরে কোনো উপন্যাস পড়েছেন কি?","সহযোগিতাপূর্ণ ও বন্ধুত্বপূর্ণ, তবে উপস্থিত বুদ্ধি ও স্থিরতা যাচাইয়ে একাধিক সদস্য দ্রুত ফলো-আপ প্রশ্ন করেছেন","BNGSAHITYA SIR (পশ্চিম জোন বাঁকুড়া বোর্ড ৬ — ৮ ডিসে)","http://www.youtube.com/watch?v=ZZcJDrMXEQc","LIVE"],["IX-003","2026-12-08","IX-X","Bengali & Life Science","Northern & Western Zones","৪–৫ জন সদস্য (উত্তর জোনে ৫ জন · মাঝখানের সদস্য বিষয় বিশেষজ্ঞ)","সমাস, সন্ধি, সাহিত্য ও জীববিজ্ঞানের মূল অধ্যায়","Yes","৩–৪ মিনিট (কখনো ২–৩টি শব্দ লেখার পর থামিয়ে প্রশ্ন)","৫–৬ মি. থেকে ১২–১৩ মি.","OBC-NCL ও EWS সার্টিফিকেটের বৈধ বছর এবং B.Ed.-এর পাসের বছরের NCTE অনুমোদন (বিশেষত ভিনরাজ্যের কলেজের ক্ষেত্রে) কড়াভাবে যাচাই হয়েছে। কাগজ না থাকলেও রিজেক্ট করা হয়নি — জমা দেওয়ার জন্য নির্দিষ্ট দিন সময় মিলেছে।","ডেমোর বাইরেও মূল বিষয়ের গভীর প্রশ্ন: সমাস পড়ালে কারক বা সন্ধি থেকে এবং জীবনবিজ্ঞানে একটি অধ্যায় পড়ালে সিলেবাসের অন্য মূল অধ্যায় থেকে কনসেপচুয়াল ক্রস-প্রশ্ন | নিজ জেলা পরিচিতি (বিশেষত উত্তর জোন/মুর্শিদাবাদ ও উত্তরবঙ্গ): জেলার ঐতিহাসিক/ভৌগোলিক স্থান, জেলার ২টি প্রধান নদীর নাম, বিজ্ঞান প্রার্থীদের জেলার খ্যাতনামা বিজ্ঞানী ও বাংলা প্রার্থীদের জেলার সাহিত্যিকদের নাম | সাম্প্রতিক ঘটনাবলি ও সরকারি শিক্ষামূলক প্রকল্প থেকেও মাঝেমধ্যে প্রশ্ন।","চমকের চেয়ে স্বাভাবিক বোঝানোর দক্ষতাকেই গুরুত্ব দিচ্ছেন; ১–২টি উত্তর না পারলেও বোর্ড বিরক্ত হয় না","SD BIO ও Pran Sir (উত্তর ও পশ্চিম জোন — ৮–৯ ডিসে সংকলন)","http://www.youtube.com/watch?v=bD2J5AU6fiE","LIVE"],["IX-004","2026-12-08","IX-X","Bengali","Multi-Zone (incl. Eastern Zone)","৪ জন সদস্য · ৪–৫ জন প্রথম দিনের প্রার্থীর প্রত্যক্ষ অভিজ্ঞতা","আয় আরো বেঁধে বেঁধে থাকি / সমাস / কারক (পূর্ব জোনে ব্যাকরণ)","Yes","২–৫ মিনিট","~৬–১২ মিনিট","বোর্ড ভেদে ডেমো রীতি ভিন্ন: কোথাও শ্রেণি/তারিখ না লিখে সরাসরি কবিতা পড়াতে বলা হয়েছে, আবার কোথাও B.Ed. ফরম্যাটে বোর্ড এন্ট্রি দেখে 'আজকের পাঠ' লেখার পরই থামিয়ে প্রশ্ন শুরু হয়েছে।","বন্দে মাতরম্: ৪ লাইন আবৃত্তি, কোন উপন্যাসের অন্তর্ভুক্ত (আনন্দমঠ) এবং গানটি আগে না উপন্যাসটি আগে লেখা | রবীন্দ্রসাহিত্য (স্পেশাল পেপার): রবীন্দ্রনাথের কোন উপন্যাস পড়েছেন, 'গোরা'-য় গোরার ধর্ম ও সংক্ষিপ্ত কাহিনি; কোন ছোটগল্প পড়েছেন; প্রথম প্রকাশিত কাব্যগ্রন্থ কী; গীতাঞ্জলির নোবেল, প্রকাশকাল ও গান/কবিতা সংখ্যা; প্রথম সার্থক ছোটগল্প কী ('ভিখারিণী' উত্তরে আত্মবিশ্বাস যাচাইয়ে পাল্টা প্রশ্ন); 'রবীন্দ্রজীবনী' কার লেখা | আধুনিক ও সমসাময়িক: 'সেই সময়' কার লেখা; বর্তমান সময়ের বাংলা সাহিত্যিক, সমসাময়িক নাট্যকার ও তাঁদের নাটক এবং বর্তমানে প্রকাশিত সাহিত্য পত্রিকার নাম; শরৎচন্দ্রের 'বড়দিদি' কোন ধরনের উপন্যাস ও বৈশিষ্ট্য | জেলা জিকে: নিজ জেলার বিখ্যাত নদী ও স্থান এবং তা কেন্দ্র করে রচিত সাহিত্য/উপন্যাস | ডেমো ও ব্যাকরণ ফলো-আপ: 'আয় আরো বেঁধে বেঁধে থাকি'-র প্রেক্ষাপট ও গভীর অর্থ; সমাস কয় প্রকার ও কারা শ্রেণিবিভাগ করেছেন; 'মৌমাছি' কোন সমাস ও কেন; অপাদান বনাম অধিকরণ কারক; প্রযোজক বনাম প্রযোজ্য কর্তা; মুখ্য বনাম গৌণ কর্ম।","বন্ধুত্বপূর্ণ পরিবেশ — তবে ৪ জন সদস্য পালা করে দ্রুত প্রশ্ন করে মানসিক স্থিরতা যাচাই করেছেন","শব্দসোপান – সুমন স্যার (৮ ডিসে মাল্টি-জোন ও পূর্ব জোন অভিজ্ঞতা)","http://www.youtube.com/watch?v=PqCmIjQniaE","LIVE"],["IX-005","2026-12-08","IX-X","Bengali","Bankura, Malda & South-Eastern Zones","বিশ্ববিদ্যালয়ের বিভাগীয় প্রধান/অধ্যাপক (CU, BU, গৌড়বঙ্গ, SKBU) ও কলেজ শিক্ষক","বেশিরভাগই নিজ পছন্দ (খুব বিরল ক্ষেত্রে স্পেশাল পেপার অনুযায়ী পরিবর্তন)","Mostly Yes","~৩ মিনিট (বাঁকুড়ায় স্পষ্ট ৩ মি. বলা হয়েছে)","~৭–১২ মিনিট","টোকেন/রোল অনুযায়ী ধীরে ও নিখুঁত ভেরিফিকেশন। OBC-NCL ও EWS তারিখ মিলিয়ে দেখা হয়েছে। বাঁকুড়া, মালদা ও বারাসাতে পাসের বছরের B.Ed. অ্যাফিলিয়েশন/বোনাফাইড চাওয়া হয়েছে; বাকি থাকলে ৭–৮ দিন সময় মিলেছে। ইন্টিমেশন লেটারের ৩–৪ কপি জেরক্স অবশ্যই রাখুন।","বিরল টপিক পরিবর্তন: রবীন্দ্রসাহিত্য/কথাসাহিত্য স্পেশাল পেপার নিয়ে সমাস ডেমো দিতে গেলে গল্প বা কবিতা পড়াতে বলা হয়েছে | ডেমো ক্রস-প্রশ্ন: কারক পড়াতে গিয়ে 'কৃ+অক' বলায় প্রত্যয়, নামপদ, ক্রিয়াপদ; কবিতা ডেমোতে নির্দিষ্ট শব্দের ব্যুৎপত্তি ('আবহমান'-এ উঠোনে ও মাচা; 'আফ্রিকা' ব্যাখ্যা; বিভূতিভূষণ বলতেই 'পথের পাঁচালী') | ব্যক্তিগত: প্রার্থীর নিজের নামের অর্থ (প্রায়ই জিজ্ঞাসা করা হচ্ছে), নিজ জেলা এবং কর্মরত শিক্ষকদের তুলনামূলক গভীর ব্যাখ্যামূলক প্রশ্ন।","অভিভাবকসুলভ ও আন্তরিক অধ্যাপক প্যানেল — মুখস্থের চেয়ে ব্যাখ্যামূলক গভীরতা দেখেন","Success Sutra Bangla (৮ ডিসে আন্তঃঅঞ্চল পর্যালোচনা)","http://www.youtube.com/watch?v=52eKTvE3bRs","LIVE"],["IX-006","2026-12-08","IX-X","Bengali","Eastern (Burdwan), Western & Northern Zones","আন্তঃঅঞ্চল রিপোর্ট (পশ্চিমাঞ্চলে প্রথম দিন রাত পর্যন্ত ইন্টারভিউ; উত্তরাঞ্চল মসৃণ)","বিষয়ভিত্তিক ডেমো + সরকারি প্রকল্প ও সাম্প্রতিক প্রশ্ন","Yes","বোর্ড অনুযায়ী ২–৫ মিনিট","গড় ৫–৭ মি. (কোথাও ১৭–২০ মি.)","পূর্ব জোন (বর্ধমান)-এ B.Ed. মার্কশিট/সার্টিফিকেট, বোনাফাইড ও NCTE কপির পাশাপাশি University Affiliation Continuation Letter-ও গৃহীত হয়েছে। বেসরকারি/ভিনরাজ্যের B.Ed. ও PG-তে কড়া নজর থাকলেও কাউকে বাতিল করা হয়নি — ১৬/১৮/২০ ডিসেম্বর পর্যন্ত সময় দেওয়া হয়েছে।","সময়কাল: বেশিরভাগ বোর্ডে ৫–৭ মিনিট, তবে কিছু বোর্ডে ১৭–২০ মিনিট দীর্ঘ প্রশ্নোত্তর চলেছে | পাঠ্যবইয়ের বাইরে ও সাম্প্রতিক: পশ্চিমবঙ্গ ও কেন্দ্রীয় সরকারি প্রকল্প (সারথি, কন্যারত্ন, অন্নপূর্ণা যোজনা, ভগিনী নিবেদিতা, ভরসা) ও সাম্প্রতিক ঘটনাবলি থেকে একাধিক প্রশ্ন | বর্ধমানে অ্যাফিলিয়েশন প্রমাণে ইউনিভার্সিটির কন্টিনিউয়েশন লেটার গ্রহণযোগ্য হয়েছে।","ন্যায্য ও ইতিবাচক — নথি বাকি থাকার কারণে ইন্টারভিউ বা ডেমোতে কোনো বিরূপ প্রভাব পড়েনি","Pran Sir (বর্ধমান, পশ্চিম ও উত্তর জোন — ভেরিফিকেশন ও ইন্টারভিউ আপডেট)","http://www.youtube.com/watch?v=QIJFryZoTDY","LIVE"],["IX-007","2026-12-08","IX-X","Bengali","Northern Zone (Malda)","৫ জন সদস্য · প্রথমার্ধ (সিরিয়াল নং ৩ · মাঝখানের চেয়ারম্যান মূল প্রশ্ন করেন)","সমাস (B.Ed. লেসন ফরম্যাট অনুযায়ী)","Yes","ভূমিকা ও বোর্ড উদাহরণের পরই থামানো (~১.৫–২ মি.)","৩–৪ মি. (আগের প্রার্থীর ~১৫ মি.)","বাইরে অত্যন্ত কড়া ভেরিফিকেশন (OBC-NCL ও EWS খুঁটিয়ে দেখা হয়েছে)। বোর্ড রুমের ভেতরে কোনো নথি দেখতে চাওয়া হয়নি।","পরিচিতি: নিজের পরিচয়, বাড়ি (তুফানগঞ্জ, কোচবিহার) ও বর্তমান কাজ | ডেমো (B.Ed. ফরম্যাট): ভূমিকা → আজকের পাঠ → বোর্ডে সমাসের উদাহরণ দেখেই থামানো হয়েছে | ব্যাকরণ: ডেমো থেকে মাত্র ১টি প্রশ্ন ('রাজর্ষি' কোন সমাস), এরপর ধ্বনিপরিবর্তন থেকে অপিনিহিতি বনাম অভিশ্রুতি | জেলা জিকে ও ঐতিহ্য: কোচবিহারের রাজসভার সাহিত্য/সাহিত্যিক ও কোচবিহারের বৃহত্তম নদী | পাঠাভ্যাস ও কাউন্টার প্রশ্ন: প্রিয় ধারা (নাটক ও ছোটগল্প) → রবীন্দ্রনাথ ও শরৎচন্দ্রের গল্প বলতেই রবীন্দ্র-ছোটগল্পের সমালোচনামূলক গ্রন্থের লেখকদের নাম জিজ্ঞাসা।","অত্যন্ত মিষ্টভাষী ও স্নেহশীল — ৩–৪ মিনিটেই চেয়ারম্যান বলেছেন 'আপনার পড়ানোর মান আমরা বুঝে গেছি'; বিনীতভাবে 'জানা নেই স্যার' বলায় ইতিবাচক সাড়া মিলেছে","BNGSAHITYA SIR (উত্তর জোন মালদা — ফ্রেশার প্রার্থীর অডিও)","http://www.youtube.com/watch?v=_FgZeWKLg7k","LIVE"],["IX-008","2026-12-11","IX-X","Life Science","All 5 Regional Zones","৩–৫ জন সদস্য · জীবনবিজ্ঞান প্রথম রাউন্ড শুরু (১১–২৩ ডিসেম্বর)","সালোকসংশ্লেষ / মাইটোসিস / ব্যাপন-অভিস্রবণ / নিউরন","Yes","২–৫ মিনিট (হোয়াইটবোর্ড ও মার্কার পেন)","৭–১২ মিনিট","ইন্টিমেশন, আধার, মাধ্যমিক অ্যাডমিট, স্নাতকের ৩ বছরের মার্কশিট, ০৪ ডিসেম্বরের নাগরিকত্ব হলফনামা, EWS (০১.০৪–১২.০৮.২০২৫), OBC-NCL (১৮.০৫.২০২৬+) এবং পাসের বছরের B.Ed. NCTE ও বোনাফাইড যাচাই চলছে।","মূল জীববিজ্ঞান ও চিত্র: হোয়াইটবোর্ডে পরিষ্কার চিহ্নিত চিত্র (ক্লোরোপ্লাস্ট/মাইটোসিস/নিউরন); ফোটোলাইসিস ও হিল বিক্রিয়া; উদ্ভিদ ও প্রাণী সাইটোকাইনেসিস; ব্যাপন বনাম অভিস্রবণ; ফুসফুসীয় শিরার ব্যতিক্রম; উজ্জ্বল আলো থেকে অন্ধকারে চোখে না দেখার কারণ (আইরিস ও রোডোপসিন); কচুরিপানার অঙ্গজ জনন (অফসেট); মেসেলসন-স্টাল 5'→3' DNA প্রতিলিপিকরণ | ডিসেম্বর ২০২৬ সরকারি প্রকল্প ও গ্রামীণ ছাত্রছাত্রীদের পড়ানোর কৌশল।","কনসেপ্ট-কেন্দ্রিক ও আন্তরিক — ৪৫° কোণে দাঁড়িয়ে নীরবে বোর্ডে এঁকে তারপর সহজ উদাহরণে বোঝানোয় ভালো নম্বর মিলছে","WBSSC SLST ১২ ডিসে মাল্টি-জোন জীবনবিজ্ঞান সংকলন","https://westbengalssc.com","LIVE"],["IX-009","2026-12-09","IX-X","Bengali","Western Zone (2nd Shift)","৪ জন সদস্য · অত্যন্ত ঘরোয়া ও আন্তরিক পরিবেশ · ভেরিফিকেশন টেবিল নং ৭","সমাস (সরাসরি হোয়াইটবোর্ডে)","Yes","৪–৪.৫ মিনিট","~৮–১০ মিনিট","ভেরিফিকেশন টেবিল নং ৭-এ পাসের বছরের B.Ed. NCTE ও অ্যাফিলিয়েশন প্রমাণ না থাকায় কোনো বাধা দেওয়া হয়নি — ২০শে ডিসেম্বরের মধ্যে জমা দেওয়ার শর্তে লিখিত মুচলেকা (Undertaking) নিয়ে নিশ্চিন্তে ইন্টারভিউ দেওয়ার সুযোগ দেওয়া হয়েছে।","পরিচিতি: বাড়ি কোথায় (মেদিনীপুর নিয়ে ঘরোয়া আলাপ ও প্রার্থীর নামের অর্থ সংক্রান্ত প্রশ্ন) | স্পেশাল পেপার (মধ্যযুগ): পূর্বরাগের কয়টি পর্যায় ও আনুষঙ্গিক প্রশ্ন; মঙ্গলকাব্যের নামকরণ-রীতি বহনকারী আধুনিক কাব্য কী ('সারদামঙ্গল'); ভাবসম্মেলনের ১০টি দশা; মাথুর কী; প্রেমবৈচিত্র্য ও আক্ষেপানুরাগের পার্থক্য | সমাস ডেমো ফলো-আপ: বোর্ডে সমাসের অর্থ 'সংক্ষেপ' লেখায় তার সঠিক বানান জিজ্ঞাসা | রবীন্দ্র-নাটক ও উপন্যাস: রবীন্দ্রনাথের কোন কোন নাটক পড়েছেন ('রক্তকরবী', 'মুক্তধারা'); 'রক্তকরবী'-র ২টি অপ্রধান চরিত্রের নাম; রবীন্দ্রনাথের আরও কয়েকটি নাটকের নাম; 'তুঙ্গভদ্রার তীরে' উপন্যাসের লেখক কে (শরদিন্দু বন্দ্যোপাধ্যায়)।","খুবই উষ্ণ ও ঘরোয়া — সরাসরি হোয়াইটবোর্ডে সহজভাবে বোঝানোকেই প্রশংসা করেছেন","BNGSAHITYA SIR (পশ্চিম জোন ২য় শিফট — ৮–৯ ডিসে)","https://westbengalssc.com","LIVE"],["IX-010","2026-12-09","IX-X","Bengali","South-Eastern Zone (Barasat)","৩ জন সদস্য (২ পুরুষ, ১ মহিলা) · বোর্ড নং ২ (প্রথমার্ধ)","অভিষেক (বোর্ডে হেডার ছাড়াই সরাসরি পাঠদান)","Yes","~১.৫ মিনিট","৬–৭ মিনিট","বারাসাত জোনে ভেরিফিকেশনে পাসের বছরের B.Ed. NCTE অনুমোদনের পাশাপাশি B.Ed. College Leaving / Bonafide Certificate-ও কড়াভাবে চাওয়া হয়েছে।","পরিচিতি ও প্রস্তুতি: নাম, কোন কোন ডেমো টপিক তৈরি করেছেন ('অভিষেক', 'অস্ত্রের বিরুদ্ধে গান', 'আবহমান' ও ব্যাকরণ); কোন কলেজ থেকে B.Ed. করেছেন; বাড়ি কোথায় ও রেগুলার ছাত্র হিসেবে M.A. করেছেন কিনা | B.Ed. মেথড ও শিক্ষাবিজ্ঞান: মাধ্যমিক থেকে স্নাতক পর্যন্ত যা পড়েননি, B.Ed. মেথড পেপার থেকে নতুন কী শিখেছেন (আরোহী, অবরোহী ও সূত্র পদ্ধতি); ব্যাকরণের উদাহরণসহ আরোহী পদ্ধতি (Inductive Method) ব্যাখ্যা; স্কিমা (Schema) কী; বৌদ্ধিক বিকাশ (Cognitive Development) বলতে কী বোঝেন | অভিষেক / মেঘনাদবধ ফলো-আপ: মেঘনাদবধ কাব্যের একই বছরে (১৮৬১) প্রকাশিত মধুসূদনের বিখ্যাত নাটক কী ('কৃষ্ণকুমারী'); তাঁর শেষ/অসম্পূর্ণ নাটক ('মায়াকানন'); দুটি প্রহসন ('বুড়ো শালিকের ঘাড়ে রোঁ' ও 'একেই কি বলে সভ্যতা') এবং এগুলি অন্যান্য বাংলা প্রহসনের চেয়ে শ্রেষ্ঠ কেন — স্বতন্ত্র বৈশিষ্ট্য ব্যাখ্যা।","পেশাদার ও মার্জিত — অল্প সময়ে B.Ed. প্রয়োগজ্ঞান ও সাহিত্য-বিশ্লেষণ ক্ষমতা যাচাই করেছেন","BNGSAHITYA SIR (দক্ষিণ-পূর্ব জোন বারাসাত বোর্ড ২ — ৯ ডিসে)","https://westbengalssc.com","LIVE"],["IX-011","2026-12-11","IX-X","Life Science","Southern Zone (Kolkata)","৩ জন মহিলা সদস্য · হোয়াইটবোর্ড ও মার্কার · ৪-মিনিটের কড়া অ্যালার্ম টাইমার","সালোকসংশ্লেষের আলোক দশা (সহপাঠী: চলন-গমন, নিউরন, জীববৈচিত্র্য)","Yes","২–৫ মিনিট (৪-মি. অ্যালার্ম টাইমার)","<১০ মিনিট","কলকাতা সাউদার্ন জোনে লাইফ সায়েন্স ১ম দিনের (১১ ডিসে) ভেরিফিকেশন মসৃণ। প্রতিটি কেন্দ্রে চকের বদলে হোয়াইটবোর্ড ও মার্কার পেন। এক সদস্য বোটানি ডিগ্রি দেখে সালোকসংশ্লেষ বললেও আরেকজন নিজস্ব প্রস্তুত টপিক ('আলোক দশা') পড়াতে দেন। দু-একটি বোর্ডে 'জীববৈচিত্র্য' (Biodiversity)-এর মতো অধ্যায়ও নির্ধারণ করে দেওয়া হয়েছে।","মৌমিতা (M.Sc. বোটানি, B.Ed., শিক্ষিকা): কোনো দীর্ঘ ভূমিকা নয় — সংক্ষেপে নাম, শিক্ষাগত যোগ্যতা ও বর্তমান কাজ | আলোক দশা ডেমো ফলো-আপ: 'রান্নাঘর' উপমায় সালোকসংশ্লেষকে ছাত্রদের কাছে কীভাবে আকর্ষণীয় করবেন; জলের আলোক-বিশ্লেষণে (Photolysis) কোন মৌল যুক্ত (Mn–Cl কমপ্লেক্স); লাল ও নীল আলোয় রঞ্জকের শোষণ বর্ণালি; এমারসন প্রভাব (Emerson Effect); সব সবুজ গাছে ক্লোরোফিল থাকা সত্ত্বেও কলা পাতা ও গাঢ় সবুজ পাতার রঙের পার্থক্য হয় কেন | শারীরবিদ্যা: অ্যান্টিবডির গঠন; ADH হরমোনের উৎস, কাজ ও অপর নাম (ভ্যাসোপ্রেসিন) | একই দিনের সহপাঠীদের প্রশ্ন: চলন-গমন ডেমোতে গমনশীল উচ্চতর উদ্ভিদের উদাহরণ (আমাজনের 'ওয়াকিং পাম' / Socratea exorrhiza); নিউরন ডেমোতে সল্টেটরি কন্ডাকশন, একমেরু/দ্বিমেরু/বহুমেরু নিউরনের পার্থক্য ও মানব স্মৃতি/মেমোরি সেল কীভাবে কাজ করে।","সময়নিষ্ঠ ও কনসেপ্ট-কেন্দ্রিক — চিত্র আঁকার মাঝপথেও থামিয়ে গভীর কনসেপচুয়াল প্রশ্ন করেছেন","PREPARATIONSP (দক্ষিণ জোন কলকাতা — ১১ ডিসে লাইফ সায়েন্স ১ম দিন)","https://westbengalssc.com","LIVE"],["IX-012","2026-12-11","IX-X","Bengali","Western Zone (Bankura)","সহযোগিতাপূর্ণ প্যানেল · রিপোর্টিং সকাল ১০টা, ভেরিফিকেশন ১১টা","আয় আরো বেঁধে বেঁধে থাকি (সতর্কতা: অতিরিক্ত ব্যবহৃত বলে কিছু বোর্ড বদলেছে)","Mostly Yes (৪–৫টি ব্যাকআপ রাখুন)","৩–৪ মিনিট","১০–১২ মিনিট","B.Ed. কলেজের একটি নথি বাকি থাকায় ১০ দিনের লিখিত মুচলেকা (Undertaking) নিয়ে ইন্টারভিউ নেওয়া হয়েছে।","সংক্ষিপ্ত পরিচিতি | কবিতা ডেমো ফলো-আপ: কবি শঙ্খ ঘোষের পেশা কী ছিল ও কোন বিষয় পড়াতেন; কবিরা ছাড়া আর কারা সামাজিক প্রতিবাদ করেন; শঙ্খ ঘোষের কাব্যতত্ত্ব/কবিতা-বিষয়ক গ্রন্থের নাম; 'কবিতার মুহূর্ত' কার লেখা (শঙ্খ ঘোষ) | স্পেশাল পেপার (লোকসাহিত্য): বিষয় বিশেষজ্ঞ ও মহিলা সদস্য মিলে লোকসাহিত্য থেকে ৪–৫টি গভীর প্রশ্ন | সাম্প্রতিক বিষয় থেকে ১টি প্রশ্ন | বাঁকুড়ার সহপাঠীদের জরুরি সতর্কতা: কিছু বোর্ড নাটকীয় B.Ed. অভিনয় ('আমরা কি আপনার ছাত্র?') অপছন্দ করেছে এবং অনেকেই একই কবিতা বলায় 'আয় আরো বেঁধে বেঁধে থাকি' বদলে অন্য টপিক দিতে বলেছে।","অত্যন্ত মনোযোগী ও সহায়ক — প্রার্থী একটু থেমে গেলে নিজেরাই ক্লু দিয়ে সাহায্য করেছেন, তবে স্বাভাবিক বাচনভঙ্গি পছন্দ করেন","শব্দসোপান – সুমন স্যার (পশ্চিম জোন বাঁকুড়া — ১১ ডিসে)","https://westbengalssc.com","LIVE"],["IX-013","2026-12-12","IX-X","Life Science","Southern Zone (Kolkata) & South-Eastern Zone (Barasat)","৪ জন সদস্য (সাউদার্ন বোর্ড ১: ১ পুরুষ, ৩ মহিলা) ও বারাসাত দ্বিতীয়ার্ধ · ৪-মিনিট কড়া টাইমার","কোষচক্র / অসম্পূর্ণ প্রকটতা / প্রতিবর্ত পথ / মানব হৃৎপিণ্ড (আগের প্রার্থীর আঁকা ছবি থেকে!)","Mostly Yes (বারাসাতে আগের প্রার্থীর বোর্ড-চিত্র)","৪ মিনিট (কড়া অ্যালার্ম টাইমার · হেডার ছাড়া সরাসরি পাঠদান)","~৭–১৫ মিনিট","১২ ডিসেম্বরে সাউদার্ন (সাউদার্ন অ্যাভিনিউ, কলকাতা) ও বারাসাত জোনে ইন্টিমেশন লেটারের ২ কপি (১টি এন্ট্রি/ভেরিফিকেশনে জমা), নির্দিষ্ট ক্রমে স্ব-প্রত্যয়িত নথির সেট এবং প্রযোজ্য ক্ষেত্রে পুরোনো ও নতুন পুনর্নবীকৃত (Revalidated) সব OBC সার্টিফিকেট চাওয়া হয়েছে। বারাসাতে B.Ed. NCTE কপি কোনো বাড়তি বোনাফাইড/অ্যাফিলিয়েশন জটিলতা ছাড়াই মসৃণভাবে গৃহীত হয়েছে।","সাউদার্ন বোর্ড ১ (প্রার্থী ১ · ডেমো: কোষচক্র): G0 দশা কী; মেটাফেজ ও মাইটোসিস ব্যাখ্যা; সিলেবাসের বাইরে থেকে অন্ধবিন্দু (Blind Spot) প্রশ্ন | প্রার্থী ২ (ডেমো: অসম্পূর্ণ প্রকটতা): মেন্ডেলের পৃথকীভবন সূত্র ও স্বাধীন বিন্যাস সূত্র; ৮–৯টি দ্রুত ক্রস-প্রশ্ন — ইমাস্কুলেশন (Emasculation), যকৃতের ফ্যাগোসাইটিক কোষের নাম (কুফার কোষ / Kupffer cells) ও তার কাজ | সহপাঠী (ডেমো: প্রতিবর্ত পথ): ৫ম করোটিক স্নায়ুর নাম (ট্রাইজেমিনাল স্নায়ু); কেন্দ্রীয় বনাম প্রান্তীয় স্নায়ুতন্ত্র, সমবেদী বনাম পরাসমবেদী স্নায়ু এবং প্রতিবর্ত ক্রিয়া বনাম প্রতিবর্ত পথের পার্থক্য | ১২ ডিসে একাধিক প্রার্থীকে পুনরাবৃত্তি প্রশ্ন: ভিটামিনের শ্রেণিবিভাগ ও প্রতিটি ভিটামিনের রাসায়নিক নাম | বারাসাত ২য় অর্ধ (গুরুত্বপূর্ণ অভিজ্ঞতা): নিজস্ব প্রস্তুত টপিক (জীববৈচিত্র্য/পরাগযোগ)-এর বদলে আগের প্রার্থীর হোয়াইটবোর্ডে এঁকে যাওয়া মানব হৃৎপিণ্ডের ছবি দেখিয়ে সংবহন তন্ত্র পড়াতে বলা হয় (তাই উদ্ভিদবিদ্যা, প্রাণিবিদ্যা ও শারীরবিদ্যা — তিন শাখা থেকেই অন্তত ১টি করে ব্যাকআপ রাখুন)।","সহযোগিতাপূর্ণ ও সরাসরি — আনুষ্ঠানিক আত্মপরিচয় বাদ দিয়ে শুধু PG/B.Ed. পাসের বছর জেনে সরাসরি ডেমোতে গেছেন","PREPARATIONSP (দক্ষিণ জোন কলকাতা ও বারাসাত — ১২ ডিসে লাইফ সায়েন্স)","https://westbengalssc.com","LIVE"],["IX-014","2026-12-12","IX-X","Life Science","Southern Zone (Kolkata)","৪ জন সদস্য (৩ মহিলা, ১ পুরুষ) · টেবিলে পাঠ্যবই · সকাল ৯টায় এন্ট্রি, দুপুর ১২টায় ইন্টারভিউ","রেচন তন্ত্র ও নেফ্রন (বৃক্ক, গবিনী, মূত্রাশয়, মূত্রনালী, বোম্যানস ক্যাপসুল, গ্লোমেরুলাস)","Yes","৪ মিনিট (কড়া অ্যালার্ম টাইমার)","৭–৮ মিনিট (আগের প্রার্থীদের ১৫–২০ মি.)","সকাল ৯টায় প্রবেশ এবং দুপুর ১২টার দিকে ইন্টারভিউ। কোনো পেডাগজি বা শর্তসাপেক্ষ (Conditional) প্রশ্ন করা হয়নি; শুধুমাত্র ৭টি সুনির্দিষ্ট বিষয়ভিত্তিক প্রশ্নের নির্ভুল উত্তর দেওয়ায় ৭–৮ মিনিটেই বোর্ড সন্তুষ্ট হয়ে ইন্টারভিউ শেষ করে।","পরিচিতি: সংক্ষিপ্ত আত্মপরিচয়, শিক্ষাগত যোগ্যতা এবং বর্তমান কাজ (প্রাইভেট টিউশন) | নেফ্রন ডেমো ফলো-আপ: (১) পোডোসাইট (Podocyte) কী; (২) JGA-এর কথা শুনেছেন কি — এর পূর্ণরূপ (Juxtaglomerular Apparatus) ও বিস্তারিত ব্যাখ্যা | মূল জীববিজ্ঞান থেকে ৫টি দ্রুত প্রশ্ন: (৩) ইন-সিটু (In-situ) ও এক্স-সিটু (Ex-situ) সংরক্ষণের পার্থক্য; (৪) সাইন্যাপস (Synapse) ও সাইন্যাপসিস (Synapsis)-এর পার্থক্য; (৫) রেনিন (Renin) ও রেন্নিন (Rennin)-এর পার্থক্য; (৬) ভ্যাসোপ্রেসিন (ADH) হরমোনের কাজ কী; (৭) রেচন প্রক্রিয়ায় অ্যালডোস্টেরন (Aldosterone)-এর কোনো ভূমিকা আছে কি (বৃক্কীয় নালিকা থেকে সোডিয়াম আয়ন পুনঃশোষণ)।","পেশাদার, সুনির্দিষ্ট ও বিষয়-কেন্দ্রিক — ৭টি প্রশ্নের স্পষ্ট ও নির্ভুল উত্তরে দ্রুত ইন্টারভিউ সমাপ্ত (সময় কম মানেই খারাপ নয়)","JOYDEEP'S BIOLOGY (দক্ষিণ জোন কলকাতা — ১২ ডিসে প্রত্যক্ষ অভিজ্ঞতা)","https://westbengalssc.com","LIVE"]];
 
 
-  const COURT_DATA = {"updatedDate": "15 Dec 2026", "banner": {"tagEn": "LIVE COURT UPDATE · 15 DEC 2026", "tagBn": "লাইভ কোর্ট আপডেট · ১৫ ডিসে ২০২৬", "textEn": "Calcutta HC (Justice Amrita Sinha): Hearing Today at 2:00 PM IST — WPA 12434 of 2025 (10-Mark Experience & 2025 Rules). Supreme Court Final Recruitment Deadline: 31 May 2027.", "textBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা): আজ দুপুর ২টোয় শুনানি — WPA 12434 of 2025 (১০ নম্বর অভিজ্ঞতা ও ২০২৫ নিয়োগবিধি মামলা)। সুপ্রিম কোর্টের চূড়ান্ত সময়সীমা: ৩১ মে ২০২৭।"}, "upcoming": [{"badgeEn": "TODAY · 2:00 PM IST", "badgeBn": "আজ শুনানি · দুপুর ২টো", "dateEn": "15 December 2026", "dateBn": "১৫ ডিসেম্বর ২০২৬ (আজ)", "courtEn": "Calcutta High Court · Justice Amrita Sinha", "courtBn": "কলকাতা হাইকোর্ট · বিচারপতি অমৃতা সিনহা", "descEn": "Scheduled hearing on the 10-mark Teaching Experience weightage & 2025 Recruitment Rules (WPA 12434 of 2025 & tagged petitions WPA 12439, 24573, 24975/2025).", "descBn": "অভিজ্ঞতার ১০ নম্বর ও ২০২৫ নিয়োগবিধি মামলার শুনানি (WPA 12434 of 2025 এবং সংযুক্ত মামলা WPA 12439, 24573, 24975/2025)।", "tier": "today"}, {"badgeEn": "FINAL SC DEADLINE", "badgeBn": "সুপ্রিম কোর্ট চূড়ান্ত সময়সীমা", "dateEn": "31 May 2027", "dateBn": "৩১ মে ২০২৭ (চূড়ান্ত তারিখ)", "courtEn": "Supreme Court of India · Civil Appeal No. 4800 of 2025", "courtBn": "সুপ্রিম কোর্ট · Civil Appeal No. 4800 of 2025", "descEn": "Hard deadline set by the Supreme Court to complete all recommendations and appointments for the 2nd SLST 2025 cycle; interim continuation of untainted 2016 teachers ends on this date (no further extensions).", "descBn": "২য় SLST 2025 নিয়োগ প্রক্রিয়া সম্পূর্ণ করার ও যোগ্য ২০১৬ শিক্ষকদের অস্থায়ী মেয়াদের চূড়ান্ত সময়সীমা (আর কোনো মেয়াদ বাড়বে না)।", "tier": "deadline"}], "cases": [{"id": "wpa12434", "cat": "pending", "nameEn": "2025 Recruitment Rules & 10-Mark Experience Case", "numEn": "WPA 12434 of 2025 — Lubana Parvin & Ors. vs. State of WB (tagged: WPA 12439, 24573, 24975/2025)", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Pending · Hearing Today (15 Dec 2026, 2:00 PM)", "summaryEn": "Challenges the 2025 Recruitment Rules and the 10-mark teaching experience weightage for 2016 candidates. WBSSC's 04 Dec 2026 Revised XI–XII Panel Notice (Memo 2326) explicitly states that the selection is subject to the outcome of WPA 12434 of 2025.", "nameBn": "২০২৫ নিয়োগবিধি ও অভিজ্ঞতার ১০ নম্বর মামলা", "numBn": "WPA 12434 of 2025 — Lubana Parvin & Ors. বনাম পশ্চিমবঙ্গ সরকার (সংযুক্ত: WPA 12439, 24573, 24975/2025)", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "বিচারাধীন · আজ শুনানি (১৫ ডিসে ২০২৬, দুপুর ২টো)", "summaryBn": "২০২৫ সালের নতুন নিয়োগবিধি এবং ২০১৬-র শিক্ষকদের অভিজ্ঞতার ১০ নম্বর দেওয়ার বৈধতা নিয়ে মামলা। ৪ ডিসে ২০২৬-এর সংশোধিত প্যানেল বিজ্ঞপ্তিতে (Memo 2326) WBSSC স্পষ্ট জানিয়েছে যে এই নিয়োগ WPA 12434 of 2025 মামলার রায়ের অধীন।", "sources": [{"lbl": "Indian Kanoon (HC Order)", "url": "https://indiankanoon.org/search/?formInput=WPA+12434+of+2025+Lubana+Parvin"}, {"lbl": "Memo 2326 Report", "url": "https://www.freejobalert.com/articles/wbssc-slst-assistant-teacher-panel-and-waiting-list-2026-3087714"}, {"lbl": "eCourts Verify", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}, {"id": "ca4800", "cat": "active", "nameEn": "2016 Panel Cancellation & Fresh SLST 2025 Mandate", "numEn": "Civil Appeal No. 4800 of 2025 / SLP (C) No. 9586 of 2024 — State of WB vs. Baishakhi Bhattacharyya & Ors.", "courtEn": "Supreme Court of India", "statusEn": "Final Deadline Active (31 May 2027)", "summaryEn": "On 03 Apr 2025, SC upheld the cancellation of the 2016 panel (25,753 posts) and ordered fresh recruitment. On 31 Aug 2026, SC granted a final extension until 31 May 2027 to complete recruitment and retain untainted teachers, with no further extensions permitted.", "nameBn": "২০১৬ প্যানেল বাতিল ও ২০২৫ নতুন নিয়োগ নির্দেশ", "numBn": "Civil Appeal No. 4800 of 2025 / SLP (C) 9586/2024 — State of WB বনাম Baishakhi Bhattacharyya", "courtBn": "সুপ্রিম কোর্ট", "statusBn": "চূড়ান্ত সময়সীমা চালু (৩১ মে ২০২৭)", "summaryBn": "৩ এপ্রিল ২০২৫-এ ২০১৬-র ২৫,৭৫৩টি নিয়োগ বাতিল বহাল রেখে নতুন নিয়োগের নির্দেশ দেয় সুপ্রিম কোর্ট। ৩১ আগস্ট ২০২৬-এ নিয়োগ শেষ করার ও যোগ্য শিক্ষকদের অস্থায়ী মেয়াদ ৩১ মে ২০২৭ পর্যন্ত বাড়ানো হয় (আর কোনো মেয়াদ বাড়বে না)।", "sources": [{"lbl": "Indian Kanoon (SC Order)", "url": "https://indiankanoon.org/search/?formInput=State+of+West+Bengal+Baishakhi+Bhattacharyya+4800+2025"}, {"lbl": "LiveLaw SC Judgment", "url": "https://www.livelaw.in/search?search=Baishakhi+Bhattacharyya+WBSSC"}, {"lbl": "May 2027 Extension", "url": "https://www.google.com/search?q=WBSSC+Supreme+Court+May+31+2027+extension+The+CSR+Journal"}]}, {"id": "mat1026", "cat": "pending", "nameEn": "Remand of 2025 Rules & Tainted List Disclosure", "numEn": "Bibek Paria & Ors. vs. State of WB & Ors. — MAT 1026 of 2025", "courtEn": "Supreme Court of India & Calcutta HC", "statusEn": "Remanded to Calcutta HC (26 Nov 2025)", "summaryEn": "After Calcutta HC dismissed the appeal on 16 Jul 2025, the Supreme Court on 26 Nov 2025 sent the 2025 Rules challenges back to Calcutta HC, directed full disclosure of tainted candidates, and noted untainted candidates' candidature must not be adversely affected.", "nameBn": "২০২৫ নিয়োগবিধি হাইকোর্টে ফেরত ও অযোগ্য তালিকা", "numBn": "Bibek Paria & Ors. বনাম পশ্চিমবঙ্গ সরকার — MAT 1026 of 2025", "courtBn": "সুপ্রিম কোর্ট ও কলকাতা হাইকোর্ট", "statusBn": "হাইকোর্টে ফেরত পাঠানো হয়েছে (২৬ নভে ২০২৫)", "summaryBn": "২৬ নভে ২০২৫-এ সুপ্রিম কোর্ট ২০২৫ নিয়োগবিধি সংক্রান্ত মামলাগুলি কলকাতা হাইকোর্টে ফেরত পাঠায়, অযোগ্য (Tainted) প্রার্থীদের সম্পূর্ণ তালিকা প্রকাশের নির্দেশ দেয় এবং যোগ্য প্রার্থীদের অধিকার সুরক্ষিত রাখার কথা বলে।", "sources": [{"lbl": "HC Judgment (Indian Kanoon)", "url": "https://indiankanoon.org/search/?formInput=Bibek+Paria+MAT+1026+2025"}, {"lbl": "SC Remand (LawBeat)", "url": "https://www.google.com/search?q=Bibek+Paria+WBSSC+Supreme+Court+LawBeat"}]}, {"id": "omr2025", "cat": "active", "nameEn": "SLST 2025 OMR Sheet Release & Expired 2016 Panel Case", "numEn": "Calcutta High Court Transparency Directive (27 Nov 2025)", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Order Passed / Ongoing", "summaryEn": "On 27 Nov 2025, HC ordered WBSSC to publish all SLST 2025 written exam OMR sheets in the public domain for transparency and submit the list of candidates appointed after the 2016 panel expired (XI–XII: Nov 2018; IX–X: Mar 2019).", "nameBn": "SLST 2025 OMR শিট প্রকাশ ও মেয়াদোত্তীর্ণ প্যানেল মামলা", "numBn": "কলকাতা হাইকোর্ট স্বচ্ছতা নির্দেশ (২৭ নভেম্বর ২০২৫)", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "নির্দেশ জারি / বিচারাধীন", "summaryBn": "২৭ নভে ২০২৫-এ হাইকোর্ট স্বচ্ছতার স্বার্থে SLST 2025-এর সমস্ত প্রার্থীর OMR শিট পাবলিক ডোমেইনে প্রকাশের এবং ২০১৬-র মেয়াদোত্তীর্ণ প্যানেল (XI–XII: নভে ২০১৮; IX–X: মার্চ ২০১৯) থেকে নিয়োগপ্রাপ্তদের তালিকা জমা দেওয়ার নির্দেশ দেয়।", "sources": [{"lbl": "Law Trend Report", "url": "https://www.google.com/search?q=Calcutta+High+Court+SLST+2025+OMR+sheet+Law+Trend"}, {"lbl": "PTI / The Week", "url": "https://www.google.com/search?q=Calcutta+High+Court+WBSSC+OMR+expired+panel+The+Week"}]}, {"id": "wpa3343", "cat": "pending", "nameEn": "PH-OH / Locomotor Disability & 100-Point Roster Case", "numEn": "WPA 3343 of 2026 — Pradip Biswas & Ors. vs. State of WB", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Pending", "summaryEn": "Challenges treating General-category PH-OH (locomotor disability) candidates as unreserved and questions mid-process changes to the 100-point vacancy roster (13 Jun 2025 vs. 27 Jan 2026 notifications).", "nameBn": "দিব্যাঙ্গ (PH-OH) সংরক্ষণ ও ১০০-পয়েন্ট রোস্টার মামলা", "numBn": "WPA 3343 of 2026 — Pradip Biswas & Ors. বনাম পশ্চিমবঙ্গ সরকার", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "বিচারাধীন", "summaryBn": "জেনারেল ক্যাটাগরির PH-OH (Locomotor Disability) প্রার্থীদের সংরক্ষণ না দেওয়া এবং নিয়োগের মাঝে ১০০-পয়েন্ট শূন্যপদ রোস্টার পরিবর্তনের বিরুদ্ধে দায়ের হওয়া মামলা।", "sources": [{"lbl": "HC Order (Indian Kanoon)", "url": "https://indiankanoon.org/search/?formInput=WPA+3343+of+2026+Pradip+Biswas"}, {"lbl": "eCourts Verify", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}, {"id": "obca2026", "cat": "dismissed", "nameEn": "OBC-A Reservation & Category Re-Declaration Case", "numEn": "Mehebuba Khatun & Ors. vs. State of WB", "courtEn": "Calcutta High Court (Justice A. Roy)", "statusEn": "Dismissed (10 Sep 2026)", "summaryEn": "Writ petition challenging the OBC reservation revision (17% to 7%) and category re-declaration was dismissed; court held candidates without appointment letters have no vested right.", "nameBn": "OBC-A সংরক্ষণ ও ক্যাটাগরি পুনঃঘোষণা মামলা", "numBn": "Mehebuba Khatun & Ors. বনাম পশ্চিমবঙ্গ সরকার", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি এ. রায়)", "statusBn": "খারিজ (১০ সেপ্টে ২০২৬)", "summaryBn": "OBC সংরক্ষণ ১৭% থেকে ৭% করা এবং ক্যাটাগরি পুনঃঘোষণার বিরুদ্ধে করা মামলা খারিজ করে আদালত জানায় যে নিয়োগপত্র না পাওয়ায় প্রার্থীদের কোনো অর্জিত অধিকার তৈরি হয়নি।", "sources": [{"lbl": "Verify via eCourts", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}], "timeline": [{"dt": "03 Apr 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Upheld cancellation of the 2016 panel (25,753 posts) in Civil Appeal No. 4800 of 2025 and directed fresh recruitment.", "bn": "Civil Appeal No. 4800/2025-এ ২০১৬-র ২৫,৭৫৩টি প্যানেল বাতিল বহাল রেখে নতুন নিয়োগের নির্দেশ দেয় সুপ্রিম কোর্ট।", "src": "LiveLaw SC Judgment PDF"}, {"dt": "17 Apr 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Permitted untainted 2016 Assistant Teachers to continue temporarily while setting deadlines for the fresh recruitment notification.", "bn": "যোগ্য ২০১৬ শিক্ষকদের অস্থায়ীভাবে কাজ চালিয়ে যাওয়ার অনুমতি দিয়ে নতুন বিজ্ঞপ্তির সময়সীমা বেঁধে দেয়।", "src": "CaseMine Order Summary"}, {"dt": "30 May 2025", "auth": "WBSSC", "authLbl": "WBSSC", "en": "Issued official 2nd SLST (AT) 2025 Recruitment Notification (Memo No. 1092/7016/CSSC/ESTT/2025).", "bn": "২য় SLST (AT) 2025-এর অফিশিয়াল নিয়োগ বিজ্ঞপ্তি প্রকাশ করে (Memo 1092/7016/CSSC/ESTT/2025)।", "src": "Official WBSSC Notification"}, {"dt": "16 Jul 2025", "auth": "HC", "authLbl": "Calcutta HC", "en": "Division Bench dismissed Bibek Paria & Ors. (MAT 1026 of 2025) challenge regarding vacancy count changes.", "bn": "শূন্যপদ সংখ্যা পরিবর্তন সংক্রান্ত Bibek Paria & Ors. (MAT 1026/2025) আপিল খারিজ করে ডিভিশন বেঞ্চ।", "src": "Indian Kanoon"}, {"dt": "19 Aug 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Dismissed review petitions challenging the 03 Apr 2025 cancellation verdict.", "bn": "৩ এপ্রিল ২০২৫-এর প্যানেল বাতিলের রায়ের বিরুদ্ধে সমস্ত রিভিউ পিটিশন খারিজ করে সুপ্রিম কোর্ট।", "src": "Supreme Court Order"}, {"dt": "26 Nov 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Remanded 2025 Rules challenges (Bibek Paria & Ors.) to Calcutta HC and ordered full disclosure of tainted candidates.", "bn": "২০২৫ নিয়োগবিধি মামলা কলকাতা হাইকোর্টে ফেরত পাঠায় ও অযোগ্য (Tainted) প্রার্থীদের পূর্ণ তালিকা প্রকাশের নির্দেশ দেয়।", "src": "LawBeat"}, {"dt": "27 Nov 2025", "auth": "HC", "authLbl": "Calcutta HC", "en": "Justice Amrita Sinha ordered WBSSC to publish all SLST 2025 OMR sheets publicly and submit the post-expiry 2016 appointees list.", "bn": "বিচারপতি অমৃতা সিনহা SLST 2025-এর সমস্ত OMR শিট পাবলিক ডোমেইনে প্রকাশ ও মেয়াদোত্তীর্ণ প্যানেল তালিকা জমা দেওয়ার নির্দেশ দেন।", "src": "Law Trend"}, {"dt": "20 Jan 2026", "auth": "HC", "authLbl": "Calcutta HC", "en": "Heard WPA 12434 of 2025 (Lubana Parvin) & tagged 10-mark experience petitions; allowed addition of parties and affidavits.", "bn": "WPA 12434/2025 (Lubana Parvin) ও অভিজ্ঞতার ১০ নম্বর মামলার শুনানি; নতুন পক্ষভুক্তি ও হলফনামার অনুমতি।", "src": "Indian Kanoon"}, {"dt": "17 Feb 2026", "auth": "HC", "authLbl": "Calcutta HC", "en": "Heard WPA 3343 of 2026 (Pradip Biswas & Ors.) on General PH-OH reservation and 100-point vacancy roster.", "bn": "জেনারেল PH-OH সংরক্ষণ ও ১০০-পয়েন্ট রোস্টার সংক্রান্ত WPA 3343/2026 (Pradip Biswas) মামলার শুনানি।", "src": "Indian Kanoon"}, {"dt": "31 Aug 2026", "auth": "SC", "authLbl": "Supreme Court", "en": "Extended final deadline to complete recruitment and retain untainted teachers until 31 May 2027 (final extension).", "bn": "নিয়োগ সম্পন্ন ও যোগ্য শিক্ষকদের কাজের চূড়ান্ত সময়সীমা ৩১ মে ২০২৭ পর্যন্ত বাড়ানো হয় (শেষ বর্ধিতকরণ)।", "src": "The CSR Journal"}, {"dt": "10 Sep 2026", "auth": "HC", "authLbl": "Calcutta HC", "en": "Dismissed OBC-A category writ petition (Mehebuba Khatun & Ors.).", "bn": "OBC-A সংরক্ষণ ও ক্যাটাগরি পুনঃঘোষণা সংক্রান্ত মামলা (Mehebuba Khatun & Ors.) খারিজ হয়।", "src": "Calcutta HC Judgment"}, {"dt": "04 Dec 2026", "auth": "WBSSC", "authLbl": "WBSSC", "en": "Published Revised XI–XII Final Panel & Waiting List (Memo No. 2326/7028 A/CSSC/ESTT/2026), explicitly subject to WPA 12434 of 2025.", "bn": "সংশোধিত XI–XII ফাইনাল প্যানেল ও ওয়েটিং লিস্ট (Memo 2326) প্রকাশ, যা স্পষ্টভাবে WPA 12434/2025 মামলার রায়ের অধীন।", "src": "WBSSC Memo 2326"}, {"dt": "15 Dec 2026 (Today)", "auth": "TODAY", "authLbl": "Calcutta HC · Today", "en": "2:00 PM Scheduled Hearing before Justice Amrita Sinha on 10-mark Teaching Experience & 2025 Recruitment Rules.", "bn": "আজ দুপুর ২টোয় বিচারপতি অমৃতা সিনহার বেঞ্চে ১০ নম্বর অভিজ্ঞতা ও ২০২৫ নিয়োগবিধি মামলার নির্ধারিত শুনানি।", "src": "Calcutta HC Daily Cause List"}, {"dt": "31 May 2027 (Upcoming)", "auth": "SC", "authLbl": "Supreme Court · Deadline", "en": "Final Court Cutoff Date to complete the entire 2nd SLST 2025 recruitment process.", "bn": "সমগ্র ২য় SLST 2025 নিয়োগ প্রক্রিয়া সম্পূর্ণ করার সুপ্রিম কোর্ট নির্ধারিত চূড়ান্ত শেষ তারিখ।", "src": "The CSR Journal"}]};
+  const COURT_DATA = {"updatedDate": "15 Dec 2026 (Final)", "banner": {"tagEn": "COURT UPDATE · 15 DEC 2026 (NO STAY)", "tagBn": "কোর্ট আপডেট · ১৫ ডিসে ২০২৬ (স্থগিতাদেশ নেই)", "textEn": "NO STAY on 16 Dec Counselling / IX–X Interviews! WPA 12434/2025 (10-Mark Exp) next hearing: 15 Jan 2027 (2:00 PM) · Main EWS (Item 69): Judgment Reserved · Detagged EWS: 18 & 21 Dec 2026.", "textBn": "১৬ ডিসে কাউন্সেলিং বা IX–X ইন্টারভিউয়ে কোনো স্থগিতাদেশ নেই! WPA 12434/2025 (১০ নম্বর অভিজ্ঞতা) পরবর্তী শুনানি ১৫ জানুয়ারি ২০২৭ (দুপুর ২টো) · প্রধান EWS (Item 69): রায়দান সংরক্ষিত · EWS: ১৮ ও ২১ ডিসে।"}, "upcoming": [{"badgeEn": "NO STAY · NEXT HEARING 2:00 PM", "badgeBn": "স্থগিতাদেশ নেই · পরবর্তী শুনানি দুপুর ২টো", "dateEn": "15 January 2027 (Fri)", "dateBn": "১৫ জানুয়ারি ২০২৭ (শুক্রবার)", "courtEn": "Calcutta HC · Justice Amrita Sinha (Court 24)", "courtBn": "কলকাতা হাইকোর্ট · বিচারপতি অমৃতা সিনহা (কোর্ট ২৪)", "descEn": "Next Part-Heard hearing on 2025 Rules & 10-Mark Experience (WPA 12434/2025 — Lubana Parvin + Private School Items 18, 19, 20). Notice ordered to Advocate General; 16 Dec XI–XII counselling & IX–X interviews proceed normally.", "descBn": "২০২৫ নিয়োগবিধি ও অভিজ্ঞতার ১০ নম্বর মামলার (WPA 12434/2025 + বেসরকারি স্কুল Items 18–20) পরবর্তী শুনানি। AG-র অফিসে নোটিশের নির্দেশ; ১৬ ডিসে কাউন্সেলিং ও IX–X ইন্টারভিউ নির্বিঘ্নে চলবে।", "tier": "today"}, {"badgeEn": "JUDGMENT RESERVED (15 DEC)", "badgeBn": "শুনানি সমাপ্ত · রায়দান সংরক্ষিত", "dateEn": "Judgment Awaited", "dateBn": "রায়দান অপেক্ষমাণ (Item 69)", "courtEn": "Calcutta HC · Main EWS Delay Case (Item 69)", "courtBn": "কলকাতা হাইকোর্ট · প্রধান EWS মামলা (Item 69)", "descEn": "Hearing concluded on 15 Dec 2026 & judgment reserved on category editing for candidates who applied for EWS before 21 Jul 2025 but received certificates after 12 Aug 2025 due to administrative delay.", "descBn": "২১ জুলাই ২০২৫-এর আগে আবেদন করেও প্রশাসনিক বিলম্বে ১২ আগস্টের মধ্যে EWS সার্টিফিকেট না পাওয়া প্রার্থীদের ক্যাটাগরি এডিটিং মামলার শুনানি সমাপ্ত ও রায়দান সংরক্ষিত।", "tier": "deadline"}, {"badgeEn": "URGENT & DETAGGED EWS", "badgeBn": "জরুরি ও ডি-ট্যাগ EWS শুনানি", "dateEn": "18 Dec & 21 Dec 2026", "dateBn": "১৮ ডিসে (শুক্র) ও ২১ ডিসে (সোম)", "courtEn": "Calcutta HC · Justice Amrita Sinha", "courtBn": "কলকাতা হাইকোর্ট · বিচারপতি অমৃতা সিনহা", "descEn": "18 Dec: Urgent EWS mentioning accepted (interview on 21 Dec). 21 Dec (Upgraded Motion): Detagged EWS verification batch (Items 67, 68 & WPA 1486/2026, incl. Math). Note: Urgent upgrade of ST panel challenge (Item 2053) was declined.", "descBn": "১৮ ডিসে: জরুরি EWS মেনশনিং (২১ ডিসে ইন্টারভিউ)। ২১ ডিসে (Upgraded Motion): ১০ নম্বরের ব্যাচ থেকে আলাদা করা EWS মামলাগুলি (Items 67, 68 ও WPA 1486/2026)। ST প্যানেল চ্যালেঞ্জ (Item 2053) আপগ্রেড হয়নি।", "tier": "deadline"}, {"badgeEn": "FINAL SC DEADLINE", "badgeBn": "সুপ্রিম কোর্ট চূড়ান্ত সময়সীমা", "dateEn": "31 May 2027", "dateBn": "৩১ মে ২০২৭ (চূড়ান্ত তারিখ)", "courtEn": "Supreme Court of India · Civil Appeal No. 4800 of 2025", "courtBn": "সুপ্রিম কোর্ট · Civil Appeal No. 4800 of 2025", "descEn": "Hard Supreme Court deadline to complete all 2nd SLST 2025 recommendations & appointments; interim continuation of untainted 2016 teachers ends on this date (no further extension).", "descBn": "২য় SLST 2025 নিয়োগ প্রক্রিয়া সম্পূর্ণ করার ও যোগ্য ২০১৬ শিক্ষকদের অস্থায়ী মেয়াদের চূড়ান্ত সময়সীমা (আর কোনো মেয়াদ বাড়বে না)।", "tier": "deadline"}], "cases": [{"id": "wpa12434", "cat": "pending", "nameEn": "2025 Recruitment Rules & 10-Mark Experience Case", "numEn": "WPA 12434 of 2025 — Lubana Parvin & Ors. (tagged: WPA 12439, 24573, 24975/2025 + Private School Items 18, 19, 20)", "courtEn": "Calcutta High Court (Justice Amrita Sinha · Court No. 24)", "statusEn": "Part-Heard · No Stay · Next: 15 Jan 2027 (2:00 PM)", "summaryEn": "15 Dec 2026 Update: NO STAY on 16 Dec counselling or IX–X interviews. Counsel for 2016 untainted teachers (Item 57, Rahul Mandal) argued in favour of 2025 Rules & 10-mark weightage citing SC's 26 Nov Bibek Paria order, DB's Arunima Paul order, Satyadev Bhagaur, Nikhil Ranjan Chakraborty, Raj Kumar (2023) & Ashok Kumar. Justice Sinha raised two sharp queries (fairness to freshers vs 10-yr teachers; 3–4× competition surge from clubbing vacancies), noted the absence of the Advocate General/Senior State Counsel, ordered notice to the AG's office, tagged Private School teachers' pleas (Items 18–20), and fixed 15 Jan 2027 (2:00 PM) post-vacation.", "nameBn": "২০২৫ নিয়োগবিধি ও অভিজ্ঞতার ১০ নম্বর মামলা", "numBn": "WPA 12434 of 2025 — Lubana Parvin & Ors. (সংযুক্ত: WPA 12439, 24573, 24975/2025 + বেসরকারি স্কুল Items 18, 19, 20)", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা · কোর্ট ২৪)", "statusBn": "আংশিক শ্রুত · স্থগিতাদেশ নেই · পরবর্তী: ১৫ জানু ২০২৭ (দুপুর ২টো)", "summaryBn": "১৫ ডিসে ২০২৬ আপডেট: ১৬ ডিসে কাউন্সেলিং বা IX–X ইন্টারভিউয়ে কোনো স্থগিতাদেশ নেই। ২০১৬-র যোগ্য শিক্ষকদের আইনজীবী (Item 57, Rahul Mandal) Bibek Paria (SC), Arunima Paul (DB), Satyadev Bhagaur ও Raj Kumar (2023) রায় দেখিয়ে ১০ নম্বর ও ২০২৫ বিধি বহাল রাখার সওয়াল করেন। বিচারপতি সিনহা ফ্রেশারদের সাথে ১০ বছরের অভিজ্ঞ শিক্ষকদের প্রতিযোগিতা ও শূন্যপদ জোড়ায় ৩–৪ গুণ ভিড় নিয়ে প্রশ্ন তোলেন, AG/সিনিয়র রাজ্য আইনজীবীর অনুপস্থিতিতে অসন্তোষ প্রকাশ করে AG অফিসে নোটিশ পাঠানোর নির্দেশ দেন এবং বেসরকারি শিক্ষকদের মামলা (Items 18–20) ট্যাগ করে ১৫ জানুয়ারি ২০২৭ (দুপুর ২টো) পরবর্তী তারিখ ধার্য করেন।", "sources": [{"lbl": "Court 24 Live Stream (15 Dec)", "url": "https://www.youtube.com/results?search_query=15+December+2026+Court+No.+24+Calcutta+High+Court"}, {"lbl": "Indian Kanoon (WPA 12434)", "url": "https://indiankanoon.org/search/?formInput=WPA+12434+of+2025+Lubana+Parvin"}, {"lbl": "eCourts Verify", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}, {"id": "ews_item69", "cat": "active", "nameEn": "Main EWS Certificate Delay & Category Editing Case (Item 69)", "numEn": "Calcutta HC Court No. 24 — Item 69 (15 Dec 2026)", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Hearing Concluded · Judgment Reserved (15 Dec 2026)", "summaryEn": "15 Dec 2026 Major Update: Covers candidates who applied for EWS certificates prior to 21 Jul 2025 but failed to receive them by 12 Aug 2025 due to administrative delay. After detailed submissions on category editing and the interpretation of Supreme Court directions, Justice Amrita Sinha marked the hearing concluded and reserved judgment.", "nameBn": "প্রধান EWS সার্টিফিকেট বিলম্ব ও ক্যাটাগরি এডিটিং মামলা (Item 69)", "numBn": "কলকাতা হাইকোর্ট কোর্ট ২৪ — Item 69 (১৫ ডিসেম্বর ২০২৬)", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "শুনানি সমাপ্ত · রায়দান সংরক্ষিত (১৫ ডিসে ২০২৬)", "summaryBn": "১৫ ডিসে ২০২৬ বড় আপডেট: যেসব প্রার্থী ২১ জুলাই ২০২৫-এর আগে EWS সার্টিফিকেটের আবেদন করেছিলেন কিন্তু প্রশাসনিক বিলম্বে ১২ আগস্ট ২০২৫-এর মধ্যে সার্টিফিকেট পাননি, তাঁদের ক্যাটাগরি এডিটিং ও সুপ্রিম কোর্টের নির্দেশের ব্যাখ্যা নিয়ে বিস্তারিত সওয়াল শেষে বিচারপতি অমৃতা সিনহা শুনানি সমাপ্ত ঘোষণা করেন এবং রায়দান সংরক্ষিত রাখেন।", "sources": [{"lbl": "Court 24 Live Stream (15 Dec)", "url": "https://www.youtube.com/results?search_query=15+December+2026+Court+No.+24+Calcutta+High+Court"}, {"lbl": "eCourts HC Services", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}, {"id": "ews_detag_st", "cat": "pending", "nameEn": "Detagged EWS Verification Batch & Urgent Mentionings (18 & 21 Dec)", "numEn": "Items 67, 68 & WPA 1486 of 2026 (EWS) · Item 2053 (ST Panel Mentioning Declined)", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Detagged · Next: 18 Dec & 21 Dec 2026", "summaryEn": "15 Dec 2026 Update: (1) Three EWS verification cases including Mathematics (Items 67, 68 & WPA 1486/2026) were detagged from the 10-mark batch and listed for 21 Dec 2026 (Upgraded Motion). (2) A fresh urgent EWS mentioning (candidate with 21 Dec interview wrongly placed in GEN) was accepted for 18 Dec 2026. (3) An urgent request to upgrade an ST panel challenge (Item 2053) ahead of 16 Dec counselling was declined.", "nameBn": "ডি-ট্যাগ হওয়া EWS ভেরিফিকেশন ও জরুরি মেনশনিং (১৮ ও ২১ ডিসে)", "numBn": "Items 67, 68 ও WPA 1486 of 2026 (EWS) · Item 2053 (ST আপগ্রেড খারিজ)", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "ডি-ট্যাগ · পরবর্তী: ১৮ ডিসে ও ২১ ডিসে ২০২৬", "summaryBn": "১৫ ডিসে ২০২৬ আপডেট: (১) গণিতসহ ৩টি EWS ভেরিফিকেশন মামলাকে (Items 67, 68 ও WPA 1486/2026) ১০ নম্বরের ব্যাচ থেকে আলাদা করে ২১ ডিসেম্বর ২০২৬ (Upgraded Motion) ধার্য করা হয়েছে। (২) নির্ধারিত তারিখের আগে আবেদন করেও GEN-এ পড়া প্রার্থীর জরুরি মেনশনিং ১৮ ডিসেম্বর তালিকাভুক্ত। (৩) ১৬ ডিসে কাউন্সেলিংয়ের আগে ST প্যানেল চ্যালেঞ্জ (Item 2053) আপগ্রেড করতে আদালত রাজি হননি।", "sources": [{"lbl": "Court 24 Live Stream (15 Dec)", "url": "https://www.youtube.com/results?search_query=15+December+2026+Court+No.+24+Calcutta+High+Court"}, {"lbl": "eCourts HC Services", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}, {"id": "ca4800", "cat": "active", "nameEn": "2016 Panel Cancellation & Fresh SLST 2025 Mandate", "numEn": "Civil Appeal No. 4800 of 2025 / SLP (C) No. 9586 of 2024 — State of WB vs. Baishakhi Bhattacharyya & Ors.", "courtEn": "Supreme Court of India", "statusEn": "Final Deadline Active (31 May 2027)", "summaryEn": "On 03 Apr 2025, SC upheld the cancellation of the 2016 panel (25,753 posts) and ordered fresh recruitment. On 31 Aug 2026, SC granted a final extension until 31 May 2027 to complete recruitment and retain untainted teachers, with no further extensions permitted.", "nameBn": "২০১৬ প্যানেল বাতিল ও ২০২৫ নতুন নিয়োগ নির্দেশ", "numBn": "Civil Appeal No. 4800 of 2025 / SLP (C) 9586/2024 — State of WB বনাম Baishakhi Bhattacharyya", "courtBn": "সুপ্রিম কোর্ট", "statusBn": "চূড়ান্ত সময়সীমা চালু (৩১ মে ২০২৭)", "summaryBn": "৩ এপ্রিল ২০২৫-এ ২০১৬-র ২৫,৭৫৩টি নিয়োগ বাতিল বহাল রেখে নতুন নিয়োগের নির্দেশ দেয় সুপ্রিম কোর্ট। ৩১ আগস্ট ২০২৬-এ নিয়োগ শেষ করার ও যোগ্য শিক্ষকদের অস্থায়ী মেয়াদ ৩১ মে ২০২৭ পর্যন্ত বাড়ানো হয় (আর কোনো মেয়াদ বাড়বে না)।", "sources": [{"lbl": "Indian Kanoon (SC Order)", "url": "https://indiankanoon.org/search/?formInput=State+of+West+Bengal+Baishakhi+Bhattacharyya+4800+2025"}, {"lbl": "LiveLaw SC Judgment", "url": "https://www.livelaw.in/search?search=Baishakhi+Bhattacharyya+WBSSC"}]}, {"id": "mat1026", "cat": "pending", "nameEn": "Remand of 2025 Rules & Tainted List Disclosure", "numEn": "Bibek Paria & Ors. vs. State of WB & Ors. — MAT 1026 of 2025", "courtEn": "Supreme Court of India & Calcutta HC", "statusEn": "Remanded to Calcutta HC (26 Nov 2025)", "summaryEn": "After Calcutta HC dismissed the appeal on 16 Jul 2025, the Supreme Court on 26 Nov 2025 sent the 2025 Rules challenges back to Calcutta HC, directed full disclosure of tainted candidates, and noted untainted candidates' candidature must not be adversely affected.", "nameBn": "২০২৫ নিয়োগবিধি হাইকোর্টে ফেরত ও অযোগ্য তালিকা", "numBn": "Bibek Paria & Ors. বনাম পশ্চিমবঙ্গ সরকার — MAT 1026 of 2025", "courtBn": "সুপ্রিম কোর্ট ও কলকাতা হাইকোর্ট", "statusBn": "হাইকোর্টে ফেরত পাঠানো হয়েছে (২৬ নভে ২০২৫)", "summaryBn": "২৬ নভে ২০২৫-এ সুপ্রিম কোর্ট ২০২৫ নিয়োগবিধি সংক্রান্ত মামলাগুলি কলকাতা হাইকোর্টে ফেরত পাঠায়, অযোগ্য (Tainted) প্রার্থীদের সম্পূর্ণ তালিকা প্রকাশের নির্দেশ দেয় এবং যোগ্য প্রার্থীদের অধিকার সুরক্ষিত রাখার কথা বলে।", "sources": [{"lbl": "HC Judgment (Indian Kanoon)", "url": "https://indiankanoon.org/search/?formInput=Bibek+Paria+MAT+1026+2025"}, {"lbl": "SC Remand (LawBeat)", "url": "https://www.google.com/search?q=Bibek+Paria+WBSSC+Supreme+Court+LawBeat"}]}, {"id": "omr2025", "cat": "active", "nameEn": "SLST 2025 OMR Sheet Release & Expired 2016 Panel Case", "numEn": "Calcutta High Court Transparency Directive (27 Nov 2025)", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Order Passed / Ongoing", "summaryEn": "On 27 Nov 2025, HC ordered WBSSC to publish all SLST 2025 written exam OMR sheets in the public domain for transparency and submit the list of candidates appointed after the 2016 panel expired (XI–XII: Nov 2018; IX–X: Mar 2019).", "nameBn": "SLST 2025 OMR শিট প্রকাশ ও মেয়াদোত্তীর্ণ প্যানেল মামলা", "numBn": "কলকাতা হাইকোর্ট স্বচ্ছতা নির্দেশ (২৭ নভেম্বর ২০২৫)", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "নির্দেশ জারি / বিচারাধীন", "summaryBn": "২৭ নভে ২০২৫-এ হাইকোর্ট স্বচ্ছতার স্বার্থে SLST 2025-এর সমস্ত প্রার্থীর OMR শিট পাবলিক ডোমেইনে প্রকাশের এবং ২০১৬-র মেয়াদোত্তীর্ণ প্যানেল (XI–XII: নভে ২০১৮; IX–X: মার্চ ২০১৯) থেকে নিয়োগপ্রাপ্তদের তালিকা জমা দেওয়ার নির্দেশ দেয়।", "sources": [{"lbl": "Law Trend Report", "url": "https://www.google.com/search?q=Calcutta+High+Court+SLST+2025+OMR+sheet+Law+Trend"}, {"lbl": "PTI / The Week", "url": "https://www.google.com/search?q=Calcutta+High+Court+WBSSC+OMR+expired+panel+The+Week"}]}, {"id": "wpa3343", "cat": "pending", "nameEn": "PH-OH / Locomotor Disability & 100-Point Roster Case", "numEn": "WPA 3343 of 2026 — Pradip Biswas & Ors. vs. State of WB", "courtEn": "Calcutta High Court (Justice Amrita Sinha)", "statusEn": "Pending", "summaryEn": "Challenges treating General-category PH-OH (locomotor disability) candidates as unreserved and questions mid-process changes to the 100-point vacancy roster (13 Jun 2025 vs. 27 Jan 2026 notifications).", "nameBn": "দিব্যাঙ্গ (PH-OH) সংরক্ষণ ও ১০০-পয়েন্ট রোস্টার মামলা", "numBn": "WPA 3343 of 2026 — Pradip Biswas & Ors. বনাম পশ্চিমবঙ্গ সরকার", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি অমৃতা সিনহা)", "statusBn": "বিচারাধীন", "summaryBn": "জেনারেল ক্যাটাগরির PH-OH (Locomotor Disability) প্রার্থীদের সংরক্ষণ না দেওয়া এবং নিয়োগের মাঝে ১০০-পয়েন্ট শূন্যপদ রোস্টার পরিবর্তনের বিরুদ্ধে দায়ের হওয়া মামলা।", "sources": [{"lbl": "HC Order (Indian Kanoon)", "url": "https://indiankanoon.org/search/?formInput=WPA+3343+of+2026+Pradip+Biswas"}, {"lbl": "eCourts Verify", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}, {"id": "obca2026", "cat": "dismissed", "nameEn": "OBC-A Reservation & Category Re-Declaration Case", "numEn": "Mehebuba Khatun & Ors. vs. State of WB", "courtEn": "Calcutta High Court (Justice A. Roy)", "statusEn": "Dismissed (10 Sep 2026)", "summaryEn": "Writ petition challenging the OBC reservation revision (17% to 7%) and category re-declaration was dismissed; court held candidates without appointment letters have no vested right.", "nameBn": "OBC-A সংরক্ষণ ও ক্যাটাগরি পুনঃঘোষণা মামলা", "numBn": "Mehebuba Khatun & Ors. বনাম পশ্চিমবঙ্গ সরকার", "courtBn": "কলকাতা হাইকোর্ট (বিচারপতি এ. রায়)", "statusBn": "খারিজ (১০ সেপ্টে ২০২৬)", "summaryBn": "OBC সংরক্ষণ ১৭% থেকে ৭% করা এবং ক্যাটাগরি পুনঃঘোষণার বিরুদ্ধে করা মামলা খারিজ করে আদালত জানায় যে নিয়োগপত্র না পাওয়ায় প্রার্থীদের কোনো অর্জিত অধিকার তৈরি হয়নি।", "sources": [{"lbl": "Verify via eCourts", "url": "https://hcservices.ecourts.gov.in/hcservices/main.php"}]}], "timeline": [{"dt": "03 Apr 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Upheld cancellation of the 2016 panel (25,753 posts) in Civil Appeal No. 4800 of 2025 and directed fresh recruitment.", "bn": "Civil Appeal No. 4800/2025-এ ২০১৬-র ২৫,৭৫৩টি প্যানেল বাতিল বহাল রেখে নতুন নিয়োগের নির্দেশ দেয় সুপ্রিম কোর্ট।", "src": "LiveLaw SC Judgment PDF"}, {"dt": "17 Apr 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Permitted untainted 2016 Assistant Teachers to continue temporarily while setting deadlines for the fresh recruitment notification.", "bn": "যোগ্য ২০১৬ শিক্ষকদের অস্থায়ীভাবে কাজ চালিয়ে যাওয়ার অনুমতি দিয়ে নতুন বিজ্ঞপ্তির সময়সীমা বেঁধে দেয়।", "src": "CaseMine Order Summary"}, {"dt": "30 May 2025", "auth": "WBSSC", "authLbl": "WBSSC", "en": "Issued official 2nd SLST (AT) 2025 Recruitment Notification (Memo No. 1092/7016/CSSC/ESTT/2025).", "bn": "২য় SLST (AT) 2025-এর অফিশিয়াল নিয়োগ বিজ্ঞপ্তি প্রকাশ করে (Memo 1092/7016/CSSC/ESTT/2025)।", "src": "Official WBSSC Notification"}, {"dt": "16 Jul 2025", "auth": "HC", "authLbl": "Calcutta HC", "en": "Division Bench dismissed Bibek Paria & Ors. (MAT 1026 of 2025) challenge regarding vacancy count changes.", "bn": "শূন্যপদ সংখ্যা পরিবর্তন সংক্রান্ত Bibek Paria & Ors. (MAT 1026/2025) আপিল খারিজ করে ডিভিশন বেঞ্চ।", "src": "Indian Kanoon"}, {"dt": "19 Aug 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Dismissed review petitions challenging the 03 Apr 2025 cancellation verdict.", "bn": "৩ এপ্রিল ২০২৫-এর প্যানেল বাতিলের রায়ের বিরুদ্ধে সমস্ত রিভিউ পিটিশন খারিজ করে সুপ্রিম কোর্ট।", "src": "Supreme Court Order"}, {"dt": "26 Nov 2025", "auth": "SC", "authLbl": "Supreme Court", "en": "Remanded 2025 Rules challenges (Bibek Paria & Ors.) to Calcutta HC and ordered full disclosure of tainted candidates.", "bn": "২০২৫ নিয়োগবিধি মামলা কলকাতা হাইকোর্টে ফেরত পাঠায় ও অযোগ্য (Tainted) প্রার্থীদের পূর্ণ তালিকা প্রকাশের নির্দেশ দেয়।", "src": "LawBeat"}, {"dt": "27 Nov 2025", "auth": "HC", "authLbl": "Calcutta HC", "en": "Justice Amrita Sinha ordered WBSSC to publish all SLST 2025 OMR sheets publicly and submit the post-expiry 2016 appointees list.", "bn": "বিচারপতি অমৃতা সিনহা SLST 2025-এর সমস্ত OMR শিট পাবলিক ডোমেইনে প্রকাশ ও মেয়াদোত্তীর্ণ প্যানেল তালিকা জমা দেওয়ার নির্দেশ দেন।", "src": "Law Trend"}, {"dt": "20 Jan 2026", "auth": "HC", "authLbl": "Calcutta HC", "en": "Heard WPA 12434 of 2025 (Lubana Parvin) & tagged 10-mark experience petitions; allowed addition of parties and affidavits.", "bn": "WPA 12434/2025 (Lubana Parvin) ও অভিজ্ঞতার ১০ নম্বর মামলার শুনানি; নতুন পক্ষভুক্তি ও হলফনামার অনুমতি।", "src": "Indian Kanoon"}, {"dt": "17 Feb 2026", "auth": "HC", "authLbl": "Calcutta HC", "en": "Heard WPA 3343 of 2026 (Pradip Biswas & Ors.) on General PH-OH reservation and 100-point vacancy roster.", "bn": "জেনারেল PH-OH সংরক্ষণ ও ১০০-পয়েন্ট রোস্টার সংক্রান্ত WPA 3343/2026 (Pradip Biswas) মামলার শুনানি।", "src": "Indian Kanoon"}, {"dt": "31 Aug 2026", "auth": "SC", "authLbl": "Supreme Court", "en": "Extended final deadline to complete recruitment and retain untainted teachers until 31 May 2027 (final extension).", "bn": "নিয়োগ সম্পন্ন ও যোগ্য শিক্ষকদের কাজের চূড়ান্ত সময়সীমা ৩১ মে ২০২৭ পর্যন্ত বাড়ানো হয় (শেষ বর্ধিতকরণ)।", "src": "The CSR Journal"}, {"dt": "10 Sep 2026", "auth": "HC", "authLbl": "Calcutta HC", "en": "Dismissed OBC-A category writ petition (Mehebuba Khatun & Ors.).", "bn": "OBC-A সংরক্ষণ ও ক্যাটাগরি পুনঃঘোষণা সংক্রান্ত মামলা (Mehebuba Khatun & Ors.) খারিজ হয়।", "src": "Calcutta HC Judgment"}, {"dt": "04 Dec 2026", "auth": "WBSSC", "authLbl": "WBSSC", "en": "Published Revised XI–XII Final Panel & Waiting List (Memo No. 2326/7028 A/CSSC/ESTT/2026), explicitly subject to WPA 12434 of 2025.", "bn": "সংশোধিত XI–XII ফাইনাল প্যানেল ও ওয়েটিং লিস্ট (Memo 2326) প্রকাশ, যা স্পষ্টভাবে WPA 12434/2025 মামলার রায়ের অধীন।", "src": "WBSSC Memo 2326"}, {"dt": "15 Dec 2026 (Latest)", "auth": "TODAY", "authLbl": "Calcutta HC · Court 24", "en": "NO STAY on 16 Dec counselling/IX–X interviews. Untainted 2016 counsel concluded; AG noticed & Private School Items 18–20 tagged (next: 15 Jan 2027). Main EWS (Item 69): Hearing Concluded & Judgment Reserved. EWS Items 67, 68 & WPA 1486/2026 detagged to 21 Dec. ST Item 2053 urgent upgrade declined.", "bn": "১৬ ডিসে কাউন্সেলিং/ইন্টারভিউয়ে স্থগিতাদেশ নেই। ২০১৬-র যোগ্য শিক্ষকদের সওয়াল শেষ; AG-কে নোটিশ ও বেসরকারি স্কুল Items 18–20 ট্যাগ (পরবর্তী: ১৫ জানু ২০২৭)। প্রধান EWS (Item 69): শুনানি সমাপ্ত ও রায়দান সংরক্ষিত। EWS Items 67, 68, WPA 1486/2026 ডি-ট্যাগ (২১ ডিসে)। ST Item 2053 আপগ্রেড হয়নি।", "src": "Court No. 24 Live Stream (15 Dec 2026)"}, {"dt": "18 Dec 2026 (Fri)", "auth": "HC", "authLbl": "Calcutta HC · Listed", "en": "Urgent EWS mentioning accepted for listing (candidate applied before deadline, placed in GEN; interview on 21 Dec).", "bn": "নির্ধারিত তারিখের আগে EWS আবেদন করেও GEN-এ ফেলে দেওয়া প্রার্থীর জরুরি মেনশনিং শুনানি।", "src": "Court No. 24 Order (15 Dec 2026)"}, {"dt": "21 Dec 2026 (Mon)", "auth": "HC", "authLbl": "Calcutta HC · Upgraded Motion", "en": "Hearing of detagged EWS verification cases (Items 67, 68 & WPA 1486 of 2026, including Mathematics).", "bn": "১০ নম্বরের ব্যাচ থেকে আলাদা করা গণিতসহ ৩টি EWS ভেরিফিকেশন মামলার (Items 67, 68, WPA 1486/2026) শুনানি।", "src": "Court No. 24 Order (15 Dec 2026)"}, {"dt": "15 Jan 2027 (2:00 PM)", "auth": "HC", "authLbl": "Calcutta HC · Part-Heard", "en": "Post-winter vacation hearing on 10-Mark Experience & 2025 Rules (WPA 12434/2025 — Lubana Parvin & Ors. + Private School Items 18, 19, 20) with Advocate General.", "bn": "শীতকালীন ছুটির পর অ্যাডভোকেট জেনারেলের উপস্থিতিতে WPA 12434/2025 (১০ নম্বর অভিজ্ঞতা ও ২০২৫ নিয়োগবিধি + Items 18–20) মামলার পরবর্তী শুনানি।", "src": "Court No. 24 Order (15 Dec 2026)"}, {"dt": "31 May 2027 (Deadline)", "auth": "SC", "authLbl": "Supreme Court · Hard Cutoff", "en": "Final Court Cutoff Date to complete the entire 2nd SLST 2025 recruitment process.", "bn": "সমগ্র ২য় SLST 2025 নিয়োগ প্রক্রিয়া সম্পূর্ণ করার সুপ্রিম কোর্ট নির্ধারিত চূড়ান্ত শেষ তারিখ।", "src": "The CSR Journal"}]};
 
   const VOICE_PERSONAS = [
     { id: 'Kore',       label: '👩 Kore · Warm Female (Studio)' },
@@ -578,7 +593,11 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       return d;
     })(),
     aiPass: localStorage.getItem('slst_ai_pass_v1') || localStorage.getItem('phy_ai_pass_v1') || '',
-    proUnlocked: false,
+    adminPass: localStorage.getItem('slst_mob_admin_pass') || '',
+    adminData: null,
+    adminTab: 'stats',
+    adminLoading: false,
+    proUnlocked: Boolean(localStorage.getItem('slst_mob_admin_pass')),
     aiStatus: null,
     serverReady: false,
     subjects: [],
@@ -667,6 +686,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     p1PhotoSchool: null,
     p1PhotoMode: 'place',
     p1SvCache: {},
+    p1PhotosCache: {},
+    p1PhotoIdx: 0,
     ixBoardAvg: 17.5,
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
@@ -840,7 +861,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       text: cleaned,
       voiceName: persona,
       langHint: langHint,
-      adminPass: '',
+      adminPass: S.adminPass || '',
       aiPass: S.aiPass || '',
       deviceId: S.devId
     }]).then(res => {
@@ -1034,7 +1055,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     setTimeout(() => { if (!splashDone) setSplash(74, '🎧 ১৪টি ইন্টারভিউ রিপোর্ট ও অডিও স্টোরি প্রস্তুত হচ্ছে…'); }, 900);
     setTimeout(() => closeSplash(), 3600);
 
-    rpc('getInitialData', ['physics_pg', false, { aiPass: S.aiPass, deviceId: S.devId }])
+    rpc('getInitialData', ['physics_pg', false, { aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId }])
       .then(res => {
         if (!res) return;
         S.serverReady = true;
@@ -1043,7 +1064,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         if (Array.isArray(res.interviewExperiences) && res.interviewExperiences.length) S.interviews = res.interviewExperiences;
         if (res.interviewAudio && Array.isArray(res.interviewAudio.chapters) && res.interviewAudio.chapters.length) S.audioChapters = res.interviewAudio.chapters;
         if (res.aiStatus) S.aiStatus = res.aiStatus;
-        S.proUnlocked = Boolean(res.counsellingProUnlocked);
+        S.proUnlocked = Boolean(res.counsellingProUnlocked || S.adminPass);
         if (res.mapsEmbedKey) S.mapsEmbedKey = String(res.mapsEmbedKey).trim();
         const wait = Math.max(0, 950 - (Date.now() - t0));
         setTimeout(() => closeSplash(), wait);
@@ -1071,7 +1092,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     $('homeView').innerHTML = `
       <div class="hm-bar">
         <div class="hm-brand">
-          <div class="hm-orb">Φ</div>
+          <div class="hm-orb" style="cursor:pointer" onclick="APP.tapAdminOrb()" title="WBSSC SLST 2025">Φ</div>
           <div>
             <div class="strong" style="font-size:15px">WBSSC SLST 2025</div>
             <div style="font-size:10.8px;color:${S.serverReady ? 'var(--em)' : 'var(--amb)'}">${S.serverReady ? '🟢 Live Data Connected' : '🔄 Connecting Server…'}</div>
@@ -1080,20 +1101,20 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.toggleLang()">${bn ? 'EN' : 'বাংলা'}</button>
           <button class="btn btn-sm js-theme-ico" onclick="APP.toggleTheme()">${S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')}</button>
-          <button class="btn btn-sm btn-amb" onclick="APP.openProPass()">${S.proUnlocked ? '👑 PRO' : '🔑 Pro'}</button>
+          ${S.adminPass ? '<button class="btn btn-sm btn-em" onclick="APP.openAdminSheet()" title="Owner Admin Dashboard">🛡️</button>' : ''}<button class="btn btn-sm btn-amb" onclick="APP.openProPass()">${(S.proUnlocked || S.adminPass) ? '👑 PRO' : '🔑 Pro'}</button>
         </div>
       </div>
 
       <button class="mob-court-top" onclick="APP.openCourtSheet('cases')">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-          <span class="mct-pill">⚖️ ${bn ? 'লাইভ কোর্ট আপডেট · ১৫ ডিসে' : 'LIVE COURT · 15 DEC'}</span>
-          <span class="strong" style="font-size:11px;color:var(--rose)">${bn ? 'সব মামলা →' : 'All Cases →'}</span>
+          <span class="mct-pill">⚖️ ${bn ? '১৫ ডিসে কোর্ট আপডেট · স্থগিতাদেশ নেই' : '15 DEC COURT · NO STAY'}</span>
+          <span class="strong" style="font-size:11px;color:var(--rose)">${bn ? 'সব মামলা (৮) →' : 'All 8 Cases →'}</span>
         </div>
-        <div class="strong" style="font-size:12.6px;line-height:1.38">
-          ${bn ? 'কলকাতা হাইকোর্ট: আজ দুপুর ২টোয় শুনানি — WPA 12434/2025 (১০ নম্বর অভিজ্ঞতা ও ২০২৫ বিধি)' : 'Calcutta HC: Hearing Today 2:00 PM — WPA 12434/2025 (10-Mark Experience &amp; 2025 Rules)'}
+        <div class="strong" style="font-size:12.5px;line-height:1.38">
+          ${bn ? '১৬ ডিসে কাউন্সেলিংয়ে স্থগিতাদেশ নেই! WPA 12434/2025 পরবর্তী শুনানি ১৫ জানুয়ারি ২০২৭ (দুপুর ২টো)' : 'NO STAY on 16 Dec Counselling! WPA 12434/2025 (10-Mark Exp) next: 15 Jan 2027 (2:00 PM)'}
         </div>
-        <div class="muted" style="font-size:10.8px;margin-top:2px">
-          ${bn ? 'বিচারপতি অমৃতা সিনহা · সুপ্রিম কোর্ট চূড়ান্ত সময়সীমা: ৩১ মে ২০২৭ · ৬টি মামলা ও ১৪-তারিখের টাইমলাইন' : 'Justice Amrita Sinha · SC Final Deadline: 31 May 2027 · 6 Cases &amp; 14-Date Timeline'}
+        <div class="muted" style="font-size:10.7px;margin-top:2px">
+          ${bn ? 'প্রধান EWS (Item 69): রায়দান সংরক্ষিত · EWS: ১৮ ও ২১ ডিসে · ৮টি মামলা ও ১৭-তারিখের টাইমলাইন' : 'Main EWS (Item 69): Judgment Reserved · EWS: 18 &amp; 21 Dec · 8 Cases &amp; 17 Milestones'}
         </div>
       </button>
 
@@ -1208,7 +1229,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.10</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.12</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1304,7 +1325,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     }
 
     renderSectionView(true);
-    rpc('getSubjectData', [found.key, { aiPass: S.aiPass, deviceId: S.devId }])
+    rpc('getSubjectData', [found.key, { aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId }])
       .then(res => {
         if (res) {
           S.ramCache[found.key] = res;
@@ -1916,7 +1937,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     if (S.p1SchLoading) return;
     S.p1SchLoading = true;
     if (S.tab === 'phase1' && S.p1SubTab === 'schools' && $('p1SchDynamic')) renderP1SchoolsDynamic_();
-    rpc('getP1SchoolsForSubject', [S.p1Subj, S.p1Med, S.p1Gen, { aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
+    rpc('getP1SchoolsForSubject', [S.p1Subj, S.p1Med, S.p1Gen, { aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId }]).then(res => {
       S.p1SchLoading = false;
       if (res && res.ok) {
         res._med = S.p1Med; res._gen = S.p1Gen;
@@ -3357,7 +3378,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <button class="util-tile" style="border-color:rgba(56,189,248,0.45)" onclick="APP.openRadarSheet()"><span class="util-ico">📡</span><div><div class="strong" style="font-size:12.8px">4-Exam Radar</div><div class="muted" style="font-size:10.5px">Cross-SLST Overlap</div></div></button>
         <button class="util-tile" style="border-color:rgba(52,211,153,0.45)" onclick="APP.openPulseSheet()"><span class="util-ico">📢</span><div><div class="strong" style="font-size:12.8px">Live Hall Pulse</div><div class="muted" style="font-size:10.5px">DK-7/2 &amp; 5 Zones</div></div></button>
         <button class="util-tile" style="border-color:rgba(251,191,36,0.45)" onclick="APP.openOfflinePacket()"><span class="util-ico">📦</span><div><div class="strong" style="font-size:12.8px">Offline Packet</div><div class="muted" style="font-size:10.5px">Hall Checklist PDF</div></div></button>
-        <button class="util-tile" style="grid-column:1/-1;border-color:rgba(251,113,133,0.55);background:linear-gradient(135deg,rgba(225,29,72,0.16),var(--card))" onclick="APP.openCourtSheet('cases')"><span class="util-ico">⚖️</span><div><div class="strong" style="font-size:13px;color:var(--rose)">SLST 2025 Court Cases &amp; Hearing Tracker</div><div class="muted" style="font-size:10.6px">WPA 12434/2025 (Today 2 PM) · SC 31 May 2027 · 6 Cases &amp; Timeline</div></div></button>
+        <button class="util-tile" style="grid-column:1/-1;border-color:rgba(251,113,133,0.55);background:linear-gradient(135deg,rgba(225,29,72,0.16),var(--card))" onclick="APP.openCourtSheet('cases')"><span class="util-ico">⚖️</span><div><div class="strong" style="font-size:13px;color:var(--rose)">SLST 2025 Court Cases &amp; Hearing Tracker</div><div class="muted" style="font-size:10.6px">No Stay on 16 Dec · Next 15 Jan 2027 · EWS Judgment Reserved · 8 Cases</div></div></button>
+        ${S.adminPass ? '<button class="util-tile" style="grid-column:1/-1;border-color:rgba(52,211,153,0.58);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card))" onclick="APP.openAdminSheet()"><span class="util-ico">🛡️</span><div><div class="strong" style="font-size:13px;color:var(--em)">Owner Admin Dashboard (Unlocked)</div><div class="muted" style="font-size:10.6px">Live Traffic, UPI Approvals, Pass Codes, Hall Mod &amp; Maps Keys</div></div></button>' : ''}
       </div>
 
       <div class="card">
@@ -3601,6 +3623,182 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     }).catch(() => {});
   }
 
+  let __orbTaps = 0, __orbTimer = null;
+  function tapAdminOrb() {
+    __orbTaps++;
+    clearTimeout(__orbTimer);
+    if (__orbTaps >= 5) {
+      __orbTaps = 0;
+      openAdminSheet();
+    } else {
+      __orbTimer = setTimeout(() => { __orbTaps = 0; }, 2500);
+    }
+  }
+
+  function fetchMobileAdminData_(forceTab) {
+    if (!S.adminPass) { openAdminSheet(); return; }
+    S.adminLoading = true;
+    renderAdminSheetBody_();
+    rpc('getAdminDashboardData', [S.adminPass]).then(res => {
+      S.adminLoading = false;
+      S.adminData = res || {};
+      S.proUnlocked = true;
+      if (res && res.mapsEmbedKey) S.mapsEmbedKey = String(res.mapsEmbedKey).trim();
+      try { localStorage.setItem('slst_mob_admin_pass', S.adminPass); } catch (e) {}
+      if (forceTab) S.adminTab = forceTab;
+      renderHome();
+      renderAdminSheetBody_();
+    }).catch(err => {
+      S.adminLoading = false;
+      const msg = (err && err.message) ? err.message : String(err || 'Auth failed');
+      if (/invalid admin/i.test(msg)) {
+        S.adminPass = '';
+        S.adminData = null;
+        try { localStorage.removeItem('slst_mob_admin_pass'); } catch (e) {}
+      }
+      toast('⚠️ ' + msg);
+      renderAdminSheetBody_(msg);
+    });
+  }
+
+  function openAdminSheet(tabOpt) {
+    if (tabOpt) S.adminTab = tabOpt;
+    if (S.adminPass && !S.adminData && !S.adminLoading) {
+      fetchMobileAdminData_(S.adminTab);
+      return;
+    }
+    renderAdminSheetBody_();
+  }
+
+  function renderAdminSheetBody_(errMsg) {
+    if (!S.adminPass || (!S.adminData && !S.adminLoading)) {
+      openSheet(
+        '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        '<div class="card" style="background:var(--card2);text-align:center;padding:16px">' +
+        '<div style="font-size:30px;margin-bottom:6px">🔐</div>' +
+        '<div class="strong" style="font-size:14px;margin-bottom:4px">Enter Owner Admin Passcode</div>' +
+        '<div class="muted" style="font-size:11.5px;margin-bottom:10px">Unlocks live traffic, UPI UTR approvals, Pass Code issuer, Taken-School moderation, Maps API keys &amp; auto-unlocks all Pro features on this device.</div>' +
+        '<input id="mobAdmPassInp" type="password" placeholder="Admin passcode…" style="text-align:center;margin-bottom:8px" onkeydown="if(event.key===\'Enter\')APP.unlockMobAdmin()">' +
+        (errMsg ? ('<div style="color:var(--rose);font-size:11.6px;margin-bottom:8px">⚠️ ' + esc(errMsg) + '</div>') : '') +
+        '<button class="btn btn-primary btn-block" onclick="APP.unlockMobAdmin()">🛡️ Unlock Admin Dashboard</button></div>'
+      );
+      return;
+    }
+
+    if (S.adminLoading && !S.adminData) {
+      openSheet(
+        '<div class="sheet-head"><div><div class="strong" style="font-size:16px">🛡️ Loading Admin Dashboard…</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        '<div class="card" style="text-align:center;padding:24px"><div class="muted">Syncing live traffic, UPI passes &amp; Phase-1 server state…</div></div>'
+      );
+      return;
+    }
+
+    const d = S.adminData || {};
+    const sum = d.summary || {};
+    const mon = (d.aiMonetization && d.aiMonetization.passes) ? d.aiMonetization.passes : {};
+    const pendList = Array.isArray(mon.pendingList) ? mon.pendingList : [];
+    const passList = Array.isArray(mon.list) ? mon.list : [];
+    const tab = S.adminTab || 'stats';
+    let body = '';
+
+    if (tab === 'stats') {
+      body =
+        '<div class="adm-stat-grid">' +
+        '<div class="kpi-box"><div class="kpi-l">Total Views</div><div class="kpi-v mono" style="font-size:16px;color:var(--accent)">' + (sum.totalViews || 0).toLocaleString('en-IN') + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Visitors</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + (sum.totalUnique || 0).toLocaleString('en-IN') + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Today</div><div class="kpi-v mono" style="font-size:16px;color:var(--amb)">' + (sum.todayViews || 0).toLocaleString('en-IN') + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Active Pro</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + (mon.active || 0) + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Pending UPI</div><div class="kpi-v mono" style="font-size:16px;color:' + (pendList.length ? 'var(--rose)' : 'var(--muted)') + '">' + pendList.length + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Est. Rev</div><div class="kpi-v mono" style="font-size:15px;color:var(--vio)">₹' + (mon.revenueRs || 0).toLocaleString('en-IN') + '</div></div></div>' +
+        '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:9px">' +
+        '<div class="strong" style="font-size:12.6px;margin-bottom:7px">⚡ Quick Server Controls</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">' +
+        '<button class="btn btn-primary btn-sm" onclick="APP.refreshMobAdmin()">🔄 Refresh Stats</button>' +
+        '<button class="btn btn-sm" onclick="APP.mobAdminClearCache()">🧹 Clear Cache</button>' +
+        '<button class="btn btn-sm" onclick="APP.mobAdminWarmOv()">🎓 Warm Overlap</button>' +
+        '<button class="btn btn-sm" style="color:var(--rose)" onclick="APP.lockMobAdmin()">🔒 Lock Admin</button></div>' +
+        '<div id="mobAdmActionOut" class="muted" style="font-size:11.2px;margin-top:7px">Synced: ' + esc(d.generatedAt || 'Now') + ' · Pro Mode Auto-Unlocked 👑</div></div>';
+    } else if (tab === 'upi') {
+      const pendHtml = pendList.length
+        ? pendList.map(p =>
+            '<div class="adm-row is-pend">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px;align-items:center"><strong>' + esc(p.name) + '</strong><span class="mono" style="color:var(--amb)">' + esc(p.code) + '</span></div>' +
+            '<div class="muted" style="font-size:10.8px;margin:2px 0">' + esc(p.plan) + ' · UTR: <strong class="mono">' + esc(p.payRef) + '</strong> · ' + esc(p.rollOrPhone) + '</div>' +
+            '<div style="display:flex;gap:6px;margin-top:6px">' +
+            '<button class="btn btn-em btn-sm" style="flex:1;min-height:32px" onclick="APP.mobAdmUpi(\'' + esc(p.code) + '\',\'APPROVE\')">✅ Approve</button>' +
+            '<button class="btn btn-sm" style="color:var(--rose);min-height:32px" onclick="APP.mobAdmUpi(\'' + esc(p.code) + '\',\'REJECT\')">✕ Reject</button></div></div>'
+          ).join('')
+        : '<div class="muted" style="font-size:11.5px;margin-bottom:9px">🟢 No pending UPI UTR approvals right now.</div>';
+
+      const recentPassesHtml = passList.slice(0, 15).map(p => {
+        const isAct = p.effectiveStatus === 'ACTIVE';
+        return '<div class="adm-row">' +
+          '<div style="display:flex;justify-content:space-between;gap:5px;align-items:center"><strong class="mono" style="color:var(--accent)">' + esc(p.code) + '</strong><span class="pill ' + (isAct ? 'p-em' : 'p-muted') + '" style="font-size:9.5px">' + esc(p.effectiveStatus) + '</span></div>' +
+          '<div style="font-size:11.2px;margin-top:2px">' + esc(p.name) + ' · ' + esc(p.plan) + ' · Exp: <span class="mono">' + esc(p.expiresOn || '—') + '</span></div>' +
+          '<div style="display:flex;gap:6px;margin-top:5px">' +
+          '<button class="btn btn-sm" style="min-height:28px;padding:2px 8px;font-size:10.6px" onclick="APP.mobAdmTogglePass(\'' + esc(p.code) + '\',\'' + (isAct ? 'REVOKED' : 'ACTIVE') + '\')">' + (isAct ? '🚫 Revoke' : '✅ Re-Activate') + '</button></div></div>';
+      }).join('');
+
+      body =
+        '<div class="strong" style="font-size:12.6px;color:var(--amb);margin-bottom:6px">🔔 Pending UPI Approvals (' + pendList.length + ')</div>' + pendHtml +
+        '<div class="card" style="background:var(--card2);padding:10px;margin:9px 0">' +
+        '<div class="strong" style="font-size:12.4px;margin-bottom:6px">➕ Issue New Pro Pass Code</div>' +
+        '<input id="mobAdmPassName" placeholder="Candidate Name" style="margin-bottom:6px">' +
+        '<input id="mobAdmPassPhone" placeholder="Phone / Roll No" style="margin-bottom:6px">' +
+        '<select id="mobAdmPassPlan" style="margin-bottom:7px"><option value="₹25 · 24-Hour Day Pass|1|35">₹25 · 24-Hr Day Pass</option><option value="₹49 · 15-Day Interview Pass|15|25">₹49 · 15-Day Pass</option><option value="₹49 · 30-Day Pro Pass|30|25" selected>₹49 · 30-Day Pro Pass</option><option value="₹99 · Full Season Pass|90|40">₹99 · 90-Day Season Pass</option></select>' +
+        '<button class="btn btn-primary btn-block btn-sm" onclick="APP.mobAdmIssuePass()">🔑 Generate Pass Code</button>' +
+        '<div id="mobAdmIssuedOut" style="margin-top:6px;font-size:11.6px"></div></div>' +
+        '<div class="strong" style="font-size:12.4px;margin-bottom:6px">🎟️ Recent Passes (' + passList.length + ')</div>' + recentPassesHtml;
+    } else if (tab === 'hall') {
+      const taken = (S.p1Overview && Array.isArray(S.p1Overview.takenList)) ? S.p1Overview.takenList : [];
+      const tkHtml = taken.length
+        ? taken.slice(0, 25).map(t =>
+            '<div class="adm-row">' +
+            '<div style="display:flex;justify-content:space-between;gap:6px"><strong class="mono" style="color:var(--amb)">' + esc(t.code) + '</strong><span class="pill ' + (t.status==='VERIFIED'?'p-rose':'p-amb') + '" style="font-size:9.5px">' + esc(t.status) + '</span></div>' +
+            '<div class="strong" style="font-size:11.8px;margin-top:2px">' + esc(t.school) + '</div>' +
+            '<div class="muted" style="font-size:10.5px">' + esc(t.subject) + ' · ' + esc(t.district) + ' · ' + esc(t.note || '') + '</div>' +
+            '<div style="display:flex;gap:6px;margin-top:5px">' +
+            (t.status !== 'VERIFIED' ? ('<button class="btn btn-em btn-sm" style="min-height:28px;flex:1" onclick="APP.mobAdmTaken(\'VERIFY\',\'' + esc(t.code) + '\')">✓ Verify Taken</button>') : '') +
+            '<button class="btn btn-sm" style="min-height:28px;color:var(--rose)" onclick="APP.mobAdmTaken(\'DELETE\',\'' + esc(t.code) + '\')">🗑 Remove</button></div></div>'
+          ).join('')
+        : '<div class="muted" style="font-size:11.5px;margin-bottom:9px">🟢 No reported taken schools yet.</div>';
+
+      body =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px">' +
+        '<div class="strong" style="font-size:12.4px;margin-bottom:6px">📍 Batch Upgrade Schools to Rooftop GPS</div>' +
+        '<button class="btn btn-primary btn-block btn-sm" onclick="APP.mobAdmGeocode()">📍 Upgrade 25 Schools (' + esc(S.p1Subj || 'EDUCATION (PG)') + ')</button>' +
+        '<div id="mobAdmHallOut" class="muted" style="font-size:11.2px;margin-top:6px"></div></div>' +
+        '<div class="strong" style="font-size:12.4px;margin-bottom:6px">🔴 Taken-School Reports (' + taken.length + ')</div>' + tkHtml;
+    } else {
+      const k = String(S.mapsEmbedKey || d.mapsEmbedKey || '').trim();
+      body =
+        '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:9px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">' +
+        '<span class="strong" style="font-size:12.4px;color:var(--accent)">🗺️ Google Maps Embed API Key</span>' +
+        '<span class="pill ' + (k ? 'p-em' : 'p-muted') + '" style="font-size:9.5px">' + (k ? ('✅ ' + k.slice(0, 6) + '…' + k.slice(-4)) : 'Not Set') + '</span></div>' +
+        '<input id="mobAdmMapsKeyInp" type="password" placeholder="Paste Google Maps Embed Key (AIza…)" style="margin-bottom:7px">' +
+        '<div style="display:flex;gap:6px;margin-bottom:9px">' +
+        '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.mobAdmSaveMapsKey(false)">💾 Save Key</button>' +
+        '<button class="btn btn-sm" style="color:var(--rose)" onclick="APP.mobAdmSaveMapsKey(true)">🗑 Clear</button></div>' +
+        '<div class="strong" style="font-size:12px;color:var(--vio);margin-bottom:5px">📸 Optional: Places API (New) Server Key</div>' +
+        '<input id="mobAdmPlacesKeyInp" type="password" placeholder="Unrestricted Places API (New) Key (optional)" style="margin-bottom:7px">' +
+        '<div style="display:flex;gap:6px;margin-bottom:8px">' +
+        '<button class="btn btn-ai btn-sm" style="flex:1" onclick="APP.mobAdmSavePlacesKey(false)">💾 Save Places Key</button>' +
+        '<button class="btn btn-sm" onclick="APP.mobAdmTestPhoto()">📸 Test Photo</button></div>' +
+        '<div id="mobAdmKeyOut" style="font-size:11.4px"></div></div>';
+    }
+
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-em">🛡️ ADMIN UNLOCKED</span><div class="strong" style="font-size:15.5px;margin-top:3px">Owner Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="seg-bar" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">' +
+      '<button class="seg-btn ' + (tab==='stats'?'active':'') + '" onclick="APP.openAdminSheet(\'stats\')">📊 Stats</button>' +
+      '<button class="seg-btn ' + (tab==='upi'?'active':'') + '" onclick="APP.openAdminSheet(\'upi\')">💳 UPI (' + pendList.length + ')</button>' +
+      '<button class="seg-btn ' + (tab==='hall'?'active':'') + '" onclick="APP.openAdminSheet(\'hall\')">🏛️ Hall</button>' +
+      '<button class="seg-btn ' + (tab==='keys'?'active':'') + '" onclick="APP.openAdminSheet(\'keys\')">🗺️ Keys</button></div>' +
+      body
+    );
+  }
+
   function openCourtSheet(tabOpt) {
     if (tabOpt) S.courtSheetTab = tabOpt;
     const tab = S.courtSheetTab || 'cases';
@@ -3619,7 +3817,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     let bodyHtml = '';
     if (tab === 'cases') {
       const f = S.courtFilter || 'all';
-      const pills = [['all','All (6)'],['pending','🔴 Pending (3)'],['active','🟡 Order (2)'],['dismissed','⚪ Dismissed (1)']].map(([k,l]) =>
+      const pills = [['all','All (8)'],['pending','🔴 Pending (4)'],['active','🟡 Reserved/Order (3)'],['dismissed','⚪ Dismissed (1)']].map(([k,l]) =>
         '<button class="rpill ' + (f===k?'active':'') + '" style="min-height:30px;padding:3px 10px;font-size:11px" onclick="APP.setCourtFilter(\'' + k + '\')">' + l + '</button>'
       ).join('');
       const list = COURT_DATA.cases.filter(c => f === 'all' || c.cat === f);
@@ -3639,7 +3837,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     } else if (tab === 'timeline') {
       const items = S.courtTlNewest ? COURT_DATA.timeline.slice().reverse() : COURT_DATA.timeline.slice();
       bodyHtml = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
-        '<span class="strong" style="font-size:12.5px">' + (bn ? '১৪টি গুরুত্বপূর্ণ তারিখ (২০২৫–২০২৭)' : '14 Verified Milestones (2025–2027)') + '</span>' +
+        '<span class="strong" style="font-size:12.5px">' + (bn ? '১৭টি গুরুত্বপূর্ণ তারিখ (২০২৫–২০২৭)' : '17 Verified Milestones (2025–2027)') + '</span>' +
         '<button class="btn btn-sm" style="min-height:30px;padding:2px 9px;font-size:11px" onclick="APP.toggleCourtTl()">' + (S.courtTlNewest ? '⬇️ Newest' : '⬆️ Oldest') + '</button></div>' +
         '<div class="mct-tl">' + items.map(t => {
           const pCls = t.auth === 'TODAY' ? 'p-rose' : (t.auth === 'SC' ? 'p-amb' : (t.auth === 'HC' ? 'p-vio' : 'p-em'));
@@ -3664,8 +3862,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       '<div class="sheet-head"><div><span class="mct-pill">⚖️ LIVE · 15 DEC 2026</span><div class="strong" style="font-size:15.5px;margin-top:4px">' + (bn ? 'SLST 2025 কোর্ট কেস ট্র্যাকার' : 'SLST 2025 Court Case Tracker') + '</div></div>' +
       '<div style="display:flex;gap:5px"><button class="btn btn-sm" onclick="APP.toggleCourtLang()">' + (bn ? 'EN' : 'বাংলা') + '</button><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div></div>' +
       '<div class="seg-bar" style="margin-bottom:10px">' +
-      '<button class="seg-btn ' + (tab==='cases'?'active':'') + '" onclick="APP.openCourtSheet(\'cases\')">⚖️ Cases (6)</button>' +
-      '<button class="seg-btn ' + (tab==='timeline'?'active':'') + '" onclick="APP.openCourtSheet(\'timeline\')">🗓️ Timeline (14)</button>' +
+      '<button class="seg-btn ' + (tab==='cases'?'active':'') + '" onclick="APP.openCourtSheet(\'cases\')">⚖️ Cases (8)</button>' +
+      '<button class="seg-btn ' + (tab==='timeline'?'active':'') + '" onclick="APP.openCourtSheet(\'timeline\')">🗓️ Timeline (17)</button>' +
       '<button class="seg-btn ' + (tab==='verify'?'active':'') + '" onclick="APP.openCourtSheet(\'verify\')">🔗 Verify</button></div>' +
       bodyHtml
     );
@@ -3784,6 +3982,104 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     },
     openProPass: openProPassSheet, openRadarSheet, openPulseSheet, openAlertSheet,
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
+    tapAdminOrb, openAdminSheet,
+    unlockMobAdmin() {
+      const val = String(($('mobAdmPassInp') || {}).value || '').trim();
+      if (!val) { toast('Enter admin passcode'); return; }
+      S.adminPass = val;
+      fetchMobileAdminData_('stats');
+    },
+    refreshMobAdmin() { fetchMobileAdminData_(S.adminTab); },
+    lockMobAdmin() {
+      S.adminPass = ''; S.adminData = null;
+      try { localStorage.removeItem('slst_mob_admin_pass'); } catch (e) {}
+      toast('🔒 Admin locked');
+      closeSheet();
+      renderHome();
+    },
+    mobAdminClearCache() {
+      const o = $('mobAdmActionOut'); if (o) o.textContent = '⏳ Clearing server cache…';
+      rpc('clearPortalServerCache', [S.adminPass]).then(r => {
+        if (o) o.textContent = '✅ ' + ((r && r.message) || 'Cache cleared');
+        toast('✅ Server cache cleared!');
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdminWarmOv() {
+      const o = $('mobAdmActionOut'); if (o) o.textContent = '⏳ Warming IX–X Overlap cache…';
+      rpc('adminPrewarmIxXOverlapCache', [S.adminPass, 'physical_sci_910']).then(r => {
+        if (o) o.textContent = '✅ ' + ((r && r.message) || 'Overlap warmed');
+        toast('✅ Overlap warmed!');
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdmUpi(code, action) {
+      rpc('adminReviewUpiRequest', [S.adminPass, code, action]).then(r => {
+        toast(action === 'APPROVE' ? ('✅ Approved ' + code) : ('Rejected ' + code));
+        fetchMobileAdminData_('upi');
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobAdmTogglePass(code, newSt) {
+      rpc('adminToggleAiPassStatus', [S.adminPass, code, newSt]).then(() => {
+        toast('Pass ' + code + ' -> ' + newSt);
+        fetchMobileAdminData_('upi');
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobAdmIssuePass() {
+      const name = String(($('mobAdmPassName') || {}).value || '').trim() || 'Candidate';
+      const phone = String(($('mobAdmPassPhone') || {}).value || '').trim();
+      const parts = String(($('mobAdmPassPlan') || {}).value || '₹49 · 30-Day Pro Pass|30|25').split('|');
+      const o = $('mobAdmIssuedOut'); if (o) o.textContent = '⏳ Generating Pass Code…';
+      rpc('adminIssueAiPass', [S.adminPass, { name, rollOrPhone: phone, plan: parts[0], validDays: Number(parts[1]) || 30, dailyLimit: Number(parts[2]) || 25 }]).then(r => {
+        const code = (r && r.code) || '';
+        const wa = (r && r.waMessage) ? ('https://wa.me/?text=' + encodeURIComponent(r.waMessage)) : '';
+        if (o) o.innerHTML = '✅ Issued: <strong class="mono" style="color:var(--em)">' + esc(code) + '</strong>' + (wa ? (' <a class="btn btn-em btn-sm" style="min-height:26px;padding:2px 8px;font-size:10.5px;margin-left:6px" target="_blank" href="' + wa + '">💬 Share WA</a>') : '');
+        toast('✅ Pass Issued: ' + code);
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdmTaken(act, code) {
+      rpc('adminManageP1Taken', [S.adminPass, act, code]).then(r => {
+        if (S.p1Overview && r && Array.isArray(r.takenList)) S.p1Overview.takenList = r.takenList;
+        toast((r && r.message) || 'Updated');
+        renderAdminSheetBody_();
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobAdmGeocode() {
+      const o = $('mobAdmHallOut'); if (o) o.textContent = '⏳ Geocoding 25 schools…';
+      rpc('adminGeocodeP1Batch', [S.adminPass, S.p1Subj || 'EDUCATION (PG)', 25]).then(r => {
+        if (o) o.textContent = '✅ ' + ((r && r.message) || 'Geocoded!');
+        toast('✅ Geocoded!');
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdmSaveMapsKey(clearFlag) {
+      const val = clearFlag ? '' : String(($('mobAdmMapsKeyInp') || {}).value || '').trim();
+      const o = $('mobAdmKeyOut'); if (o) o.textContent = '⏳ Saving…';
+      rpc('adminSaveMapsEmbedKey', [S.adminPass, val]).then(r => {
+        S.mapsEmbedKey = clearFlag ? '' : val;
+        if (S.adminData) S.adminData.mapsEmbedKey = S.mapsEmbedKey;
+        if (o) o.textContent = '✅ ' + ((r && r.message) || 'Saved!');
+        toast('✅ Maps Embed Key updated');
+        renderAdminSheetBody_();
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdmSavePlacesKey(clearFlag) {
+      const val = clearFlag ? '' : String(($('mobAdmPlacesKeyInp') || {}).value || '').trim();
+      const o = $('mobAdmKeyOut'); if (o) o.textContent = '⏳ Saving…';
+      rpc('adminSavePlacesServerKey', [S.adminPass, val]).then(r => {
+        if (o) o.textContent = '✅ ' + ((r && r.message) || 'Saved!');
+        toast('✅ Places Key updated');
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdmTestPhoto() {
+      const o = $('mobAdmKeyOut'); if (o) o.textContent = '⏳ Testing Places API (New) photo fetch…';
+      rpc('getP1SchoolPhotos', ['22040177', true]).then(r => {
+        if (!o) return;
+        if (r && r.status === 'OK' && r.photos && r.photos.length) {
+          o.innerHTML = '<div style="color:var(--em);margin-bottom:5px">✅ Photos OK (' + r.photos.length + ' found · ' + (r.dailyUsed || 1) + '/220 today)</div>' +
+            '<div style="display:flex;gap:5px;overflow-x:auto">' + r.photos.map(p => '<img src="' + esc(p.uri) + '" style="height:85px;border-radius:8px" alt="photo">').join('') + '</div>';
+        } else {
+          o.innerHTML = '<div style="color:var(--amb)">ℹ️ Status: ' + esc((r && (r.status || r.error || r.message)) || 'No photos') + '</div>';
+        }
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
     openCourtSheet,
     setCourtFilter(f) { S.courtFilter = f || 'all'; openCourtSheet('cases'); },
     toggleCourtTl() { S.courtTlNewest = !S.courtTlNewest; openCourtSheet('timeline'); },
@@ -4204,7 +4500,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       if (subj !== 'ALL' && q.length >= 3) {
         rpc('getP1PinTeaserCounts', [subj, q]).then(t => { if (t && t.ok) { S.p1Teaser = t; if (S.tab==='phase1'&&S.p1SubTab==='pinmap') renderP1SubBody_(); } }).catch(() => {});
       }
-      rpc('getP1SchoolPinMapData', [q, rad, subj, 'ALL', { aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
+      rpc('getP1SchoolPinMapData', [q, rad, subj, 'ALL', { aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId }]).then(res => {
         S.p1PinRes = res || { ok: false, error: 'No results' };
         if (S.tab === 'phase1' && S.p1SubTab === 'pinmap') renderP1SubBody_();
       }).catch(e => {
@@ -4291,11 +4587,16 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       const s = (S._curP1Schools || []).find(x => x.code === code) || (S.lastMapSchools || []).find(x => x.code === code);
       if (!s) { toast('School not loaded'); return; }
       S.p1PhotoSchool = s;
-      if (!S.p1PhotoMode) S.p1PhotoMode = 'place';
-      APP.setP1PhotoTab(S.p1PhotoMode);
+      S.p1PhotoMode = 'photos';
+      S.p1PhotoIdx = 0;
+      APP.setP1PhotoTab('photos');
+    },
+    pickMobPhoto(idx) {
+      S.p1PhotoIdx = Number(idx) || 0;
+      APP.setP1PhotoTab('photos');
     },
     setP1PhotoTab(mode) {
-      S.p1PhotoMode = mode || 'place';
+      S.p1PhotoMode = mode || 'photos';
       const s = S.p1PhotoSchool;
       if (!s) return;
       const nm = s.school || s.name || '';
@@ -4303,9 +4604,10 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       const qStr = nm + ', ' + dist + ', West Bengal ' + (s.pin || '');
       const qEnc = encodeURIComponent(qStr);
       const svInfo = S.p1SvCache[s.code] || null;
+      const phInfo = S.p1PhotosCache[s.code] || null;
       const pt = (svInfo && svInfo.lat && svInfo.lng) ? { lat: svInfo.lat, lng: svInfo.lng } : ((s._lat && s._lng) ? { lat: s._lat, lng: s._lng } : resolveSchoolCoords_(s));
       const key = String(S.mapsEmbedKey || (S.p1Overview && S.p1Overview.mapsEmbedKey) || '').trim();
-      const gMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + qEnc;
+      const gMapsUrl = (phInfo && phInfo.googleMapsUri) ? phInfo.googleMapsUri : ('https://www.google.com/maps/search/?api=1&query=' + qEnc);
       const gPanoUrl = (svInfo && svInfo.panoLat && svInfo.panoLng)
         ? ('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + svInfo.panoLat + ',' + svInfo.panoLng)
         : (pt ? ('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + pt.lat + ',' + pt.lng) : gMapsUrl);
@@ -4313,9 +4615,33 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       const gRouteUrl = 'https://www.google.com/maps/dir/?api=1&' + origQ + 'destination=' + qEnc;
 
       let frameHtml = '';
-      if (S.p1PhotoMode === 'streetview') {
+      if (S.p1PhotoMode === 'photos') {
+        if (!phInfo) {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:26px">📸</div><div class="strong" style="font-size:13px">Loading Real School Photos…</div><div style="font-size:11px;opacity:.82">Fetching campus &amp; gate photos from Google Maps</div></div>';
+          const reqCode = s.code;
+          rpc('getP1SchoolPhotos', [reqCode, false]).then(res => {
+            S.p1PhotosCache[reqCode] = (res && res.ok) ? res : { ok: true, status: 'API_ERR', photos: [] };
+            if (res && res.lat && res.lng) { s._lat = res.lat; s._lng = res.lng; s.lat = res.lat; s.lng = res.lng; }
+            if (S.p1PhotoSchool && S.p1PhotoSchool.code === reqCode && S.p1PhotoMode === 'photos') APP.setP1PhotoTab('photos');
+          }).catch(() => {
+            S.p1PhotosCache[reqCode] = { ok: true, status: 'API_ERR', photos: [] };
+            if (S.p1PhotoSchool && S.p1PhotoSchool.code === reqCode && S.p1PhotoMode === 'photos') APP.setP1PhotoTab('photos');
+          });
+        } else if (phInfo.status === 'OK' && Array.isArray(phInfo.photos) && phInfo.photos.length) {
+          if (S.p1PhotoIdx >= phInfo.photos.length || S.p1PhotoIdx < 0) S.p1PhotoIdx = 0;
+          const cur = phInfo.photos[S.p1PhotoIdx];
+          const thHtml = phInfo.photos.length > 1
+            ? '<div class="p1m-ph-thumbs">' + phInfo.photos.map((p, i) => '<button type="button" class="p1m-ph-th ' + (i === S.p1PhotoIdx ? 'active' : '') + '" onclick="APP.pickMobPhoto(' + i + ')"><img src="' + esc(p.uri) + '" alt="Photo ' + (i + 1) + '"></button>').join('') + '</div>'
+            : '';
+          frameHtml = '<div class="p1m-ph-hero"><img src="' + esc(cur.uri) + '" alt="' + esc(nm) + '"><div class="p1m-ph-attr">📷 ' + esc(cur.author || 'Google Maps') + '</div><div class="p1m-ph-cnt">' + (S.p1PhotoIdx + 1) + '/' + phInfo.photos.length + '</div></div>' + thHtml;
+        } else if (phInfo.status === 'API_NOT_ENABLED') {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:26px">🔑</div><div class="strong" style="font-size:12.8px">Enable "Places API (New)" in Google Cloud</div><div style="font-size:11px;opacity:.85;line-height:1.45">Admin needs to enable Places API (New) on the saved Google Cloud key to show live school photos here.</div><a class="btn btn-primary btn-sm" target="_blank" href="' + gMapsUrl + '">📸 Open in Google Maps</a></div>';
+        } else {
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:26px">🏫</div><div class="strong" style="font-size:12.8px">No Campus Photos on Google Maps</div><div style="font-size:11px;opacity:.85;line-height:1.45">Switch to Satellite Aerial or 360° Street View to inspect the school surroundings!</div><div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Satellite</button><button class="btn btn-sm" onclick="APP.setP1PhotoTab(\'streetview\')">🛣️ 360°</button></div></div>';
+        }
+      } else if (S.p1PhotoMode === 'streetview') {
         if (!key) {
-          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🛣️</div><div class="strong" style="font-size:13.2px">360° Street View Panorama</div><div style="font-size:11.3px;opacity:.85;line-height:1.45">Admin can add the free Google Maps Embed API key once in Website Admin Dashboard to unlock inline 360° Street View here.</div><a class="btn btn-primary btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Open 360° Street View</a></div>';
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🛣️</div><div class="strong" style="font-size:13.2px">360° Street View Panorama</div><div style="font-size:11.3px;opacity:.85;line-height:1.45">Admin can add the free Google Maps Embed API key once in Website Admin Dashboard.</div><a class="btn btn-primary btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Open 360° Street View</a></div>';
         } else if (!svInfo) {
           frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:26px">🛰️</div><div class="strong" style="font-size:13px">Locating Exact School Gate &amp; Nearest Road…</div><div style="font-size:11px;opacity:.82">Auto-upgrading to rooftop GPS &amp; snapping to nearest 360° panorama</div></div>';
           const reqCode = s.code;
@@ -4329,7 +4655,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
             if (S.p1PhotoSchool && S.p1PhotoSchool.code === reqCode && S.p1PhotoMode === 'streetview') APP.setP1PhotoTab('streetview');
           });
         } else if (svInfo.svStatus === 'NO_COVERAGE') {
-          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🌾</div><div class="strong" style="font-size:13.2px">No Street View Car Coverage (1.5 km)</div><div style="font-size:11.2px;opacity:.85;line-height:1.45">Google has not photographed this interior village road yet. Tap Satellite for an overhead view or Photos for user-uploaded campus pictures!</div><button class="btn btn-primary btn-sm" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Open Satellite</button></div>';
+          frameHtml = '<div class="p1m-gmap-nokey"><div style="font-size:28px">🌾</div><div class="strong" style="font-size:13.2px">No Street View Car Coverage (1.5 km)</div><div style="font-size:11.2px;opacity:.85;line-height:1.45">Tap Photos or Satellite for an instant campus look!</div><button class="btn btn-primary btn-sm" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Open Satellite</button></div>';
         } else if (svInfo.svStatus === 'PANO_OK' && svInfo.panoId) {
           const svUrl = 'https://www.google.com/maps/embed/v1/streetview?key=' + encodeURIComponent(key) + '&pano=' + encodeURIComponent(svInfo.panoId) + '&heading=0&pitch=0&fov=90';
           frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + svUrl + '"></iframe>';
@@ -4351,19 +4677,20 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         frameHtml = '<iframe loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + plUrl + '"></iframe>';
       }
 
-      const svTag = (S.p1PhotoMode === 'streetview' && svInfo && svInfo.svStatus === 'PANO_OK')
-        ? ('✅ 360° SNAPPED · ' + (svInfo.panoDistM || 0) + 'm')
-        : '🗺️ GOOGLE MAPS LIVE PREVIEW';
+      const svTag = (S.p1PhotoMode === 'photos' && phInfo && phInfo.status === 'OK')
+        ? ('📸 ' + phInfo.photos.length + ' LIVE GOOGLE PHOTOS')
+        : ((S.p1PhotoMode === 'streetview' && svInfo && svInfo.svStatus === 'PANO_OK') ? ('✅ 360° SNAPPED · ' + (svInfo.panoDistM || 0) + 'm') : '🗺️ SCHOOL LIVE PREVIEW');
 
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-em" style="font-size:9.5px">' + svTag + '</span><div class="strong" style="font-size:14.8px;margin-top:3px">' + esc(nm) + '</div><div class="muted mono" style="font-size:10.8px">' + esc(s.code) + ' · ' + esc(dist) + ' ' + esc(s.pin || '') + (s.stn ? (' · 🚆 ' + esc(s.stn)) : '') + '</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
-        '<div class="seg-bar" style="margin-bottom:8px">' +
+        '<div class="seg-bar" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px">' +
+        '<button class="seg-btn ' + (S.p1PhotoMode==='photos'?'active':'') + '" onclick="APP.setP1PhotoTab(\'photos\')">📸 Photos</button>' +
         '<button class="seg-btn ' + (S.p1PhotoMode==='place'?'active':'') + '" onclick="APP.setP1PhotoTab(\'place\')">🗺️ Place</button>' +
-        '<button class="seg-btn ' + (S.p1PhotoMode==='streetview'?'active':'') + '" onclick="APP.setP1PhotoTab(\'streetview\')">🛣️ 360° Street</button>' +
-        '<button class="seg-btn ' + (S.p1PhotoMode==='satellite'?'active':'') + '" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Satellite</button></div>' +
-        '<div class="p1m-gmap-box">' + frameHtml + '</div>' +
+        '<button class="seg-btn ' + (S.p1PhotoMode==='streetview'?'active':'') + '" onclick="APP.setP1PhotoTab(\'streetview\')">🛣️ 360°</button>' +
+        '<button class="seg-btn ' + (S.p1PhotoMode==='satellite'?'active':'') + '" onclick="APP.setP1PhotoTab(\'satellite\')">🛰️ Sat</button></div>' +
+        '<div class="p1m-gmap-box" style="' + (S.p1PhotoMode==='photos' ? 'height:auto;min-height:240px' : '') + '">' + frameHtml + '</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px">' +
-        '<a class="btn btn-primary btn-sm" target="_blank" href="' + gMapsUrl + '">📸 Photos &amp; Reviews</a>' +
+        '<a class="btn btn-primary btn-sm" target="_blank" href="' + gMapsUrl + '">📸 All Photos &amp; Reviews</a>' +
         '<a class="btn btn-em btn-sm" target="_blank" href="' + gPanoUrl + '">🛣️ Full Street View</a>' +
         '<a class="btn btn-sm" style="grid-column:1/-1" target="_blank" href="' + gRouteUrl + '">🚗 Open Directions in Google Maps</a></div>'
       );
@@ -4373,7 +4700,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       const note = String(($('mTipNote')||{}).value || '').trim();
       const tags = Array.from(document.querySelectorAll('#mTipChips .p1m-tip-chip.active')).map(b => b.textContent.trim()).join(', ');
       if (!tags && !note) { toast('Select a tag or write a tip'); return; }
-      rpc('submitP1SchoolNote', [{ code, tags, note, aiPass: S.aiPass, deviceId: S.devId }]).then(res => {
+      rpc('submitP1SchoolNote', [{ code, tags, note, aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId }]).then(res => {
         toast((res && res.message) || '✅ Tip saved!');
         closeSheet();
         ensureP1Schools_(true);
