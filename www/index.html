@@ -419,6 +419,13 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .pin-key:active{transform:scale(0.94);background:#0284c7}
 .sync-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.4px;font-weight:700}
 
+
+.upex-card{padding:11px 12px;border-radius:14px;background:var(--card2);border:1.3px solid var(--border);border-left:4px solid var(--accent);margin-bottom:9px}
+.upex-card.st-admit{border-left-color:var(--em)}
+.upex-card.st-live{border-left-color:var(--rose)}
+.upex-card.st-res{border-left-color:var(--vio)}
+.upex-card.st-exp{border-left-color:var(--amb)}
+
 </style>
 </head>
 <body>
@@ -429,7 +436,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.15 Live Alerts, Queue & Vault</div>
+    <div class="sp-ver">v10.4.16 Upcoming Exams Hub</div>
   </div>
 
   <main id="homeView"></main>
@@ -607,6 +614,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 
   const P1_ANOMALIES_LOCAL = {"22100619": {"code": "22100619", "sev": "CRITICAL", "tag": "Address/Campus Bug", "subj": "EDUCATION (PG)", "school": "RANTUA HIGH SCHOOL (H.S.)", "dist": "PASHCHIM MEDINIPUR", "pin": "721445", "gen": "MALE/FEMALE", "detail": "Real Rantua HS (UDISE 19230902904) is in Jhargram (721517), not PO Purunda, Dantan (721445). 6 rows share this name across 5 POs.", "action": "Confirm exact campus & code at DI / Counselling Table before locking."}, "22100628": {"code": "22100628", "sev": "CRITICAL", "tag": "Address/Campus Bug", "subj": "EDUCATION (PG)", "school": "RANTUA HIGH SCHOOL (H.S.)", "dist": "PASHCHIM MEDINIPUR", "pin": "721445", "gen": "MALE/FEMALE", "detail": "Listed under PO Shabra, PS Belda (721445) — mismatch with real Rantua HS in Jhargram (721517).", "action": "Confirm exact campus & code at DI / Counselling Table before locking."}, "22100629": {"code": "22100629", "sev": "CRITICAL", "tag": "Address/Campus Bug", "subj": "EDUCATION (PG)", "school": "RANTUA HIGH SCHOOL (H.S.)", "dist": "PASHCHIM MEDINIPUR", "pin": "721435", "gen": "MALE/FEMALE", "detail": "Listed under PO Koria, PS Dantan (721435) — PIN 721435 belongs to Koria HS in prior WBSSC records.", "action": "Confirm exact campus & code at DI / Counselling Table before locking."}, "22170019": {"code": "22170019", "sev": "CRITICAL", "tag": "Address/Campus Bug", "subj": "HOME MANAGEMENT & HOME NURSING (PG)", "school": "RANTUA HIGH SCHOOL (H.S.)", "dist": "PASHCHIM MEDINIPUR", "pin": "721445", "gen": "MALE/FEMALE", "detail": "Listed under PO Purunda, PS Dantan (721445) — mismatch with real Rantua HS in Jhargram (721517).", "action": "Confirm exact campus & code at DI / Counselling Table before locking."}, "22170021": {"code": "22170021", "sev": "CRITICAL", "tag": "Address/Campus Bug", "subj": "HOME MANAGEMENT & HOME NURSING (PG)", "school": "RANTUA HIGH SCHOOL (H.S.)", "dist": "PASHCHIM MEDINIPUR", "pin": "721435", "gen": "MALE/FEMALE", "detail": "Listed under PO Jankapur, PS Dantan (721435) — mismatch with real Rantua HS in Jhargram (721517).", "action": "Confirm exact campus & code at DI / Counselling Table before locking."}, "22250711": {"code": "22250711", "sev": "CRITICAL", "tag": "Address/Campus Bug", "subj": "PHILOSOPHY (PG)", "school": "RANTUA HIGH SCHOOL (H.S.)", "dist": "PASHCHIM MEDINIPUR", "pin": "721445", "gen": "MALE/FEMALE", "detail": "Listed under PO Turka Kasba, PS Dantan (721445) — mismatch with real Rantua HS in Jhargram (721517).", "action": "Confirm exact campus & code at DI / Counselling Table before locking."}, "22250548": {"code": "22250548", "sev": "HIGH", "tag": "Girls School in M/F Pool", "subj": "PHILOSOPHY (PG)", "school": "CHRISTOPHER RD. GOVT.SPON. HIGH SCHOOL FOR GIRLS", "dist": "KOLKATA", "pin": "700014", "gen": "MALE/FEMALE", "detail": "Explicitly a Girls' school on Christopher Road, Kolkata (700014), yet listed in the MALE/FEMALE pool.", "action": "Male candidates should avoid this code unless WBSSC clarifies eligibility."}, "22040351": {"code": "22040351", "sev": "HIGH", "tag": "Boys School Name in FEMALE", "subj": "BENGALI (PG)", "school": "BARDHAMAN BIDYARTHI BHABAN HIGH SCHOOL", "dist": "PURBA BURDWAN", "pin": "713103", "gen": "FEMALE", "detail": "Listed under FEMALE, but UDISE+ (19252401010) shows Bardhaman Bidyarthi Bhaban HS is Boys-only; sister Girls' HS shares PIN 713103.", "action": "Female candidates: verify at table that 22040351 maps to Bidyarthi Bhavan Girls' HS."}, "22251047": {"code": "22251047", "sev": "HIGH", "tag": "Co-Ed School in FEMALE", "subj": "PHILOSOPHY (PG)", "school": "BEGRI HIGH SCHOOL", "dist": "HOWRAH", "pin": "711411", "gen": "FEMALE", "detail": "UDISE+ (19161423704) shows Begri HS is Co-Ed (96% boys), yet listed under FEMALE beside Begri Girls HS (22251046).", "action": "Confirm whether 22251047 is truly a separate Female post before locking."}, "22280010": {"code": "22280010", "sev": "HIGH", "tag": "Co-Ed School in FEMALE", "subj": "PSYCHOLOGY (PG)", "school": "BEGRI HIGH SCHOOL", "dist": "HOWRAH", "pin": "711411", "gen": "FEMALE", "detail": "UDISE+ (19161423704) shows Begri HS is Co-Ed (96% boys), yet Psychology post is listed under FEMALE.", "action": "Verify gender eligibility at the counselling table before locking."}, "22100224": {"code": "22100224", "sev": "MEDIUM", "tag": "Spelling-Variant 2-Code", "subj": "EDUCATION (PG)", "school": "DAULATPUR HIGH SCHOOL (H.S.)", "dist": "DAKSHIN DINAJPUR", "pin": "733125", "gen": "MALE/FEMALE", "detail": "Same campus (2,047 students) listed twice: '(H.S.)' (22100224) and without '(H.S.)' (22100228) — non-consecutive codes.", "action": "Verify via local/DI contact that both posts are distinct (not clerical double-entry)."}, "22100228": {"code": "22100228", "sev": "MEDIUM", "tag": "Spelling-Variant 2-Code", "subj": "EDUCATION (PG)", "school": "DAULATPUR HIGH SCHOOL", "dist": "DAKSHIN DINAJPUR", "pin": "733125", "gen": "MALE/FEMALE", "detail": "Paired with 22100224 (Daulatpur HS, PIN 733125). Keep Plan B backups right underneath.", "action": "Confirm 2nd post is genuine and not a duplicate DI requisition."}, "22100881": {"code": "22100881", "sev": "MEDIUM", "tag": "Spelling-Variant 2-Code", "subj": "EDUCATION (PG)", "school": "RAJBALLAVPUR HIGH SCHOOL", "dist": "NORTH 24 PARGANAS", "pin": "743289", "gen": "MALE/FEMALE", "detail": "Same major campus (2,242 students) listed consecutively with 22100882 '(H.S.)'. Consecutive codes suggest 2 real posts.", "action": "Likely 2 genuine posts, but keep a backup right below in Plan A/B."}, "22100882": {"code": "22100882", "sev": "MEDIUM", "tag": "Spelling-Variant 2-Code", "subj": "EDUCATION (PG)", "school": "RAJBALLAVPUR HIGH SCHOOL (H.S.)", "dist": "NORTH 24 PARGANAS", "pin": "743289", "gen": "MALE/FEMALE", "detail": "Paired consecutively with 22100881 (Rajballavpur HS, Habra, PIN 743289).", "action": "Likely 2 genuine posts; verify 2nd seat if choosing after 22100881."}};
 
+  const UPCOMING_EXAMS_LOCAL = [{"id": "EX-PSC-CLK", "title": "WBPSC Clerkship Examination (Part-I · Advt. 12/2024)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "CLERICAL", "status": "ADMIT_OUT", "keyDate": "26 & 27 Dec 2026 (3 Shifts)", "isoDate": "2026-12-26", "highlights": "Admit Cards released 14 Dec 2026 · 26 WB exam centres · Offline OMR (100 marks, 90 min) · Pay Level 6 (₹22,700–₹58,500) · Later Computer Typing Test (20 WPM English) — practice right inside our Group C Typing Lab!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-UGCNET", "title": "UGC-NET December 2026 (JRF & Assistant Professor)", "org": "National Testing Agency (NTA)", "cat": "NET_SET", "status": "EXAM_LIVE", "keyDate": "14–21 Dec 2026 (CBT · 2 Shifts)", "isoDate": "2026-12-21", "highlights": "Admit cards live since 8 Dec 2026 · 87 subjects in CBT mode (Shift 1: 9 AM–12 PM, Shift 2: 3 PM–6 PM) · Ideal for XI–XII PG candidates targeting JRF, PhD admission & College Assistant Professor eligibility.", "url": "https://ugcnet.nta.nic.in/"}, {"id": "EX-WBSET28", "title": "28th WB SET 2026 Answer Key & Result (+ 29th SET 2027)", "org": "West Bengal College Service Commission (WBCSC)", "cat": "NET_SET", "status": "RESULT_SOON", "keyDate": "Held 13 Dec 2026 · Key Awaited", "isoDate": "2027-01-20", "highlights": "28th WB SET held on 13 Dec 2026 (300 marks, no negative marking; GEN 40% min aggregate). Official Provisional Answer Key, Objection Window & Final Result expected Jan–Mar 2027 · Next 29th WB SET expected Dec 2027.", "url": "https://www.wbcsconline.in/"}, {"id": "EX-WBBPE", "title": "WB Primary Teacher Interviews & Next WB Primary TET", "org": "West Bengal Board of Primary Education (WBBPE)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Interview Phases & Next TET 2027", "isoDate": "2027-02-15", "highlights": "Track remaining district interview/aptitude schedules (Salt Lake APC Bhavan) for Primary recruitment & the upcoming fresh WB Primary TET notification once the ongoing recruitment cycle concludes.", "url": "https://wbbpe.wb.gov.in/"}, {"id": "EX-WBSSC-HM", "title": "WBSSC Headmaster / Headmistress & Next SLST Cycle", "org": "West Bengal Central School Service Commission (WBSSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Expected Post-May 2027", "isoDate": "2027-06-01", "highlights": "Anticipated after the Supreme Court's 31 May 2027 deadline for completing 2nd SLST 2025. Essential career milestone for newly appointed PG/Grad teachers & experienced in-service teachers targeting HM posts.", "url": "https://westbengalssc.com/"}];
+
   const VOICE_PERSONAS = [
     { id: 'Kore',       label: '👩 Kore · Warm Female (Studio)' },
     { id: 'Aoede',      label: '👩 Aoede · Expressive Female' },
@@ -778,7 +787,9 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     pinHash: localStorage.getItem('slst_pin_lock_v10') || '',
     pinEntry: '',
     pinLocked: false,
-    vaultMeta: []
+    vaultMeta: [],
+    upcomingExams: UPCOMING_EXAMS_LOCAL.slice(),
+    upExCat: 'ALL'
   };
 
   const $ = id => document.getElementById(id);
@@ -1312,12 +1323,13 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <button class="util-tile" style="border-color:rgba(251,191,36,0.5)" onclick="APP.openDocVaultSheet()"><span class="util-ico">📁</span><div><div class="strong" style="font-size:12.8px">Offline Doc Vault</div><div class="muted" style="font-size:10.5px">Private On-Device</div></div></button>
         <button class="util-tile" style="border-color:rgba(56,189,248,0.48)" onclick="APP.openCalendarSheet()"><span class="util-ico">📅</span><div><div class="strong" style="font-size:12.8px">Calendar Sync</div><div class="muted" style="font-size:10.5px">.ics + 24h Alerts</div></div></button>
         <button class="util-tile" style="border-color:rgba(192,132,252,0.48)" onclick="APP.openPinSetupSheet()"><span class="util-ico">🔒</span><div><div class="strong" style="font-size:12.8px">Privacy PIN Lock</div><div class="muted" style="font-size:10.5px">${S.pinHash ? '🟢 PIN Active' : 'Protect Marks/Vault'}</div></div></button>
+        <button class="util-tile" style="grid-column:1/-1;border-color:rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(16,185,129,0.1) 58%,var(--card))" onclick="APP.openUpcomingExamsSheet()"><span class="util-ico">🚀</span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="strong" style="font-size:13px;color:var(--accent)">${bn ? 'আসন্ন পরীক্ষা হাব (Upcoming Exams)' : 'Upcoming WB &amp; Teaching Exams'}</span><span class="pill p-em" style="font-size:9.3px">${(S.upcomingExams || []).length} Live</span></div><div class="muted" style="font-size:10.6px">WBPSC Clerkship (26–27 Dec) · UGC-NET · 28th WB SET · Primary TET &amp; HM</div></div></button>
       </div>
 
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.15</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.16</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -3657,6 +3669,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <button class="util-tile" style="border-color:rgba(56,189,248,0.48)" onclick="APP.openCalendarSheet()"><span class="util-ico">📅</span><div><div class="strong" style="font-size:12.8px">Calendar Sync (.ics)</div><div class="muted" style="font-size:10.5px">Counselling &amp; Court</div></div></button>
         <button class="util-tile" style="border-color:rgba(244,63,94,0.5)" onclick="APP.openEmergencyRescue()"><span class="util-ico">🚨</span><div><div class="strong" style="font-size:12.8px">30-Sec Rescue</div><div class="muted" style="font-size:10.5px">Top-10 Wiped Backup</div></div></button>
         <button class="util-tile" style="border-color:rgba(192,132,252,0.48)" onclick="APP.openPinSetupSheet()"><span class="util-ico">🔒</span><div><div class="strong" style="font-size:12.8px">Privacy PIN Lock</div><div class="muted" style="font-size:10.5px">${S.pinHash ? '🟢 Active · Manage' : 'Set 4-Digit PIN'}</div></div></button>
+        <button class="util-tile" style="grid-column:1/-1;border-color:rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(14,165,233,0.16),var(--card))" onclick="APP.openUpcomingExamsSheet()"><span class="util-ico">🚀</span><div><div class="strong" style="font-size:13px;color:var(--accent)">Upcoming WB &amp; Teaching Exams (${(S.upcomingExams || []).length})</div><div class="muted" style="font-size:10.6px">WBPSC Clerkship (Admit Out) · UGC-NET · WB SET · Primary TET · HM</div></div></button>
         <button class="util-tile" style="grid-column:1/-1;border-color:rgba(251,113,133,0.55);background:linear-gradient(135deg,rgba(225,29,72,0.16),var(--card))" onclick="APP.openCourtSheet('cases')"><span class="util-ico">⚖️</span><div><div class="strong" style="font-size:13px;color:var(--rose)">SLST 2025 Court Cases &amp; Hearing Tracker</div><div class="muted" style="font-size:10.6px">No Stay on 16 Dec · Next 15 Jan 2027 · EWS Judgment Reserved · 8 Cases</div></div></button>
         ${S.adminPass ? '<button class="util-tile" style="grid-column:1/-1;border-color:rgba(52,211,153,0.58);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card))" onclick="APP.openAdminSheet()"><span class="util-ico">🛡️</span><div><div class="strong" style="font-size:13px;color:var(--em)">Owner Admin Dashboard (Unlocked)</div><div class="muted" style="font-size:10.6px">Live Traffic, UPI Approvals, Pass Codes, Hall Mod &amp; Maps Keys</div></div></button>' : ''}
       </div>
@@ -4002,6 +4015,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       if (!res || !res.ok) return;
       S.lastPulseTs = Date.now();
       if (Array.isArray(res.broadcasts)) S.broadcasts = res.broadcasts;
+      if (Array.isArray(res.upcomingExams) && res.upcomingExams.length) S.upcomingExams = res.upcomingExams;
       if (res.queue) S.queuePulse = res.queue;
       if (!S.p1Overview) S.p1Overview = { ok: true, takenList: [], vacChecksList: [] };
       if (Array.isArray(res.takenList)) S.p1Overview.takenList = res.takenList;
@@ -4432,6 +4446,49 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     if (S.pinHash) showPinOverlay_(true);
   }
 
+  function openUpcomingExamsSheet(catOpt) {
+    if (catOpt) S.upExCat = catOpt;
+    const cat = S.upExCat || 'ALL';
+    const all = Array.isArray(S.upcomingExams) && S.upcomingExams.length ? S.upcomingExams : UPCOMING_EXAMS_LOCAL;
+    const list = all.filter(x => cat === 'ALL' || x.cat === cat);
+
+    const stMeta = st => {
+      if (st === 'ADMIT_OUT') return { lbl: '🟢 ADMIT CARD OUT', pill: 'p-em', cls: 'st-admit' };
+      if (st === 'EXAM_LIVE') return { lbl: '🔥 EXAM LIVE', pill: 'p-rose', cls: 'st-live' };
+      if (st === 'FORM_LIVE') return { lbl: '📝 FORM LIVE', pill: 'p-em', cls: 'st-admit' };
+      if (st === 'RESULT_SOON') return { lbl: '⏳ KEY / RESULT SOON', pill: 'p-vio', cls: 'st-res' };
+      return { lbl: '🔔 EXPECTED', pill: 'p-amb', cls: 'st-exp' };
+    };
+
+    const cardsHtml = list.length ? list.map(x => {
+      const sm = stMeta(x.status);
+      const isClerk = x.id === 'EX-PSC-CLK' || /clerkship/i.test(x.title);
+      return '<div class="upex-card ' + sm.cls + '">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px">' +
+        '<span class="pill ' + sm.pill + '" style="font-size:9.3px">' + sm.lbl + '</span>' +
+        '<span class="mono strong" style="font-size:10.8px;color:var(--amb)">📅 ' + esc(x.keyDate) + '</span></div>' +
+        '<div class="strong" style="font-size:13.8px;line-height:1.3">' + esc(x.title) + '</div>' +
+        '<div class="muted" style="font-size:10.6px;margin:2px 0 5px">🏛️ ' + esc(x.org) + '</div>' +
+        '<div style="font-size:11.6px;line-height:1.48;margin-bottom:8px">' + esc(x.highlights) + '</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+        (x.url ? ('<a class="btn btn-primary btn-sm" style="flex:1;min-height:34px" target="_blank" href="' + esc(x.url) + '">🌐 Official Site</a>') : '') +
+        (x.isoDate ? ('<button class="btn btn-sm" style="min-height:34px" onclick="APP.exportExamIcs(\'' + esc(x.id) + '\')">📅 Remind</button>') : '') +
+        (isClerk ? '<button class="btn btn-em btn-sm" style="min-height:34px" onclick="APP.closeSheet();APP.enter(\'NTS\',\'prep\')">⌨️ 20 WPM Lab</button>' : '') +
+        '<button class="btn btn-sm" style="min-height:34px" onclick="APP.openAlertSheet()">🔔</button></div></div>';
+    }).join('') : '<div class="muted" style="text-align:center;padding:14px">No exams in this category yet.</div>';
+
+    const cats = [['ALL','All (' + all.length + ')'],['TEACHING','🎓 Teaching'],['CLERICAL','💼 Clerical'],['NET_SET','🏛️ NET/SET']];
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-cyan">🚀 YEAR-ROUND WB CAREER HUB</span><div class="strong" style="font-size:15.5px;margin-top:3px">Upcoming Exams Tracker</div><div class="muted" style="font-size:10.8px">Sheet-powered live updates · Teaching, Clerical &amp; NET/SET</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="rail" style="margin-bottom:9px">' +
+      cats.map(([id, lbl]) => '<button class="rpill ' + (cat===id?'active':'') + '" style="min-height:32px;padding:4px 11px;font-size:11.4px" onclick="APP.openUpcomingExamsSheet(\'' + id + '\')">' + lbl + '</button>').join('') +
+      '</div>' +
+      cardsHtml +
+      '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-sm" style="flex:1" onclick="APP.refreshUpcomingExams()">🔄 Sync Latest from Server</button>' +
+      (S.adminPass ? '<button class="btn btn-em btn-sm" onclick="APP.openAdminSheet(\'hall\')">🛡️ Manage</button>' : '') + '</div>'
+    );
+  }
+
   function openPinSetupSheet() {
     openSheet(
       '<div class="sheet-head"><div><span class="pill p-vio">🔒 PRIVACY LOCK</span><div class="strong" style="font-size:15.5px;margin-top:3px">4-Digit App Privacy PIN</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -4601,6 +4658,26 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         '<select id="mobAdmBcPri"><option value="URGENT">🚨 URGENT</option><option value="NORMAL">ℹ️ NORMAL</option></select></div>' +
         '<button class="btn btn-primary btn-block btn-sm" onclick="APP.mobAdmPublishBcast()">📢 Publish Live Notification</button>' +
         bcListHtml + '</div>' +
+        (function() {
+          const exs = Array.isArray(S.upcomingExams) ? S.upcomingExams : [];
+          const exRows = exs.slice(0, 8).map(e =>
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;border-radius:8px;background:var(--card);margin-top:5px;font-size:10.8px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong>' + esc(e.status) + ':</strong> ' + esc(e.title) + '</span><button class="btn btn-sm" style="min-height:24px;padding:1px 6px;font-size:10px;color:var(--rose)" onclick="APP.mobAdmDelExam(\'' + esc(e.id) + '\')">🗑</button></div>'
+          ).join('');
+          return '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px;border-color:rgba(52,211,153,0.45)">' +
+            '<div class="strong" style="font-size:12.4px;color:var(--em);margin-bottom:6px">🚀 Manage Upcoming Exams (' + exs.length + ' Live)</div>' +
+            '<input id="mobAdmExTitle" placeholder="Exam Title (e.g. WB Primary TET 2027)" style="margin-bottom:6px">' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">' +
+            '<input id="mobAdmExOrg" placeholder="Board (e.g. WBPSC / WBBPE)">' +
+            '<input id="mobAdmExDate" placeholder="Key Date (e.g. 26–27 Dec)"></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:6px">' +
+            '<select id="mobAdmExCat"><option value="TEACHING">🎓 Teaching</option><option value="CLERICAL">💼 Clerical</option><option value="NET_SET">🏛️ NET/SET</option></select>' +
+            '<select id="mobAdmExSt"><option value="FORM_LIVE">📝 Form Live</option><option value="ADMIT_OUT">🟢 Admit Out</option><option value="EXAM_LIVE">🔥 Exam Live</option><option value="RESULT_SOON">⏳ Key/Result</option><option value="EXPECTED">🔔 Expected</option></select>' +
+            '<input id="mobAdmExIso" type="date" value="2027-01-15"></div>' +
+            '<input id="mobAdmExUrl" placeholder="Official Website URL (https://…)" style="margin-bottom:6px">' +
+            '<textarea id="mobAdmExHi" rows="2" placeholder="Key details, eligibility, vacancy or tip…" style="margin-bottom:6px"></textarea>' +
+            '<button class="btn btn-em btn-block btn-sm" onclick="APP.mobAdmSaveExam()">＋ Add to Upcoming Exams</button>' +
+            exRows + '</div>';
+        })() +
         '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px">' +
         '<div class="strong" style="font-size:12.4px;margin-bottom:6px">📍 Batch Upgrade Schools to Rooftop GPS</div>' +
         '<button class="btn btn-primary btn-block btn-sm" onclick="APP.mobAdmGeocode()">📍 Upgrade 25 Schools (' + esc(S.p1Subj || 'EDUCATION (PG)') + ')</button>' +
@@ -5132,6 +5209,53 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         if (r && Array.isArray(r.broadcasts)) S.broadcasts = r.broadcasts;
         updateBellDots_();
         toast('📢 Broadcast live for all users!');
+        renderAdminSheetBody_();
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    openUpcomingExamsSheet,
+    refreshUpcomingExams() {
+      rpc('getUpcomingExams', []).then(r => {
+        if (r && r.ok && Array.isArray(r.exams) && r.exams.length) {
+          S.upcomingExams = r.exams;
+          toast('✅ Synced ' + r.exams.length + ' upcoming exams!');
+          openUpcomingExamsSheet(S.upExCat);
+        }
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    exportExamIcs(examId) {
+      const ex = (S.upcomingExams || []).find(x => x.id === examId);
+      if (!ex || !ex.isoDate) { toast('Date TBA'); return; }
+      const pts = String(ex.isoDate).split('-');
+      const dt = new Date(Number(pts[0]) || 2026, (Number(pts[1]) || 12) - 1, Number(pts[2]) || 26, 9, 30, 0);
+      downloadIcsFile_('Exam_' + examId + '.ics', [{
+        start: dt, durMins: 120,
+        title: ex.title,
+        loc: ex.org || 'West Bengal',
+        desc: (ex.highlights || '') + (ex.url ? (' | Official: ' + ex.url) : '')
+      }]);
+    },
+    mobAdmSaveExam() {
+      const title = String(($('mobAdmExTitle') || {}).value || '').trim();
+      const org = String(($('mobAdmExOrg') || {}).value || 'WB Govt / Commission').trim();
+      const keyDate = String(($('mobAdmExDate') || {}).value || 'TBA').trim();
+      const cat = String(($('mobAdmExCat') || {}).value || 'TEACHING');
+      const status = String(($('mobAdmExSt') || {}).value || 'EXPECTED');
+      const isoDate = String(($('mobAdmExIso') || {}).value || '').trim();
+      const url = String(($('mobAdmExUrl') || {}).value || '').trim();
+      const highlights = String(($('mobAdmExHi') || {}).value || '').trim();
+      if (!title) { toast('Enter exam title'); return; }
+      rpc('adminSaveUpcomingExam', [S.adminPass, { title, org, keyDate, cat, status, isoDate, url, highlights }]).then(r => {
+        if (r && Array.isArray(r.exams)) S.upcomingExams = r.exams;
+        toast('✅ Exam added to Upcoming Exams!');
+        renderHome();
+        renderAdminSheetBody_();
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobAdmDelExam(id) {
+      rpc('adminDeleteUpcomingExam', [S.adminPass, id]).then(r => {
+        if (r && Array.isArray(r.exams)) S.upcomingExams = r.exams;
+        toast('🗑 Exam removed');
+        renderHome();
         renderAdminSheetBody_();
       }).catch(e => toast('⚠️ ' + e.message));
     },
