@@ -395,6 +395,30 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .ix-cut-tbl th{font-size:9.8px;color:var(--muted);text-transform:uppercase;font-weight:800}
 .ix-cut-tbl .num{text-align:right}
 
+
+.bell-btn{position:relative}
+.bell-dot{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:9.8px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--card);box-shadow:0 2px 6px rgba(225,29,72,0.55)}
+.wl-alert-bar{padding:10px 12px;border-radius:15px;border:1.6px solid rgba(244,63,94,0.72);background:linear-gradient(135deg,rgba(225,29,72,0.24),rgba(245,158,11,0.16) 58%,var(--card));animation:wlPulse 2.4s ease-in-out infinite}
+@keyframes wlPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,0.35)}50%{box-shadow:0 0 0 5px rgba(244,63,94,0)}}
+.q-speed-card{padding:11px 12px;border-radius:15px;border:1.4px solid rgba(56,189,248,0.52);background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(16,185,129,0.1) 58%,var(--card))}
+.notif-item{padding:10px 11px;border-radius:13px;background:var(--card2);border:1.2px solid var(--border);border-left:4px solid var(--accent);margin-bottom:8px}
+.notif-item.is-urg{border-left-color:var(--rose);background:var(--rose-bg)}
+.notif-item.is-unread{box-shadow:0 0 0 1px rgba(56,189,248,0.35)}
+.vault-slot{padding:10px 11px;border-radius:13px;background:var(--card2);border:1.2px solid var(--border);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vault-slot.has-file{border-color:rgba(52,211,153,0.55);background:var(--em-bg)}
+.vault-th{width:46px;height:46px;border-radius:9px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.rescue-card{padding:11px 12px;border-radius:14px;background:var(--card2);border:1.5px solid rgba(52,211,153,0.58);margin-bottom:8px}
+.rescue-code{font-size:21px;font-weight:900;letter-spacing:0.8px;color:var(--amb);font-family:'JetBrains Mono',monospace}
+#pinLockOverlay{position:fixed;inset:0;z-index:9500;background:radial-gradient(ellipse 85% 50% at 50% 10%,rgba(56,189,248,0.2),transparent 62%),#050914;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#pinLockOverlay.hidden{display:none}
+.pin-dots{display:flex;gap:14px;margin:16px 0 22px}
+.pin-dot{width:16px;height:16px;border-radius:50%;border:2px solid #38bdf8;background:transparent;transition:background .12s}
+.pin-dot.filled{background:#38bdf8;box-shadow:0 0 10px rgba(56,189,248,0.65)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px}
+.pin-key{width:72px;height:56px;border-radius:16px;border:1.4px solid rgba(148,163,184,0.28);background:rgba(16,25,46,0.92);color:#f8fafc;font-size:22px;font-weight:800;cursor:pointer}
+.pin-key:active{transform:scale(0.94);background:#0284c7}
+.sync-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.4px;font-weight:700}
+
 </style>
 </head>
 <body>
@@ -405,7 +429,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.14 IX-X Expected Int /20</div>
+    <div class="sp-ver">v10.4.15 Live Alerts, Queue & Vault</div>
   </div>
 
   <main id="homeView"></main>
@@ -420,6 +444,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         </div>
       </div>
       <div class="tb-acts">
+        <button class="tb-icon-btn bell-btn" onclick="APP.openNotifCenter()" title="Notifications &amp; Live Alerts">🔔<span class="bell-dot js-bell-cnt hidden">0</span></button>
         <button class="tb-icon-btn" onclick="APP.openAiSheet()" title="SUBHA AI">🤖</button>
         <button class="tb-icon-btn js-theme-ico" onclick="APP.toggleTheme()" title="Theme">🌙</button>
       </div>
@@ -438,6 +463,27 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 </div>
 
 <div id="miniVoiceBar" class="hidden"><div style="display:flex;align-items:center;gap:9px;min-width:0"><span class="mv-wave"><i></i><i></i><i></i></span><div style="min-width:0"><div id="mvTitle" class="strong" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🎙️ Studio Human Voice</div><div id="mvSub" style="font-size:10.3px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Gemini Neural TTS</div></div></div><button class="btn btn-sm" style="background:rgba(244,63,94,0.22);border-color:rgba(251,113,133,0.5);color:#fda4af;min-height:32px;padding:4px 10px" onclick="APP.stopVoice()">⏹ Stop</button></div>
+<div id="pinLockOverlay" class="hidden" role="dialog" aria-modal="true">
+  <div style="font-size:38px;margin-bottom:8px">🔒</div>
+  <div class="strong" style="font-size:19px">WBSSC SLST 2025 Privacy Lock</div>
+  <div style="font-size:12.2px;color:#94a3b8;margin-top:4px" id="pinLockSub">Enter your 4-digit PIN to unlock Profile, Top-15 &amp; Doc Vault</div>
+  <div class="pin-dots" id="pinLockDots"><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span></div>
+  <div class="pin-pad">
+    <button class="pin-key" onclick="APP.pinKey('1')">1</button>
+    <button class="pin-key" onclick="APP.pinKey('2')">2</button>
+    <button class="pin-key" onclick="APP.pinKey('3')">3</button>
+    <button class="pin-key" onclick="APP.pinKey('4')">4</button>
+    <button class="pin-key" onclick="APP.pinKey('5')">5</button>
+    <button class="pin-key" onclick="APP.pinKey('6')">6</button>
+    <button class="pin-key" onclick="APP.pinKey('7')">7</button>
+    <button class="pin-key" onclick="APP.pinKey('8')">8</button>
+    <button class="pin-key" onclick="APP.pinKey('9')">9</button>
+    <button class="pin-key" style="font-size:13px;color:#fb7185" onclick="APP.pinKey('C')">Clear</button>
+    <button class="pin-key" onclick="APP.pinKey('0')">0</button>
+    <button class="pin-key" style="font-size:16px" onclick="APP.pinKey('B')">⌫</button>
+  </div>
+  <button class="btn btn-sm" style="margin-top:22px;color:#94a3b8;background:transparent" onclick="APP.pinForgotReset()">Forgot PIN? Reset Lock</button>
+</div>
 <div id="appToast"></div>
 
 <script src="apk-config.js"></script>
@@ -720,7 +766,19 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     ixOvSheetTab: 'pools',
     ixOvSheetQ: '',
     bnBannerState: localStorage.getItem('slst_mob_bn_banner_v1044') || 'open',
-    upiPlan: 'month49'
+    upiPlan: 'month49',
+    broadcasts: [],
+    queuePulse: { bySubject: {}, recent: [] },
+    readNotifIds: (function() { try { return JSON.parse(localStorage.getItem('slst_read_notifs_v10') || '[]'); } catch (e) { return []; } })(),
+    watchlistAlerts: [],
+    lastPulseTs: 0,
+    isOnline: (typeof navigator !== 'undefined' ? navigator.onLine !== false : true),
+    autoPollOn: localStorage.getItem('slst_autopoll_v10') !== '0',
+    autoPollTimer: null,
+    pinHash: localStorage.getItem('slst_pin_lock_v10') || '',
+    pinEntry: '',
+    pinLocked: false,
+    vaultMeta: []
   };
 
   const $ = id => document.getElementById(id);
@@ -1070,6 +1128,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 
   function bootApp() {
     applyTheme();
+    initConnectivityAndPin_();
     S.subjects = ensureNtsSubjects([{ key: 'physics_pg', name: 'Physics (PG)', nameBn: 'পদার্থবিদ্যা (PG)', level: 'XI–XII', stage: 'FINAL_PANEL', icon: 'Φ', status: 'LIVE' }]);
     S.interviews = convertSeedInterviews(DEFAULT_IX_REPORTS);
 
@@ -1090,6 +1149,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         S.proUnlocked = Boolean(res.counsellingProUnlocked || S.adminPass);
         if (res.mapsEmbedKey) S.mapsEmbedKey = String(res.mapsEmbedKey).trim();
         const wait = Math.max(0, 950 - (Date.now() - t0));
+        pollLivePulse_(true); startAutoPollLoop_();
         setTimeout(() => closeSplash(), wait);
       })
       .catch(() => setTimeout(() => closeSplash(), 600));
@@ -1118,13 +1178,15 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
           <div class="hm-orb" style="cursor:pointer" onclick="APP.tapAdminOrb()" title="WBSSC SLST 2025">Φ</div>
           <div>
             <div class="strong" style="font-size:15px">WBSSC SLST 2025</div>
-            <div style="font-size:10.8px;color:${S.serverReady ? 'var(--em)' : 'var(--amb)'}">${S.serverReady ? '🟢 Live Data Connected' : '🔄 Connecting Server…'}</div>
+            <div class="sync-pill" id="hmSyncPill" style="color:${!S.isOnline ? 'var(--amb)' : (S.serverReady ? 'var(--em)' : 'var(--amb)')}">${getSyncStatusText_()}</div>
           </div>
         </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn btn-sm" onclick="APP.toggleLang()">${bn ? 'EN' : 'বাংলা'}</button>
-          <button class="btn btn-sm js-theme-ico" onclick="APP.toggleTheme()">${S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')}</button>
-          ${S.adminPass ? '<button class="btn btn-sm btn-em" onclick="APP.openAdminSheet()" title="Owner Admin Dashboard">🛡️</button>' : ''}<button class="btn btn-sm btn-amb" onclick="APP.openProPass()">${(S.proUnlocked || S.adminPass) ? '👑 PRO' : '🔑 Pro'}</button>
+        <div style="display:flex;gap:5px;align-items:center">
+          <button class="btn btn-sm bell-btn" style="padding:0 9px" onclick="APP.openNotifCenter()" title="Live Notifications">🔔<span class="bell-dot js-bell-cnt ${getUnreadNotifCount_()?'':'hidden'}">${getUnreadNotifCount_()}</span></button>
+          ${S.pinHash ? '<button class="btn btn-sm" style="padding:0 8px" onclick="APP.lockAppNow()" title="Lock Screen Now">🔒</button>' : ''}
+          <button class="btn btn-sm" style="padding:0 8px" onclick="APP.toggleLang()">${bn ? 'EN' : 'বাং'}</button>
+          <button class="btn btn-sm js-theme-ico" style="padding:0 8px" onclick="APP.toggleTheme()">${S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')}</button>
+          ${S.adminPass ? '<button class="btn btn-sm btn-em" style="padding:0 8px" onclick="APP.openAdminSheet()" title="Owner Admin Dashboard">🛡️</button>' : ''}<button class="btn btn-sm btn-amb" style="padding:0 9px" onclick="APP.openProPass()">${(S.proUnlocked || S.adminPass) ? '👑' : '🔑'}</button>
         </div>
       </div>
 
@@ -1141,6 +1203,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         </div>
       </button>
 
+      ${renderWatchlistAlertBarHtml_()}
       ${pinHtml}
 
       ${S.bnBannerState !== 'dismissed' ? `<div class="bn-m-banner">
@@ -1246,13 +1309,15 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <button class="util-tile" style="border-color:rgba(124,58,237,0.5)" onclick="APP.openAiSheet()"><span class="util-ico">🤖</span><div><div class="strong" style="font-size:12.8px">SUBHA AI</div><div class="muted" style="font-size:10.5px">Voice &amp; All-Sheets</div></div></button>
         <button class="util-tile" style="border-color:rgba(56,189,248,0.45)" onclick="APP.openRadarSheet()"><span class="util-ico">📡</span><div><div class="strong" style="font-size:12.8px">4-Exam Radar</div><div class="muted" style="font-size:10.5px">Cross-SLST Overlap</div></div></button>
         <button class="util-tile" style="border-color:rgba(52,211,153,0.45)" onclick="APP.openPulseSheet()"><span class="util-ico">📢</span><div><div class="strong" style="font-size:12.8px">Live Hall Pulse</div><div class="muted" style="font-size:10.5px">DK-7/2 &amp; 5 Zones</div></div></button>
-        <button class="util-tile" style="border-color:rgba(251,191,36,0.5)" onclick="APP.openOfflinePacket()"><span class="util-ico">📦</span><div><div class="strong" style="font-size:12.8px">Offline Pack</div><div class="muted" style="font-size:10.5px">Exam-Day Hall PDF</div></div></button>
+        <button class="util-tile" style="border-color:rgba(251,191,36,0.5)" onclick="APP.openDocVaultSheet()"><span class="util-ico">📁</span><div><div class="strong" style="font-size:12.8px">Offline Doc Vault</div><div class="muted" style="font-size:10.5px">Private On-Device</div></div></button>
+        <button class="util-tile" style="border-color:rgba(56,189,248,0.48)" onclick="APP.openCalendarSheet()"><span class="util-ico">📅</span><div><div class="strong" style="font-size:12.8px">Calendar Sync</div><div class="muted" style="font-size:10.5px">.ics + 24h Alerts</div></div></button>
+        <button class="util-tile" style="border-color:rgba(192,132,252,0.48)" onclick="APP.openPinSetupSheet()"><span class="util-ico">🔒</span><div><div class="strong" style="font-size:12.8px">Privacy PIN Lock</div><div class="muted" style="font-size:10.5px">${S.pinHash ? '🟢 PIN Active' : 'Protect Marks/Vault'}</div></div></button>
       </div>
 
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.14</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.15</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -2181,7 +2246,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       <div class="card" style="padding:12px 13px;border-color:rgba(251,191,36,0.55);background:linear-gradient(135deg,rgba(245,158,11,0.16),var(--card) 62%)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">
           <span class="pill p-amb">🏛️ PHASE-1 (MEMO 2337)</span>
-          <span class="pill p-em mono">${cdTxt}</span>
+          <div style="display:flex;gap:5px;align-items:center"><button class="pill ${S.autoPollOn?'p-em':'p-muted'} mono" style="border:0;cursor:pointer" onclick="APP.toggleAutoPoll()" title="Toggle 60s Live Hall Auto-Refresh">🔄 60s ${S.autoPollOn?'ON':'OFF'}</button><span class="pill p-em mono">${cdTxt}</span></div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <div>
@@ -2264,7 +2329,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
             <button class="btn btn-primary btn-sm" onclick="APP.openP1SubjectSchools('${esc(c.subject)}')">🏫 Browse ${esc(c.subject)}</button>
             <button class="btn btn-em btn-sm" onclick="APP.speakP1CallCard()">🔊 Voice Briefing</button>
             <a class="btn btn-sm" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=22.5839,88.4192">🧭 DK-7/2 Directions</a>
-            <button class="btn btn-sm" onclick="APP.setP1Tab('top15')">📋 Open DV Checklist</button>
+            <button class="btn btn-sm" onclick="APP.openCalendarSheet()">📅 Calendar (.ics)</button>
           </div>
         </div>
       `;
@@ -2285,6 +2350,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         ${pinQuick}
       </div>
       <div id="p1CallStatus" class="muted" style="font-size:12px"></div>
+      ${renderWatchlistAlertBarHtml_()}
+      ${renderQueueSpeedometerHtml_(c ? c.subject : S.p1Subj, c)}
       ${cardHtml}
     `;
   }
@@ -3081,6 +3148,11 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
           <input id="top15AddInp" placeholder="Add school name manually…">
           <button class="btn btn-primary btn-sm" onclick="APP.addManualTop15()">+ Add</button>
         </div>
+        ${renderWatchlistAlertBarHtml_()}
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <button class="btn btn-sm" style="flex:1;background:linear-gradient(135deg,#e11d48,#f59e0b);border-color:transparent;color:#fff" onclick="APP.openEmergencyRescue()">🚨 Top-10 Wiped? 30-Sec Rescue</button>
+          <button class="btn btn-sm" style="color:var(--accent)" onclick="APP.openDocVaultSheet()">📁 Doc Vault</button>
+        </div>
         <div id="top15Wrap">${renderTop15Html(takenMap)}</div>
       </div>
 
@@ -3223,6 +3295,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     ).join('') : '<div class="muted" style="font-size:11.8px">No travel/stay posts yet — tap + Post to find co-travellers to Salt Lake DK-7/2!</div>';
 
     box.innerHTML = `
+      ${renderQueueSpeedometerHtml_(S.p1Subj, S.p1LastCard)}
       <div class="card" style="border-color:rgba(251,113,133,0.48)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
           <div class="strong" style="font-size:14.2px;color:var(--rose)">🚩 Report School Taken (Live Hall)</div>
@@ -3580,6 +3653,10 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <button class="util-tile" style="border-color:rgba(56,189,248,0.45)" onclick="APP.openRadarSheet()"><span class="util-ico">📡</span><div><div class="strong" style="font-size:12.8px">4-Exam Radar</div><div class="muted" style="font-size:10.5px">Cross-SLST Overlap</div></div></button>
         <button class="util-tile" style="border-color:rgba(52,211,153,0.45)" onclick="APP.openPulseSheet()"><span class="util-ico">📢</span><div><div class="strong" style="font-size:12.8px">Live Hall Pulse</div><div class="muted" style="font-size:10.5px">DK-7/2 &amp; 5 Zones</div></div></button>
         <button class="util-tile" style="border-color:rgba(251,191,36,0.45)" onclick="APP.openOfflinePacket()"><span class="util-ico">📦</span><div><div class="strong" style="font-size:12.8px">Offline Packet</div><div class="muted" style="font-size:10.5px">Hall Checklist PDF</div></div></button>
+        <button class="util-tile" style="border-color:rgba(52,211,153,0.48)" onclick="APP.openDocVaultSheet()"><span class="util-ico">📁</span><div><div class="strong" style="font-size:12.8px">Offline Doc Vault</div><div class="muted" style="font-size:10.5px">Zero-Internet Folder</div></div></button>
+        <button class="util-tile" style="border-color:rgba(56,189,248,0.48)" onclick="APP.openCalendarSheet()"><span class="util-ico">📅</span><div><div class="strong" style="font-size:12.8px">Calendar Sync (.ics)</div><div class="muted" style="font-size:10.5px">Counselling &amp; Court</div></div></button>
+        <button class="util-tile" style="border-color:rgba(244,63,94,0.5)" onclick="APP.openEmergencyRescue()"><span class="util-ico">🚨</span><div><div class="strong" style="font-size:12.8px">30-Sec Rescue</div><div class="muted" style="font-size:10.5px">Top-10 Wiped Backup</div></div></button>
+        <button class="util-tile" style="border-color:rgba(192,132,252,0.48)" onclick="APP.openPinSetupSheet()"><span class="util-ico">🔒</span><div><div class="strong" style="font-size:12.8px">Privacy PIN Lock</div><div class="muted" style="font-size:10.5px">${S.pinHash ? '🟢 Active · Manage' : 'Set 4-Digit PIN'}</div></div></button>
         <button class="util-tile" style="grid-column:1/-1;border-color:rgba(251,113,133,0.55);background:linear-gradient(135deg,rgba(225,29,72,0.16),var(--card))" onclick="APP.openCourtSheet('cases')"><span class="util-ico">⚖️</span><div><div class="strong" style="font-size:13px;color:var(--rose)">SLST 2025 Court Cases &amp; Hearing Tracker</div><div class="muted" style="font-size:10.6px">No Stay on 16 Dec · Next 15 Jan 2027 · EWS Judgment Reserved · 8 Cases</div></div></button>
         ${S.adminPass ? '<button class="util-tile" style="grid-column:1/-1;border-color:rgba(52,211,153,0.58);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card))" onclick="APP.openAdminSheet()"><span class="util-ico">🛡️</span><div><div class="strong" style="font-size:13px;color:var(--em)">Owner Admin Dashboard (Unlocked)</div><div class="muted" style="font-size:10.6px">Live Traffic, UPI Approvals, Pass Codes, Hall Mod &amp; Maps Keys</div></div></button>' : ''}
       </div>
@@ -3825,6 +3902,551 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     }).catch(() => {});
   }
 
+  // ============================================================================
+  // NATIVE COMPANION SUITE (v10.4.15):
+  // Notifications + Top-15 Watchlist Alert + Queue Speedometer + Offline Vault +
+  // 30-Sec Emergency Rescue + Calendar .ics Sync + 60s Auto-Poll + 4-Digit PIN
+  // ============================================================================
+  function getSyncStatusText_() {
+    if (!S.isOnline) return '📴 Offline Cache Ready';
+    if (!S.serverReady) return '🔄 Connecting Server…';
+    if (!S.lastPulseTs) return '🟢 Live Data Connected';
+    const sec = Math.max(1, Math.round((Date.now() - S.lastPulseTs) / 1000));
+    const ago = sec < 60 ? (sec + 's ago') : (Math.floor(sec / 60) + 'm ago');
+    return '🟢 Live · Synced ' + ago;
+  }
+
+  function updateBellDots_() {
+    const cnt = getUnreadNotifCount_();
+    document.querySelectorAll('.js-bell-cnt').forEach(el => {
+      el.textContent = cnt > 9 ? '9+' : String(cnt);
+      el.classList.toggle('hidden', cnt <= 0);
+    });
+    const sp = $('hmSyncPill');
+    if (sp) {
+      sp.textContent = getSyncStatusText_();
+      sp.style.color = !S.isOnline ? 'var(--amb)' : (S.serverReady ? 'var(--em)' : 'var(--amb)');
+    }
+  }
+
+  function recomputeWatchlistAlerts_(triggerFeedback) {
+    const takenList = (S.p1Overview && Array.isArray(S.p1Overview.takenList)) ? S.p1Overview.takenList : [];
+    const vcList = (S.p1Overview && Array.isArray(S.p1Overview.vacChecksList)) ? S.p1Overview.vacChecksList : [];
+    const tMap = {};
+    takenList.forEach(t => { if (t && t.code) tMap[t.code] = t; });
+    const noVacMap = {};
+    vcList.forEach(v => { if (v && v.code && v.type === 'NO_VACANCY') noVacMap[v.code] = v; });
+
+    const prevIds = new Set((S.watchlistAlerts || []).map(a => a.id));
+    const alerts = [];
+    (S.top15 || []).forEach((s, idx) => {
+      if (!s || !s.code) return;
+      const tk = tMap[s.code];
+      const nv = noVacMap[s.code];
+      if (tk || nv) {
+        let nextOpen = null;
+        for (let j = idx + 1; j < S.top15.length; j++) {
+          const cand = S.top15[j];
+          if (cand && !cand.struck && (!cand.code || (!tMap[cand.code] && !noVacMap[cand.code]))) {
+            nextOpen = { rank: j + 1, name: cand.name, code: cand.code };
+            break;
+          }
+        }
+        const id = 'WL-' + s.code + '-' + (tk ? tk.status : 'NOVAC');
+        alerts.push({
+          id: id,
+          rank: idx + 1,
+          code: s.code,
+          name: s.name,
+          kind: tk ? ('TAKEN (' + tk.status + ')') : 'NO VACANCY REPORTED',
+          at: tk ? tk.reportedAt : (nv ? nv.at : 'Just now'),
+          nextOpen: nextOpen
+        });
+      }
+    });
+    S.watchlistAlerts = alerts;
+    const brandNew = alerts.find(a => !prevIds.has(a.id) && S.readNotifIds.indexOf(a.id) < 0);
+    if (triggerFeedback && brandNew) {
+      try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+      toast('🚨 Top-15 Alert: #' + brandNew.rank + ' ' + brandNew.name + ' (' + brandNew.kind + ')!');
+      tryNativeNotify_('🚨 Top-15 School Alert', '#' + brandNew.rank + ' ' + brandNew.name + ' [' + brandNew.code + '] is ' + brandNew.kind);
+    }
+    updateBellDots_();
+  }
+
+  function getUnreadNotifCount_() {
+    const readSet = new Set(S.readNotifIds || []);
+    let c = 0;
+    (S.watchlistAlerts || []).forEach(a => { if (!readSet.has(a.id)) c++; });
+    (S.broadcasts || []).forEach(b => { if (!readSet.has(b.id)) c++; });
+    return c;
+  }
+
+  function renderWatchlistAlertBarHtml_() {
+    if (!S.watchlistAlerts || !S.watchlistAlerts.length) return '';
+    const first = S.watchlistAlerts[0];
+    const nextTxt = first.nextOpen
+      ? ('👉 Next Active Target: <strong>#' + first.nextOpen.rank + ' ' + esc(first.nextOpen.name) + '</strong>' + (first.nextOpen.code ? (' <span class="mono">[' + esc(first.nextOpen.code) + ']</span>') : ''))
+      : '👉 No un-taken backup left below — tap <strong>30-Sec Rescue</strong> now!';
+    return '<div class="wl-alert-bar">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">' +
+      '<span class="pill p-rose" style="font-size:9.6px">🚨 TOP-15 WATCHLIST ALERT (' + S.watchlistAlerts.length + ')</span>' +
+      '<button class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:10.4px;background:#e11d48;border-color:transparent;color:#fff" onclick="APP.openEmergencyRescue()">🚨 30-Sec Rescue</button></div>' +
+      '<div class="strong" style="font-size:12.5px">Your #' + first.rank + ' choice ' + esc(first.name) + ' [' + esc(first.code) + '] — ' + esc(first.kind) + '</div>' +
+      '<div style="font-size:11.3px;margin-top:3px">' + nextTxt + '</div></div>';
+  }
+
+  function pollLivePulse_(silent) {
+    if (!S.isOnline) { updateBellDots_(); return; }
+    rpc('getAppLivePulse', []).then(res => {
+      if (!res || !res.ok) return;
+      S.lastPulseTs = Date.now();
+      if (Array.isArray(res.broadcasts)) S.broadcasts = res.broadcasts;
+      if (res.queue) S.queuePulse = res.queue;
+      if (!S.p1Overview) S.p1Overview = { ok: true, takenList: [], vacChecksList: [] };
+      if (Array.isArray(res.takenList)) S.p1Overview.takenList = res.takenList;
+      if (Array.isArray(res.vacChecksList)) S.p1Overview.vacChecksList = res.vacChecksList;
+      recomputeWatchlistAlerts_(!silent);
+      if (!silent) toast('🔄 Live Hall synced!');
+      if (S.tab === 'phase1' && (S.p1SubTab === 'hall' || S.p1SubTab === 'card' || S.p1SubTab === 'top15')) renderP1SubBody_();
+    }).catch(() => {});
+  }
+
+  function startAutoPollLoop_() {
+    if (S.autoPollTimer) clearInterval(S.autoPollTimer);
+    if (!S.autoPollOn) return;
+    S.autoPollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && S.isOnline) pollLivePulse_(true);
+      else updateBellDots_();
+    }, 60000);
+  }
+
+  function tryNativeNotify_(title, body) {
+    try {
+      const cap = window.Capacitor && window.Capacitor.Plugins;
+      if (cap && cap.LocalNotifications) {
+        cap.LocalNotifications.schedule({
+          notifications: [{ id: Math.floor(Date.now() % 900000) + 100, title: title, body: body, schedule: { at: new Date(Date.now() + 800) } }]
+        });
+        return;
+      }
+      if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification(title, { body: body });
+      }
+    } catch (e) {}
+  }
+
+  function scheduleAllNativeReminders_() {
+    const cap = window.Capacitor && window.Capacitor.Plugins;
+    const events = [
+      { id: 20261218, dt: '2026-12-18T09:00:00+05:30', title: '⚖️ Calcutta HC EWS Hearing Today', body: 'Urgent EWS mentioning listed before Justice Amrita Sinha (Court 24).' },
+      { id: 20261221, dt: '2026-12-21T09:00:00+05:30', title: '⚖️ Calcutta HC Detagged EWS Motion', body: 'Items 67, 68 & WPA 1486/2026 listed as Upgraded Motion today.' },
+      { id: 20270115, dt: '2027-01-15T13:00:00+05:30', title: '⚖️ WPA 12434/2025 Hearing at 2:00 PM', body: '10-Mark Experience & 2025 Rules Part-Heard hearing with Advocate General.' }
+    ];
+    if (S.p1LastCard && S.p1LastCard.cdate) {
+      const parsed = parseP1DateToIso_(S.p1LastCard.cdate, S.p1LastCard.ctime);
+      if (parsed) {
+        const ms = parsed.getTime();
+        if (ms - 86400000 > Date.now()) {
+          events.push({ id: 901001, dt: new Date(ms - 86400000).toISOString(), title: '🎒 Pack Docs — Counselling Tomorrow!', body: '2 copies Intimation Letter, Citizenship Affidavit, Photo ID & Top-15 codes for Salt Lake DK-7/2.' });
+        }
+        if (ms - 7200000 > Date.now()) {
+          events.push({ id: 901002, dt: new Date(ms - 7200000).toISOString(), title: '🏛️ Counselling in 2 Hours (DK-7/2)', body: S.p1LastCard.name + ' · Queue #' + S.p1LastCard.dayQueuePos + ' · Open Top-15 Strike-Off Mode!' });
+        }
+      }
+    }
+    const future = events.filter(e => new Date(e.dt).getTime() > Date.now());
+    if (cap && cap.LocalNotifications) {
+      cap.LocalNotifications.requestPermissions().then(p => {
+        if (p && p.display !== 'granted') { toast('Enable notification permission in Android Settings'); return; }
+        cap.LocalNotifications.schedule({
+          notifications: future.map(e => ({ id: e.id, title: e.title, body: e.body, schedule: { at: new Date(e.dt) } }))
+        }).then(() => toast('✅ Scheduled ' + future.length + ' Android lock-screen reminders!'));
+      }).catch(() => toast('Native plugin not installed — use 1-Tap .ics Calendar Sync below!'));
+    } else if (typeof Notification !== 'undefined') {
+      Notification.requestPermission().then(res => {
+        if (res === 'granted') toast('✅ Browser alerts enabled! Use .ics Calendar Sync for offline phone alarms.');
+        else toast('Use 1-Tap .ics Calendar Sync below for guaranteed phone reminders!');
+      });
+    } else {
+      toast('Use 1-Tap .ics Calendar Sync below for guaranteed phone reminders!');
+    }
+  }
+
+  function openNotifCenter() {
+    const readSet = new Set(S.readNotifIds || []);
+    const wlHtml = (S.watchlistAlerts || []).length
+      ? S.watchlistAlerts.map(a =>
+          '<div class="notif-item is-urg ' + (readSet.has(a.id) ? '' : 'is-unread') + '">' +
+          '<div style="display:flex;justify-content:space-between;gap:5px"><span class="pill p-rose" style="font-size:9.3px">🚨 TOP-15 ALERT</span><span class="muted" style="font-size:10px">' + esc(a.at) + '</span></div>' +
+          '<div class="strong" style="font-size:12.6px;margin-top:3px">#' + a.rank + ' ' + esc(a.name) + ' [' + esc(a.code) + '] — ' + esc(a.kind) + '</div>' +
+          '<div style="font-size:11.2px;margin-top:2px">' + (a.nextOpen ? ('Next Active Target: <strong>#' + a.nextOpen.rank + ' ' + esc(a.nextOpen.name) + '</strong>') : 'Tap 30-Sec Emergency Rescue to refill backups!') + '</div></div>'
+        ).join('')
+      : '<div class="muted" style="font-size:11.5px;margin-bottom:9px">🟢 All your saved Top-15 schools are currently OPEN!</div>';
+
+    const bcHtml = (S.broadcasts || []).length
+      ? S.broadcasts.map(b =>
+          '<div class="notif-item ' + (b.priority==='URGENT'?'is-urg':'') + ' ' + (readSet.has(b.id)?'':'is-unread') + '">' +
+          '<div style="display:flex;justify-content:space-between;gap:5px;align-items:center"><span class="pill ' + (b.priority==='URGENT'?'p-rose':'p-cyan') + '" style="font-size:9.3px">' + esc(b.cat) + (b.priority==='URGENT'?' · URGENT':'') + '</span><span class="muted" style="font-size:10px">' + esc(b.at) + '</span></div>' +
+          '<div class="strong" style="font-size:12.6px;margin-top:3px">' + esc(b.title) + '</div>' +
+          (b.body ? ('<div class="muted" style="font-size:11.4px;line-height:1.45;margin-top:3px">' + esc(b.body) + '</div>') : '') + '</div>'
+        ).join('')
+      : '<div class="muted" style="font-size:11.5px">No official broadcasts yet — tap Sync to check server.</div>';
+
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-rose">🔔 LIVE ALERTS CENTER</span><div class="strong" style="font-size:15.5px;margin-top:3px">Notifications &amp; Watchlist</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' +
+      '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.syncPulseNow()">🔄 Sync Now</button>' +
+      '<button class="btn btn-sm" onclick="APP.markAllNotifsRead()">✓ Mark All Read</button>' +
+      '<button class="btn btn-sm ' + (S.autoPollOn?'btn-em':'') + '" onclick="APP.toggleAutoPoll()">60s: ' + (S.autoPollOn?'ON':'OFF') + '</button></div>' +
+      '<div class="strong" style="font-size:12.4px;color:var(--rose);margin-bottom:5px">🎯 Top-15 Watchlist Status (' + (S.watchlistAlerts || []).length + ' Alerts)</div>' + wlHtml +
+      '<div class="strong" style="font-size:12.4px;color:var(--accent);margin:8px 0 5px">📢 Official Admin Broadcasts (' + (S.broadcasts || []).length + ')</div>' + bcHtml +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px">' +
+      '<button class="btn btn-em btn-sm" onclick="APP.scheduleNativeReminders()">🔔 Enable Phone Alerts</button>' +
+      '<button class="btn btn-sm" onclick="APP.openCalendarSheet()">📅 Calendar (.ics)</button></div>'
+    );
+  }
+
+  // --- LIVE HALL QUEUE SPEEDOMETER ---
+  function renderQueueSpeedometerHtml_(subjRaw, callCardOpt) {
+    const subj = String(subjRaw || S.p1Subj || 'EDUCATION (PG)').toUpperCase();
+    const byS = (S.queuePulse && S.queuePulse.bySubject) || {};
+    let q = byS[subj] || null;
+    if (!q) {
+      const kMatch = Object.keys(byS).find(k => k.indexOf(subj.replace(/\s*\(PG\)/i, '')) >= 0 || subj.indexOf(k.replace(/\s*\(PG\)/i, '')) >= 0);
+      if (kMatch) q = byS[kMatch];
+    }
+    let etaLine = '';
+    if (q && callCardOpt && callCardOpt.dayQueuePos) {
+      const mySl = Number(callCardOpt.dayQueuePos) || 0;
+      const ahead = Math.max(0, mySl - q.sl);
+      const pace = q.pacePerHr || 16;
+      const minsLeft = Math.round((ahead / pace) * 60);
+      const etaD = new Date(Date.now() + minsLeft * 60000);
+      const etaStr = etaD.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true });
+      etaLine = ahead === 0
+        ? '<div class="strong" style="font-size:12px;color:var(--rose);margin-top:4px">🔔 YOUR TURN IS NOW / PASSED! Head to Table immediately!</div>'
+        : '<div class="strong" style="font-size:12px;color:var(--em);margin-top:4px">⏱️ Est. Your Turn: ~' + etaStr + ' (' + ahead + ' ahead · ~' + minsLeft + ' min)</div>';
+    }
+    const statusLine = q
+      ? '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px"><div><span class="muted" style="font-size:11px">Now Calling: </span><strong class="mono" style="font-size:19px;color:var(--amb)">SL #' + q.sl + '</strong> <span class="pill p-cyan" style="font-size:9.5px">' + esc(q.board) + '</span></div><span class="mono strong" style="font-size:11.5px;color:var(--accent)">~' + (q.pacePerHr || 16) + ' /hr</span></div>' +
+        '<div class="muted" style="font-size:10.5px;margin-top:2px">' + esc(q.subject) + ' · ' + esc(q.venue) + ' · Updated ' + esc(q.at) + (q.note ? (' · ' + esc(q.note)) : '') + '</div>' + etaLine
+      : '<div class="muted" style="font-size:11.4px;margin-top:4px">No SL check-in logged yet for <strong>' + esc(subj) + '</strong>. Exiting the board? Log the current SL # to help waiting candidates!</div>';
+
+    return '<div class="q-speed-card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+      '<span class="pill p-cyan" style="font-size:9.5px">⏱️ LIVE HALL QUEUE SPEEDOMETER</span>' +
+      '<button class="btn btn-primary btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.8px" onclick="APP.openQueueCheckinSheet(\'' + esc(subj) + '\')">🙋 Log SL #</button></div>' +
+      statusLine + '</div>';
+  }
+
+  function openQueueCheckinSheet(subjDefault) {
+    const ov = S.p1Overview;
+    const subjs = (ov && ov.vacancySubjects && ov.vacancySubjects.length)
+      ? ov.vacancySubjects
+      : ['EDUCATION (PG)','PHILOSOPHY (PG)','SANSKRIT (PG)','BENGALI (PG)','HOME MANAGEMENT & HOME NURSING (PG)','ENVIRONMENTAL STUDIES(PG)','AGRONOMY (PG)','MUSIC (PG)','PSYCHOLOGY (PG)','STATISTICS (PG)','PHYSICAL EDUCATION (PG)','ANTHROPOLOGY (PG)','IX–X INTERVIEW'];
+    const sOpts = subjs.map(s => '<option value="' + esc(s) + '"' + (s.toUpperCase()===String(subjDefault||'').toUpperCase()?' selected':'') + '>' + esc(s) + '</option>').join('');
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-cyan">⏱️ LIVE HALL CHECK-IN</span><div class="strong" style="font-size:15.5px;margin-top:3px">Update Current SL Number</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="muted" style="font-size:11.6px;margin-bottom:9px">Just exited the counselling table or IX–X interview board? Enter the SL No. currently being called so others know the real pace!</div>' +
+      '<label class="muted" style="font-size:11px;display:block;margin-bottom:3px">Subject</label><select id="qChkSubj" style="margin-bottom:8px">' + sOpts + '</select>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px">' +
+      '<div><label class="muted" style="font-size:11px;display:block;margin-bottom:3px">Now Calling SL #</label><input id="qChkSl" type="number" min="1" max="5000" placeholder="e.g. 42"></div>' +
+      '<div><label class="muted" style="font-size:11px;display:block;margin-bottom:3px">Board / Table</label><input id="qChkBoard" value="Table 1" placeholder="Table 1 / Board 2"></div></div>' +
+      '<input id="qChkNote" placeholder="Optional note (e.g. Fast pace / Lunch break till 2 PM)" style="margin-bottom:10px">' +
+      '<button class="btn btn-primary btn-block" onclick="APP.submitQueueCheckin()">✅ Broadcast Current SL #</button>'
+    );
+  }
+
+  // --- OFFLINE DOCUMENT VAULT (100% LOCAL ON-DEVICE INDEXEDDB) ---
+  const VAULT_SLOTS = [
+    { id: 'intimation', title: 'Intimation Letter (2 Copies)', sub: 'Counselling / Interview Call Letter' },
+    { id: 'affidavit',  title: 'Citizenship Affidavit (04 Dec)', sub: 'Mandatory Indian Citizenship & No-Conviction' },
+    { id: 'photoid',    title: 'Photo ID (Aadhaar / Voter)', sub: 'Original Govt Photo Identity' },
+    { id: 'bed_ncte',   title: 'B.Ed. Marksheet & NCTE Proof', sub: 'Same-year NCTE Recognition / Affiliation' },
+    { id: 'category',   title: 'Caste / EWS / OBC-NCL / PwD', sub: 'OBC (18.05.2026+) or EWS (2025-26)' },
+    { id: 'academics',  title: 'Academic Marks (MP / HS / PG)', sub: 'Consolidated Admit & Marksheets' },
+    { id: 'custom1',    title: 'Extra Document / Top-15 PDF', sub: 'NOC / Release Order / Custom Scan' }
+  ];
+
+  function openVaultDb_() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+      const req = indexedDB.open('slst_doc_vault_v1', 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains('docs')) db.createObjectStore('docs', { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('Vault DB error'));
+    });
+  }
+
+  function vaultGetAll_() {
+    return openVaultDb_().then(db => new Promise((res, rej) => {
+      const tx = db.transaction('docs', 'readonly');
+      const r = tx.objectStore('docs').getAll();
+      r.onsuccess = () => res(r.result || []);
+      r.onerror = () => rej(r.error);
+    }));
+  }
+
+  function vaultPut_(rec) {
+    return openVaultDb_().then(db => new Promise((res, rej) => {
+      const tx = db.transaction('docs', 'readwrite');
+      tx.objectStore('docs').put(rec);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error);
+    }));
+  }
+
+  function vaultDel_(id) {
+    return openVaultDb_().then(db => new Promise((res, rej) => {
+      const tx = db.transaction('docs', 'readwrite');
+      tx.objectStore('docs').delete(id);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => rej(tx.error);
+    }));
+  }
+
+  function compressVaultFile_(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) { reject(new Error('No file')); return; }
+      const isImg = /^image\//i.test(file.type || '');
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('File read failed'));
+      reader.onload = () => {
+        if (!isImg) {
+          if (file.size > 4.5 * 1024 * 1024) { reject(new Error('PDF too large (max 4.5 MB)')); return; }
+          resolve({ dataUrl: reader.result, mime: file.type || 'application/pdf', sizeKb: Math.round(file.size / 1024), name: file.name });
+          return;
+        }
+        const img = new Image();
+        img.onerror = () => resolve({ dataUrl: reader.result, mime: file.type, sizeKb: Math.round(file.size / 1024), name: file.name });
+        img.onload = () => {
+          const maxDim = 1400;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const out = c.toDataURL('image/jpeg', 0.82);
+          resolve({ dataUrl: out, mime: 'image/jpeg', sizeKb: Math.round((out.length * 0.75) / 1024), name: file.name });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function openDocVaultSheet() {
+    vaultGetAll_().then(docs => {
+      const byId = {};
+      let totKb = 0;
+      docs.forEach(d => { byId[d.id] = d; totKb += Number(d.sizeKb) || 0; });
+      const rows = VAULT_SLOTS.map(sl => {
+        const d = byId[sl.id];
+        const isImg = d && /^image\//i.test(d.mime || '');
+        const thumb = d ? (isImg ? '<img class="vault-th" src="' + d.dataUrl + '" alt="doc">' : '<div class="vault-th" style="display:flex;align-items:center;justify-content:center;background:var(--card);font-size:20px">📄</div>') : '';
+        return '<div class="vault-slot ' + (d ? 'has-file' : '') + '">' +
+          thumb +
+          '<div style="flex:1;min-width:0"><div class="strong" style="font-size:12.4px">' + esc(sl.title) + '</div>' +
+          '<div class="muted" style="font-size:10.5px">' + (d ? ('✅ Saved Offline · ' + d.sizeKb + ' KB · ' + esc(d.savedAt || '')) : esc(sl.sub)) + '</div></div>' +
+          '<div style="display:flex;gap:5px;flex-shrink:0">' +
+          (d ? ('<button class="btn btn-em btn-sm" style="padding:0 9px" onclick="APP.viewVaultDoc(\'' + sl.id + '\')">👁️</button><button class="btn btn-sm" style="padding:0 8px;color:var(--rose)" onclick="APP.delVaultDoc(\'' + sl.id + '\')">🗑</button>')
+             : ('<label class="btn btn-primary btn-sm" style="padding:0 10px;cursor:pointer">＋ Add<input type="file" accept="image/*,application/pdf" style="display:none" onchange="APP.saveVaultDoc(\'' + sl.id + '\',this)"></label>')) +
+          '</div></div>';
+      }).join('');
+
+      openSheet(
+        '<div class="sheet-head"><div><span class="pill p-em">📁 100% OFFLINE · ON-DEVICE</span><div class="strong" style="font-size:15.5px;margin-top:3px">Offline Document Vault</div><div class="muted" style="font-size:10.8px">' + docs.length + '/' + VAULT_SLOTS.length + ' stored locally (' + totKb + ' KB) · Never uploaded to any server</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        rows +
+        '<div class="muted" style="font-size:10.8px;margin-top:6px;line-height:1.45">🔒 Stored privately in your phone\'s local IndexedDB for instant zero-network viewing inside Salt Lake DK-7/2 &amp; Regional Interview offices. Pair with <strong>4-Digit Privacy PIN</strong> for extra safety!</div>'
+      );
+    }).catch(e => toast('Vault unavailable: ' + e.message));
+  }
+
+  // --- 30-SEC EMERGENCY RESCUE ("TOP-10 WIPED OUT!") ---
+  function openEmergencyRescue() {
+    const subj = S.p1Subj || (S.p1LastCard && S.p1LastCard.subject) || 'EDUCATION (PG)';
+    const runScan = (schools) => {
+      const takenSet = new Set(((S.p1Overview && S.p1Overview.takenList) || []).map(t => t.code));
+      const noVacSet = new Set(((S.p1Overview && S.p1Overview.vacChecksList) || []).filter(v => v.type === 'NO_VACANCY').map(v => v.code));
+      const top15Set = new Set((S.top15 || []).map(x => x.code).filter(Boolean));
+      const candidates = [];
+      (schools || []).forEach(s => {
+        if (s.takenStatus || takenSet.has(s.code) || noVacSet.has(s.code) || top15Set.has(s.code)) return;
+        const an = getMobAnomaly_(s);
+        if (an && (an.sev === 'CRITICAL' || an.sev === 'HIGH')) return;
+        const pt = resolveSchoolCoords_(s);
+        const km = pt ? schoolDistanceKm_(pt.lat, pt.lng) : null;
+        let score = 50;
+        if (km != null) score += Math.max(0, 40 - km * 0.9);
+        if ((s.multi || 1) >= 2) score += 18;
+        if (s.commuteType === 'EMU_DIRECT' || (s.stnKm != null && s.stnKm <= 2.5)) score += 14;
+        if (s.safetyTier === 'HIGH') score += 12;
+        if (isP1FerryRemote_(s)) score -= 28;
+        candidates.push(Object.assign({}, s, { _rScore: Math.round(score), _rKm: km }));
+      });
+      candidates.sort((a, b) => b._rScore - a._rScore);
+      const top5 = candidates.slice(0, 5);
+      S._rescueList = top5;
+      const html = top5.length
+        ? top5.map((s, i) =>
+            '<div class="rescue-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px">' +
+            '<span class="pill p-em">🛡️ BACKUP #' + (i + 1) + '</span>' +
+            '<span class="pill p-cyan mono">' + (s._rKm != null ? (s._rKm.toFixed(1) + ' km') : esc(s.district)) + ((s.multi || 1) >= 2 ? ' · 2× POSTS' : '') + '</span></div>' +
+            '<div class="rescue-code">' + esc(s.code) + '</div>' +
+            '<div class="strong" style="font-size:13.8px;margin-top:2px">' + esc(s.school) + '</div>' +
+            '<div class="muted" style="font-size:11px;margin:2px 0 7px">' + esc(s.district) + ' (' + esc(s.pin) + ') · ' + esc(s.gender) + (s.stn ? (' · 🚆 ' + esc(s.stn) + ' ' + s.stnKm + 'km') : '') + (s.safetyTier === 'HIGH' ? ' · 👩 Female-Safe' : '') + '</div>' +
+            '<div style="display:flex;gap:6px">' +
+            '<button class="btn btn-em btn-sm" style="flex:1" onclick="APP.addRescueToTop15(' + i + ')">+ Promote to Top-15</button>' +
+            '<button class="btn btn-sm" onclick="APP.openP1PhotoSheet(\'' + esc(s.code) + '\')">📸</button></div></div>'
+          ).join('')
+        : '<div class="muted" style="text-align:center;padding:16px">No clean open schools available for ' + esc(subj) + '. Try switching subject in 3,460 Schools tab!</div>';
+
+      openSheet(
+        '<div class="sheet-head"><div><span class="pill p-rose">🚨 30-SEC EMERGENCY RESCUE</span><div class="strong" style="font-size:15.5px;margin-top:3px">Top 5 Clean Open Backups</div><div class="muted" style="font-size:10.8px">' + esc(subj) + ' · Auto-excludes Taken, No-Vacancy &amp; Critical Audit Bugs</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+        html
+      );
+    };
+
+    if (S.p1SchoolsData && S.p1SchoolsData.ok && Array.isArray(S.p1SchoolsData.schools) && S.p1SchoolsData.schools.length) {
+      runScan(S.p1SchoolsData.schools);
+    } else {
+      toast('⏳ Scanning live open schools for ' + subj + '…');
+      rpc('getP1SchoolsForSubject', [subj, 'ALL', 'ALL', { aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId }]).then(res => {
+        if (res && res.ok && Array.isArray(res.schools)) {
+          S.p1SchoolsData = res;
+          runScan(res.schools);
+        } else {
+          toast('Open Phase-1 → 3,460 Schools first');
+        }
+      }).catch(e => toast('⚠️ ' + e.message));
+    }
+  }
+
+  // --- 1-TAP NATIVE CALENDAR SYNC (.ICS GENERATOR) ---
+  function parseP1DateToIso_(dateStr, timeStr) {
+    try {
+      const m = String(dateStr || '').match(/(\d{1,2})\s*([A-Za-z]{3,})\s*(\d{4})?/);
+      if (!m) return null;
+      const monMap = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, oct:9, nov:10, dec:11 };
+      const mon = monMap[m[2].slice(0, 3).toLowerCase()];
+      if (mon == null) return null;
+      const yr = Number(m[3]) || (mon === 0 ? 2027 : 2026);
+      const day = Number(m[1]);
+      let hr = 10, min = 0;
+      const tm = String(timeStr || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/i);
+      if (tm) {
+        hr = Number(tm[1]); min = Number(tm[2] || 0);
+        if (tm[3] && tm[3].toUpperCase() === 'PM' && hr < 12) hr += 12;
+      }
+      return new Date(yr, mon, day, hr, min, 0);
+    } catch (e) { return null; }
+  }
+
+  function fmtIcsDate_(d) {
+    const pad = n => String(n).padStart(2, '0');
+    return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+  }
+
+  function downloadIcsFile_(filename, events) {
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//WBSSC SLST 2025 Portal//EN', 'CALSCALE:GREGORIAN'];
+    events.forEach((ev, idx) => {
+      const s = new Date(ev.start);
+      const e = new Date(s.getTime() + (ev.durMins || 120) * 60000);
+      lines.push(
+        'BEGIN:VEVENT',
+        'UID:slst2025-' + Date.now() + '-' + idx + '@wbssc-portal',
+        'DTSTAMP:' + fmtIcsDate_(new Date()),
+        'DTSTART:' + fmtIcsDate_(s),
+        'DTEND:' + fmtIcsDate_(e),
+        'SUMMARY:' + String(ev.title || '').replace(/\n/g, ' '),
+        'LOCATION:' + String(ev.loc || '').replace(/\n/g, ' '),
+        'DESCRIPTION:' + String(ev.desc || '').replace(/\n/g, '\\n'),
+        'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:24h Reminder - ' + ev.title, 'END:VALARM',
+        'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:2h Reminder - ' + ev.title, 'END:VALARM',
+        'END:VEVENT'
+      );
+    });
+    lines.push('END:VCALENDAR');
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('📅 Calendar invite (.ics) ready — open to add to Google/Android Calendar!');
+  }
+
+  function openCalendarSheet() {
+    const c = S.p1LastCard;
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-cyan">📅 CALENDAR &amp; REMINDERS</span><div class="strong" style="font-size:15.5px;margin-top:3px">1-Tap Calendar Sync (.ics)</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="muted" style="font-size:11.6px;margin-bottom:10px">Adds events directly to Google / Android Calendar with automatic <strong>24-hour</strong> &amp; <strong>2-hour</strong> phone alarms (works 100% offline!).</div>' +
+      '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:8px">' +
+      '<div class="strong" style="font-size:13px;color:var(--em)">🏛️ Phase-1 Counselling Slot (Salt Lake DK-7/2)</div>' +
+      '<div class="muted" style="font-size:11.2px;margin:3px 0 8px">' + (c ? (esc(c.name) + ' · ' + esc(c.cdate) + ' · ' + esc(c.ctime) + ' · Queue #' + c.dayQueuePos) : 'Search your Roll in Phase-1 → My Call Card first (or defaults to 16 Dec 10:00 AM)') + '</div>' +
+      '<button class="btn btn-em btn-block btn-sm" onclick="APP.exportIcs(\'counselling\')">📅 Add Counselling Slot (.ics)</button></div>' +
+      '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:8px">' +
+      '<div class="strong" style="font-size:13px;color:var(--amb)">🎤 Custom IX–X Interview Reminder</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 8px"><input id="icsIxDate" type="date" value="2026-12-18"><input id="icsIxVenue" value="Regional SSC Office" placeholder="Venue"></div>' +
+      '<button class="btn btn-amb btn-block btn-sm" onclick="APP.exportIcs(\'interview\')">📅 Add Interview Date (.ics)</button></div>' +
+      '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:8px">' +
+      '<div class="strong" style="font-size:13px;color:var(--rose)">⚖️ All Key Court Hearing Dates (4 Milestones)</div>' +
+      '<div class="muted" style="font-size:11px;margin:3px 0 8px">18 Dec (EWS Urgent) · 21 Dec (Detagged EWS) · 15 Jan 2027 2PM (WPA 12434) · 31 May 2027 (SC Deadline)</div>' +
+      '<button class="btn btn-primary btn-block btn-sm" onclick="APP.exportIcs(\'court\')">📅 Add All 4 Court Dates (.ics)</button></div>' +
+      '<button class="btn btn-ai btn-block btn-sm" onclick="APP.scheduleNativeReminders()">🔔 Schedule Native Android Reminders</button>'
+    );
+  }
+
+  // --- 4-DIGIT PRIVACY PIN LOCK ---
+  function hashPin_(pin4) {
+    let h = 2166136261;
+    const str = 'SLST2025_' + String(pin4 || '');
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16);
+  }
+
+  function showPinOverlay_(show) {
+    S.pinLocked = Boolean(show);
+    S.pinEntry = '';
+    const ov = $('pinLockOverlay');
+    if (ov) ov.classList.toggle('hidden', !S.pinLocked);
+    renderPinDots_();
+  }
+
+  function renderPinDots_() {
+    const dots = document.querySelectorAll('#pinLockDots .pin-dot');
+    dots.forEach((d, i) => d.classList.toggle('filled', i < S.pinEntry.length));
+  }
+
+  function initConnectivityAndPin_() {
+    window.addEventListener('online', () => { S.isOnline = true; updateBellDots_(); pollLivePulse_(true); toast('🟢 Back Online — syncing live updates'); });
+    window.addEventListener('offline', () => { S.isOnline = false; updateBellDots_(); toast('📴 Offline Mode — Cached lists & Doc Vault stay active'); });
+    if (S.pinHash) showPinOverlay_(true);
+  }
+
+  function openPinSetupSheet() {
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-vio">🔒 PRIVACY LOCK</span><div class="strong" style="font-size:15.5px;margin-top:3px">4-Digit App Privacy PIN</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="muted" style="font-size:11.8px;margin-bottom:10px">Protects your Pinned Roll, Marks, Top-15 Priority Sheet &amp; Offline Document Vault when sharing your phone in the counselling hall.</div>' +
+      '<div class="card" style="background:var(--card2);padding:12px">' +
+      '<div class="strong" style="font-size:12.6px;margin-bottom:6px">Status: ' + (S.pinHash ? '<span style="color:var(--em)">🟢 PIN Active</span>' : '<span style="color:var(--muted)">Not Set</span>') + '</div>' +
+      '<input id="pinSetInp" type="password" inputmode="numeric" maxlength="4" placeholder="Enter new 4-digit PIN (e.g. 2026)" style="text-align:center;letter-spacing:6px;font-size:18px;margin-bottom:8px">' +
+      '<div style="display:flex;gap:7px">' +
+      '<button class="btn btn-primary btn-sm" style="flex:1" onclick="APP.saveNewPin()">💾 ' + (S.pinHash ? 'Update PIN' : 'Enable PIN Lock') + '</button>' +
+      (S.pinHash ? '<button class="btn btn-sm" style="color:var(--rose)" onclick="APP.clearPrivacyPin()">🗑 Remove</button>' : '') + '</div>' +
+      (S.pinHash ? '<button class="btn btn-amb btn-block btn-sm" style="margin-top:8px" onclick="APP.lockAppNow()">🔒 Lock Screen Now</button>' : '') +
+      '</div>'
+    );
+  }
+
   let __orbTaps = 0, __orbTimer = null;
   function tapAdminOrb() {
     __orbTaps++;
@@ -3965,7 +4587,20 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
           ).join('')
         : '<div class="muted" style="font-size:11.5px;margin-bottom:9px">🟢 No reported taken schools yet.</div>';
 
+      const bcasts = Array.isArray(S.broadcasts) ? S.broadcasts : [];
+      const bcListHtml = bcasts.slice(0, 6).map(b =>
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;border-radius:8px;background:var(--card);margin-top:5px;font-size:10.8px"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong>' + esc(b.cat) + ':</strong> ' + esc(b.title) + '</span><button class="btn btn-sm" style="min-height:24px;padding:1px 6px;font-size:10px;color:var(--rose)" onclick="APP.mobAdmDelBcast(\'' + esc(b.id) + '\')">🗑</button></div>'
+      ).join('');
       body =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px;border-color:rgba(56,189,248,0.45)">' +
+        '<div class="strong" style="font-size:12.4px;color:var(--accent);margin-bottom:6px">📢 Push Live Broadcast Alert to All App Users</div>' +
+        '<input id="mobAdmBcTitle" placeholder="Alert Headline (e.g. EWS Judgment Out / Phase-2 Notice!)" style="margin-bottom:6px">' +
+        '<textarea id="mobAdmBcBody" rows="2" placeholder="Short message details…" style="margin-bottom:6px"></textarea>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">' +
+        '<select id="mobAdmBcCat"><option value="SCHEDULE">📅 SCHEDULE</option><option value="COURT">⚖️ COURT</option><option value="VACANCY">🏫 VACANCY</option><option value="GENERAL">📢 GENERAL</option></select>' +
+        '<select id="mobAdmBcPri"><option value="URGENT">🚨 URGENT</option><option value="NORMAL">ℹ️ NORMAL</option></select></div>' +
+        '<button class="btn btn-primary btn-block btn-sm" onclick="APP.mobAdmPublishBcast()">📢 Publish Live Notification</button>' +
+        bcListHtml + '</div>' +
         '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px">' +
         '<div class="strong" style="font-size:12.4px;margin-bottom:6px">📍 Batch Upgrade Schools to Rooftop GPS</div>' +
         '<button class="btn btn-primary btn-block btn-sm" onclick="APP.mobAdmGeocode()">📍 Upgrade 25 Schools (' + esc(S.p1Subj || 'EDUCATION (PG)') + ')</button>' +
@@ -4333,6 +4968,179 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         closeSheet();
         ensureP1Overview_(true);
         ensureP1Schools_(true);
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    openNotifCenter, openDocVaultSheet, openEmergencyRescue, openCalendarSheet, openPinSetupSheet, openQueueCheckinSheet,
+    syncPulseNow() { pollLivePulse_(false); setTimeout(() => { if ($('sheetContent') && $('sheetContent').innerHTML.indexOf('LIVE ALERTS CENTER') >= 0) openNotifCenter(); }, 800); },
+    markAllNotifsRead() {
+      const ids = new Set(S.readNotifIds || []);
+      (S.watchlistAlerts || []).forEach(a => ids.add(a.id));
+      (S.broadcasts || []).forEach(b => ids.add(b.id));
+      S.readNotifIds = [...ids].slice(-120);
+      try { localStorage.setItem('slst_read_notifs_v10', JSON.stringify(S.readNotifIds)); } catch (e) {}
+      updateBellDots_();
+      toast('✓ All notifications marked read');
+      openNotifCenter();
+    },
+    toggleAutoPoll() {
+      S.autoPollOn = !S.autoPollOn;
+      try { localStorage.setItem('slst_autopoll_v10', S.autoPollOn ? '1' : '0'); } catch (e) {}
+      startAutoPollLoop_();
+      toast(S.autoPollOn ? '🔄 60-sec Live Hall Auto-Refresh ON' : '⏸ Auto-Refresh PAUSED');
+      if (S.tab === 'phase1') renderSectionView();
+    },
+    scheduleNativeReminders: scheduleAllNativeReminders_,
+    submitQueueCheckin() {
+      const subject = String(($('qChkSubj') || {}).value || '').trim();
+      const currentSl = parseInt(($('qChkSl') || {}).value || '0', 10) || 0;
+      const board = String(($('qChkBoard') || {}).value || 'Table 1').trim();
+      const note = String(($('qChkNote') || {}).value || '').trim();
+      if (!currentSl || currentSl < 1) { toast('Enter a valid SL Number'); return; }
+      rpc('submitP1QueueTick', [{ subject, currentSl, board, venue: 'Salt Lake DK-7/2', note }]).then(r => {
+        if (r && r.queue) S.queuePulse = r.queue;
+        toast((r && r.message) || '✅ Queue SL Updated!');
+        closeSheet();
+        if (S.tab === 'phase1') renderP1SubBody_();
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    saveVaultDoc(slotId, inputEl) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      toast('⏳ Saving securely to phone…');
+      compressVaultFile_(file).then(obj => {
+        const rec = Object.assign({ id: slotId, savedAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) }, obj);
+        return vaultPut_(rec);
+      }).then(() => {
+        toast('✅ Saved Offline in Doc Vault!');
+        openDocVaultSheet();
+      }).catch(e => toast('⚠️ ' + (e && e.message ? e.message : e)));
+    },
+    viewVaultDoc(slotId) {
+      vaultGetAll_().then(docs => {
+        const d = docs.find(x => x.id === slotId);
+        if (!d) return;
+        const isImg = /^image\//i.test(d.mime || '');
+        const body = isImg
+          ? '<img src="' + d.dataUrl + '" style="width:100%;border-radius:12px;border:1px solid var(--border);display:block" alt="Document">'
+          : '<iframe src="' + d.dataUrl + '" style="width:100%;height:65dvh;border:0;border-radius:12px;background:#fff"></iframe>';
+        openSheet(
+          '<div class="sheet-head"><div><span class="pill p-em">📁 OFFLINE VIEW</span><div class="strong" style="font-size:14.5px;margin-top:3px">' + esc(d.name || slotId) + '</div></div><button class="btn btn-sm" onclick="APP.openDocVaultSheet()">← Back</button></div>' +
+          body +
+          '<a class="btn btn-primary btn-block btn-sm" style="margin-top:9px" href="' + d.dataUrl + '" download="' + esc(d.name || (slotId + '.jpg')) + '">⬇ Export Copy</a>'
+        );
+      });
+    },
+    delVaultDoc(slotId) {
+      vaultDel_(slotId).then(() => { toast('🗑 Removed from Vault'); openDocVaultSheet(); });
+    },
+    addRescueToTop15(idx) {
+      const s = S._rescueList && S._rescueList[idx];
+      if (!s) return;
+      if (S.top15.some(x => x.code === s.code)) { toast('Already in Top-15'); return; }
+      S.top15.unshift({ code: s.code, name: s.school, dist: s.district, km: s._rKm != null ? Number(s._rKm.toFixed(1)) : null, struck: false });
+      S.top15 = S.top15.slice(0, 15);
+      saveTop15();
+      recomputeWatchlistAlerts_(false);
+      toast('✅ Promoted ' + s.school + ' [' + s.code + '] to #1 in Top-15!');
+      closeSheet();
+      if (S.tab === 'phase1') renderP1SubBody_();
+    },
+    exportIcs(kind) {
+      if (kind === 'counselling') {
+        const c = S.p1LastCard;
+        const dt = (c && parseP1DateToIso_(c.cdate, c.ctime)) || new Date(2026, 11, 16, 10, 0, 0);
+        downloadIcsFile_('WBSSC_Phase1_Counselling.ics', [{
+          start: dt, durMins: 180,
+          title: 'WBSSC XI-XII Counselling — ' + (c ? c.subject : 'Phase-1'),
+          loc: 'WBSSC Counselling Hall, DK-7/2, Sector-II, Salt Lake, Kolkata 700091',
+          desc: (c ? ('Candidate: ' + c.name + ' (Roll ' + c.roll + ') | Queue #' + c.dayQueuePos + '. ') : '') + 'Carry 2 copies Intimation Letter, Citizenship Affidavit, Photo ID, B.Ed + NCTE & Top-15 Vacancy Codes.'
+        }]);
+      } else if (kind === 'interview') {
+        const dStr = String(($('icsIxDate') || {}).value || '2026-12-18');
+        const ven = String(($('icsIxVenue') || {}).value || 'Regional SSC Office');
+        const pts = dStr.split('-');
+        const dt = new Date(Number(pts[0]) || 2026, (Number(pts[1]) || 12) - 1, Number(pts[2]) || 18, 9, 30, 0);
+        downloadIcsFile_('WBSSC_IX_X_Interview.ics', [{
+          start: dt, durMins: 180,
+          title: 'WBSSC Class IX-X Interview & Demo',
+          loc: ven,
+          desc: 'Carry 2 copies Intimation Letter, Citizenship Affidavit, OBC/EWS valid copy, B.Ed NCTE proof & 4-5 backup demo topics (4-min timer).'
+        }]);
+      } else {
+        downloadIcsFile_('WBSSC_SLST_2025_Court_Dates.ics', [
+          { start: new Date(2026, 11, 18, 10, 30, 0), durMins: 60, title: 'Calcutta HC: Urgent EWS Mentioning (SLST 2025)', loc: 'Calcutta High Court, Court No. 24', desc: 'Justice Amrita Sinha — Urgent EWS candidate mentioning.' },
+          { start: new Date(2026, 11, 21, 10, 30, 0), durMins: 90, title: 'Calcutta HC: Detagged EWS Cases (Items 67, 68, WPA 1486/2026)', loc: 'Calcutta High Court, Court No. 24', desc: 'Upgraded Motion — EWS verification batch.' },
+          { start: new Date(2027, 0, 15, 14, 0, 0), durMins: 120, title: 'Calcutta HC: WPA 12434/2025 (10-Mark Experience & 2025 Rules)', loc: 'Calcutta High Court, Court No. 24', desc: 'Part-Heard hearing post-vacation with Advocate General (Lubana Parvin + Private School Items 18-20).' },
+          { start: new Date(2027, 4, 31, 10, 0, 0), durMins: 60, title: 'Supreme Court Final Recruitment Deadline (SLST 2025)', loc: 'Supreme Court of India', desc: 'Civil Appeal No. 4800/2025 final deadline for completing all SLST 2025 appointments.' }
+        ]);
+      }
+    },
+    saveNewPin() {
+      const val = String(($('pinSetInp') || {}).value || '').replace(/\D/g, '');
+      if (val.length !== 4) { toast('Enter exactly 4 digits'); return; }
+      S.pinHash = hashPin_(val);
+      try { localStorage.setItem('slst_pin_lock_v10', S.pinHash); } catch (e) {}
+      toast('🔒 4-Digit Privacy PIN Enabled!');
+      closeSheet();
+      renderHome();
+    },
+    clearPrivacyPin() {
+      S.pinHash = '';
+      try { localStorage.removeItem('slst_pin_lock_v10'); } catch (e) {}
+      toast('🔓 Privacy PIN Removed');
+      closeSheet();
+      renderHome();
+    },
+    lockAppNow() {
+      if (!S.pinHash) { openPinSetupSheet(); return; }
+      closeSheet();
+      showPinOverlay_(true);
+    },
+    pinKey(k) {
+      if (k === 'C') S.pinEntry = '';
+      else if (k === 'B') S.pinEntry = S.pinEntry.slice(0, -1);
+      else if (S.pinEntry.length < 4) S.pinEntry += k;
+      renderPinDots_();
+      if (S.pinEntry.length === 4) {
+        if (hashPin_(S.pinEntry) === S.pinHash) {
+          showPinOverlay_(false);
+          toast('🔓 Unlocked');
+        } else {
+          const sub = $('pinLockSub');
+          if (sub) { sub.style.color = '#fb7185'; sub.textContent = '❌ Wrong PIN — try again'; }
+          try { if (navigator.vibrate) navigator.vibrate(150); } catch (e) {}
+          S.pinEntry = '';
+          setTimeout(renderPinDots_, 220);
+        }
+      }
+    },
+    pinForgotReset() {
+      if (!confirm('Reset Privacy PIN lock on this device?')) return;
+      S.pinHash = '';
+      try { localStorage.removeItem('slst_pin_lock_v10'); } catch (e) {}
+      showPinOverlay_(false);
+      toast('🔓 Privacy PIN reset');
+      renderHome();
+    },
+    mobAdmPublishBcast() {
+      const title = String(($('mobAdmBcTitle') || {}).value || '').trim();
+      const body = String(($('mobAdmBcBody') || {}).value || '').trim();
+      const cat = String(($('mobAdmBcCat') || {}).value || 'GENERAL');
+      const priority = String(($('mobAdmBcPri') || {}).value || 'URGENT');
+      if (!title) { toast('Enter broadcast headline'); return; }
+      rpc('adminPublishBroadcast', [S.adminPass, { title, body, cat, priority }]).then(r => {
+        if (r && Array.isArray(r.broadcasts)) S.broadcasts = r.broadcasts;
+        updateBellDots_();
+        toast('📢 Broadcast live for all users!');
+        renderAdminSheetBody_();
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobAdmDelBcast(id) {
+      rpc('adminDeleteBroadcast', [S.adminPass, id]).then(r => {
+        if (r && Array.isArray(r.broadcasts)) S.broadcasts = r.broadcasts;
+        updateBellDots_();
+        toast('🗑 Broadcast removed');
+        renderAdminSheetBody_();
       }).catch(e => toast('⚠️ ' + e.message));
     },
     mobAdmVacChk(act, code) {
