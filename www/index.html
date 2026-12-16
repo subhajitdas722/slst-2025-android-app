@@ -426,6 +426,63 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .upex-card.st-res{border-left-color:var(--vio)}
 .upex-card.st-exp{border-left-color:var(--amb)}
 
+
+/* ============================================================================
+   v11.0.0 SMART NATIVE COCKPIT — MATERIAL-3 / iOS EXECUTIVE REDESIGN
+   ============================================================================ */
+:root{
+  --bg:#050811;--bg2:#0b1120;--card:#0f172a;--card2:#162038;--border:rgba(148,163,184,0.14);
+  --shadow:0 10px 28px -10px rgba(2,6,23,0.65);--radius:18px;
+}
+html[data-theme="light"]{
+  --bg:#f3f6fb;--bg2:#e6ecf5;--card:#ffffff;--card2:#f8fafd;--border:rgba(15,23,42,0.09);
+  --shadow:0 8px 22px -10px rgba(15,23,42,0.12),0 1px 3px rgba(15,23,42,0.04);
+}
+#homeView{gap:11px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.hm-bar{padding:9px 11px;border-radius:17px;background:rgba(15,23,42,0.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:var(--shadow)}
+html[data-theme="light"] .hm-bar{background:rgba(255,255,255,0.92)}
+.hm-orb{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0284c7,#4f46e5);box-shadow:0 4px 14px rgba(14,165,233,0.35)}
+.hm-icon-btn{width:38px;height:38px;min-height:38px;padding:0;border-radius:11px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:16px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+.hm-icon-btn:active{transform:scale(0.94)}
+
+.hm-search-card{padding:11px 12px;border-radius:18px;background:linear-gradient(135deg,rgba(14,165,233,0.13),rgba(99,102,241,0.1) 58%,var(--card));border:1.3px solid rgba(56,189,248,0.38);box-shadow:var(--shadow)}
+html[data-theme="light"] .hm-search-card{background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(99,102,241,0.05) 58%,#ffffff)}
+.hm-search-row{display:flex;gap:7px;align-items:center;margin-top:6px}
+.hm-search-row input{min-height:42px;padding:8px 12px;font-size:14px;border-radius:12px;background:var(--bg);border:1.2px solid var(--border)}
+html[data-theme="light"] .hm-search-row input{background:#f8fafc}
+
+.hm-ticker-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hm-tick-btn{padding:10px 11px;border-radius:15px;background:var(--card);border:1.2px solid var(--border);text-align:left;cursor:pointer;color:var(--text);box-shadow:var(--shadow);transition:transform .12s}
+.hm-tick-btn:active{transform:scale(0.97)}
+.hm-tick-btn.is-court{border-color:rgba(251,113,133,0.45);background:linear-gradient(135deg,rgba(225,29,72,0.13),var(--card) 65%)}
+.hm-tick-btn.is-up{border-color:rgba(56,189,248,0.45);background:linear-gradient(135deg,rgba(14,165,233,0.13),var(--card) 65%)}
+
+.sec-card{border-radius:19px;padding:14px 15px;border:1.3px solid var(--border);box-shadow:var(--shadow)}
+.sc-title{font-size:16.5px;letter-spacing:-0.25px}
+.sc-desc{font-size:11.6px;line-height:1.45;margin-bottom:9px}
+.xi-qbtn,.nts-qbtn{min-height:36px;border-radius:10px;font-size:11.1px}
+
+.app-topbar{background:rgba(15,23,42,0.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-theme="light"] .app-topbar{background:rgba(255,255,255,0.92)}
+#bottomNav{background:rgba(15,23,42,0.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--border)}
+html[data-theme="light"] #bottomNav{background:rgba(255,255,255,0.94)}
+.bnav-btn.active{border-radius:13px}
+.cand-card{border-radius:16px;border:1.2px solid var(--border);border-left-width:4px}
+.sheet-box{border-radius:24px 24px 0 0}
+.qs-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:var(--card2);border:1.2px solid var(--border);margin-bottom:8px}
+
+
+.upx-syl{margin-top:6px;padding:8px 10px;border-radius:11px;background:var(--card);border:1px solid var(--border)}
+.upx-syl-row{display:flex;align-items:flex-start;gap:7px;padding:5px 0;font-size:11.3px;border-bottom:1px dashed var(--border);cursor:pointer}
+.upx-syl-row:last-child{border-bottom:0}
+.upx-syl-row.done span{text-decoration:line-through;opacity:.6}
+.upx-syl-row input{width:16px;height:16px;min-height:16px;margin-top:2px;accent-color:#10b981;flex-shrink:0}
+.upx-q{padding:11px;border-radius:13px;background:var(--card2);border:1.2px solid var(--border);margin-bottom:9px}
+.upx-opt{width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1.2px solid var(--border);background:var(--card);color:var(--text);font-size:11.8px;font-weight:600;margin-top:5px;cursor:pointer}
+.upx-opt.ok{border-color:var(--em);background:var(--em-bg);color:var(--em);font-weight:800}
+.upx-opt.bad{border-color:var(--rose);background:var(--rose-bg);color:var(--rose)}
+.upx-fc{padding:18px 15px;border-radius:16px;background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(99,102,241,0.13) 58%,var(--card2));border:1.5px solid rgba(56,189,248,0.48);min-height:160px;display:flex;flex-direction:column;justify-content:center;gap:8px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -436,7 +493,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.16 Upcoming Exams Hub</div>
+    <div class="sp-ver">v11.1.0 Upcoming Exams Prep Studio</div>
   </div>
 
   <main id="homeView"></main>
@@ -616,6 +673,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 
   const UPCOMING_EXAMS_LOCAL = [{"id": "EX-PSC-CLK", "title": "WBPSC Clerkship Examination (Part-I · Advt. 12/2024)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "CLERICAL", "status": "ADMIT_OUT", "keyDate": "26 & 27 Dec 2026 (3 Shifts)", "isoDate": "2026-12-26", "highlights": "Admit Cards released 14 Dec 2026 · 26 WB exam centres · Offline OMR (100 marks, 90 min) · Pay Level 6 (₹22,700–₹58,500) · Later Computer Typing Test (20 WPM English) — practice right inside our Group C Typing Lab!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-UGCNET", "title": "UGC-NET December 2026 (JRF & Assistant Professor)", "org": "National Testing Agency (NTA)", "cat": "NET_SET", "status": "EXAM_LIVE", "keyDate": "14–21 Dec 2026 (CBT · 2 Shifts)", "isoDate": "2026-12-21", "highlights": "Admit cards live since 8 Dec 2026 · 87 subjects in CBT mode (Shift 1: 9 AM–12 PM, Shift 2: 3 PM–6 PM) · Ideal for XI–XII PG candidates targeting JRF, PhD admission & College Assistant Professor eligibility.", "url": "https://ugcnet.nta.nic.in/"}, {"id": "EX-WBSET28", "title": "28th WB SET 2026 Answer Key & Result (+ 29th SET 2027)", "org": "West Bengal College Service Commission (WBCSC)", "cat": "NET_SET", "status": "RESULT_SOON", "keyDate": "Held 13 Dec 2026 · Key Awaited", "isoDate": "2027-01-20", "highlights": "28th WB SET held on 13 Dec 2026 (300 marks, no negative marking; GEN 40% min aggregate). Official Provisional Answer Key, Objection Window & Final Result expected Jan–Mar 2027 · Next 29th WB SET expected Dec 2027.", "url": "https://www.wbcsconline.in/"}, {"id": "EX-WBBPE", "title": "WB Primary Teacher Interviews & Next WB Primary TET", "org": "West Bengal Board of Primary Education (WBBPE)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Interview Phases & Next TET 2027", "isoDate": "2027-02-15", "highlights": "Track remaining district interview/aptitude schedules (Salt Lake APC Bhavan) for Primary recruitment & the upcoming fresh WB Primary TET notification once the ongoing recruitment cycle concludes.", "url": "https://wbbpe.wb.gov.in/"}, {"id": "EX-WBSSC-HM", "title": "WBSSC Headmaster / Headmistress & Next SLST Cycle", "org": "West Bengal Central School Service Commission (WBSSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Expected Post-May 2027", "isoDate": "2027-06-01", "highlights": "Anticipated after the Supreme Court's 31 May 2027 deadline for completing 2nd SLST 2025. Essential career milestone for newly appointed PG/Grad teachers & experienced in-service teachers targeting HM posts.", "url": "https://westbengalssc.com/"}];
 
+  const UPEX_PREP_LOCAL = {"syllabi": {"EX-PSC-CLK": {"pattern": "Part-I: 100 Q / 100 Marks (90 min, −0.25 negative) · Part-II: 100 Marks Descriptive (60 min) · Typing: 20 WPM Eng / 10 WPM Ben", "quizCat": "CLERK", "calcKey": "clerk", "topics": [["clk_eng", "English (30 Q): Grammar, Voice, Prepositions, Synonyms/Antonyms, Sentence Structure"], ["clk_arith", "Arithmetic (30 Q): Ratio, %, Profit-Loss, SI, Time-Work, Time-Distance, LCM/HCF, Mensuration"], ["clk_gs", "General Studies (40 Q): Indian History, Geography, Polity, WB GK, Current Affairs & Science"], ["clk_p2_en", "Part-II English (50 M): Report Drafting, Precis/Summary, Bengali→English Translation"], ["clk_p2_bn", "Part-II Bengali (50 M): প্রতিবেদন (Report), সারাংশ (Precis), English→Bengali বঙ্গানুবাদ"], ["clk_typ", "Skill Stage: Computer Basics + 20 Net WPM English Typing (Use our Group C Lab!)"]]}, "EX-UGCNET": {"pattern": "Paper-I: 50 Q (100 Marks) + Paper-II: 100 Q (200 Marks) = 300 Marks · 3 Hrs CBT · ZERO Negative Marking", "quizCat": "NETSET", "calcKey": "setnet", "topics": [["net_ta", "Paper-I Unit 1–2: Teaching Aptitude (Bloom's, SWAYAM) & Research Aptitude (Hypothesis, Sampling)"], ["net_rc", "Paper-I Unit 3–5: Reading Comprehension, Communication & Mathematical Reasoning"], ["net_lr", "Paper-I Unit 6–7: Logical Reasoning (Indian Logic/Pramanas) & Data Interpretation (DI)"], ["net_ict", "Paper-I Unit 8–10: ICT Basics, People & Environment (SDGs, Protocols) & Higher Education (NEP 2020)"], ["net_p2", "Paper-II (200 M): Core PG Subject Master Revision + Last 5 Years NTA PYQs"]]}, "EX-WBSET28": {"pattern": "Paper-I: 50 Q (100 Marks, 1 hr) + Paper-II: 100 Q (200 Marks, 2 hrs) = 300 Marks · Offline OMR · NO Negative · Min 40% GEN / 35% Res.", "quizCat": "NETSET", "calcKey": "setnet", "topics": [["set_key", "28th WB SET (13 Dec 2026): Cross-check OMR against Provisional Answer Key (wbcsconline.in)"], ["set_obj", "Objection Window: Keep standard textbook references ready for challenging doubtful Qs"], ["set_p1", "29th SET Prep — Paper-I: Teaching, Research, DI, Indian Logic, ICT & Higher Ed (Target 65+/100)"], ["set_p2", "29th SET Prep — Paper-II: Subject-Specific PYQs (24th–28th WB SET) & Conceptual Notes"]]}, "EX-WBBPE": {"pattern": "WB Primary TET: 150 Q / 150 Marks (150 min) · NO Negative Marking · Qualifying: 90/150 (60% GEN) / 82/150 (55% Reserved)", "quizCat": "TET", "calcKey": "tet", "topics": [["tet_cdp", "Child Development & Pedagogy (30 Q): Piaget, Vygotsky, Kohlberg, Inclusive Ed, RTE 2009"], ["tet_bn", "Language-I Bengali (30 Q): বোধপরীক্ষণ (Unseen Prose/Poetry), ব্যাকরণ ও ভাষা শিক্ষণ পদ্ধতি"], ["tet_en", "Language-II English (30 Q): Comprehension, Grammar & Language Pedagogy (LSRW)"], ["tet_math", "Mathematics (30 Q): Number System, Geometry, Mensuration & Math Pedagogy"], ["tet_evs", "Environmental Studies (30 Q): Ecology, WB Biodiversity, Nutrition, Air/Water & EVS Pedagogy"]]}, "EX-WBSSC-HM": {"pattern": "Written: 60 Marks (GA 15 + Eng 15 + Math 15 + School Mgmt 15) + Academic 25 + Exp 5 + Personality Test 10 = 100 Marks", "quizCat": "HM", "calcKey": "hm", "topics": [["hm_mgmt", "School Management (15 M): WBBSE/WBCHSE Rules, Managing Committee, Leave Rules, OSMS, RTE 2009"], ["hm_ga", "Ed. Awareness (15 M): Dewey, Piaget, Tagore, Vidyasagar, Vivekananda, NCF 2005 & NEP 2020"], ["hm_eng", "English (15 M): Comprehension, Voice, Narration, Phrasal Verbs, Prepositions & Error Spotting"], ["hm_math", "Arithmetic & Algebra (15 M): %, Profit-Loss, Interest, Ratio, Time-Work, Mensuration"], ["hm_viva", "Personality Test (10 M) & Docs: 10-Yr HS/High (or 5-Yr Jr High) Continuous Approved Service Proof"]]}}, "mcqs": [{"id": "q1", "cat": "CLERK", "tag": "WBPSC Clerkship · Arithmetic", "q": "A article bought for ₹800 is sold at a profit of 15%. What is its Selling Price?", "opts": ["₹880", "₹900", "₹920", "₹950"], "ans": 2, "exp": "SP = 800 × (1 + 15/100) = 800 × 1.15 = ₹920."}, {"id": "q2", "cat": "CLERK", "tag": "WBPSC Clerkship · Arithmetic", "q": "A can finish a work in 12 days and B in 18 days. Working together, in how many days will they complete it?", "opts": ["6.5 days", "7.2 days", "8 days", "7.5 days"], "ans": 1, "exp": "Combined 1-day work = 1/12 + 1/18 = 5/36 → Total days = 36/5 = 7.2 days."}, {"id": "q3", "cat": "CLERK", "tag": "WBPSC Clerkship · English", "q": "Choose the correct Passive Voice: 'The clerk dispatched the memo yesterday.'", "opts": ["The memo is dispatched yesterday.", "The memo was dispatched by the clerk yesterday.", "The memo had been dispatched by the clerk.", "The clerk was dispatched the memo yesterday."], "ans": 1, "exp": "Simple Past Active (dispatched) converts to Simple Past Passive: 'was dispatched by the clerk yesterday'."}, {"id": "q4", "cat": "CLERK", "tag": "WBPSC Clerkship · GS / WB GK", "q": "Which river is famously known as the 'Sorrow of Bengal' before the DVC dams were built?", "opts": ["Teesta", "Damodar", "Kangsabati", "Rupnarayan"], "ans": 1, "exp": "Damodar River was historically called the 'Sorrow of Bengal' due to devastating monsoon floods in Bardhaman, Hooghly & Howrah."}, {"id": "q5", "cat": "CLERK", "tag": "WBPSC Clerkship · Polity", "q": "Under which Article of the Indian Constitution is the Right to Elementary Education (6–14 yrs) a Fundamental Right?", "opts": ["Article 19", "Article 21A", "Article 32", "Article 45"], "ans": 1, "exp": "86th Constitutional Amendment Act (2002) inserted Article 21A making free & compulsory education (6–14 yrs) a Fundamental Right."}, {"id": "q6", "cat": "NETSET", "tag": "NET / WB SET · Teaching Aptitude", "q": "Which type of evaluation is conducted continuously DURING instruction to provide feedback and improve learning?", "opts": ["Summative Evaluation", "Formative Evaluation", "Norm-Referenced Evaluation", "Terminal Evaluation"], "ans": 1, "exp": "Formative evaluation monitors learning progress during teaching to give immediate corrective feedback; Summative occurs at the end."}, {"id": "q7", "cat": "NETSET", "tag": "NET / WB SET · Research Aptitude", "q": "Rejecting a true Null Hypothesis (H₀) in statistical research is known as:", "opts": ["Type-I Error (α)", "Type-II Error (β)", "Sampling Bias", "Standard Error"], "ans": 0, "exp": "Type-I Error (False Positive, α) = rejecting a true H₀; Type-II Error (False Negative, β) = failing to reject a false H₀."}, {"id": "q8", "cat": "NETSET", "tag": "NET / WB SET · Higher Ed (NEP 2020)", "q": "What is the new curricular and pedagogical school structure introduced by NEP 2020 replacing 10+2?", "opts": ["5+4+3+3", "5+3+3+4", "4+4+4+3", "6+3+3+2"], "ans": 1, "exp": "NEP 2020 introduces the 5+3+3+4 structure: Foundational (5), Preparatory (3), Middle (3), and Secondary (4)."}, {"id": "q9", "cat": "NETSET", "tag": "NET / WB SET · Environment", "q": "The Montreal Protocol (1987) is an international treaty specifically designed to protect the:", "opts": ["Amazon Rainforest", "Stratospheric Ozone Layer", "Antarctic Glaciers", "Coral Reefs"], "ans": 1, "exp": "Montreal Protocol phases out ozone-depleting substances (CFCs, Halons) to protect the stratospheric ozone layer."}, {"id": "q10", "cat": "NETSET", "tag": "NET / WB SET · ICT", "q": "In computer networking, what does HTTP stand for?", "opts": ["Hyper Text Transmission Program", "Hypertext Transfer Protocol", "High Tech Terminal Path", "Host Transfer Text Process"], "ans": 1, "exp": "HTTP = Hypertext Transfer Protocol (HTTPS adds TLS/SSL encryption for secure web communication)."}, {"id": "q11", "cat": "TET", "tag": "WB Primary TET · CDP", "q": "According to Lev Vygotsky, the gap between what a learner can do alone and what they can do with guidance is called:", "opts": ["Schema", "Zone of Proximal Development (ZPD)", "Object Permanence", "Equilibration"], "ans": 1, "exp": "Vygotsky's ZPD (Zone of Proximal Development) defines the learning space where 'Scaffolding' by a teacher or peer is most effective."}, {"id": "q12", "cat": "TET", "tag": "WB Primary TET · CDP", "q": "In Jean Piaget's cognitive development theory, 'Conservation' of liquid/mass typically develops during which stage?", "opts": ["Sensorimotor (0–2)", "Pre-Operational (2–7)", "Concrete Operational (7–11)", "Formal Operational (12+)"], "ans": 2, "exp": "Children master logical conservation, reversibility, and classification during the Concrete Operational stage (7–11 years)."}, {"id": "q13", "cat": "TET", "tag": "WB Primary TET · RTE 2009", "q": "Under the RTE Act 2009, what is the standard Pupil-Teacher Ratio (PTR) mandated for Primary classes (I–V) up to 60 students?", "opts": ["20:1", "30:1", "35:1", "40:1"], "ans": 1, "exp": "RTE Act 2009 mandates a 30:1 PTR at the Primary level (Classes I–V) and 35:1 at the Upper Primary level (Classes VI–VIII)."}, {"id": "q14", "cat": "TET", "tag": "WB Primary TET · EVS", "q": "Sundarban Biosphere Reserve in West Bengal is world-famous for which mangrove tree species?", "opts": ["Sal (Shorea robusta)", "Sundari (Heritiera fomes)", "Teak (Tectona grandis)", "Deodar"], "ans": 1, "exp": "Sundarban derives its name from the 'Sundari' (Heritiera fomes) mangrove trees adapted with breathing roots (pneumatophores)."}, {"id": "q15", "cat": "TET", "tag": "WB Primary TET · Pedagogy", "q": "Which learning disability specifically affects a child's ability to read and decode written words fluently?", "opts": ["Dyscalculia", "Dysgraphia", "Dyslexia", "Dyspraxia"], "ans": 2, "exp": "Dyslexia = reading difficulty; Dyscalculia = math/number difficulty; Dysgraphia = handwriting/written expression difficulty."}, {"id": "q16", "cat": "HM", "tag": "WBSSC Headmaster · Service Rules", "q": "Under standard WBBSE Leave Rules for Govt-Aided High Schools, how many days of Casual Leave (CL) are admissible in a calendar year?", "opts": ["10 days", "12 days", "14 days", "20 days"], "ans": 2, "exp": "Teaching & non-teaching staff in WBBSE-recognized aided schools are entitled to 14 days Casual Leave per calendar year (max 7 consecutive days)."}, {"id": "q17", "cat": "HM", "tag": "WBSSC Headmaster · Eligibility", "q": "Under WBSSC Headmaster rules, how many years of continuous approved teaching service are required for High/H.S. Headmaster post?", "opts": ["5 years", "8 years", "10 years", "12 years"], "ans": 2, "exp": "10 years of continuous approved teaching service is required for High/H.S. School Headmaster (5 years for Junior High School Headmaster), plus PG ≥45% & B.Ed."}, {"id": "q18", "cat": "HM", "tag": "WBSSC Headmaster · School Mgmt", "q": "Under Section 17 of the RTE Act 2009, what is strictly prohibited in every school?", "opts": ["Mid-Day Meal audit", "Physical punishment & mental harassment", "Parent-Teacher meetings", "Formative assessments"], "ans": 1, "exp": "Section 17(1) of RTE Act 2009 explicitly prohibits physical punishment and mental harassment of any child in school."}, {"id": "q19", "cat": "HM", "tag": "WBSSC Headmaster · Administration", "q": "In West Bengal Govt-Aided schools, monthly teacher salary requisitions and pay fixation are processed digitally via which portal?", "opts": ["SWAYAM", "OSMS (Online Salary Management System)", "UMANG", "DIKSHA"], "ans": 1, "exp": "OSMS (Online Salary Management System) handles monthly salary bills, arrears, and pay fixation between Headmasters and DI (SE) offices."}, {"id": "q20", "cat": "HM", "tag": "WBSSC Headmaster · Thinkers", "q": "Which Indian educationist founded 'Shantiniketan' (Visva-Bharati) emphasizing learning in harmony with nature?", "opts": ["Swami Vivekananda", "Rabindranath Tagore", "Ishwar Chandra Vidyasagar", "Sri Aurobindo"], "ans": 1, "exp": "Rabindranath Tagore established Brahmacharya Ashram at Santiniketan (1901) and Visva-Bharati (1921), now a UNESCO World Heritage site."}, {"id": "q21", "cat": "WBCA", "tag": "WB Dec 2026 · Schemes", "q": "As of December 2026, what are the updated names of 'Sabuj Sathi' and 'Kanyashree' schemes in West Bengal?", "opts": ["Sarathi & Kanyaratna", "Yuvashree & Shikshashree", "Bharsha & Annapurna", "Utkarsh & Taruner Swapna"], "ans": 0, "exp": "Dec 2026 WB Scheme updates: Sabuj Sathi → Sarathi, Kanyashree → Kanyaratna, and Lakshmir Bhandar → Annapurna Yojana."}, {"id": "q22", "cat": "WBCA", "tag": "WB Dec 2026 · Schemes", "q": "Under the 'Bhagini Nivedita Scheme' (ভগিনী নিবেদিতা প্রকল্প), what financial grant is provided to eligible female students for higher education?", "opts": ["₹10,000", "₹25,000", "₹30,000", "₹50,000"], "ans": 3, "exp": "Bhagini Nivedita Scheme grants ₹50,000 for higher studies, while Rishi Bankim Jeevan Preparation Scheme provides ₹30,000."}, {"id": "q23", "cat": "WBCA", "tag": "WB Dec 2026 · ROPA 2019", "q": "Under WB ROPA 2019, what is the entry Basic Pay for a WBPSC / WBSSC Clerk (Pay Level 6)?", "opts": ["₹17,000", "₹22,700", "₹28,900", "₹42,600"], "ans": 1, "exp": "ROPA 2019 Pay Level 6 (Clerk) starts at Basic ₹22,700; Level 1 (Group D) is ₹17,000; Level 14 (XI–XII PG Teacher) is ₹42,600."}, {"id": "q24", "cat": "WBCA", "tag": "WB GK · Geography", "q": "Which is the highest mountain peak located within West Bengal?", "opts": ["Tiger Hill", "Sandakphu (3,636 m)", "Phalut", "Susunia"], "ans": 1, "exp": "Sandakphu (3,636 m) on the Singalila Ridge in Darjeeling district is the highest point in West Bengal."}, {"id": "q25", "cat": "WBCA", "tag": "WB GK · Heritage", "q": "Purulia's Chhau Dance and Santiniketan are both globally recognized by which international body?", "opts": ["WHO", "UNESCO", "IMF", "WTO"], "ans": 1, "exp": "Purulia Chhau Dance is on UNESCO's Intangible Cultural Heritage list, and Santiniketan is a UNESCO World Heritage Site."}], "flashcards": [{"tag": "🏛️ Dec 2026 WB Schemes", "front": "সবুজ সাথী, কন্যাশ্রী ও লক্ষ্মীর ভাণ্ডারের নতুন নাম কী?", "back": "১. সবুজ সাথী → সারথি (Sarathi)\n২. কন্যাশ্রী → কন্যারত্ন (Kanyaratna)\n৩. লক্ষ্মীর ভাণ্ডার → অন্নপূর্ণা যোজনা (Annapurna Yojana)"}, {"tag": "🎓 WB Student Grants", "front": "ভগিনী নিবেদিতা, ঋষি বঙ্কিম ও তরুণের স্বপ্ন প্রকল্পে কত টাকা সহায়তা?", "back": "• ভগিনী নিবেদিতা (উচ্চশিক্ষা): ₹৫০,০০০\n• ঋষি বঙ্কিম জীবন প্রস্তুতি: ₹৩০,০০০\n• তরুণের স্বপ্ন (XI–XII ট্যাব): ₹১০,০০০"}, {"tag": "⚖️ WBPSC Clerkship Formula", "front": "WBPSC Clerkship Part-I Negative Marking & Part-II Format?", "back": "Part-I (100 Q, 90m): Eng 30 + Arith 30 + GS 40 | −0.25 per wrong answer.\nPart-II (100 M, 60m): Eng 50 + Ben 50 (Report, Precis, Translation).\nTyping: 20 WPM Eng / 10 WPM Ben."}, {"tag": "🏛️ WB SET / UGC-NET Qualifying Rule", "front": "28th WB SET & UGC-NET-এ পাস করার ন্যূনতম নম্বর ও Top-% নিয়ম কী?", "back": "Paper-I (100) + Paper-II (200) = 300 (No Negative).\nMin Qualifying: 40% (120/300) GEN/EWS · 35% (105/300) SC/ST/OBC-NCL/PwD.\nFinal Qualification: Top 6% of appearing candidates."}, {"tag": "🏫 WBSSC Headmaster Marks Split", "front": "WBSSC Headmaster / Headmistress মোট ১০০ নম্বরের বিভাজন কী?", "back": "Written: 60 (GA 15 + Eng 15 + Math 15 + School Mgmt 15)\nAcademic: 25 · Teaching Exp: 5 · Personality Test: 10.\nEligibility: PG ≥45% + B.Ed + 10 yrs HS/High (5 yrs Jr High) continuous service."}, {"tag": "📚 Primary TET Pedagogy Trio", "front": "Piaget, Vygotsky ও Kohlberg — প্রত্যেকের মূল তত্ত্ব কী?", "back": "• Jean Piaget: 4 Stages of Cognitive Development & Schema\n• Lev Vygotsky: Socio-Cultural Theory, ZPD & Scaffolding\n• Lawrence Kohlberg: 3 Levels / 6 Stages of Moral Development"}, {"tag": "📜 RTE Act 2009 Key Sections", "front": "RTE Act 2009-এর ৩টি সবচেয়ে বেশি আসা ধারা (Sections) কী?", "back": "• Art. 21A: 6–14 yrs Free & Compulsory Education\n• Sec. 12(1)(c): 25% EWS/Disadvantaged seats in private schools\n• Sec. 17: Ban on physical punishment & mental harassment\n• PTR: 30:1 (Primary) · 35:1 (Upper Primary)"}, {"tag": "🧮 Arithmetic Shortcut", "front": "If A does a job in x days & B in y days, together how many days?", "back": "Together = (x × y) / (x + y) days.\nAverage Speed (same distance at u & v) = 2uv / (u + v).\nCompound Interest (2 yrs at r%) = 2r + (r²/100) %."}, {"tag": "🗺️ West Bengal GI Tags", "front": "পশ্চিমবঙ্গের ৫টি বিখ্যাত GI Tag প্রাপ্ত পণ্য কী কী?", "back": "Darjeeling Tea (India's 1st GI, 2004), Banglar Rasogolla, Joynagarer Moa, Bardhaman Sitabhog & Mihidana, Gobindobhog Rice, Baluchari Saree, Purulia Chhau Mask."}, {"tag": "💼 WBBSE Leave Rules (HM/Clerk)", "front": "সরকারি সাহায্যপ্রাপ্ত স্কুলে CL, Medical Leave ও Maternity Leave কত দিন?", "back": "• Casual Leave (CL): 14 days/yr (max 7 consecutive)\n• Medical Leave: 15 days/yr (full pay, max 365 days in career)\n• Maternity Leave: 180 days · Child Care Leave (CCL): 730 days (female staff)."}]};
+
   const VOICE_PERSONAS = [
     { id: 'Kore',       label: '👩 Kore · Warm Female (Studio)' },
     { id: 'Aoede',      label: '👩 Aoede · Expressive Female' },
@@ -789,7 +848,16 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     pinLocked: false,
     vaultMeta: [],
     upcomingExams: UPCOMING_EXAMS_LOCAL.slice(),
-    upExCat: 'ALL'
+    upExCat: 'ALL',
+    upExTab: 'exams',
+    upExQCat: 'ALL',
+    upExQAns: {},
+    upExSyl: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_syl_v1') || '{}'); } catch (e) { return {}; } })(),
+    upExFcIdx: 0,
+    upExFcFlip: false,
+    upExFcDone: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_fcdone_v1') || '{}'); } catch (e) { return {}; } })(),
+    upExElig: { age: 29, deg: 'PG55', trn: 'BED', exp: 0, cat: 'GEN' },
+    upExCalc: { clkR: 72, clkW: 12, setP1: 32, setP2: 58, setCat: 'GEN', hmW: 44, hmA: 20, hmE: 5, hmV: 7 }
   };
 
   const $ = id => document.getElementById(id);
@@ -1171,15 +1239,24 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     const live = S.subjects.filter(s => s.status === 'LIVE');
     const xiCnt = live.filter(s => { const l = String(s.level || 'XI–XII'); return l.indexOf('IX') !== 0 && l.toUpperCase() !== 'NTS'; }).length;
     const ixCnt = live.filter(s => String(s.level || '').indexOf('IX') === 0).length;
+    const hr = new Date().getHours();
+    const greet = bn
+      ? (hr < 12 ? 'শুভ সকাল' : (hr < 17 ? 'শুভ অপরাহ্ণ' : 'শুভ সন্ধ্যা'))
+      : (hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening'));
+    const unread = getUnreadNotifCount_();
+    const upCnt = (S.upcomingExams || []).length || 5;
 
-    const pinHtml = S.pinned ? `<div class="card" style="border-color:rgba(56,189,248,0.5);background:linear-gradient(135deg,rgba(14,165,233,0.14),var(--card))">
+    const pinHtml = S.pinned ? `<div class="card" style="padding:12px 13px;border-color:rgba(52,211,153,0.48);background:linear-gradient(135deg,rgba(16,185,129,0.13),var(--card) 62%)">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <div>
-          <span class="pill p-em">📌 MY PINNED PROFILE</span>
-          <div class="strong" style="font-size:15.5px;margin-top:4px">${esc(S.pinned.Name)}</div>
-          <div class="muted mono" style="font-size:11.5px">${esc(S.pinned.Roll_No)} · ${esc(S.pinned._subName || '')} · Score ${S.pinned.Total}</div>
+        <div style="min-width:0">
+          <span class="pill p-em" style="font-size:9.6px">📌 MY PROFILE · ${esc(S.pinned._subName || '')}</span>
+          <div class="strong" style="font-size:15px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(S.pinned.Name)}</div>
+          <div class="muted mono" style="font-size:11px">${esc(S.pinned.Roll_No)} · Score <strong>${S.pinned.Total}</strong></div>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="APP.openPinnedCard()">View →</button>
+        <div style="display:flex;gap:5px;flex-shrink:0">
+          <button class="btn btn-primary btn-sm" onclick="APP.openPinnedCard()">Card →</button>
+          <button class="btn btn-sm" style="padding:0 9px" onclick="APP.openDocVaultSheet()" title="Offline Vault">📁</button>
+        </div>
       </div>
     </div>` : '';
 
@@ -1188,93 +1265,75 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <div class="hm-brand">
           <div class="hm-orb" style="cursor:pointer" onclick="APP.tapAdminOrb()" title="WBSSC SLST 2025">Φ</div>
           <div>
-            <div class="strong" style="font-size:15px">WBSSC SLST 2025</div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span class="strong" style="font-size:14.8px;letter-spacing:-0.2px">WBSSC SLST 2025</span>
+              ${(S.proUnlocked || S.adminPass) ? '<span class="pill p-amb" style="font-size:9px;padding:1.5px 6px">👑 PRO</span>' : ''}
+            </div>
             <div class="sync-pill" id="hmSyncPill" style="color:${!S.isOnline ? 'var(--amb)' : (S.serverReady ? 'var(--em)' : 'var(--amb)')}">${getSyncStatusText_()}</div>
           </div>
         </div>
-        <div style="display:flex;gap:5px;align-items:center">
-          <button class="btn btn-sm bell-btn" style="padding:0 9px" onclick="APP.openNotifCenter()" title="Live Notifications">🔔<span class="bell-dot js-bell-cnt ${getUnreadNotifCount_()?'':'hidden'}">${getUnreadNotifCount_()}</span></button>
-          ${S.pinHash ? '<button class="btn btn-sm" style="padding:0 8px" onclick="APP.lockAppNow()" title="Lock Screen Now">🔒</button>' : ''}
-          <button class="btn btn-sm" style="padding:0 8px" onclick="APP.toggleLang()">${bn ? 'EN' : 'বাং'}</button>
-          <button class="btn btn-sm js-theme-ico" style="padding:0 8px" onclick="APP.toggleTheme()">${S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')}</button>
-          ${S.adminPass ? '<button class="btn btn-sm btn-em" style="padding:0 8px" onclick="APP.openAdminSheet()" title="Owner Admin Dashboard">🛡️</button>' : ''}<button class="btn btn-sm btn-amb" style="padding:0 9px" onclick="APP.openProPass()">${(S.proUnlocked || S.adminPass) ? '👑' : '🔑'}</button>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="hm-icon-btn bell-btn" onclick="APP.openNotifCenter()" title="Notifications">🔔<span class="bell-dot js-bell-cnt ${unread ? '' : 'hidden'}">${unread > 9 ? '9+' : unread}</span></button>
+          <button class="hm-icon-btn js-theme-ico" onclick="APP.toggleTheme()" title="Theme">${S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')}</button>
+          <button class="hm-icon-btn" onclick="APP.openQuickSettings()" title="Settings, Pro &amp; Admin">${S.adminPass ? '🛡️' : '⚙️'}</button>
         </div>
       </div>
 
-      <button class="mob-court-top" onclick="APP.openCourtSheet('cases')">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-          <span class="mct-pill">⚖️ ${bn ? '১৫ ডিসে কোর্ট আপডেট · স্থগিতাদেশ নেই' : '15 DEC COURT · NO STAY'}</span>
-          <span class="strong" style="font-size:11px;color:var(--rose)">${bn ? 'সব মামলা (৮) →' : 'All 8 Cases →'}</span>
+      <div class="hm-search-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <div class="strong" style="font-size:13.8px">${greet}${S.pinned ? (', ' + esc(String(S.pinned.Name || '').split(' ')[0])) : ''} 👋</div>
+          <span class="pill p-cyan" style="font-size:9.3px">4-EXAM INSTANT SEARCH</span>
         </div>
-        <div class="strong" style="font-size:12.5px;line-height:1.38">
-          ${bn ? '১৬ ডিসে কাউন্সেলিংয়ে স্থগিতাদেশ নেই! WPA 12434/2025 পরবর্তী শুনানি ১৫ জানুয়ারি ২০২৭ (দুপুর ২টো)' : 'NO STAY on 16 Dec Counselling! WPA 12434/2025 (10-Mark Exp) next: 15 Jan 2027 (2:00 PM)'}
+        <div class="hm-search-row">
+          <input id="hmUnivInp" placeholder="${bn ? 'যেকোনো রোল নম্বর বা নাম লিখুন (XI–XII / IX–X / Gr C & D)…' : 'Enter any Roll No. or Name across all 4 exams…'}" onkeydown="if(event.key==='Enter')APP.runHomeQuickSearch()">
+          <button class="btn btn-primary btn-sm" style="min-height:42px;padding:0 14px" onclick="APP.runHomeQuickSearch()">🔍</button>
         </div>
-        <div class="muted" style="font-size:10.7px;margin-top:2px">
-          ${bn ? 'প্রধান EWS (Item 69): রায়দান সংরক্ষিত · EWS: ১৮ ও ২১ ডিসে · ৮টি মামলা ও ১৭-তারিখের টাইমলাইন' : 'Main EWS (Item 69): Judgment Reserved · EWS: 18 &amp; 21 Dec · 8 Cases &amp; 17 Milestones'}
-        </div>
-      </button>
+      </div>
 
       ${renderWatchlistAlertBarHtml_()}
       ${pinHtml}
 
-      ${S.bnBannerState !== 'dismissed' ? `<div class="bn-m-banner">
-        <div class="bn-m-head" style="${S.bnBannerState==='collapsed'?'margin-bottom:0':''}">
-          <div style="min-width:0">
-            <span class="bn-m-badge">✨ নতুন আপডেট · ডিসেম্বর ২০২৬</span>
-            <div class="strong" style="font-size:13.8px;margin-top:4px;line-height:1.28">অ্যাপে নতুন কী কী ফিচার যুক্ত হলো?</div>
+      <div class="hm-ticker-grid">
+        <button class="hm-tick-btn is-court" onclick="APP.openCourtSheet('cases')">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+            <span class="pill p-rose" style="font-size:9px;padding:2px 6px">⚖️ NO STAY</span>
+            <span class="muted" style="font-size:10px">8 Cases →</span>
           </div>
-          <div style="display:flex;gap:4px;flex-shrink:0">
-            <button class="btn btn-sm" style="min-height:30px;padding:2px 8px;font-size:11px" onclick="APP.toggleBnBanner()">${S.bnBannerState==='collapsed'?'▸ দেখুন':'▾'}</button>
-            <button class="btn btn-sm" style="min-height:30px;padding:2px 8px;font-size:11px" onclick="APP.dismissBnBanner()" title="বন্ধ করুন">✕</button>
+          <div class="strong" style="font-size:12px;margin-top:4px;line-height:1.3">${bn ? '১৬ ডিসে কাউন্সেলিং চলবে' : '16 Dec Counselling Clear'}</div>
+          <div class="muted" style="font-size:10px;margin-top:1px">Next 15 Jan · EWS Reserved</div>
+        </button>
+        <button class="hm-tick-btn is-up" onclick="APP.openUpcomingExamsSheet()">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+            <span class="pill p-cyan" style="font-size:9px;padding:2px 6px">🚀 UPCOMING</span>
+            <span class="muted" style="font-size:10px">${upCnt} Live →</span>
           </div>
-        </div>
-        ${S.bnBannerState === 'collapsed' ? '' : `<div class="bn-m-grid">
-          <button class="bn-m-tile" style="border-color:rgba(192,132,252,0.48)" onclick="APP.enter('IX–X')">
-            <span class="pill p-vio" style="font-size:9.2px;width:fit-content">🎓 র‍্যাঙ্ক বুস্ট</span>
-            <div class="bn-m-t1">XI–XII ↔ IX–X স্মার্ট ওভারল্যাপ</div>
-            <div class="bn-m-t2">নিজের Effective Rank Jump, ৫-জোন ও কাট-অফ রিলিফ</div>
-          </button>
-          <button class="bn-m-tile" style="border-color:rgba(56,189,248,0.48)" onclick="APP.enter('XI–XII','p1schools')">
-            <span class="pill p-cyan" style="font-size:9.2px;width:fit-content">🗺️ ফেজ-১ ম্যাপ</span>
-            <div class="bn-m-t1">৩,৪৬০ স্কুল ম্যাপ ও পিন কমিউট</div>
-            <div class="bn-m-t2">৫–২৫ কিমি ব্যাসার্ধ, ফ্রি কাউন্ট চেক ও Top-15</div>
-          </button>
-          <button class="bn-m-tile" style="border-color:rgba(52,211,153,0.48)" onclick="APP.enter('IX–X','audio')">
-            <span class="pill p-em" style="font-size:9.2px;width:fit-content">🎧 স্টুডিও ভয়েস</span>
-            <div class="bn-m-t1">১৪টি রিপোর্ট ও বাংলা অডিও স্টোরি</div>
-            <div class="bn-m-t2">আসল মানুষের কণ্ঠে ৫-অধ্যায় + SUBHA AI ভয়েস</div>
-          </button>
-          <button class="bn-m-tile" style="border-color:rgba(251,191,36,0.48)" onclick="APP.enter('NTS','prep')">
-            <span class="pill p-amb" style="font-size:9.2px;width:fit-content">⌨️ গ্রুপ C ও D</span>
-            <div class="bn-m-t1">২০ WPM টাইপিং ও ২৩ জেলা ভাইভা</div>
-            <div class="bn-m-t2">৩৮,৩৭৪ লিস্ট, ২৪৪ কাট-অফ ও MS Excel ল্যাব</div>
-          </button>
-        </div>`}
-      </div>` : ''}
+          <div class="strong" style="font-size:12px;margin-top:4px;line-height:1.3">${bn ? 'আসন্ন পরীক্ষা হাব' : 'WBPSC · NET · SET'}</div>
+          <div class="muted" style="font-size:10px;margin-top:1px">Clerkship 26–27 Dec · TET</div>
+        </button>
+      </div>
 
-      <div class="hm-greet">
-        <h1>${bn ? 'কোন পরীক্ষার ডেটা দেখতে চান?' : 'Choose Your Exam Section'}</h1>
-        <p>${bn ? 'আপনার বিভাগ বেছে নিন — শুধু সেই বিভাগের ডেটা ও টুলসই খুলবে।' : 'Select a section below — only that exam list & tools will open.'}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0">
+        <span class="muted strong" style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px">${bn ? 'আপনার পরীক্ষার বিভাগ বেছে নিন' : 'EXAM WORKSPACES'}</span>
+        <button class="btn btn-sm" style="min-height:26px;padding:1px 8px;font-size:10.5px" onclick="APP.openQuickSettings()">${bn ? '✨ নতুন কী?' : '✨ What\'s New'}</button>
       </div>
 
       <div class="sec-card sc-xi" onclick="APP.enter('XI–XII')">
         <div class="sc-top">
           <div>
             <div class="sc-title" style="color:var(--accent)">🎓 Class XI–XII (PG)</div>
-            <div class="sc-bn">একাদশ-দ্বাদশ · ফাইনাল প্যানেল ও কাউন্সেলিং</div>
+            <div class="sc-bn">${bn ? 'ফাইনাল প্যানেল ও ১৬–২৮ ডিসে কাউন্সেলিং' : 'Final Panel · 3,460 Schools · DK-7/2'}</div>
           </div>
           <div class="sc-ico">🏛️</div>
         </div>
         <div class="sc-tags">
-          <span class="pill p-cyan">${xiCnt || 33} Subjects Live</span>
-          <span class="pill p-amb">3,460 Phase-1 Schools</span>
-          <span class="pill p-em">16–28 Dec · DK-7/2</span>
+          <span class="pill p-cyan">${xiCnt || 33} Subjects</span>
+          <span class="pill p-amb">3,460 Schools · Map</span>
+          <span class="pill p-em">🛡️ 14-Flag Audit</span>
         </div>
-        <div class="sc-desc">${bn ? 'রিভাইজড প্যানেল ও ওয়েটিং লিস্ট, CMR র‍্যাঙ্ক, ৩,৪৬০ স্কুল পিনকোড ম্যাপ, Top-15 স্কুল বিল্ডার ও ডিস্ট্রিক্ট সিট রাডার।' : 'Final Panel & Waiting CMR, Cutoff Matrix, 3,460 Schools Pin-Code Map, Top-15 Builder & Counselling Pro.'}</div>
         <div class="xi-subrow">
-          <button class="xi-qbtn" onclick="event.stopPropagation();APP.enter('XI–XII')">🏆 Merit List</button>
-          <button class="xi-qbtn" style="background:var(--amb-bg);border-color:rgba(251,191,36,0.5)" onclick="event.stopPropagation();APP.enter('XI–XII','phase1')">🏛️ Phase-1 Hall</button>
-          <button class="xi-qbtn" style="background:var(--em-bg);border-color:rgba(52,211,153,0.5)" onclick="event.stopPropagation();APP.enter('XI–XII','p1schools')">🏫 3,460 Schools</button>
+          <button class="xi-qbtn" onclick="event.stopPropagation();APP.enter('XI–XII')">🏆 Merit</button>
+          <button class="xi-qbtn" style="background:var(--amb-bg);border-color:rgba(251,191,36,0.48)" onclick="event.stopPropagation();APP.enter('XI–XII','phase1')">🎫 Call Card</button>
+          <button class="xi-qbtn" style="background:var(--em-bg);border-color:rgba(52,211,153,0.48)" onclick="event.stopPropagation();APP.enter('XI–XII','p1schools')">🏫 Schools</button>
         </div>
       </div>
 
@@ -1282,54 +1341,56 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         <div class="sc-top">
           <div>
             <div class="sc-title" style="color:var(--amb)">📘 Class IX–X (GRAD)</div>
-            <div class="sc-bn">নবম-দশম · ইন্টারভিউ তালিকা ও অভিজ্ঞতা</div>
+            <div class="sc-bn">${bn ? '১.৬× তালিকা · /২০ ইন্টারভিউ প্রেডিক্টর ও অডিও' : '1.6× List · /20 Predictor · 14 Reports'}</div>
           </div>
           <div class="sc-ico">🎤</div>
         </div>
         <div class="sc-tags">
-          <span class="pill p-amb">${ixCnt || 11} Subjects · 1.6×</span>
-          <span class="pill p-em">${S.interviews.length} Verified Reports</span>
-          <span class="pill p-vio">🎧 5-Ch Audio Story</span>
+          <span class="pill p-amb">${ixCnt || 11} Subjects</span>
+          <span class="pill p-em">🎯 Exp. Int /20</span>
+          <span class="pill p-vio">🎧 Studio Audio</span>
         </div>
-        <div class="sc-desc">${bn ? 'ইন্টারভিউ তালিকা (১.৬×), ৮–১৩ ডিসে ১৪টি বাস্তব বোর্ড অভিজ্ঞতা, ৫-অধ্যায়ের বাংলা অডিও স্টোরি, রাউন্ড-২ ডেট ও AI ডেমো গ্রেডার।' : 'Interview 1.6× Lists, 14 Verified Board Reports (up to 12 Dec), 5-Chapter Bengali Audio Story & AI Demo Evaluator.'}</div>
-        <div class="sc-foot" style="color:var(--amb)"><span>${bn ? 'IX–X বিভাগে প্রবেশ করুন' : 'Open Class IX–X'}</span><span>→</span></div>
+        <div class="xi-subrow">
+          <button class="xi-qbtn" style="background:var(--amb-bg);border-color:rgba(251,191,36,0.48)" onclick="event.stopPropagation();APP.enter('IX–X')">🏆 List &amp; /20</button>
+          <button class="xi-qbtn" style="background:var(--em-bg);border-color:rgba(52,211,153,0.48)" onclick="event.stopPropagation();APP.enter('IX–X','reports')">🎙️ 14 Reports</button>
+          <button class="xi-qbtn" style="background:var(--vio-bg);border-color:rgba(192,132,252,0.48)" onclick="event.stopPropagation();APP.enter('IX–X','audio')">🎧 Audio</button>
+        </div>
       </div>
 
       <div class="sec-card sc-nts" onclick="APP.enter('NTS','group_c_nts')">
         <div class="sc-top">
           <div>
-            <div class="sc-title" style="color:var(--em)">💼 Group C (Clerk) &amp; Group D</div>
-            <div class="sc-bn">১ম SLST শিক্ষাকর্মী ২০২৫ · মেমো ২০৩৭ ও ২০৩৬</div>
+            <div class="sc-title" style="color:var(--em)">💼 Group C &amp; Group D (NTS)</div>
+            <div class="sc-bn">${bn ? '৩৮,৩৭৪ লিস্ট · ২৪৪ কাট-অফ · ২০ WPM ল্যাব' : '38,374 Listed · 244 Cutoffs · 20 WPM'}</div>
           </div>
           <div class="sc-ico">⌨️</div>
         </div>
         <div class="sc-tags">
           <span class="pill p-cyan">11,321 Clerk</span>
-          <span class="pill p-em">27,053 Group D</span>
-          <span class="pill p-amb">244 Cutoffs · 20 WPM</span>
+          <span class="pill p-em">27,053 Gr-D</span>
+          <span class="pill p-amb">20 WPM &amp; Excel</span>
         </div>
-        <div class="sc-desc">${bn ? '৩৮,৩৭৪ প্রার্থীর লাইভ র‍্যাঙ্ক, ২৪৪ কাট-অফ, ফ্রি ২০ WPM টাইপিং ও লিডারবোর্ড, MS Excel ল্যাব, ২৩ জেলার ভাইভা অডিও ও ROPA বেতন।' : 'All 38,374 Live Rows, 244 Cutoffs, Free 20 WPM Typing & Leaderboard, Excel Lab, 23-District Viva & ROPA Salary.'}</div>
         <div class="nts-subrow">
-          <button class="nts-qbtn" onclick="event.stopPropagation();APP.enter('NTS','group_c_nts')">💼 Group C</button>
-          <button class="nts-qbtn" onclick="event.stopPropagation();APP.enter('NTS','group_d_nts')">🏫 Group D</button>
-          <button class="nts-qbtn" style="background:var(--vio-bg);border-color:rgba(192,132,252,0.5)" onclick="event.stopPropagation();APP.enter('NTS','prep')">⌨️ Typing/Viva</button>
+          <button class="nts-qbtn" onclick="event.stopPropagation();APP.enter('NTS','group_c_nts')">💼 Clerk</button>
+          <button class="nts-qbtn" onclick="event.stopPropagation();APP.enter('NTS','group_d_nts')">🏫 Gr-D</button>
+          <button class="nts-qbtn" style="background:var(--vio-bg);border-color:rgba(192,132,252,0.48)" onclick="event.stopPropagation();APP.enter('NTS','prep')">⌨️ Typing</button>
         </div>
       </div>
 
+      <div style="padding:2px 2px 0"><span class="muted strong" style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px">${bn ? 'স্মার্ট টুলকিট ও অফলাইন নিরাপত্তা' : 'SMART COMPANION TOOLS'}</span></div>
       <div class="util-grid">
-        <button class="util-tile" style="border-color:rgba(124,58,237,0.5)" onclick="APP.openAiSheet()"><span class="util-ico">🤖</span><div><div class="strong" style="font-size:12.8px">SUBHA AI</div><div class="muted" style="font-size:10.5px">Voice &amp; All-Sheets</div></div></button>
-        <button class="util-tile" style="border-color:rgba(56,189,248,0.45)" onclick="APP.openRadarSheet()"><span class="util-ico">📡</span><div><div class="strong" style="font-size:12.8px">4-Exam Radar</div><div class="muted" style="font-size:10.5px">Cross-SLST Overlap</div></div></button>
-        <button class="util-tile" style="border-color:rgba(52,211,153,0.45)" onclick="APP.openPulseSheet()"><span class="util-ico">📢</span><div><div class="strong" style="font-size:12.8px">Live Hall Pulse</div><div class="muted" style="font-size:10.5px">DK-7/2 &amp; 5 Zones</div></div></button>
-        <button class="util-tile" style="border-color:rgba(251,191,36,0.5)" onclick="APP.openDocVaultSheet()"><span class="util-ico">📁</span><div><div class="strong" style="font-size:12.8px">Offline Doc Vault</div><div class="muted" style="font-size:10.5px">Private On-Device</div></div></button>
-        <button class="util-tile" style="border-color:rgba(56,189,248,0.48)" onclick="APP.openCalendarSheet()"><span class="util-ico">📅</span><div><div class="strong" style="font-size:12.8px">Calendar Sync</div><div class="muted" style="font-size:10.5px">.ics + 24h Alerts</div></div></button>
-        <button class="util-tile" style="border-color:rgba(192,132,252,0.48)" onclick="APP.openPinSetupSheet()"><span class="util-ico">🔒</span><div><div class="strong" style="font-size:12.8px">Privacy PIN Lock</div><div class="muted" style="font-size:10.5px">${S.pinHash ? '🟢 PIN Active' : 'Protect Marks/Vault'}</div></div></button>
-        <button class="util-tile" style="grid-column:1/-1;border-color:rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(16,185,129,0.1) 58%,var(--card))" onclick="APP.openUpcomingExamsSheet()"><span class="util-ico">🚀</span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span class="strong" style="font-size:13px;color:var(--accent)">${bn ? 'আসন্ন পরীক্ষা হাব (Upcoming Exams)' : 'Upcoming WB &amp; Teaching Exams'}</span><span class="pill p-em" style="font-size:9.3px">${(S.upcomingExams || []).length} Live</span></div><div class="muted" style="font-size:10.6px">WBPSC Clerkship (26–27 Dec) · UGC-NET · 28th WB SET · Primary TET &amp; HM</div></div></button>
+        <button class="util-tile" style="border-color:rgba(124,58,237,0.45)" onclick="APP.openAiSheet()"><span class="util-ico">🤖</span><div><div class="strong" style="font-size:12.6px">SUBHA AI</div><div class="muted" style="font-size:10.3px">Voice &amp; Sheets</div></div></button>
+        <button class="util-tile" style="border-color:rgba(52,211,153,0.45)" onclick="APP.openDocVaultSheet()"><span class="util-ico">📁</span><div><div class="strong" style="font-size:12.6px">Doc Vault</div><div class="muted" style="font-size:10.3px">100% Offline</div></div></button>
+        <button class="util-tile" style="border-color:rgba(56,189,248,0.45)" onclick="APP.openCalendarSheet()"><span class="util-ico">📅</span><div><div class="strong" style="font-size:12.6px">Calendar .ics</div><div class="muted" style="font-size:10.3px">24h &amp; 2h Alarms</div></div></button>
+        <button class="util-tile" style="border-color:rgba(251,191,36,0.45)" onclick="APP.openPulseSheet()"><span class="util-ico">📢</span><div><div class="strong" style="font-size:12.6px">Hall Pulse</div><div class="muted" style="font-size:10.3px">DK-7/2 &amp; 5 Zones</div></div></button>
+        <button class="util-tile" style="border-color:rgba(244,63,94,0.45)" onclick="APP.openEmergencyRescue()"><span class="util-ico">🚨</span><div><div class="strong" style="font-size:12.6px">30-Sec Rescue</div><div class="muted" style="font-size:10.3px">Clean Backups</div></div></button>
+        <button class="util-tile" style="border-color:rgba(192,132,252,0.45)" onclick="APP.openPinSetupSheet()"><span class="util-ico">🔒</span><div><div class="strong" style="font-size:12.6px">Privacy PIN</div><div class="muted" style="font-size:10.3px">${S.pinHash ? '🟢 Active' : 'Lock Profile'}</div></div></button>
       </div>
 
-      <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
-          <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.16</div>
+          <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.1.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -4446,47 +4507,187 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     if (S.pinHash) showPinOverlay_(true);
   }
 
-  function openUpcomingExamsSheet(catOpt) {
-    if (catOpt) S.upExCat = catOpt;
-    const cat = S.upExCat || 'ALL';
-    const all = Array.isArray(S.upcomingExams) && S.upcomingExams.length ? S.upcomingExams : UPCOMING_EXAMS_LOCAL;
-    const list = all.filter(x => cat === 'ALL' || x.cat === cat);
+  function openUpcomingExamsSheet(tabOrCatOpt, extraOpt) {
+    if (tabOrCatOpt) {
+      if (['exams','elig','quiz','calc','flash'].indexOf(tabOrCatOpt) >= 0) S.upExTab = tabOrCatOpt;
+      else { S.upExTab = 'exams'; S.upExCat = tabOrCatOpt; }
+    }
+    if (extraOpt) S.upExQCat = extraOpt;
+    const tab = S.upExTab || 'exams';
+    const PD = UPEX_PREP_LOCAL;
 
-    const stMeta = st => {
-      if (st === 'ADMIT_OUT') return { lbl: '🟢 ADMIT CARD OUT', pill: 'p-em', cls: 'st-admit' };
-      if (st === 'EXAM_LIVE') return { lbl: '🔥 EXAM LIVE', pill: 'p-rose', cls: 'st-live' };
-      if (st === 'FORM_LIVE') return { lbl: '📝 FORM LIVE', pill: 'p-em', cls: 'st-admit' };
-      if (st === 'RESULT_SOON') return { lbl: '⏳ KEY / RESULT SOON', pill: 'p-vio', cls: 'st-res' };
-      return { lbl: '🔔 EXPECTED', pill: 'p-amb', cls: 'st-exp' };
-    };
+    const navRail = '<div class="rail" style="margin-bottom:9px">' +
+      [['exams','📋 5 Exams'],['elig','🎯 Eligibility'],['quiz','📝 25-Q Quiz'],['calc','🧮 Calculators'],['flash','⚡ Flashcards']].map(([id,l]) =>
+        '<button class="rpill ' + (tab===id?'active':'') + '" style="min-height:33px;padding:4px 11px;font-size:11.4px" onclick="APP.openUpcomingExamsSheet(\'' + id + '\')">' + l + '</button>'
+      ).join('') + '</div>';
 
-    const cardsHtml = list.length ? list.map(x => {
-      const sm = stMeta(x.status);
-      const isClerk = x.id === 'EX-PSC-CLK' || /clerkship/i.test(x.title);
-      return '<div class="upex-card ' + sm.cls + '">' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px">' +
-        '<span class="pill ' + sm.pill + '" style="font-size:9.3px">' + sm.lbl + '</span>' +
-        '<span class="mono strong" style="font-size:10.8px;color:var(--amb)">📅 ' + esc(x.keyDate) + '</span></div>' +
-        '<div class="strong" style="font-size:13.8px;line-height:1.3">' + esc(x.title) + '</div>' +
-        '<div class="muted" style="font-size:10.6px;margin:2px 0 5px">🏛️ ' + esc(x.org) + '</div>' +
-        '<div style="font-size:11.6px;line-height:1.48;margin-bottom:8px">' + esc(x.highlights) + '</div>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        (x.url ? ('<a class="btn btn-primary btn-sm" style="flex:1;min-height:34px" target="_blank" href="' + esc(x.url) + '">🌐 Official Site</a>') : '') +
-        (x.isoDate ? ('<button class="btn btn-sm" style="min-height:34px" onclick="APP.exportExamIcs(\'' + esc(x.id) + '\')">📅 Remind</button>') : '') +
-        (isClerk ? '<button class="btn btn-em btn-sm" style="min-height:34px" onclick="APP.closeSheet();APP.enter(\'NTS\',\'prep\')">⌨️ 20 WPM Lab</button>' : '') +
-        '<button class="btn btn-sm" style="min-height:34px" onclick="APP.openAlertSheet()">🔔</button></div></div>';
-    }).join('') : '<div class="muted" style="text-align:center;padding:14px">No exams in this category yet.</div>';
+    let bodyHtml = '';
+    if (tab === 'exams') {
+      const cat = S.upExCat || 'ALL';
+      const all = Array.isArray(S.upcomingExams) && S.upcomingExams.length ? S.upcomingExams : UPCOMING_EXAMS_LOCAL;
+      const list = all.filter(x => cat === 'ALL' || x.cat === cat);
+      const stMeta = st => st==='ADMIT_OUT' ? { lbl:'🟢 ADMIT OUT', pill:'p-em', cls:'st-admit' } : (st==='EXAM_LIVE' ? { lbl:'🔥 LIVE NOW', pill:'p-rose', cls:'st-live' } : (st==='FORM_LIVE' ? { lbl:'📝 FORM LIVE', pill:'p-em', cls:'st-admit' } : (st==='RESULT_SOON' ? { lbl:'⏳ KEY SOON', pill:'p-vio', cls:'st-res' } : { lbl:'🔔 EXPECTED', pill:'p-amb', cls:'st-exp' })));
+      const dayPill = iso => {
+        if (!iso) return '';
+        const diff = Math.ceil((new Date(iso + 'T09:00:00+05:30').getTime() - Date.now()) / 86400000);
+        return (diff > 0 && diff <= 400) ? ('<span class="pill p-cyan mono" style="font-size:9.3px">⏳ ' + diff + 'd</span>') : '';
+      };
+      const catRow = '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">' +
+        [['ALL','All ('+all.length+')'],['TEACHING','🎓 Teaching'],['CLERICAL','💼 Clerical'],['NET_SET','🏛️ NET/SET']].map(([id,l]) =>
+          '<button class="btn btn-sm ' + (cat===id?'btn-primary':'') + '" style="min-height:28px;padding:2px 9px;font-size:10.8px" onclick="APP.openUpcomingExamsSheet(\'' + id + '\')">' + l + '</button>'
+        ).join('') + '</div>';
 
-    const cats = [['ALL','All (' + all.length + ')'],['TEACHING','🎓 Teaching'],['CLERICAL','💼 Clerical'],['NET_SET','🏛️ NET/SET']];
+      bodyHtml = catRow + list.map(x => {
+        const sm = stMeta(x.status);
+        const syl = PD.syllabi[x.id];
+        const isClerk = x.id === 'EX-PSC-CLK' || /clerkship/i.test(x.title);
+        let sylHtml = '';
+        if (syl) {
+          const dCnt = syl.topics.filter(t => S.upExSyl[t[0]]).length;
+          const pct = Math.round(100 * dCnt / syl.topics.length);
+          sylHtml = '<details class="upx-syl"><summary class="strong" style="font-size:11.3px;color:var(--accent);cursor:pointer">📘 Syllabus Checklist (' + dCnt + '/' + syl.topics.length + ' · ' + pct + '% Ready) ▾</summary>' +
+            '<div class="muted" style="font-size:10.5px;margin:5px 0;line-height:1.4">' + esc(syl.pattern) + '</div>' +
+            syl.topics.map(t => '<label class="upx-syl-row ' + (S.upExSyl[t[0]]?'done':'') + '"><input type="checkbox" ' + (S.upExSyl[t[0]]?'checked':'') + ' onchange="APP.upExToggleSyl(\'' + t[0] + '\',this.checked)"><span>' + esc(t[1]) + '</span></label>').join('') +
+            '</details>';
+        }
+        return '<div class="upex-card ' + sm.cls + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px">' +
+          '<div style="display:flex;gap:4px;align-items:center"><span class="pill ' + sm.pill + '" style="font-size:9.1px">' + sm.lbl + '</span>' + dayPill(x.isoDate) + '</div>' +
+          '<span class="mono strong" style="font-size:10.5px;color:var(--amb)">📅 ' + esc(x.keyDate) + '</span></div>' +
+          '<div class="strong" style="font-size:13.5px;line-height:1.3">' + esc(x.title) + '</div>' +
+          '<div class="muted" style="font-size:10.4px;margin:2px 0 4px">🏛️ ' + esc(x.org) + '</div>' +
+          '<div style="font-size:11.4px;line-height:1.45">' + esc(x.highlights) + '</div>' +
+          sylHtml +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">' +
+          (syl ? ('<button class="btn btn-primary btn-sm" style="flex:1;min-height:33px" onclick="APP.openUpcomingExamsSheet(\'quiz\',\'' + syl.quizCat + '\')">📝 Quiz</button>') : '') +
+          (syl ? ('<button class="btn btn-sm" style="min-height:33px;color:var(--amb)" onclick="APP.openUpcomingExamsSheet(\'calc\')">🧮 Calc</button>') : '') +
+          (isClerk ? '<button class="btn btn-em btn-sm" style="min-height:33px" onclick="APP.closeSheet();APP.enter(\'NTS\',\'prep\')">⌨️ 20 WPM</button>' : '') +
+          (x.url ? ('<a class="btn btn-sm" style="min-height:33px" target="_blank" href="' + esc(x.url) + '">🌐 Site</a>') : '') +
+          (x.isoDate ? ('<button class="btn btn-sm" style="min-height:33px" onclick="APP.exportExamIcs(\'' + esc(x.id) + '\')">📅</button>') : '') +
+          '</div></div>';
+      }).join('') +
+      '<div style="display:flex;gap:6px;margin-top:4px"><button class="btn btn-sm" style="flex:1" onclick="APP.refreshUpcomingExams()">🔄 Sync Server</button>' +
+      (S.adminPass ? '<button class="btn btn-em btn-sm" onclick="APP.openAdminSheet(\'hall\')">🛡️ Manage</button>' : '') + '</div>';
+    } else if (tab === 'elig') {
+      const e = S.upExElig;
+      const rel = e.cat==='SC'||e.cat==='ST' ? 5 : (e.cat==='OBC' ? 3 : (e.cat==='PWD' ? 10 : 0));
+      const pg55 = e.deg==='PG55', pg45 = pg55 || e.deg==='PG45';
+      const netOk = pg55 || (pg45 && e.cat!=='GEN' && e.cat!=='EWS');
+      const rows = [
+        { nm:'WBPSC Clerkship', ok: e.age>=18 && e.age<=(40+rel), why:'Age 18–'+(40+rel)+' ('+e.cat+') + Madhyamik Pass + 20 WPM Typing.' },
+        { nm:'UGC-NET (Asst. Prof & JRF)', ok: netOk, why: netOk ? ('Asst. Prof: No age limit · JRF: ' + (e.age<=(30+rel)?'✅ Eligible (≤'+(30+rel)+')':'❌ Over JRF age ('+(30+rel)+')')) : 'Needs PG ≥55% (GEN/EWS) or ≥50% (Reserved).' },
+        { nm:'WB SET (28th / 29th)', ok: netOk, why: netOk ? '✅ No upper age limit for WB College Assistant Professor!' : 'Needs Master\'s ≥55% (GEN/EWS) or ≥50% (Reserved).' },
+        { nm:'WB Primary TET (I–V)', ok: e.trn==='DELED' && e.age>=18 && e.age<=(40+rel), why: e.trn==='DELED' ? ('✅ D.El.Ed. + Age ≤'+(40+rel)+' eligible!') : '⚠️ Primary TET requires D.El.Ed. (B.Ed. targets Upper Primary / IX–X / XI–XII).' },
+        { nm:'WBSSC Headmaster / HM', ok: pg45 && e.trn==='BED' && e.exp>=5 && e.age<=55, why: (pg45&&e.trn==='BED'&&e.exp>=10&&e.age<=55) ? '✅ Eligible for High/H.S. HM (10+ yrs, PG ≥45%, B.Ed)!' : ((pg45&&e.trn==='BED'&&e.exp>=5&&e.age<=55) ? '✅ Eligible for Jr. High HM (5+ yrs); need 10 yrs for High/H.S.' : 'Needs PG ≥45% + B.Ed + Age ≤55 + 10 yrs (High/HS) or 5 yrs (Jr High) service.') }
+      ];
+      bodyHtml =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px">' +
+        '<div class="strong" style="font-size:12.6px;margin-bottom:6px">🎯 Check Which Upcoming WB Exams You Qualify For</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">' +
+        '<div><label class="muted" style="font-size:10px">Age</label><input type="number" min="18" max="60" value="' + e.age + '" onchange="APP.upExSetElig(\'age\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:10px">Approved Exp (Yrs)</label><input type="number" min="0" max="30" value="' + e.exp + '" onchange="APP.upExSetElig(\'exp\',this.value)"></div></div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">' +
+        '<select onchange="APP.upExSetElig(\'deg\',this.value)"><option value="HS" '+(e.deg==='HS'?'selected':'')+'>MP/HS</option><option value="GRAD" '+(e.deg==='GRAD'?'selected':'')+'>Grad</option><option value="PG45" '+(e.deg==='PG45'?'selected':'')+'>PG 45-54%</option><option value="PG55" '+(e.deg==='PG55'?'selected':'')+'>PG ≥55%</option></select>' +
+        '<select onchange="APP.upExSetElig(\'trn\',this.value)"><option value="NONE" '+(e.trn==='NONE'?'selected':'')+'>No Trn</option><option value="DELED" '+(e.trn==='DELED'?'selected':'')+'>D.El.Ed</option><option value="BED" '+(e.trn==='BED'?'selected':'')+'>B.Ed</option></select>' +
+        '<select onchange="APP.upExSetElig(\'cat\',this.value)"><option value="GEN" '+(e.cat==='GEN'?'selected':'')+'>GEN</option><option value="EWS" '+(e.cat==='EWS'?'selected':'')+'>EWS</option><option value="OBC" '+(e.cat==='OBC'?'selected':'')+'>OBC (+3)</option><option value="SC" '+(e.cat==='SC'?'selected':'')+'>SC (+5)</option><option value="ST" '+(e.cat==='ST'?'selected':'')+'>ST (+5)</option><option value="PWD" '+(e.cat==='PWD'?'selected':'')+'>PwD (+10)</option></select></div></div>' +
+        rows.map(r => '<div class="upex-card ' + (r.ok?'st-admit':'st-live') + '" style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;align-items:center;gap:5px"><strong style="font-size:12.6px">' + esc(r.nm) + '</strong><span class="pill ' + (r.ok?'p-em':'p-rose') + '" style="font-size:9.3px">' + (r.ok?'✅ ELIGIBLE':'❌ CHECK') + '</span></div><div class="muted" style="font-size:11px;margin-top:3px">' + esc(r.why) + '</div></div>').join('');
+    } else if (tab === 'quiz') {
+      const qs = PD.mcqs.filter(q => S.upExQCat === 'ALL' || q.cat === S.upExQCat);
+      let r = 0, w = 0;
+      qs.forEach(q => { if (S.upExQAns[q.id] != null) { if (S.upExQAns[q.id] === q.ans) r++; else w++; } });
+      const net = +(r - 0.25 * w).toFixed(2);
+      const qCats = [['ALL','All 25'],['CLERK','💼 Clerk'],['NETSET','🏛️ NET/SET'],['TET','🎓 TET'],['HM','🏫 HM'],['WBCA','⚡ WB CA']];
+      bodyHtml =
+        '<div class="rail" style="margin-bottom:7px">' + qCats.map(([id,l]) => '<button class="rpill em ' + (S.upExQCat===id?'active':'') + '" style="min-height:30px;padding:3px 10px;font-size:10.8px" onclick="APP.openUpcomingExamsSheet(\'quiz\',\'' + id + '\')">' + l + '</button>').join('') + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="pill p-em mono">Net (−0.25): ' + net + '/' + qs.length + ' (✓' + r + ' ✕' + w + ')</span><button class="btn btn-sm" style="min-height:28px;padding:2px 8px" onclick="APP.upExResetQuiz()">↺ Reset</button></div>' +
+        qs.map((q, idx) => {
+          const pk = S.upExQAns[q.id];
+          return '<div class="upx-q"><div style="display:flex;justify-content:space-between;gap:5px;margin-bottom:3px"><span class="pill p-cyan" style="font-size:9px">' + esc(q.tag) + '</span><span class="mono muted" style="font-size:10px">Q' + (idx+1) + '</span></div>' +
+            '<div class="strong" style="font-size:12.6px;line-height:1.38">' + esc(q.q) + '</div>' +
+            q.opts.map((op, oi) => {
+              let cl = '';
+              if (pk != null) { if (oi === q.ans) cl = 'ok'; else if (oi === pk) cl = 'bad'; }
+              return '<button class="upx-opt ' + cl + '" onclick="APP.upExAnsQuiz(\'' + q.id + '\',' + oi + ')">' + String.fromCharCode(65+oi) + '. ' + esc(op) + '</button>';
+            }).join('') +
+            (pk != null ? ('<div class="muted" style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--card);border-left:3px solid var(--em);font-size:11.2px"><strong>💡</strong> ' + esc(q.exp) + '</div>') : '') +
+            '</div>';
+        }).join('');
+    } else if (tab === 'calc') {
+      const c = S.upExCalc;
+      const clkNet = +(c.clkR - 0.25 * c.clkW).toFixed(2);
+      const setTot = c.setP1 * 2 + c.setP2 * 2;
+      const setPct = +(100 * setTot / 300).toFixed(2);
+      const setMin = c.setCat === 'GEN' ? 40 : 35;
+      const hmTot = +(c.hmW + c.hmA + c.hmE + c.hmV).toFixed(1);
+      bodyHtml =
+        '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:8px;border-color:rgba(52,211,153,0.48)">' +
+        '<div class="strong" style="font-size:13px;color:var(--em);margin-bottom:6px">💼 1. WBPSC Clerkship (−0.25 Negative)</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">' +
+        '<div><label class="muted" style="font-size:10.3px">Correct (/100)</label><input type="number" min="0" max="100" value="' + c.clkR + '" oninput="APP.upExSetCalc(\'clkR\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:10.3px">Wrong (−0.25)</label><input type="number" min="0" max="100" value="' + c.clkW + '" oninput="APP.upExSetCalc(\'clkW\',this.value)"></div></div>' +
+        '<div class="strong mono" style="font-size:15px;color:var(--em)">Net Score: ' + clkNet + ' / 100 <span class="muted" style="font-size:11px">(' + (clkNet>=68?'🟢 Strong GEN':(clkNet>=58?'🟡 Competitive':'🟠 Push Speed')) + ')</span></div></div>' +
+        '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:8px;border-color:rgba(192,132,252,0.48)">' +
+        '<div class="strong" style="font-size:13px;color:var(--vio);margin-bottom:6px">🏛️ 2. 28th WB SET / UGC-NET (/300 · No Neg.)</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:6px">' +
+        '<div><label class="muted" style="font-size:10px">P-I (/50)</label><input type="number" min="0" max="50" value="' + c.setP1 + '" oninput="APP.upExSetCalc(\'setP1\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:10px">P-II (/100)</label><input type="number" min="0" max="100" value="' + c.setP2 + '" oninput="APP.upExSetCalc(\'setP2\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:10px">Cat</label><select onchange="APP.upExSetCalc(\'setCat\',this.value)"><option value="GEN" '+(c.setCat==='GEN'?'selected':'')+'>GEN 40%</option><option value="RES" '+(c.setCat==='RES'?'selected':'')+'>Res 35%</option></select></div></div>' +
+        '<div class="strong mono" style="font-size:14.5px;color:' + (setPct>=setMin?'var(--em)':'var(--rose)') + '">' + setTot + '/300 (' + setPct + '%) · ' + (setPct>=56?'🟢 Top-6% Zone':(setPct>=setMin?'🟡 Clears Min ' + setMin + '%':'🔴 Below ' + setMin + '%')) + '</div></div>' +
+        '<div class="card" style="background:var(--card2);padding:11px;border-color:rgba(251,191,36,0.48)">' +
+        '<div class="strong" style="font-size:13px;color:var(--amb);margin-bottom:6px">🏫 3. WBSSC Headmaster Baseline (/100)</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:6px">' +
+        '<div><label class="muted" style="font-size:9.8px">Writ/60</label><input type="number" min="0" max="60" value="' + c.hmW + '" oninput="APP.upExSetCalc(\'hmW\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:9.8px">Acad/25</label><input type="number" min="0" max="25" value="' + c.hmA + '" oninput="APP.upExSetCalc(\'hmA\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:9.8px">Exp/5</label><input type="number" min="0" max="5" value="' + c.hmE + '" oninput="APP.upExSetCalc(\'hmE\',this.value)"></div>' +
+        '<div><label class="muted" style="font-size:9.8px">Viva/10</label><input type="number" min="0" max="10" value="' + c.hmV + '" oninput="APP.upExSetCalc(\'hmV\',this.value)"></div></div>' +
+        '<div class="strong mono" style="font-size:14.5px;color:var(--amb)">Projected HM Total: ' + hmTot + ' / 100</div></div>';
+    } else {
+      const fcs = PD.flashcards;
+      const fc = fcs[S.upExFcIdx] || fcs[0];
+      const mast = Object.values(S.upExFcDone || {}).filter(Boolean).length;
+      bodyHtml =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><span class="pill p-cyan">⚡ CARD ' + (S.upExFcIdx+1) + '/' + fcs.length + '</span><span class="pill p-em mono">🏆 Mastered ' + mast + '/' + fcs.length + '</span></div>' +
+        '<div class="upx-fc" onclick="APP.upExFlipFc()">' +
+        '<span class="pill p-vio" style="width:fit-content;font-size:9.5px">' + esc(fc.tag) + '</span>' +
+        '<div class="strong" style="font-size:15px;line-height:1.42">' + esc(fc.front) + '</div>' +
+        (S.upExFcFlip
+          ? ('<div style="padding:10px;border-radius:10px;background:var(--card);border-left:3.5px solid var(--em);font-size:12.2px;line-height:1.58;white-space:pre-line">' + esc(fc.back) + '</div>')
+          : '<div class="muted" style="font-size:11.6px">👆 Tap card to flip &amp; view quick answer!</div>') +
+        '</div>' +
+        '<div style="display:flex;gap:7px;margin-top:9px">' +
+        '<button class="btn btn-sm" onclick="APP.upExStepFc(-1)">← Prev</button>' +
+        '<button class="btn ' + (S.upExFcDone[S.upExFcIdx]?'btn-em':'btn-primary') + ' btn-sm" style="flex:1" onclick="APP.upExMarkFc()">' + (S.upExFcDone[S.upExFcIdx]?'✅ Mastered':'✓ Mark Mastered') + '</button>' +
+        '<button class="btn btn-sm" onclick="APP.upExStepFc(1)">Next →</button></div>';
+    }
+
     openSheet(
-      '<div class="sheet-head"><div><span class="pill p-cyan">🚀 YEAR-ROUND WB CAREER HUB</span><div class="strong" style="font-size:15.5px;margin-top:3px">Upcoming Exams Tracker</div><div class="muted" style="font-size:10.8px">Sheet-powered live updates · Teaching, Clerical &amp; NET/SET</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
-      '<div class="rail" style="margin-bottom:9px">' +
-      cats.map(([id, lbl]) => '<button class="rpill ' + (cat===id?'active':'') + '" style="min-height:32px;padding:4px 11px;font-size:11.4px" onclick="APP.openUpcomingExamsSheet(\'' + id + '\')">' + lbl + '</button>').join('') +
-      '</div>' +
-      cardsHtml +
-      '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-sm" style="flex:1" onclick="APP.refreshUpcomingExams()">🔄 Sync Latest from Server</button>' +
-      (S.adminPass ? '<button class="btn btn-em btn-sm" onclick="APP.openAdminSheet(\'hall\')">🛡️ Manage</button>' : '') + '</div>'
+      '<div class="sheet-head"><div><span class="pill p-cyan">🚀 WB EXAMS PREP STUDIO</span><div class="strong" style="font-size:15.2px;margin-top:3px">5 Upcoming Exams &amp; Preparation</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      navRail + bodyHtml
     );
+  }
+
+  function openQuickSettings() {
+    const bn = S.lang === 'bn';
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-cyan">⚙️ SMART SETTINGS</span><div class="strong" style="font-size:15.5px;margin-top:3px">App Preferences &amp; Controls</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🌐 Language / ভাষা</div><div class="muted" style="font-size:10.8px">Switch between বাংলা &amp; English</div></div><button class="btn btn-sm btn-primary" onclick="APP.toggleLang();APP.openQuickSettings()">' + (bn ? 'Switch to EN' : 'বাংলায় দেখুন') + '</button></div>' +
+      '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🎨 Display Theme</div><div class="muted" style="font-size:10.8px">Dark · Light · Outdoor Sunlight</div></div><button class="btn btn-sm" onclick="APP.toggleTheme();APP.openQuickSettings()">' + esc(S.theme.toUpperCase()) + '</button></div>' +
+      '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔑 Counselling Pro Pass</div><div class="muted" style="font-size:10.8px">' + ((S.proUnlocked || S.adminPass) ? '👑 Full Pro Unlocked on this device' : 'Unlock Interactive Map, Radius &amp; SUBHA AI') + '</div></div><button class="btn btn-sm btn-amb" onclick="APP.openProPass()">' + ((S.proUnlocked || S.adminPass) ? 'Status' : 'Unlock') + '</button></div>' +
+      '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔄 60s Live Hall Auto-Sync</div><div class="muted" style="font-size:10.8px">Auto-refresh Taken Schools &amp; Queue SL</div></div><button class="btn btn-sm ' + (S.autoPollOn?'btn-em':'') + '" onclick="APP.toggleAutoPoll();APP.openQuickSettings()">' + (S.autoPollOn ? '🟢 ON' : 'OFF') + '</button></div>' +
+      '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔒 4-Digit Privacy PIN</div><div class="muted" style="font-size:10.8px">' + (S.pinHash ? '🟢 Active — protects Vault &amp; Top-15' : 'Set a quick keypad lock') + '</div></div><button class="btn btn-sm" onclick="APP.openPinSetupSheet()">Manage</button></div>' +
+      (S.adminPass ? '<button class="btn btn-em btn-block" style="margin-bottom:8px" onclick="APP.openAdminSheet()">🛡️ Open Owner Admin Dashboard</button>' : '') +
+      '<div class="card" style="background:var(--card2);padding:10px;margin-top:4px"><div class="strong" style="font-size:12px;color:var(--accent);margin-bottom:4px">✨ New in v11.0.0 Smart Cockpit</div><div class="muted" style="font-size:11px;line-height:1.5">• Universal 4-Exam Search right on Home<br>• IX–X Expected Interview Marks (/20) + Dual-Path UR Predictor<br>• 14-Code Vacancy Discrepancy Shield &amp; HM Ground Checks<br>• Real Google Maps School Photos + Auto-Rooftop 360°<br>• 🔔 Live Notifications, Queue Speedometer, Offline Doc Vault &amp; Upcoming Exams Hub</div></div>'
+    );
+  }
+
+  function runHomeQuickSearch() {
+    const q = String(($('hmUnivInp') || {}).value || '').trim();
+    if (q.length < 3) { toast('Enter at least 3 characters (Name or Roll No.)'); return; }
+    openRadarSheet();
+    setTimeout(() => {
+      const inp = $('mRadQ');
+      if (inp) { inp.value = q; APP.runRadar(); }
+    }, 60);
   }
 
   function openPinSetupSheet() {
@@ -5213,6 +5414,40 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       }).catch(e => toast('⚠️ ' + e.message));
     },
     openUpcomingExamsSheet,
+    openQuickSettings, runHomeQuickSearch,
+    upExToggleSyl(k, chk) {
+      S.upExSyl[k] = Boolean(chk);
+      try { localStorage.setItem('slst_upx_syl_v1', JSON.stringify(S.upExSyl)); } catch (e) {}
+      openUpcomingExamsSheet('exams');
+    },
+    upExSetElig(k, v) {
+      S.upExElig[k] = (k === 'age' || k === 'exp') ? (Number(v) || 0) : v;
+      openUpcomingExamsSheet('elig');
+    },
+    upExAnsQuiz(qid, oi) {
+      S.upExQAns[qid] = oi;
+      openUpcomingExamsSheet('quiz');
+    },
+    upExResetQuiz() {
+      S.upExQAns = {};
+      openUpcomingExamsSheet('quiz');
+    },
+    upExSetCalc(k, v) {
+      S.upExCalc[k] = (k === 'setCat') ? v : (Number(v) || 0);
+      openUpcomingExamsSheet('calc');
+    },
+    upExFlipFc() { S.upExFcFlip = !S.upExFcFlip; openUpcomingExamsSheet('flash'); },
+    upExStepFc(d) {
+      const n = UPEX_PREP_LOCAL.flashcards.length;
+      S.upExFcIdx = (S.upExFcIdx + d + n) % n;
+      S.upExFcFlip = false;
+      openUpcomingExamsSheet('flash');
+    },
+    upExMarkFc() {
+      S.upExFcDone[S.upExFcIdx] = !S.upExFcDone[S.upExFcIdx];
+      try { localStorage.setItem('slst_upx_fcdone_v1', JSON.stringify(S.upExFcDone)); } catch (e) {}
+      openUpcomingExamsSheet('flash');
+    },
     refreshUpcomingExams() {
       rpc('getUpcomingExams', []).then(r => {
         if (r && r.ok && Array.isArray(r.exams) && r.exams.length) {
