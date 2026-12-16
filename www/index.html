@@ -386,6 +386,15 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
 .p1m-disc-note{margin-top:5px;padding:6px 8px;border-radius:9px;font-size:10.9px;line-height:1.42;border-left:3px solid var(--rose);background:var(--rose-bg)}
 .p1m-disc-note.is-med{border-left-color:var(--amb);background:var(--amb-bg)}
 
+
+.ix-marks-bar{padding:10px 12px;border-radius:14px;border:1.4px solid rgba(56,189,248,0.52);background:linear-gradient(130deg,rgba(14,165,233,0.16),rgba(16,185,129,0.12) 55%,var(--card));margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer}
+.ix-split-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9px;font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--border);margin-top:5px}
+.ix-whatif-box{margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--card2);border:1.2px solid rgba(56,189,248,0.42)}
+.ix-cut-tbl{width:100%;border-collapse:collapse;font-size:11px}
+.ix-cut-tbl th,.ix-cut-tbl td{padding:6px 5px;border-bottom:1px solid var(--border);text-align:left}
+.ix-cut-tbl th{font-size:9.8px;color:var(--muted);text-transform:uppercase;font-weight:800}
+.ix-cut-tbl .num{text-align:right}
+
 </style>
 </head>
 <body>
@@ -396,7 +405,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v10.4.13 Vacancy Discrepancy Shield</div>
+    <div class="sp-ver">v10.4.14 IX-X Expected Int /20</div>
   </div>
 
   <main id="homeView"></main>
@@ -697,6 +706,12 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     p1PhotosCache: {},
     p1PhotoIdx: 0,
     ixBoardAvg: 17.5,
+    ixMyExpInt: 17.5,
+    ixSimTab: 'calc',
+    ixSimPoolKey: '',
+    ixSimOwnCat: 'GEN',
+    ixSimPre80: 68,
+    _mobPoolCache: {},
     p1CmpList: [],
     p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
     ixOvCache: {},
@@ -1237,7 +1252,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       <div class="card" style="padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.5px">Designed by Subhajit Das</div>
-          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.13</div>
+          <div class="muted" style="font-size:10.8px">PGT Physics · Barasat · WBSSC SLST v10.4.14</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1399,6 +1414,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
   }
 
   function hydrateSubjectBundle(res) {
+    S._mobPoolCache = {};
     S.panelRows = unpackRows(res.unique, 'PANEL');
     S.waitingRows = unpackRows(res.waiting, 'WAITING');
     const meds = [...new Set(S.panelRows.map(r => r.Medium).filter(Boolean))];
@@ -1557,7 +1573,20 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       }
     }
 
-    const searchHtml = ixOvCardHtml + `<div class="search-bar">
+    const ixMarksBarHtml = (S.section === 'IX–X' && S.activeSubject)
+      ? `<div class="ix-marks-bar" onclick="APP.openIxMarksHub('calc')">
+          <div style="min-width:0;flex:1">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+              <span class="pill p-cyan" style="font-size:9.3px">🎯 IX–X /20 PREDICTOR</span>
+              <span class="pill p-em" style="font-size:9.3px">Oral 10 + Demo 10</span>
+            </div>
+            <div class="strong" style="font-size:13px;margin-top:3px">${S.lang==='bn'?'সম্ভাব্য ইন্টারভিউ নম্বর (/২০) ও ফাইনাল কাট-অফ ক্যালকুলেটর':'Expected Interview Marks (/20) &amp; Final Cutoff Hub'}</div>
+            <div class="muted" style="font-size:10.8px">${S.lang==='bn'?'নিজের /৮০ স্কোর দিয়ে /২০ টার্গেট, Oral+Demo বিভাজন ও সব ক্যাটাগরির সম্ভাব্য /১০০ কাট-অফ দেখুন':'Test your /80 score + What-If /20 interview slider &amp; view all category /100 cutoffs'}</div>
+          </div>
+          <span class="btn btn-primary btn-sm" style="min-height:32px;padding:0 11px">Open →</span>
+        </div>`
+      : '';
+    const searchHtml = ixMarksBarHtml + ixOvCardHtml + `<div class="search-bar">
       <input id="mobSearchInp" value="${esc(S.query)}" placeholder="Search Name, Roll No, Rank, p:Page…" oninput="APP.onSearch(this.value)">
       <button class="btn ${activeFCount ? 'btn-primary' : ''}" style="flex-shrink:0" onclick="APP.openFilterSheet()">🎛️${activeFCount ? (' ' + activeFCount) : ''}</button>
     </div>`;
@@ -1582,16 +1611,19 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
       listHtml = slice.map((r, idx) => {
         const rankNum = start + idx + 1;
         let cls = 'st-safe', badge = '🟢 PANEL';
+        let ixT = null;
         if (S.section === 'XI–XII') {
           if (r.List_Type === 'WAITING') { cls = 'st-wait'; badge = '🟡 WAITING'; }
         } else if (S.section === 'IX–X') {
-          const ixT = computeMobIxTarget_(r);
+          ixT = computeMobIxTarget_(r);
           cls = ixT.cls;
-          badge = ixT.badge + ' · ' + ixT.needPill;
+          badge = ixT.badge + (ixT.isUrMig ? (' · ' + ixT.ownCat) : '');
         } else {
           if (r.Cutoff > 0 && r.Total > r.Cutoff) { cls = 'st-safe'; badge = '🟢 Above Cutoff'; }
           else { cls = 'st-tie'; badge = '🟠 Cutoff Tie'; }
         }
+        const ixNeedCol = ixT ? (ixT.nReal <= 14.5 ? 'var(--em)' : (ixT.nReal <= 16.5 ? 'var(--accent)' : (ixT.nReal <= 18.8 ? 'var(--amb)' : 'var(--rose)'))) : 'var(--accent)';
+        const ixNeedVal = ixT ? (ixT.nReal > 20 ? '>20 WL' : ((ixT.nReal <= 13 ? '≤' : '') + ixT.nReal.toFixed(1))) : '—';
         const scoresRow = isGrD
           ? `<div class="cc-scores" style="grid-template-columns:repeat(3,1fr)">
               <div><div class="cc-sc-l">OMR /40</div><div class="cc-sc-v mono">${r.OMR}</div></div>
@@ -1609,7 +1641,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
               <div><div class="cc-sc-l">OMR /60</div><div class="cc-sc-v mono">${r.OMR}</div></div>
               <div><div class="cc-sc-l">Acad /10</div><div class="cc-sc-v mono">${r.Academic}</div></div>
               <div><div class="cc-sc-l">Exp /10</div><div class="cc-sc-v mono">${r.Experience}</div></div>
-              <div><div class="cc-sc-l">${S.section==='IX–X'?'PDF Pg':'Int /20'}</div><div class="cc-sc-v mono">${S.section==='IX–X'?('p.'+r.PDF_Page):r.Interview}</div></div>
+              <div><div class="cc-sc-l">${S.section==='IX–X'?'Exp. Int /20':'Int /20'}</div><div class="cc-sc-v mono" style="${S.section==='IX–X'?('color:'+ixNeedCol):''}">${S.section==='IX–X'?ixNeedVal:r.Interview}</div></div>
             </div>`;
         const pCls = cls === 'st-safe' ? 'p-em' : (cls === 'st-wait' ? 'p-amb' : 'p-rose');
         const rkBadge = r.Official_Rank ? ('<span class="pill p-muted mono">' + esc(r.Official_Rank) + '</span>') : '';
@@ -1624,7 +1656,7 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
           </div>
           <div class="cc-name">${esc(r.Name)}</div>
           ${(function(){ const h = S.section==='IX–X' ? getIxOvHit_(r.Roll_No) : null; if (!h) return ''; const sn = String(h.s||'XI–XII').replace(/\s*\(PG\)/i,''); return h.t==='P' ? ('<div><span class="xi-ov-tag">🎓 XI–XII PANEL · ' + esc(sn) + ' ' + h.sc + '/100</span></div>') : ('<div><span class="xi-ov-tag wl">⏳ XI–XII WL · ' + esc(sn) + '</span></div>'); })()}
-          <div class="cc-meta mono">${esc(r.Roll_No)} · 📍 ${esc(r.Zone_Name)} · ${esc(r.Candidate_Category)} · ${esc(r.Vacancy_Category)} (${esc(r.Vacancy_Gender)})</div>
+          <div class="cc-meta mono">${esc(r.Roll_No)} · 📍 ${esc(r.Zone_Name)} · ${esc(r.Candidate_Category)} · ${esc(r.Vacancy_Category)} (${esc(r.Vacancy_Gender)})${S.section==='IX–X' && r.PDF_Page ? (' · p.' + esc(r.PDF_Page)) : ''}</div>
           ${scoresRow}
         </div>`;
       }).join('') + `
@@ -1639,6 +1671,8 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
   }
 
   function getMobPoolMeta_(med, vCat, vGen, fallbackScore, fallbackVac) {
+    const ck = med + '|' + vCat + '|' + vGen + '|' + (fallbackVac || 0);
+    if (S._mobPoolCache && S._mobPoolCache[ck]) return S._mobPoolCache[ck];
     const pRows = S.panelRows
       .filter(x => x.Medium === med && x.Vacancy_Category === vCat && x.Vacancy_Gender === vGen)
       .slice()
@@ -1656,7 +1690,9 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     const selShift = isUnder ? 0.15 : +Math.min(0.95, Math.max(0.25,
       0.22 + (spread <= 1 ? 0.38 : spread === 2 ? 0.2 : 0.06) + Math.max(0, overRatio - 1.6) * 0.4 + Math.max(0, densityRatio - 0.5) * 0.25
     )).toFixed(2);
-    return { vac, called, safe1x, cut80, spread, selShift, isUnder, hasRows: pRows.length > 0 };
+    const res = { vac, called, safe1x, cut80, spread, selShift, isUnder, hasRows: pRows.length > 0 };
+    if (S._mobPoolCache) S._mobPoolCache[ck] = res;
+    return res;
   }
 
   function computeMobIxTarget_(r, customAvgOpt) {
@@ -1730,10 +1766,38 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     };
   }
 
+  function formatOralDemoSplit_(req20) {
+    if (req20 > 20) return 'Aim 19.0+/20 (Oral 9.5 + Demo 9.5) for Waiting List / Relief';
+    if (req20 <= 12) return 'Safe even with Oral 6.5/10 + Demo 6.5/10 (= 13.0/20)';
+    const oral = Math.min(10, +(Math.ceil(req20 * 1.04) / 2).toFixed(1));
+    const demo = Math.min(10, Math.max(5, +(req20 - oral).toFixed(1)));
+    const sum = +(oral + demo).toFixed(1);
+    return 'Suggested Split: Oral ' + oral.toFixed(1) + '/10 + Demo ' + demo.toFixed(1) + '/10 = ' + sum.toFixed(1) + '/20';
+  }
+
   function renderMobIxTargetCardHtml_(r) {
     const t = computeMobIxTarget_(r, S.ixBoardAvg);
     const fmt = v => v > 20 ? '>20 (GEN WL)' : (v <= 0 ? 'Any Score 🔒' : (v.toFixed(1) + '/20'));
     const fmtOwn = v => v > 20 ? '>20' : (v <= 0 ? 'Any 🔒' : ((v <= 12.5 ? '≤' : '') + v.toFixed(1) + '/20'));
+    const myExp = Number(S.ixMyExpInt != null ? S.ixMyExpInt : 17.5);
+    const projTot = +(Number(r.Total || 0) + myExp).toFixed(2);
+    const cutTarget = t.predReal;
+    const margin = +(projTot - cutTarget).toFixed(2);
+    const genMargin = t.isUrMig ? +(projTot - t.genPredReal).toFixed(2) : margin;
+    const verdictTxt = t.isUrMig
+      ? (genMargin >= 0 ? ('★ Clears GEN Final Panel (+' + genMargin.toFixed(1) + ')') : (margin >= 0 ? ('🛡️ Clears ' + t.ownCat + ' Final Panel (+' + margin.toFixed(1) + ')') : ('🟠 ' + Math.abs(margin).toFixed(1) + ' below est. ' + t.ownCat + ' cutoff (WL)')))
+      : (margin >= 1 ? ('🟢 Strong Final Panel (+' + margin.toFixed(1) + ' above cutoff)') : (margin >= -0.5 ? ('🟡 Borderline 1.0× (' + (margin >= 0 ? '+' : '') + margin.toFixed(1) + ')') : ('🟠 ' + Math.abs(margin).toFixed(1) + ' below est. cutoff (WL)')));
+    const vCol = (margin >= 0.5) ? 'var(--em)' : (margin >= -0.5 ? 'var(--amb)' : 'var(--rose)');
+
+    const whatIfHtml =
+      '<div class="ix-whatif-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">' +
+      '<span class="strong" style="font-size:11.4px;color:var(--accent)">🎤 What-If My Interview Marks: <span class="mono">' + myExp.toFixed(1) + '/20</span></span>' +
+      '<strong class="mono" style="font-size:12.4px;color:' + vCol + '">' + projTot.toFixed(1) + '/100</strong></div>' +
+      '<input type="range" min="8" max="20" step="0.5" value="' + myExp.toFixed(1) + '" style="width:100%;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxMyIntSlider(this.value)">' +
+      '<div class="strong" style="font-size:11.3px;color:' + vCol + ';margin-top:2px">' + esc(verdictTxt) + '</div>' +
+      '<div class="ix-split-pill">💡 ' + esc(formatOralDemoSplit_(t.nReal)) + '</div></div>';
+
     if (t.isUrMig) {
       return '<div class="card" style="padding:11px;margin-bottom:10px;border-color:rgba(52,211,153,0.55);background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(124,58,237,0.1))">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">' +
@@ -1750,19 +1814,118 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
         'Typ (' + S.ixBoardAvg.toFixed(1) + '): <strong class="mono" style="color:var(--vio);font-size:12.5px">' + fmt(t.genNeedReal) + '</strong><br>' +
         'High (18.5): <strong class="mono">' + fmt(t.genNeedHigh) + '</strong></div></div></div>' +
         '<div style="display:flex;align-items:center;gap:8px;margin-top:5px"><span class="muted" style="font-size:10.8px;white-space:nowrap">🎚️ Board Avg: <strong class="mono" style="color:var(--accent)">' + S.ixBoardAvg.toFixed(1) + '</strong></span>' +
-        '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div></div>';
+        '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div>' +
+        whatIfHtml + '</div>';
     }
     return '<div class="card" style="padding:11px;margin-bottom:10px;border-color:rgba(56,189,248,0.45)">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px">' +
-      '<span class="strong" style="font-size:12.8px;color:var(--accent)">🎯 IX–X Interview Marks Needed (/20)</span>' +
+      '<span class="strong" style="font-size:12.8px;color:var(--accent)">🎯 IX–X Expected Interview Marks (/20)</span>' +
       '<span class="pill ' + (t.cls==='st-safe'?'p-em':(t.cls==='st-wait'?'p-amb':'p-rose')) + '">' + esc(t.badge) + '</span></div>' +
-      '<div class="muted" style="font-size:11.2px;margin-bottom:6px">1.0× Boundary: <strong class="mono">' + t.safe1x + '/80</strong> · Est. Cutoff (' + S.ixBoardAvg.toFixed(1) + ' avg): <strong class="mono">' + t.predReal.toFixed(1) + '/100</strong></div>' +
+      '<div class="muted" style="font-size:11.2px;margin-bottom:6px">1.0× Boundary: <strong class="mono">' + t.safe1x + '/80</strong> · Est. Final Cutoff (' + S.ixBoardAvg.toFixed(1) + ' avg): <strong class="mono">' + t.predReal.toFixed(1) + '/100</strong></div>' +
       '<div class="kpi-strip" style="margin-bottom:6px">' +
       '<div class="kpi-box" style="padding:6px 4px"><div class="kpi-l">Mod (16.0)</div><div class="strong mono" style="font-size:13px;color:var(--em)">' + fmt(t.nStrict) + '</div></div>' +
       '<div class="kpi-box" style="padding:6px 4px;border-color:var(--accent)"><div class="kpi-l">Typ (' + S.ixBoardAvg.toFixed(1) + ')</div><div class="strong mono" style="font-size:13.5px;color:var(--accent)">' + fmt(t.nReal) + '</div></div>' +
       '<div class="kpi-box" style="padding:6px 4px"><div class="kpi-l">High (18.5)</div><div class="strong mono" style="font-size:13px;color:var(--amb)">' + fmt(t.nLenient) + '</div></div></div>' +
       '<div style="display:flex;align-items:center;gap:8px"><span class="muted" style="font-size:10.8px;white-space:nowrap">🎚️ Board Avg: <strong class="mono" style="color:var(--accent)">' + S.ixBoardAvg.toFixed(1) + '</strong></span>' +
-      '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div></div>';
+      '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div>' +
+      whatIfHtml + '</div>';
+  }
+
+  function getIxPoolSummariesForActiveMed_() {
+    const med = S.activeMedium || 'Bengali';
+    const seen = {};
+    const list = [];
+    (S.panelRows || []).forEach(r => {
+      if (r.Medium !== med) return;
+      const k = r.Vacancy_Category + '|' + r.Vacancy_Gender;
+      if (seen[k]) return;
+      seen[k] = true;
+      const pm = getMobPoolMeta_(med, r.Vacancy_Category, r.Vacancy_Gender, Number(r.Cutoff) || r.Total, Number(r.Vacancies) || 0);
+      const estCut = +(pm.safe1x + (S.ixBoardAvg || 17.5) + pm.selShift).toFixed(1);
+      const borderNeed = Math.min(20.5, Math.max(0, +(estCut - pm.cut80).toFixed(1)));
+      list.push({ key: k, cat: r.Vacancy_Category, gen: r.Vacancy_Gender, vac: pm.vac, called: pm.called, safe1x: pm.safe1x, cut80: pm.cut80, selShift: pm.selShift, estCut, borderNeed, isUnder: pm.isUnder });
+    });
+    const ord = { GEN: 0, OBC: 1, SC: 2, ST: 3, EWS: 4, PH: 5 };
+    list.sort((a, b) => ((ord[a.cat] ?? 9) - (ord[b.cat] ?? 9)) || a.gen.localeCompare(b.gen));
+    return list;
+  }
+
+  function openIxMarksHub(tabOpt) {
+    if (tabOpt) S.ixSimTab = tabOpt;
+    const tab = S.ixSimTab || 'calc';
+    const pools = getIxPoolSummariesForActiveMed_();
+    if (!pools.length) { toast('Load an IX–X subject list first'); return; }
+    if (!S.ixSimPoolKey || !pools.some(p => p.key === S.ixSimPoolKey)) {
+      S.ixSimPoolKey = pools[0].key;
+      S.ixSimPre80 = pools[0].safe1x || 65;
+    }
+    const selPool = pools.find(p => p.key === S.ixSimPoolKey) || pools[0];
+    const subjNm = (S.activeSubject && S.activeSubject.name) ? S.activeSubject.name : 'IX–X';
+    const med = S.activeMedium || 'Bengali';
+
+    let bodyHtml = '';
+    if (tab === 'calc') {
+      const dummyRow = {
+        Medium: med,
+        Vacancy_Category: selPool.cat,
+        Vacancy_Gender: selPool.gen,
+        Candidate_Category: selPool.cat === 'GEN' ? (S.ixSimOwnCat || 'GEN') : selPool.cat,
+        Candidate_Gender: selPool.gen === 'FEMALE' ? 'FEMALE' : 'MALE',
+        Total: Number(S.ixSimPre80) || 0,
+        Cutoff: selPool.cut80,
+        Vacancies: selPool.vac,
+        SL_No: Number(S.ixSimPre80) >= selPool.safe1x ? Math.max(1, Math.round(selPool.vac * 0.75)) : Math.round(selPool.vac * 1.25),
+        Roll_No: 'SIM'
+      };
+      const simCardHtml = renderMobIxTargetCardHtml_(dummyRow);
+      const poolOpts = pools.map(p => '<option value="' + esc(p.key) + '"' + (p.key === S.ixSimPoolKey ? ' selected' : '') + '>' + esc(p.cat + ' (' + p.gen + ') · 1.0×: ' + p.safe1x + '/80') + '</option>').join('');
+      const ownCatRow = selPool.cat === 'GEN'
+        ? '<div style="margin-bottom:7px"><label class="muted" style="font-size:10.6px;display:block;margin-bottom:2px">Your Own Category (auto-checks Dual-Path Fallback if reserved in GEN)</label>' +
+          '<select onchange="APP.setIxSim(\'ownCat\',this.value)">' +
+          ['GEN','OBC','SC','ST','EWS','PH'].map(c => '<option value="' + c + '"' + (c === S.ixSimOwnCat ? ' selected' : '') + '>' + c + (c === 'GEN' ? ' (Unreserved)' : ' (Called in GEN — Dual-Path)') + '</option>').join('') +
+          '</select></div>'
+        : '';
+      bodyHtml =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">' +
+        '<span class="strong" style="font-size:12.4px">📝 Enter Your Pre-Interview Score (/80)</span>' +
+        (S.pinnedRoll ? '<button class="btn btn-sm" style="min-height:28px;padding:2px 8px;font-size:10.5px;color:var(--em)" onclick="APP.fillIxSimFromPinned()">📌 Use Pinned</button>' : '') + '</div>' +
+        '<div style="margin-bottom:7px"><label class="muted" style="font-size:10.6px;display:block;margin-bottom:2px">Interview List Pool (' + esc(med) + ')</label>' +
+        '<select onchange="APP.setIxSim(\'pool\',this.value)">' + poolOpts + '</select></div>' +
+        ownCatRow +
+        '<div style="display:flex;align-items:center;gap:8px">' +
+        '<label class="muted" style="font-size:11px;white-space:nowrap">Pre-Int (/80):</label>' +
+        '<input type="number" min="10" max="80" step="1" value="' + esc(S.ixSimPre80) + '" style="width:92px;text-align:center;font-weight:800" onchange="APP.setIxSim(\'pre80\',this.value)">' +
+        '<input type="range" min="' + Math.max(15, Math.floor(selPool.cut80 - 2)) + '" max="80" step="1" value="' + esc(S.ixSimPre80) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.setIxSim(\'pre80\',this.value)"></div></div>' +
+        '<div id="ixSimCardWrap">' + simCardHtml + '</div>';
+    } else {
+      const rowsHtml = pools.map(p => {
+        const bCol = p.borderNeed <= 15 ? 'var(--em)' : (p.borderNeed <= 18 ? 'var(--amb)' : 'var(--rose)');
+        return '<tr onclick="APP.pickIxPoolToCalc(\'' + esc(p.key) + '\')" style="cursor:pointer">' +
+          '<td><strong>' + esc(p.cat) + '</strong><div class="muted" style="font-size:9.6px">' + esc(p.gen === 'MALE/FEMALE' ? 'M/F' : 'Girls') + ' · ' + p.vac + 'v</div></td>' +
+          '<td class="num mono">' + p.cut80 + '</td>' +
+          '<td class="num mono strong" style="color:var(--accent)">' + p.safe1x + '</td>' +
+          '<td class="num mono strong" style="color:var(--em)">' + p.estCut.toFixed(1) + '</td>' +
+          '<td class="num mono strong" style="color:' + bCol + '">' + (p.borderNeed > 20 ? '>20' : p.borderNeed.toFixed(1)) + '</td></tr>';
+      }).join('');
+      bodyHtml =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:8px">' +
+        '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px">' +
+        '<span class="muted" style="font-size:11px;white-space:nowrap">🎚️ Board Avg: <strong class="mono" style="color:var(--accent)">' + S.ixBoardAvg.toFixed(1) + '/20</strong></span>' +
+        '<input type="range" min="14" max="19.5" step="0.5" value="' + S.ixBoardAvg.toFixed(1) + '" style="flex:1;min-height:22px;padding:0;border:0;background:transparent" oninput="APP.onMobIxSlider(this.value)"></div>' +
+        '<div style="overflow-x:auto"><table class="ix-cut-tbl">' +
+        '<thead><tr><th>Pool</th><th class="num">Cut/80</th><th class="num">1.0×/80</th><th class="num">Est/100</th><th class="num">Border/20</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody></table></div>' +
+        '<div class="muted" style="font-size:10.4px;margin-top:6px">👆 Tap any category row to test your score in the /20 Estimator. Calibrated to WBSSC XI–XII interview averages (17.5/20) + 1.6× tie-density shift.</div></div>';
+    }
+
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-cyan">🎯 IX–X INTERVIEW /20 HUB</span><div class="strong" style="font-size:15.2px;margin-top:3px">' + esc(subjNm) + ' (' + esc(med) + ')</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="seg-bar" style="margin-bottom:10px">' +
+      '<button class="seg-btn ' + (tab==='calc'?'active':'') + '" onclick="APP.openIxMarksHub(\'calc\')">🎯 My /20 Estimator</button>' +
+      '<button class="seg-btn ' + (tab==='cutoffs'?'active':'') + '" onclick="APP.openIxMarksHub(\'cutoffs\')">📊 All Cutoffs (/100)</button></div>' +
+      bodyHtml
+    );
   }
 
   function openCandSheet(filteredIdx) {
@@ -4029,7 +4192,36 @@ html[data-theme="sunlight"] .mob-court-top{background:#fff !important;border:2px
     onMobIxSlider(v) {
       S.ixBoardAvg = Math.min(19.5, Math.max(14.0, Number(v) || 17.5));
       const w = $('mobIxTgtWrap');
-      if (w && window.__curCand && S.section === 'IX–X') w.innerHTML = renderMobIxTargetCardHtml_(window.__curCand);
+      if (w && window.__curCand && S.section === 'IX–X') { w.innerHTML = renderMobIxTargetCardHtml_(window.__curCand); return; }
+      if ($('ixSimCardWrap') || document.querySelector('.ix-cut-tbl')) openIxMarksHub(S.ixSimTab);
+    },
+    onMobIxMyIntSlider(v) {
+      S.ixMyExpInt = Math.min(20.0, Math.max(8.0, Number(v) || 17.5));
+      const w = $('mobIxTgtWrap');
+      if (w && window.__curCand && S.section === 'IX–X') { w.innerHTML = renderMobIxTargetCardHtml_(window.__curCand); return; }
+      if ($('ixSimCardWrap')) openIxMarksHub('calc');
+    },
+    openIxMarksHub,
+    setIxSim(k, v) {
+      if (k === 'pool') S.ixSimPoolKey = v;
+      else if (k === 'ownCat') S.ixSimOwnCat = v;
+      else if (k === 'pre80') S.ixSimPre80 = Math.min(80, Math.max(10, Number(v) || 0));
+      openIxMarksHub('calc');
+    },
+    pickIxPoolToCalc(poolKey) {
+      S.ixSimPoolKey = poolKey;
+      const pools = getIxPoolSummariesForActiveMed_();
+      const found = pools.find(p => p.key === poolKey);
+      if (found) S.ixSimPre80 = found.safe1x;
+      openIxMarksHub('calc');
+    },
+    fillIxSimFromPinned() {
+      const r = (S.panelRows || []).find(x => x.Roll_No === S.pinnedRoll);
+      if (!r) { toast('Pinned roll not in current subject'); return; }
+      S.ixSimPoolKey = r.Vacancy_Category + '|' + r.Vacancy_Gender;
+      S.ixSimOwnCat = r.Candidate_Category || 'GEN';
+      S.ixSimPre80 = r.Total;
+      openIxMarksHub('calc');
     },
     openProPass: openProPassSheet, openRadarSheet, openPulseSheet, openAlertSheet,
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
