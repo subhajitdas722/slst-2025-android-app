@@ -507,7 +507,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v11.7.0 🏛️ SC Order 78751 (01 Feb) + Smart PIN/District</div>
+    <div class="sp-ver">v11.7.1 🔊 Uninterrupted Audio Fix + SC Order 78751</div>
   </div>
 
   <main id="homeView"></main>
@@ -985,14 +985,86 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     return best;
   }
 
+  let __mobSpeechKeepAlive = null;
+  let __mobSpeechStallT = null;
+  let __mobWakeLock = null;
+
+  function acquireMobWakeLock_() {
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request && !__mobWakeLock) {
+        navigator.wakeLock.request('screen').then(wl => {
+          __mobWakeLock = wl;
+          wl.addEventListener('release', () => { __mobWakeLock = null; });
+        }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+  function releaseMobWakeLock_() {
+    try { if (__mobWakeLock) { __mobWakeLock.release().catch(() => {}); __mobWakeLock = null; } } catch (e) {}
+  }
+  function startMobSpeechKeepAlive_() {
+    stopMobSpeechKeepAlive_();
+    __mobSpeechKeepAlive = setInterval(() => {
+      try {
+        if (window.speechSynthesis && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        }
+      } catch (e) {}
+    }, 9000);
+  }
+  function stopMobSpeechKeepAlive_() {
+    if (__mobSpeechKeepAlive) { clearInterval(__mobSpeechKeepAlive); __mobSpeechKeepAlive = null; }
+    if (__mobSpeechStallT) { clearTimeout(__mobSpeechStallT); __mobSpeechStallT = null; }
+  }
+
+  function splitMobVoiceChunks_(txt, maxLen) {
+    const lim = maxLen || 125;
+    const norm = String(txt || '').replace(/B\.Ed\./gi, 'বি এড').replace(/\s+/g, ' ').trim();
+    if (!norm) return [];
+    if (norm.length <= lim) return [norm];
+    const parts = norm.replace(/([।.?!])\s*/g, '$1|S|').split('|S|').map(s => s.trim()).filter(Boolean);
+    const out = [];
+    let buf = '';
+    parts.forEach(p => {
+      if ((buf + (buf ? ' ' : '') + p).length <= lim) {
+        buf = buf ? (buf + ' ' + p) : p;
+      } else {
+        if (buf) out.push(buf);
+        if (p.length > lim) {
+          const subs = p.split(/[,;—–]\s*/).map(x => x.trim()).filter(Boolean);
+          let sb = '';
+          subs.forEach(sub => {
+            if ((sb + (sb ? ', ' : '') + sub).length <= lim) sb = sb ? (sb + ', ' + sub) : sub;
+            else {
+              if (sb) out.push(sb);
+              if (sub.length > lim) { for (let k = 0; k < sub.length; k += lim) out.push(sub.slice(k, k + lim)); sb = ''; }
+              else sb = sub;
+            }
+          });
+          buf = sb;
+        } else {
+          buf = p;
+        }
+      }
+    });
+    if (buf) out.push(buf);
+    return out.length ? out : [norm.slice(0, lim)];
+  }
+
   function stopAllVoice() {
     S.voiceReqId++;
     S.audioPlaying = false;
     S.audioLoading = false;
     S.speakingChatIdx = -1;
+    stopMobSpeechKeepAlive_();
+    releaseMobWakeLock_();
+    window.__mobActiveUtter = null;
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     try {
       if (S.activeVoiceAudio) {
+        S.activeVoiceAudio.onended = null;
+        S.activeVoiceAudio.onerror = null;
         S.activeVoiceAudio.pause();
         S.activeVoiceAudio.currentTime = 0;
         S.activeVoiceAudio = null;
@@ -1007,9 +1079,30 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     if ($('aiChatFeed')) $('aiChatFeed').innerHTML = renderChatFeedHtml();
   }
 
+  function fetchMobNeuralChunk_(chunkTxt, persona) {
+    const cacheKey = persona + '|' + chunkTxt;
+    if (S.neuralCache[cacheKey]) return Promise.resolve({ ok: true, url: S.neuralCache[cacheKey], tag: persona + ' (Cached)' });
+    const langHint = /[\u0980-\u09FF]/.test(chunkTxt) ? 'bn-IN' : 'en-IN';
+    return rpc('generateSubhaNeuralVoice', [{
+      text: chunkTxt,
+      voiceName: persona,
+      langHint: langHint,
+      adminPass: S.adminPass || '',
+      aiPass: S.aiPass || '',
+      deviceId: S.devId
+    }]).then(res => {
+      if (res && res.ok && res.audioBase64) {
+        const wavUrl = pcmBase64ToWavUrl_(res.audioBase64, res.mimeType);
+        S.neuralCache[cacheKey] = wavUrl;
+        return { ok: true, url: wavUrl, tag: (res.voiceName || persona) + (res.cached ? ' · Cached' : ' · Studio') };
+      }
+      return { ok: false };
+    }).catch(() => ({ ok: false }));
+  }
+
   function playNeuralVoice(rawText, opts) {
     const o = opts || {};
-    const cleaned = cleanSpokenText_(rawText).slice(0, 720);
+    const cleaned = cleanSpokenText_(rawText).slice(0, 3000);
     if (!cleaned) return;
     if (o.chatIdx != null && S.speakingChatIdx === o.chatIdx) {
       stopAllVoice();
@@ -1018,6 +1111,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     stopAllVoice();
     const reqId = ++S.voiceReqId;
     S.speakingChatIdx = (o.chatIdx != null) ? o.chatIdx : -99;
+    if (o.isChapter) S.audioPlaying = true;
     if ($('aiChatFeed')) $('aiChatFeed').innerHTML = renderChatFeedHtml();
 
     const persona = S.voicePersona || 'Kore';
@@ -1025,54 +1119,51 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     const cloudOk = persona !== 'browser' && (!S.aiStatus || S.aiStatus.cloudReady !== false);
 
     if (!cloudOk) {
-      speakFallback(cleaned, label, reqId);
+      speakFallback(cleaned, label, reqId, o.onComplete);
       return;
     }
 
-    const cacheKey = persona + '|' + cleaned;
-    const playUrl = (wavUrl, modelTag) => {
-      if (reqId !== S.voiceReqId) return;
-      try {
-        const audio = new Audio(wavUrl);
-        audio.playbackRate = Number(o.rate || 1);
-        S.activeVoiceAudio = audio;
-        setMiniVoiceBar_(true, '🔊 ' + label, 'Studio Human Neural Voice · ' + (modelTag || persona));
-        audio.onended = () => { if (reqId === S.voiceReqId) stopAllVoice(); };
-        audio.onerror = () => { if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId); };
-        audio.play().catch(() => {
-          if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId);
-        });
-      } catch (e) {
-        if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId);
-      }
+    const chunks = splitMobVoiceChunks_(cleaned, 460);
+    const prefetched = {};
+    const getC = idx => {
+      if (!prefetched[idx]) prefetched[idx] = fetchMobNeuralChunk_(chunks[idx], persona);
+      return prefetched[idx];
     };
 
-    if (S.neuralCache[cacheKey]) {
-      playUrl(S.neuralCache[cacheKey], persona + ' (Instant Cache)');
-      return;
-    }
-
-    setMiniVoiceBar_(true, '🎙️ Generating Human Voice…', persona + ' · Gemini Studio Neural TTS');
-    const langHint = /[\u0980-\u09FF]/.test(cleaned) ? 'bn-IN' : 'en-IN';
-    rpc('generateSubhaNeuralVoice', [{
-      text: cleaned,
-      voiceName: persona,
-      langHint: langHint,
-      adminPass: S.adminPass || '',
-      aiPass: S.aiPass || '',
-      deviceId: S.devId
-    }]).then(res => {
+    const playChunkIdx = idx => {
       if (reqId !== S.voiceReqId) return;
-      if (res && res.ok && res.audioBase64) {
-        const wavUrl = pcmBase64ToWavUrl_(res.audioBase64, res.mimeType);
-        S.neuralCache[cacheKey] = wavUrl;
-        playUrl(wavUrl, (res.voiceName || persona) + (res.cached ? ' · Cached' : ' · Studio'));
-      } else {
-        speakFallback(cleaned, label, reqId);
+      if (idx >= chunks.length) {
+        const doneCb = o.onComplete;
+        stopAllVoice();
+        if (typeof doneCb === 'function') doneCb();
+        return;
       }
-    }).catch(() => {
-      if (reqId === S.voiceReqId) speakFallback(cleaned, label, reqId);
-    });
+      if (idx + 1 < chunks.length) getC(idx + 1);
+      if (idx === 0) setMiniVoiceBar_(true, '🎙️ Generating Human Voice…', persona + ' · Gemini Studio Neural TTS');
+      getC(idx).then(res => {
+        if (reqId !== S.voiceReqId) return;
+        if (!res || !res.ok || !res.url) {
+          speakFallback(chunks.slice(idx).join(' '), label, reqId, o.onComplete);
+          return;
+        }
+        try {
+          const audio = new Audio(res.url);
+          audio.playbackRate = Number(o.rate || 1);
+          S.activeVoiceAudio = audio;
+          acquireMobWakeLock_();
+          const partLbl = chunks.length > 1 ? (' (' + (idx + 1) + '/' + chunks.length + ')') : '';
+          setMiniVoiceBar_(true, '🔊 ' + label + partLbl, 'Studio Human Neural Voice · ' + (res.tag || persona));
+          audio.onended = () => { if (reqId === S.voiceReqId) playChunkIdx(idx + 1); };
+          audio.onerror = () => { if (reqId === S.voiceReqId) speakFallback(chunks.slice(idx).join(' '), label, reqId, o.onComplete); };
+          audio.play().catch(() => {
+            if (reqId === S.voiceReqId) speakFallback(chunks.slice(idx).join(' '), label, reqId, o.onComplete);
+          });
+        } catch (e) {
+          if (reqId === S.voiceReqId) speakFallback(chunks.slice(idx).join(' '), label, reqId, o.onComplete);
+        }
+      });
+    };
+    playChunkIdx(0);
   }
 
   function fetchStudioChapterAudio_(chId) {
@@ -1665,7 +1756,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.7.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.7.1</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -3808,8 +3899,8 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     if (el && cached) {
       S.audioEl = el;
       el.playbackRate = S.audioSpeed || 1;
-      el.onplay = () => { S.audioPlaying = true; updateMediaSession_(ch); setMiniVoiceBar_(true, '🎧 ' + ch.short, 'IX–X Studio Human Voice'); };
-      el.onpause = () => { if (!el.ended) { S.audioPlaying = false; setMiniVoiceBar_(false); } };
+      el.onplay = () => { S.audioPlaying = true; acquireMobWakeLock_(); updateMediaSession_(ch); setMiniVoiceBar_(true, '🎧 ' + ch.short, 'IX–X Studio Human Voice'); };
+      el.onpause = () => { if (!el.ended) { S.audioPlaying = false; releaseMobWakeLock_(); setMiniVoiceBar_(false); } };
       el.onended = () => {
         S.audioPlaying = false;
         setMiniVoiceBar_(false);
@@ -6900,13 +6991,13 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
               }
             }).catch(() => {
               S.audioPlaying = false;
-              playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed });
+              playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed, isChapter: true, onComplete: () => { if (S.audioAutoNext && S.audioIdx + 1 < S.audioChapters.length) { S.audioIdx++; renderSectionView(); setTimeout(() => APP.toggleAudioPlay(), 160); } else if (S.tab === 'audio') { renderSectionView(); } } });
             });
           } else {
-            playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed });
+            playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed, isChapter: true, onComplete: () => { if (S.audioAutoNext && S.audioIdx + 1 < S.audioChapters.length) { S.audioIdx++; renderSectionView(); setTimeout(() => APP.toggleAudioPlay(), 160); } else if (S.tab === 'audio') { renderSectionView(); } } });
           }
         } else {
-          playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed });
+          playNeuralVoice(ch.text, { label: ch.short, rate: S.audioSpeed, isChapter: true, onComplete: () => { if (S.audioAutoNext && S.audioIdx + 1 < S.audioChapters.length) { S.audioIdx++; renderSectionView(); setTimeout(() => APP.toggleAudioPlay(), 160); } else if (S.tab === 'audio') { renderSectionView(); } } });
         }
       });
     },
@@ -7106,18 +7197,53 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     }
   };
 
-  function speakFallback(text, label, reqId) {
-    if (!window.speechSynthesis) { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); toast('Audio unavailable'); return; }
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+  function speakFallback(text, label, reqId, onComplete) {
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      stopAllVoice();
+      if (S.tab === 'audio') renderSectionView();
+      toast('Audio unavailable on this device');
+      return;
+    }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const myReq = reqId || (++S.voiceReqId);
+    const chunks = splitMobVoiceChunks_(text, 125);
+    if (!chunks.length) { stopAllVoice(); return; }
     const bestV = pickBestBrowserVoice_(text);
-    if (bestV) { u.voice = bestV; u.lang = bestV.lang; }
-    else { u.lang = /[ঀ-৿]/.test(text) ? 'bn-IN' : 'en-IN'; }
-    u.rate = S.audioSpeed || 1;
-    setMiniVoiceBar_(true, '🔊 ' + (label || 'Speaking'), bestV ? ('Device Voice · ' + bestV.name.slice(0, 26)) : 'Device Offline Voice');
-    u.onend = () => { if (!reqId || reqId === S.voiceReqId) { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); } };
-    u.onerror = () => { if (!reqId || reqId === S.voiceReqId) { stopAllVoice(); if (S.tab === 'audio') renderSectionView(); } };
-    window.speechSynthesis.speak(u);
+    const isBn = /[\u0980-\u09FF]/.test(text);
+    acquireMobWakeLock_();
+    startMobSpeechKeepAlive_();
+    let idx = 0;
+    const speakNextChunk = () => {
+      if (myReq !== S.voiceReqId) return;
+      if (idx >= chunks.length) {
+        stopAllVoice();
+        if (typeof onComplete === 'function') onComplete();
+        else if (S.tab === 'audio') renderSectionView();
+        return;
+      }
+      const piece = chunks[idx++];
+      const u = new SpeechSynthesisUtterance(piece);
+      window.__mobActiveUtter = u;
+      if (bestV) { u.voice = bestV; u.lang = bestV.lang; }
+      else { u.lang = isBn ? 'bn-IN' : 'en-IN'; }
+      u.rate = S.audioSpeed || 1;
+      u.pitch = 1.0;
+      const partTag = chunks.length > 1 ? (' (' + idx + '/' + chunks.length + ')') : '';
+      setMiniVoiceBar_(true, '🔊 ' + (label || 'Speaking') + partTag, bestV ? ('Device Voice · ' + bestV.name.slice(0, 24)) : 'Device Offline Voice');
+      let moved = false;
+      const adv = () => {
+        if (moved || myReq !== S.voiceReqId) return;
+        moved = true;
+        if (__mobSpeechStallT) { clearTimeout(__mobSpeechStallT); __mobSpeechStallT = null; }
+        setTimeout(speakNextChunk, 60);
+      };
+      u.onend = adv;
+      u.onerror = adv;
+      const maxWaitMs = Math.max(12000, Math.min(35000, piece.length * 195));
+      __mobSpeechStallT = setTimeout(adv, maxWaitMs);
+      try { window.speechSynthesis.speak(u); } catch (e) { adv(); }
+    };
+    setTimeout(speakNextChunk, 60);
   }
 })();
 
