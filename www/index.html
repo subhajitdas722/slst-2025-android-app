@@ -496,6 +496,13 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 .mzo-card{border-radius:17px;padding:11px 12px;border:1.3px solid rgba(56,189,248,0.44);background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(99,102,241,0.08) 58%,var(--card));box-shadow:var(--shadow)}
 .mzo-pop{margin-top:9px;padding:11px 12px;border-radius:14px;border:1.5px solid rgba(52,211,153,0.62);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card2))}
 
+
+.m12-cockpit{border-radius:18px;padding:12px 13px;border:1.4px solid rgba(56,189,248,0.48);background:linear-gradient(140deg,rgba(14,165,233,0.14),rgba(99,102,241,0.09) 56%,var(--card));box-shadow:var(--shadow)}
+.m12-ring{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--em) calc(var(--pct,40) * 1%), rgba(148,163,184,0.22) 0);flex-shrink:0}
+.m12-ring-in{width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:10.8px;font-weight:900;color:var(--em)}
+.m12-cd-rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-top:8px;scrollbar-width:none}
+.m12-cd-rail::-webkit-scrollbar{display:none}
+.m12-cd-pill{flex-shrink:0;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:700;background:var(--card2);border:1px solid var(--border);cursor:pointer;white-space:nowrap}
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -507,7 +514,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v11.9.0 🧠 Admin User Intelligence & Duplicate Analyzer</div>
+    <div class="sp-ver">v12.0.0 ✨ AI Mission Cockpit, Smart Omnibox & Decision Lab</div>
   </div>
 
   <main id="homeView"></main>
@@ -755,6 +762,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     aiPass: lsGet_('slst_ai_pass_v1') || lsGet_('phy_ai_pass_v1') || '',
     adminPass: lsGet_('slst_mob_admin_pass') || '',
     adminData: null,
+    smartBrief: null, smartBriefKey: '', simTab: 'salary', simDa: 18, simKmFar: 45, simKmNear: 12, simWr: 52, simAcad: 9, simExp: 0, simDemo: 8, simViva: 8,
     adminTab: 'stats', admLocQ: '', admLocQuick: 'ALL',
     
     adminLoading: false,
@@ -1567,6 +1575,148 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       .catch(() => setTimeout(() => closeSplash(), 600));
   }
 
+
+  function mobDaysLeft_(iso) {
+    const t = new Date(iso + 'T00:00:00+05:30').getTime();
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    return Math.ceil((t - now.getTime()) / 86400000);
+  }
+
+  function mobBumpStreak_() {
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      const raw = JSON.parse(lsGet_('slst_m12_streak', '{}') || '{}');
+      if (raw.last === today) return raw.days || 1;
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      const next = (raw.last === yest) ? ((raw.days || 1) + 1) : 1;
+      lsSet_('slst_m12_streak', JSON.stringify({ last: today, days: next }));
+      return next;
+    } catch (e) { return 1; }
+  }
+
+  function fetchMobSmartBrief_() {
+    const p = S.userProfile || {};
+    const rl = p.rollNo || (S.pinned && S.pinned.Roll_No) || '';
+    const nm = p.fullName || (S.pinned && S.pinned.Name) || '';
+    const pin = p.homePin || '';
+    const key = (rl || nm) + '|' + pin;
+    if ((!rl && !nm && !pin) || S.smartBriefKey === key) return;
+    S.smartBriefKey = key;
+    rpc('getSmartCandidateBrief', [{ rollNo: rl, fullName: nm, homePin: pin, homeDistrict: p.homeDistrict || '', zone: S.selectedZone || p.zone || '', subject: p.subject || '' }]).then(res => {
+      if (res && res.ok) {
+        S.smartBrief = res;
+        if (!S.section) renderHome();
+      }
+    }).catch(() => {});
+  }
+
+  function renderMobCockpitCard_(bn) {
+    const p = S.userProfile || {};
+    const nm = p.fullName || (S.pinned && S.pinned.Name) || '';
+    const rl = p.rollNo || (S.pinned && S.pinned.Roll_No) || '';
+    const pin = p.homePin || '';
+    const z = S.selectedZone || p.zone || (/^[1-5]/.test(rl) ? rl.charAt(0) : '');
+    const br = S.smartBrief;
+    const streak = mobBumpStreak_();
+    let score = 15;
+    if (nm) score += 15;
+    if (rl) score += 20;
+    if (z || pin) score += 15;
+    if (S.p1Top15 && S.p1Top15.length >= 5) score += 20; else if (S.p1Top15 && S.p1Top15.length) score += 10;
+    if (Object.keys(S.oexPrAns || {}).length || streak >= 2) score += 15;
+    score = Math.min(100, score);
+
+    const sels = (br && Array.isArray(br.selections) && br.selections.length)
+      ? '<div style="display:flex;gap:4px;flex-wrap:wrap;margin:5px 0">' + br.selections.map(s => '<span class="pill p-em" style="font-size:9px">✅ ' + esc(s.section) + (s.score ? (' · ' + s.score + '/' + s.maxScore) : '') + '</span>').join('') + '</div>'
+      : '';
+    const nearTag = (br && br.nearbyP1Count > 0)
+      ? '<span class="pill p-cyan" style="font-size:9px;cursor:pointer" onclick="APP.enter(\'XI–XII\',\'p1schools\')">🏫 ' + br.nearbyP1Count + ' Schools ≤25km</span>'
+      : '';
+    const adv = (br && (bn ? br.advisoryBn : br.advisoryEn)) || (bn ? '⏸️ SC অর্ডার 78751/2026 ও Memo 2406-এ XI–XII স্থগিত (০১ ফেব্রু) · ✅ IX–X ইন্টারভিউ যথারীতি চলছে!' : '⏸️ XI–XII stayed till 01 Feb (SC 78751 + Memo 2406) · ✅ IX–X Interviews ON!');
+
+    const dSc = mobDaysLeft_('2027-02-01'), dOmr = mobDaysLeft_('2027-01-13'), dClk = mobDaysLeft_('2026-12-26'), dEnd = mobDaysLeft_('2027-05-31');
+    return '<div class="m12-cockpit">' +
+      '<div style="display:flex;align-items:center;gap:10px">' +
+      '<div class="m12-ring" style="--pct:' + score + '"><div class="m12-ring-in mono">' + score + '%</div></div>' +
+      '<div style="min-width:0;flex:1">' +
+      '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">' +
+      '<span class="strong" style="font-size:13.4px">' + (nm ? esc(nm) : (bn ? '🧠 স্মার্ট মিশন ককপিট' : '🧠 Smart Mission Cockpit')) + '</span>' +
+      '<span class="pill p-amb" style="font-size:8.8px">🔥 ' + streak + 'd</span>' + nearTag + '</div>' +
+      (rl ? ('<div class="mono muted" style="font-size:10.3px">' + esc(rl) + (z && ZONE_MAP[z] ? (' · ' + esc(ZONE_MAP[z].name)) : '') + '</div>') : '') +
+      '</div></div>' +
+      sels +
+      '<div style="font-size:11.2px;line-height:1.45;margin:6px 0 8px;padding:7px 9px;border-radius:10px;background:var(--card2);border-left:3px solid var(--em)">' + esc(adv) + '</div>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+      '<button class="btn btn-primary btn-sm" style="flex:1;min-height:32px;font-size:10.8px" onclick="APP.openDecisionLabSheet(\'salary\')">🎯 Decision Simulator</button>' +
+      '<button class="btn btn-sm" style="min-height:32px;font-size:10.8px;color:var(--rose)" onclick="APP.openNotice2406Sheet()">🏛️ SC 78751</button>' +
+      '<button class="btn btn-em btn-sm" style="min-height:32px;font-size:10.8px" onclick="APP.openUpcomingExamsSheet()">📚 7 Exams</button></div>' +
+      '<div class="m12-cd-rail">' +
+      '<span class="m12-cd-pill" onclick="APP.openCourtSheet(\'cases\')">🏛️ SC 01 Feb: <strong style="color:var(--rose)">' + Math.max(0, dSc) + 'd</strong></span>' +
+      '<span class="m12-cd-pill" onclick="APP.openCourtSheet(\'cases\')">⚖️ OMR 13 Jan: <strong style="color:var(--amb)">' + Math.max(0, dOmr) + 'd</strong></span>' +
+      '<span class="m12-cd-pill" onclick="APP.openUpcomingExamsSheet(\'exams\')">📝 Clerkship: <strong style="color:var(--accent)">' + (dClk > 0 ? (dClk + 'd') : 'LIVE') + '</strong></span>' +
+      '<span class="m12-cd-pill" onclick="APP.openDecisionLabSheet(\'countdown\')">🏁 31 May: <strong style="color:var(--em)">' + Math.max(0, dEnd) + 'd</strong></span>' +
+      '</div></div>';
+  }
+
+  function openDecisionLabSheet(tabOpt) {
+    if (tabOpt) S.simTab = tabOpt;
+    const tab = S.simTab || 'salary';
+    let body = '';
+    if (tab === 'salary') {
+      const calc = (basic, km) => {
+        const gross = basic + Math.round(basic * S.simDa / 100) + Math.round(basic * 0.12) + 500;
+        const inHand = gross - Math.round(basic * 0.06) - (gross > 40000 ? 200 : 150);
+        const comm = Math.round(km * 2 * 22 * 2.6 + (km > 35 ? 4500 : 0));
+        return { gross, inHand, comm, net: inHand - comm };
+      };
+      const xi = calc(42600, S.simKmFar), ix = calc(33400, S.simKmNear), clk = calc(22700, S.simKmNear);
+      const diff = xi.net - ix.net;
+      body =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:8px;font-size:11.2px">' +
+        '<div>DA %: <strong class="mono">' + S.simDa + '%</strong><input type="range" min="14" max="55" value="' + S.simDa + '" oninput="APP.mobUpdSim(\'simDa\',this.value)" style="width:100%"></div>' +
+        '<div>Far XI–XII Dist: <strong class="mono">' + S.simKmFar + ' km</strong><input type="range" min="5" max="150" value="' + S.simKmFar + '" oninput="APP.mobUpdSim(\'simKmFar\',this.value)" style="width:100%"></div>' +
+        '<div>Nearby IX–X / Clerk Dist: <strong class="mono">' + S.simKmNear + ' km</strong><input type="range" min="2" max="60" value="' + S.simKmNear + '" oninput="APP.mobUpdSim(\'simKmNear\',this.value)" style="width:100%"></div></div>' +
+        '<div class="adm-stat-grid">' +
+        '<div class="kpi-box"><div class="kpi-l">XI–XII Net</div><div class="kpi-v mono" style="font-size:13.5px;color:var(--em)">₹' + xi.net.toLocaleString('en-IN') + '</div><div class="kpi-s">Gross ₹' + xi.gross.toLocaleString('en-IN') + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">IX–X Net</div><div class="kpi-v mono" style="font-size:13.5px;color:var(--accent)">₹' + ix.net.toLocaleString('en-IN') + '</div><div class="kpi-s">Gross ₹' + ix.gross.toLocaleString('en-IN') + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Clerk Net</div><div class="kpi-v mono" style="font-size:13.5px;color:var(--vio)">₹' + clk.net.toLocaleString('en-IN') + '</div><div class="kpi-s">Level 6</div></div></div>' +
+        '<div class="card" style="background:var(--em-bg);border-color:rgba(52,211,153,0.5);padding:10px;font-size:11.6px"><strong>🧠 Smart Verdict:</strong> ' +
+        (diff >= 0 ? ('Far XI–XII leads by +₹' + diff.toLocaleString('en-IN') + '/mo (+₹' + (diff * 12).toLocaleString('en-IN') + '/yr) + higher Level 14 pension.') : ('Nearby IX–X saves +₹' + Math.abs(diff).toLocaleString('en-IN') + '/mo net cash after travel/rent!')) + '</div>';
+    } else if (tab === 'ixmerit') {
+      const pre = S.simWr + S.simAcad + S.simExp, iv = S.simDemo + S.simViva, tot = pre + iv;
+      body =
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:8px;font-size:11.2px">' +
+        '<div>Written (/60): <strong class="mono">' + S.simWr + '</strong><input type="range" min="25" max="60" value="' + S.simWr + '" oninput="APP.mobUpdSim(\'simWr\',this.value)" style="width:100%"></div>' +
+        '<div>Academic (/10): <strong class="mono">' + S.simAcad + '</strong><input type="range" min="4" max="10" value="' + S.simAcad + '" oninput="APP.mobUpdSim(\'simAcad\',this.value)" style="width:100%"></div>' +
+        '<div>Experience (/10): <strong class="mono">' + S.simExp + '</strong><input type="range" min="0" max="10" value="' + S.simExp + '" oninput="APP.mobUpdSim(\'simExp\',this.value)" style="width:100%"></div>' +
+        '<div>Lecture Demo (/10): <strong class="mono">' + S.simDemo + '</strong><input type="range" min="0" max="10" value="' + S.simDemo + '" oninput="APP.mobUpdSim(\'simDemo\',this.value)" style="width:100%"></div>' +
+        '<div>Interview Viva (/10): <strong class="mono">' + S.simViva + '</strong><input type="range" min="0" max="10" value="' + S.simViva + '" oninput="APP.mobUpdSim(\'simViva\',this.value)" style="width:100%"></div></div>' +
+        '<div class="adm-stat-grid">' +
+        '<div class="kpi-box"><div class="kpi-l">Pre-Int</div><div class="kpi-v mono" style="font-size:16px;color:var(--accent)">' + pre + '/80</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Demo+Viva</div><div class="kpi-v mono" style="font-size:16px;color:var(--amb)">' + iv + '/20</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Final Merit</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + tot + '/100</div></div></div>';
+    } else {
+      const evs = [
+        ['📝 WBPSC Clerkship Part-I', '2026-12-26', 'Offline OMR (3 Shifts)'],
+        ['⚖️ HC OMR & Prabir Midya', '2027-01-13', 'Calcutta HC · Justice Sinha'],
+        ['⚖️ HC 10-Mark Rules Case', '2027-01-15', 'WPA 12434/2025 · 2:00 PM'],
+        ['🏛️ SC Contempt Stay Review', '2027-02-01', 'Diary No. 78751/2026'],
+        ['🏁 Final SC SLST Deadline', '2027-05-31', 'Civil Appeal 4800/2025']
+      ];
+      body = evs.map(([t, iso, sub]) => {
+        const dl = mobDaysLeft_(iso);
+        return '<div class="adm-row" style="display:flex;justify-content:space-between;align-items:center;gap:6px"><div><strong>' + esc(t) + '</strong><div class="muted" style="font-size:10.3px">' + esc(iso + ' · ' + sub) + '</div></div><span class="pill ' + (dl<=15?'p-amb':'p-em') + ' mono">' + (dl>0?(dl+'d'):'LIVE') + '</span></div>';
+      }).join('');
+    }
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-vio">🎯 SMART DECISION LAB</span><div class="strong" style="font-size:15.5px;margin-top:3px">Salary, Merit &amp; Countdowns</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="seg-bar" style="margin-bottom:10px">' +
+      '<button class="seg-btn ' + (tab==='salary'?'active':'') + '" onclick="APP.openDecisionLabSheet(\'salary\')">💰 Salary ROI</button>' +
+      '<button class="seg-btn ' + (tab==='ixmerit'?'active':'') + '" onclick="APP.openDecisionLabSheet(\'ixmerit\')">🎯 /100 Merit</button>' +
+      '<button class="seg-btn ' + (tab==='countdown'?'active':'') + '" onclick="APP.openDecisionLabSheet(\'countdown\')">⏳ Dates</button></div>' + body
+    );
+  }
+
   function renderHome() {
     const bn = S.lang === 'bn';
     const live = S.subjects.filter(s => s.status === 'LIVE');
@@ -1619,7 +1769,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
           <span class="pill p-cyan" style="font-size:9.3px">4-EXAM INSTANT SEARCH</span>
         </div>
         <div class="hm-search-row">
-          <input id="hmUnivInp" placeholder="${bn ? 'যেকোনো রোল নম্বর বা নাম লিখুন (XI–XII / IX–X / Gr C & D)…' : 'Enter any Roll No. or Name across all 4 exams…'}" onkeydown="if(event.key==='Enter')APP.runHomeQuickSearch()">
+          <input id="hmUnivInp" placeholder="${bn ? 'রোল, নাম, পিনকোড (7xxxxx) বা লিখুন salary / court / typing / tet…' : 'Roll, Name, PIN (7xxxxx), or salary / court / typing / tet…'}" onkeydown="if(event.key==='Enter')APP.runHomeQuickSearch()">
           <button class="btn btn-primary btn-sm" style="min-height:42px;padding:0 14px" onclick="APP.runHomeQuickSearch()">🔍</button>
         </div>
       </div>
@@ -1653,50 +1803,9 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         return '<div class="mzo-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="strong" style="font-size:12.4px">📍 ' + (bn ? 'আপনার রিজিওনাল জোন বেছে নিন' : 'Select Your Regional Zone') + '</span>' + (curZ && ZONE_MAP[curZ] ? '<span class="pill p-cyan" style="font-size:9.5px">' + esc(ZONE_MAP[curZ].name) + '</span>' : '') + '</div><div class="rail">' + zBtns + '</div>' + savedLine + popHtml + '</div>';
       })()}
 
-      <div class="sc-stay-hero">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
-          <span class="mct-pill">🏛️ ${bn ? 'SC অর্ডার 78751/2026 + WBSSC ২৪০৬' : 'SC ORDER 78751/2026 + MEMO 2406'}</span>
-          <span class="pill p-em" style="font-size:9.3px">✅ ${bn ? 'IX–X ইন্টারভিউ চলছে' : 'IX–X INTERVIEWS ON'}</span>
-        </div>
-        <div class="strong" style="font-size:13.8px;margin-top:6px;line-height:1.38">
-          ${bn ? 'XI–XII কাউন্সেলিং ০১ ফেব্রু ২০২৭ পর্যন্ত স্থগিত (SC অর্ডার ও WBSSC নোটিশ ২৪০৬) · ✅ IX–X ইন্টারভিউ যথারীতি চলছে!' : 'Class XI–XII Counselling Stayed till 01 Feb 2027 (SC Order 78751 + WBSSC Memo 2406) · ✅ Class IX–X Interviews ON!'}
-        </div>
-        <div class="sc-stat-grid">
-          <div class="sc-stat-pill" style="border-color:rgba(244,63,94,0.55)"><strong>🏛️ ${bn ? 'SC অর্ডার (১৬ ডিসে)' : 'SC Order (16 Dec)'}</strong><div class="muted">${bn ? '২০১৬ OBC-A/B-র XI–XII পদ স্থগিত · শুনানি ০১ ফেব্রু' : 'XI–XII OBC-A/B posts stayed · Next 01 Feb'}</div></div>
-          <div class="sc-stat-pill" style="border-color:rgba(52,211,153,0.62);background:var(--em-bg)"><strong>✅ ${bn ? 'IX–X ইন্টারভিউ' : 'IX–X Interviews'}</strong><div class="muted">${bn ? 'কোনো স্থগিতাদেশ নেই · যথারীতি চলছে!' : 'NO stay · Going on as scheduled!'}</div></div>
-        </div>
-        <div class="sc-adv-box" style="background:var(--em-bg);border-color:rgba(52,211,153,0.62)">
-          <strong>📜 Cont. Pet. 78751/2026 &amp; WBSSC Memo 2406:</strong>
-          ${bn ? 'বিবাদীদের ০১.০২.২০২৭-এ সশরীরে হাজিরার নির্দেশ ও Memo 2406-এ XI–XII কাউন্সেলিং স্থগিত। <strong>IX–X প্রার্থীরা নির্ধারিত সূচি অনুযায়ী ইন্টারভিউয়ে উপস্থিত হোন!</strong>' : 'Alleged contemnors summoned in person on 01.02.2027; WBSSC Memo 2406 keeps XI–XII counselling in abeyance. <strong>IX–X interviews continue as scheduled!</strong>'}
-        </div>
-        <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
-          <button class="btn btn-primary btn-sm" style="flex:1;min-height:34px;background:linear-gradient(135deg,#e11d48,#f59e0b)" onclick="APP.openNotice2406Sheet()">🏛️ ${bn ? 'SC অর্ডার ও নোটিশ' : 'SC Order &amp; 2406'}</button>
-          <button class="btn btn-sm" style="min-height:34px" onclick="APP.openCourtSheet('cases')">⚖️ ${bn ? 'মামলা' : 'Cases'}</button>
-          <a class="btn btn-em btn-sm" style="min-height:34px" target="_blank" href="https://westbengalssc.com/">🌐 WBSSC</a>
-        </div>
-      </div>
-
+      ${renderMobCockpitCard_(bn)}
       ${renderWatchlistAlertBarHtml_()}
       ${pinHtml}
-
-      <div class="hm-ticker-grid">
-        <button class="hm-tick-btn is-court" onclick="APP.openCourtSheet('cases')">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
-            <span class="pill p-rose" style="font-size:9px;padding:2px 6px">🚨 SC STAY</span>
-            <span class="muted" style="font-size:10px">9 Cases →</span>
-          </div>
-          <div class="strong" style="font-size:12px;margin-top:4px;line-height:1.3">${bn ? 'Memo 2406: XI–XII স্থগিত' : 'Memo 2406 · XI–XII Hold'}</div>
-          <div class="muted" style="font-size:10px;margin-top:1px">${bn ? 'SC ০১ ফেব্রু · ✅ IX–X চলছে' : 'SC 01 Feb · ✅ IX–X ON'}</div>
-        </button>
-        <button class="hm-tick-btn is-up" onclick="APP.openUpcomingExamsSheet()">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
-            <span class="pill p-cyan" style="font-size:9px;padding:2px 6px">🚀 UPCOMING</span>
-            <span class="muted" style="font-size:10px">${upCnt} Live →</span>
-          </div>
-          <div class="strong" style="font-size:12px;margin-top:4px;line-height:1.3">${bn ? 'আসন্ন পরীক্ষা হাব' : 'Tuition: SI · IMD · 5+'}</div>
-          <div class="muted" style="font-size:10px;margin-top:1px">50 PYQs · Theory · 2026 CA</div>
-        </button>
-      </div>
 
       <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0">
         <span class="muted strong" style="font-size:11px;text-transform:uppercase;letter-spacing:0.5px">${bn ? 'আপনার পরীক্ষার বিভাগ বেছে নিন' : 'EXAM WORKSPACES'}</span>
@@ -1776,7 +1885,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.9.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v12.0.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -1784,6 +1893,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         </div>
       </div>
     `;
+    fetchMobSmartBrief_();
   }
 
   function getSectionSubjects(sec) {
@@ -5277,7 +5387,27 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 
   function runHomeQuickSearch() {
     const q = String(($('hmUnivInp') || {}).value || '').trim();
-    if (q.length < 3) { toast('Enter at least 3 characters (Name or Roll No.)'); return; }
+    if (q.length < 2) { toast('Type Roll No, Name, WB PIN (7xxxxx), or keyword (salary/court/typing/tet)'); return; }
+    const l = q.toLowerCase();
+    if (/^7\d{5}$/.test(q)) {
+      if (!S.userProfile) S.userProfile = {};
+      S.userProfile.homePin = q;
+      APP.enter('XI–XII', 'p1schools');
+      toast('🗺️ Opening Phase-1 Schools near PIN ' + q);
+      return;
+    }
+    if (/^22\d{6}$/.test(q)) {
+      APP.enter('XI–XII', 'p1schools');
+      toast('🏫 Inspecting School Code ' + q);
+      return;
+    }
+    if (/^(sal|pay|ropa|sim|what.?if|commut)/.test(l)) { openDecisionLabSheet('salary'); return; }
+    if (/^(merit|cut|predict)/.test(l)) { openDecisionLabSheet('ixmerit'); return; }
+    if (/^(court|stay|2406|78751|omr)/.test(l)) { openCourtSheet('cases'); return; }
+    if (/^(typ|20\s*wpm|clerk|nts)/.test(l)) { APP.enter('NTS', 'prep'); return; }
+    if (/^(school\s*si|imd|tet|net|set|headmaster|clerkship|other|mcq|theory)/.test(l)) { openUpcomingExamsSheet(); return; }
+    if (/^(audio|report|demo)/.test(l)) { APP.enter('IX–X', 'audio'); return; }
+    if (q.length < 3) { toast('Enter at least 3 characters for Name / Roll search'); return; }
     openRadarSheet();
     setTimeout(() => {
       const inp = $('mRadQ');
@@ -6252,6 +6382,8 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         }
       }).catch(e => toast('⚠️ ' + e.message));
     },
+    openDecisionLabSheet(tab) { openDecisionLabSheet(tab); },
+    mobUpdSim(k, v) { S[k] = Number(v); openDecisionLabSheet(S.simTab); },
     mobExportAdminUsersCsv() {
       const ld = S.adminData && S.adminData.deviceLocations;
       if (!ld || !Array.isArray(ld.recent) || !ld.recent.length) { toast('No user records to export yet.'); return; }
