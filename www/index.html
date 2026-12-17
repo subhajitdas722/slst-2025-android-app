@@ -506,7 +506,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v11.6.1 📜 WBSSC Notice 2406 (XI–XII Abeyance · ✅ IX–X Interviews ON)</div>
+    <div class="sp-ver">v11.6.2 ⚡ Instant Boot Fix + 📜 WBSSC Notice 2406</div>
   </div>
 
   <main id="homeView"></main>
@@ -568,6 +568,8 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 
 (function WBSSC_MOBILE_APP_V10() {
   'use strict';
+  function lsGet_(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : (fb || ''); } catch (e) { return fb || ''; } }
+  function lsSet_(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   const NTS_244_POOLS       = [["C","Eastern","Bengali","GEN","MALE/FEMALE",290,889,68,74,584,155],["C","Eastern","Bengali","GEN","FEMALE",63,252,67,67,252,6],["C","Eastern","Bengali","SC","MALE/FEMALE",118,427,66,67,285,33],["C","Eastern","Bengali","SC","FEMALE",25,88,65,65,88,1],["C","Eastern","Bengali","ST","MALE/FEMALE",33,71,64,67,34,2],["C","Eastern","Bengali","ST","FEMALE",8,17,62,63,10,0],["C","Eastern","Bengali","EWS","MALE/FEMALE",56,125,66,67,86,0],["C","Eastern","Bengali","EWS","FEMALE",12,50,64,65,28,0],["C","Eastern","Bengali","OBC","MALE/FEMALE",39,130,67,67,130,0],["C","Eastern","Bengali","OBC","FEMALE",8,66,66,66,66,1],["C","Eastern","Bengali","PH","MALE/FEMALE",17,39,65,67,19,0],["C","Eastern","Bengali","PH","FEMALE",4,14,62,64,9,0],["C","Eastern","Bengali","SC(PH)","MALE/FEMALE",6,14,60,64,6,0],["C","Eastern","Bengali","SC(PH)","FEMALE",1,3,58,58,3,0],["C","Eastern","Hindi","GEN","MALE/FEMALE",11,69,66,71,48,5],["C","Eastern","Hindi","GEN","FEMALE",3,12,65,65,12,0],["C","Eastern","Hindi","SC","MALE/FEMALE",6,23,64,65,15,1],["C","Eastern","Hindi","SC","FEMALE",1,5,63,63,5,0],["C","Eastern","Hindi","ST","MALE/FEMALE",2,5,63,64,3,0],["C","Eastern","Hindi","EWS","MALE/FEMALE",3,6,63,65,1,0],["C","Eastern","Hindi","EWS","FEMALE",1,2,59,62,1,0],["C","Eastern","Hindi","OBC","MALE/FEMALE",2,4,65,65,4,0],["C","Eastern","Hindi","PH","MALE/FEMALE",1,2,61,62,1,0],["C","Eastern","Urdu","GEN","MALE/FEMALE",4,8,67,69,3,1],["C","Eastern","Urdu","SC","MALE/FEMALE",1,3,36,55,2,0],["C","Eastern","Urdu","EWS","MALE/FEMALE",1,2,54,55,1,0],["C","Northern","Bengali","GEN","MALE/FEMALE",263,1247,68,75,812,104],["C","Northern","Bengali","GEN","FEMALE",47,216,67,67,216,3],["C","Northern","Bengali","SC","MALE/FEMALE",106,428,67,67,428,8],["C","Northern","Bengali","SC","FEMALE",19,98,66,66,98,0],["C","Northern","Bengali","ST","MALE/FEMALE",30,73,64,67,31,7],["C","Northern","Bengali","ST","FEMALE",5,15,63,63,15,0],["C","Northern","Bengali","EWS","MALE/FEMALE",50,153,65,67,70,0],["C","Northern","Bengali","EWS","FEMALE",9,29,62,64,13,0],["C","Northern","Bengali","OBC","MALE/FEMALE",35,373,67,67,373,4],["C","Northern","Bengali","OBC","FEMALE",7,77,66,66,77,0],["C","Northern","Bengali","PH","MALE/FEMALE",15,44,66,67,32,0],["C","Northern","Bengali","PH","FEMALE",3,15,63,65,10,0],["C","Northern","Bengali","SC(PH)","MALE/FEMALE",5,11,64,65,9,0],["C","Northern","Bengali","SC(PH)","FEMALE",1,2,61,62,1,0],["C","Northern","Hindi","GEN","MALE/FEMALE",6,18,67,72,11,5],["C","Northern","Hindi","GEN","FEMALE",1,2,66,66,2,0],["C","Northern","Hindi","SC","MALE/FEMALE",2,7,65,65,7,0],["C","Northern","Hindi","ST","MALE/FEMALE",1,2,65,65,2,0],["C","Northern","Hindi","EWS","MALE/FEMALE",1,2,62,65,1,0],["C","Northern","Hindi","OBC","MALE/FEMALE",1,4,65,66,3,0],["C","Northern","Hindi","OBC","FEMALE",1,3,63,64,2,0],["C","Northern","Nepali","GEN","MALE/FEMALE",2,6,67,71,4,2],["C","Northern","Nepali","SC","MALE/FEMALE",2,6,64,66,3,1],["C","Northern","Nepali","OBC","MALE/FEMALE",1,2,64,65,1,0],["C","Northern","Nepali","PH","MALE/FEMALE",1,2,48,61,1,0],["C","South Eastern","Bengali","GEN","MALE/FEMALE",180,736,68,75,449,98],["C","South Eastern","Bengali","GEN","FEMALE",47,265,67,67,265,2],["C","South Eastern","Bengali","SC","MALE/FEMALE",73,194,67,67,194,4],["C","South Eastern","Bengali","SC","FEMALE",19,121,66,66,121,3],["C","South Eastern","Bengali","ST","MALE/FEMALE",21,46,63,67,17,0],["C","South Eastern","Bengali","ST","FEMALE",5,16,61,62,10,1],["C","South Eastern","Bengali","EWS","MALE/FEMALE",34,102,65,67,41,0],["C","South Eastern","Bengali","EWS","FEMALE",9,18,63,64,10,0],["C","South Eastern","Bengali","OBC","MALE/FEMALE",24,163,67,67,163,2],["C","South Eastern","Bengali","OBC","FEMALE",6,75,66,66,75,0],["C","South Eastern","Bengali","PH","MALE/FEMALE",10,23,65,67,8,0],["C","South Eastern","Bengali","PH","FEMALE",3,11,63,64,7,0],["C","South Eastern","Bengali","SC(PH)","MALE/FEMALE",3,10,63,64,5,0],["C","South Eastern","Bengali","SC(PH)","FEMALE",1,2,61,61,2,0],["C","South Eastern","Hindi","GEN","MALE/FEMALE",2,5,68,71,4,2],["C","South Eastern","Hindi","SC","MALE/FEMALE",1,3,67,67,3,1],["C","South Eastern","Hindi","ST","FEMALE",1,2,64,64,2,0],["C","South Eastern","Hindi","EWS","MALE/FEMALE",1,2,51,54,1,0],["C","South Eastern","Hindi","OBC","MALE/FEMALE",1,2,66,66,2,0],["C","South Eastern","Telugu","GEN","MALE/FEMALE",1,3,64,70,2,1],["C","South Eastern","Urdu","GEN","MALE/FEMALE",1,2,67,69,1,1],["C","Southern","Bengali","GEN","MALE/FEMALE",192,422,68,74,298,59],["C","Southern","Bengali","GEN","FEMALE",50,177,67,67,177,0],["C","Southern","Bengali","SC","MALE/FEMALE",77,381,66,67,277,10],["C","Southern","Bengali","SC","FEMALE",20,84,65,65,84,0],["C","Southern","Bengali","ST","MALE/FEMALE",22,57,62,67,20,6],["C","Southern","Bengali","ST","FEMALE",6,15,60,61,9,0],["C","Southern","Bengali","EWS","MALE/FEMALE",37,84,66,67,58,0],["C","Southern","Bengali","EWS","FEMALE",9,37,64,65,21,0],["C","Southern","Bengali","OBC","MALE/FEMALE",26,122,66,67,84,0],["C","Southern","Bengali","OBC","FEMALE",6,34,65,65,34,0],["C","Southern","Bengali","PH","MALE/FEMALE",11,27,63,67,11,0],["C","Southern","Bengali","PH","FEMALE",3,6,60,62,1,0],["C","Southern","Bengali","SC(PH)","MALE/FEMALE",4,9,58,62,2,0],["C","Southern","Bengali","SC(PH)","FEMALE",1,2,55,57,1,0],["C","Southern","Hindi","GEN","MALE/FEMALE",9,32,66,71,21,1],["C","Southern","Hindi","GEN","FEMALE",2,6,65,65,6,1],["C","Southern","Hindi","SC","MALE/FEMALE",4,15,63,65,8,1],["C","Southern","Hindi","SC","FEMALE",1,2,62,62,2,0],["C","Southern","Hindi","ST","MALE/FEMALE",1,4,64,65,3,0],["C","Southern","Hindi","EWS","MALE/FEMALE",2,6,61,63,3,0],["C","Southern","Hindi","EWS","FEMALE",1,2,55,56,1,0],["C","Southern","Hindi","OBC","MALE/FEMALE",1,2,65,65,2,0],["C","Southern","Hindi","PH","MALE/FEMALE",1,2,59,61,1,0],["C","Southern","Urdu","GEN","MALE/FEMALE",1,7,67,67,7,0],["C","Southern","Urdu","GEN","FEMALE",1,9,65,66,8,1],["C","Southern","Urdu","SC","MALE/FEMALE",1,1,29,29,1,1],["C","Southern","Urdu","EWS","FEMALE",1,1,62,62,1,0],["C","Western","Bengali","GEN","MALE/FEMALE",327,1151,68,74,763,159],["C","Western","Bengali","GEN","FEMALE",45,246,67,67,246,0],["C","Western","Bengali","SC","MALE/FEMALE",132,460,66,67,284,32],["C","Western","Bengali","SC","FEMALE",18,59,65,65,59,0],["C","Western","Bengali","ST","MALE/FEMALE",38,151,64,67,77,4],["C","Western","Bengali","ST","FEMALE",5,13,63,63,13,0],["C","Western","Bengali","EWS","MALE/FEMALE",63,203,67,67,203,0],["C","Western","Bengali","EWS","FEMALE",9,45,66,66,45,0],["C","Western","Bengali","OBC","MALE/FEMALE",44,304,67,67,304,1],["C","Western","Bengali","OBC","FEMALE",6,86,66,66,86,0],["C","Western","Bengali","PH","MALE/FEMALE",19,57,65,67,31,0],["C","Western","Bengali","PH","FEMALE",2,8,63,64,6,0],["C","Western","Bengali","SC(PH)","MALE/FEMALE",6,14,61,64,5,1],["C","Western","Bengali","SC(PH)","FEMALE",1,2,60,60,2,0],["C","Western","English","GEN","MALE/FEMALE",1,3,69,69,3,0],["C","Western","Hindi","GEN","MALE/FEMALE",2,7,66,72,4,1],["C","Western","Hindi","SC","MALE/FEMALE",1,2,62,63,1,0],["C","Western","Hindi","SC","FEMALE",1,2,58,60,1,0],["D","Eastern","Bengali","GEN","MALE/FEMALE",383,1112,40,45,896,249],["D","Eastern","Bengali","GEN","FEMALE",110,419,39,39,419,5],["D","Eastern","Bengali","SC","MALE/FEMALE",154,359,39,39,359,17],["D","Eastern","Bengali","SC","FEMALE",44,144,38,38,144,2],["D","Eastern","Bengali","ST","MALE/FEMALE",45,93,38,39,69,4],["D","Eastern","Bengali","ST","FEMALE",13,52,36,37,29,1],["D","Eastern","Bengali","EWS","MALE/FEMALE",74,234,37,39,97,0],["D","Eastern","Bengali","EWS","FEMALE",21,56,35,36,23,0],["D","Eastern","Bengali","OBC","MALE/FEMALE",51,254,39,39,254,0],["D","Eastern","Bengali","OBC","FEMALE",15,108,38,38,108,0],["D","Eastern","Bengali","PH","MALE/FEMALE",22,48,38,39,34,0],["D","Eastern","Bengali","PH","FEMALE",6,19,36,37,9,1],["D","Eastern","Bengali","SC(PH)","MALE/FEMALE",7,22,35,37,10,0],["D","Eastern","Bengali","SC(PH)","FEMALE",2,5,33,34,4,0],["D","Eastern","Hindi","GEN","MALE/FEMALE",20,90,38,44,55,6],["D","Eastern","Hindi","GEN","FEMALE",2,19,37,37,19,0],["D","Eastern","Hindi","SC","MALE/FEMALE",8,40,36,37,26,0],["D","Eastern","Hindi","ST","MALE/FEMALE",2,5,35,37,3,1],["D","Eastern","Hindi","EWS","MALE/FEMALE",3,6,35,37,1,0],["D","Eastern","Hindi","OBC","MALE/FEMALE",3,7,37,37,7,0],["D","Eastern","Hindi","OBC","FEMALE",1,4,35,36,3,0],["D","Eastern","Hindi","PH","MALE/FEMALE",1,2,37,37,2,0],["D","Eastern","Hindi","SC(PH)","MALE/FEMALE",1,2,28,34,1,0],["D","Eastern","Urdu","GEN","MALE/FEMALE",2,5,38,39,4,0],["D","Eastern","Urdu","SC","MALE/FEMALE",2,2,29,29,2,0],["D","Eastern","Urdu","EWS","MALE/FEMALE",1,1,33,33,1,0],["D","Eastern","Urdu","OBC","MALE/FEMALE",1,4,36,36,4,0],["D","Northern","Bengali","GEN","MALE/FEMALE",661,5528,40,45,5277,289],["D","Northern","Bengali","GEN","FEMALE",146,1108,39,39,1108,12],["D","Northern","Bengali","SC","MALE/FEMALE",267,1920,39,39,1920,12],["D","Northern","Bengali","SC","FEMALE",59,562,38,38,562,3],["D","Northern","Bengali","ST","MALE/FEMALE",76,195,38,39,134,5],["D","Northern","Bengali","ST","FEMALE",16,48,37,37,48,0],["D","Northern","Bengali","EWS","MALE/FEMALE",127,333,37,39,138,0],["D","Northern","Bengali","EWS","FEMALE",28,73,33,36,18,0],["D","Northern","Bengali","OBC","MALE/FEMALE",89,1187,39,39,1187,2],["D","Northern","Bengali","OBC","FEMALE",20,302,38,38,302,0],["D","Northern","Bengali","PH","MALE/FEMALE",38,148,38,39,78,0],["D","Northern","Bengali","PH","FEMALE",9,43,36,37,27,0],["D","Northern","Bengali","SC(PH)","MALE/FEMALE",13,32,36,37,16,0],["D","Northern","Bengali","SC(PH)","FEMALE",3,6,34,35,1,0],["D","Northern","Hindi","GEN","MALE/FEMALE",18,40,39,44,23,10],["D","Northern","Hindi","GEN","FEMALE",2,17,37,38,14,0],["D","Northern","Hindi","SC","MALE/FEMALE",8,16,38,38,16,0],["D","Northern","Hindi","SC","FEMALE",1,4,36,36,4,0],["D","Northern","Hindi","ST","MALE/FEMALE",2,4,38,38,4,0],["D","Northern","Hindi","EWS","MALE/FEMALE",4,9,31,36,4,0],["D","Northern","Hindi","EWS","FEMALE",1,1,15,15,1,0],["D","Northern","Hindi","OBC","MALE/FEMALE",3,7,37,38,3,0],["D","Northern","Hindi","PH","MALE/FEMALE",1,3,35,37,2,0],["D","Northern","Nepali","GEN","MALE/FEMALE",5,21,37,40,13,3],["D","Northern","Nepali","SC","MALE/FEMALE",2,4,36,36,4,0],["D","Northern","Nepali","SC","FEMALE",1,3,33,34,2,0],["D","Northern","Nepali","OBC","MALE/FEMALE",1,3,35,36,2,0],["D","Northern","Nepali","PH","MALE/FEMALE",1,2,29,33,1,0],["D","Northern","Urdu","GEN","MALE/FEMALE",3,10,36,45,5,1],["D","Northern","Urdu","SC","MALE/FEMALE",1,2,21,26,1,0],["D","Northern","Urdu","EWS","MALE/FEMALE",1,1,30,30,1,0],["D","South Eastern","Bengali","GEN","MALE/FEMALE",193,1525,40,45,1441,96],["D","South Eastern","Bengali","GEN","FEMALE",69,535,39,39,535,7],["D","South Eastern","Bengali","SC","MALE/FEMALE",78,719,39,39,719,6],["D","South Eastern","Bengali","SC","FEMALE",28,340,38,38,340,2],["D","South Eastern","Bengali","ST","MALE/FEMALE",22,62,38,39,43,8],["D","South Eastern","Bengali","ST","FEMALE",8,23,37,37,23,1],["D","South Eastern","Bengali","EWS","MALE/FEMALE",37,101,38,39,59,0],["D","South Eastern","Bengali","EWS","FEMALE",13,46,35,37,21,0],["D","South Eastern","Bengali","OBC","MALE/FEMALE",26,378,39,39,378,0],["D","South Eastern","Bengali","OBC","FEMALE",9,163,38,38,163,0],["D","South Eastern","Bengali","PH","MALE/FEMALE",11,59,38,39,41,2],["D","South Eastern","Bengali","PH","FEMALE",4,8,37,37,8,0],["D","South Eastern","Bengali","SC(PH)","MALE/FEMALE",4,13,36,37,6,0],["D","South Eastern","Bengali","SC(PH)","FEMALE",1,2,34,35,1,0],["D","South Eastern","Hindi","GEN","MALE/FEMALE",11,34,38,40,15,1],["D","South Eastern","Hindi","GEN","FEMALE",1,6,37,37,6,0],["D","South Eastern","Hindi","SC","MALE/FEMALE",5,10,36,37,7,0],["D","South Eastern","Hindi","ST","MALE/FEMALE",2,4,37,37,4,0],["D","South Eastern","Hindi","EWS","MALE/FEMALE",2,4,22,37,1,0],["D","South Eastern","Hindi","OBC","MALE/FEMALE",1,4,37,37,4,0],["D","South Eastern","Hindi","PH","MALE/FEMALE",1,2,30,35,1,0],["D","South Eastern","Urdu","GEN","MALE/FEMALE",3,7,39,41,5,2],["D","South Eastern","Urdu","GEN","FEMALE",1,2,37,37,2,0],["D","South Eastern","Urdu","OBC","MALE/FEMALE",1,2,38,38,2,0],["D","Southern","Bengali","GEN","MALE/FEMALE",260,1134,39,45,774,87],["D","Southern","Bengali","GEN","FEMALE",75,386,38,38,386,0],["D","Southern","Bengali","SC","MALE/FEMALE",104,341,38,38,341,4],["D","Southern","Bengali","SC","FEMALE",31,139,37,37,139,0],["D","Southern","Bengali","ST","MALE/FEMALE",30,75,35,38,28,7],["D","Southern","Bengali","ST","FEMALE",9,21,33,34,11,2],["D","Southern","Bengali","EWS","MALE/FEMALE",50,145,37,38,85,0],["D","Southern","Bengali","EWS","FEMALE",15,54,35,36,30,1],["D","Southern","Bengali","OBC","MALE/FEMALE",35,94,38,38,94,0],["D","Southern","Bengali","OBC","FEMALE",10,37,37,37,37,0],["D","Southern","Bengali","PH","MALE/FEMALE",15,46,35,38,18,0],["D","Southern","Bengali","PH","FEMALE",4,14,32,34,7,0],["D","Southern","Bengali","SC(PH)","MALE/FEMALE",5,14,32,34,5,0],["D","Southern","Bengali","SC(PH)","FEMALE",1,3,27,27,3,0],["D","Southern","Hindi","GEN","MALE/FEMALE",13,29,38,43,16,5],["D","Southern","Hindi","GEN","FEMALE",3,10,37,37,10,0],["D","Southern","Hindi","SC","MALE/FEMALE",5,16,36,37,14,0],["D","Southern","Hindi","SC","FEMALE",2,7,33,35,4,0],["D","Southern","Hindi","ST","MALE/FEMALE",2,8,35,36,6,0],["D","Southern","Hindi","EWS","MALE/FEMALE",3,6,35,37,3,0],["D","Southern","Hindi","OBC","MALE/FEMALE",1,3,37,37,3,0],["D","Southern","Hindi","PH","MALE/FEMALE",1,2,34,35,1,0],["D","Southern","Urdu","GEN","MALE/FEMALE",1,2,38,39,1,0],["D","Southern","Urdu","GEN","FEMALE",2,11,35,37,8,0],["D","Southern","Urdu","OBC","FEMALE",1,8,32,34,7,0],["D","Southern","Urdu","PH","MALE/FEMALE",1,2,7,32,1,0],["D","Western","Bengali","GEN","MALE/FEMALE",733,1658,40,45,1435,266],["D","Western","Bengali","GEN","FEMALE",131,592,39,39,592,3],["D","Western","Bengali","SC","MALE/FEMALE",296,1465,38,39,921,28],["D","Western","Bengali","SC","FEMALE",53,222,37,37,222,1],["D","Western","Bengali","ST","MALE/FEMALE",85,258,38,39,183,15],["D","Western","Bengali","ST","FEMALE",15,58,37,37,58,1],["D","Western","Bengali","EWS","MALE/FEMALE",141,307,39,39,307,1],["D","Western","Bengali","EWS","FEMALE",25,73,38,38,73,0],["D","Western","Bengali","OBC","MALE/FEMALE",98,605,39,39,605,2],["D","Western","Bengali","OBC","FEMALE",17,177,38,38,177,0],["D","Western","Bengali","PH","MALE/FEMALE",43,147,37,39,68,1],["D","Western","Bengali","PH","FEMALE",8,32,35,36,21,0],["D","Western","Bengali","SC(PH)","MALE/FEMALE",14,31,35,36,16,0],["D","Western","Bengali","SC(PH)","FEMALE",3,8,29,33,4,0],["D","Western","Hindi","GEN","MALE/FEMALE",4,9,39,40,8,0],["D","Western","Hindi","SC","MALE/FEMALE",1,4,38,38,4,1],["D","Western","Hindi","EWS","MALE/FEMALE",1,2,35,38,1,0],["D","Western","Hindi","OBC","MALE/FEMALE",1,3,37,38,2,0],["D","Western","Urdu","GEN","MALE/FEMALE",1,2,34,35,1,0]];
   const TYPING_PASSAGES     = [
@@ -728,8 +730,8 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
   ];
 
   const S = {
-    theme: localStorage.getItem('slst_app_theme') || 'dark',
-    lang: localStorage.getItem('slst_app_lang') || 'bn',
+    theme: lsGet_('slst_app_theme') || 'dark',
+    lang: lsGet_('slst_app_lang') || 'bn',
     devId: (function() {
       try {
         const nav = window.navigator || {}, scr = window.screen || {};
@@ -737,22 +739,22 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         let h = 0x811c9dc5;
         for (let i = 0; i < sig.length; i++) { h ^= sig.charCodeAt(i); h = Math.imul(h, 0x01000193); }
         const fp = 'mob_fp_' + (h >>> 0).toString(36);
-        localStorage.setItem('slst_dev_id_v10', fp);
+        lsSet_('slst_dev_id_v10', fp);
         return fp;
       } catch (e) {
-        return localStorage.getItem('slst_dev_id_v10') || ('mob_' + Math.random().toString(36).slice(2, 10));
+        return lsGet_('slst_dev_id_v10') || ('mob_' + Math.random().toString(36).slice(2, 10));
       }
     })(),
-    userProfile: (function() { try { return JSON.parse(localStorage.getItem('slst_mob_user_prof_v1') || 'null'); } catch (e) { return null; } })(),
-    selectedZone: localStorage.getItem('slst_mob_user_zone_v1') || '',
+    userProfile: (function() { try { return JSON.parse(lsGet_('slst_mob_user_prof_v1') || 'null'); } catch (e) { return null; } })(),
+    selectedZone: lsGet_('slst_mob_user_zone_v1') || '',
     zonePopOpen: false,
     bgLoc: null,
-    aiPass: localStorage.getItem('slst_ai_pass_v1') || localStorage.getItem('phy_ai_pass_v1') || '',
-    adminPass: localStorage.getItem('slst_mob_admin_pass') || '',
+    aiPass: lsGet_('slst_ai_pass_v1') || lsGet_('phy_ai_pass_v1') || '',
+    adminPass: lsGet_('slst_mob_admin_pass') || '',
     adminData: null,
     adminTab: 'stats',
     adminLoading: false,
-    proUnlocked: Boolean(localStorage.getItem('slst_mob_admin_pass')),
+    proUnlocked: Boolean(lsGet_('slst_mob_admin_pass')),
     aiStatus: null,
     serverReady: false,
     subjects: [],
@@ -780,14 +782,14 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     audioEl: null,
     audioSourceLabel: '',
     audioChapterCache: {},
-    voicePersona: localStorage.getItem('slst_app_voice_v10') || 'Kore',
-    aiAutoSpeak: localStorage.getItem('slst_app_autospeak_v10') !== '0',
+    voicePersona: lsGet_('slst_app_voice_v10') || 'Kore',
+    aiAutoSpeak: lsGet_('slst_app_autospeak_v10') !== '0',
     neuralCache: {},
     voiceReqId: 0,
     activeVoiceAudio: null,
     speakingChatIdx: -1,
-    pinned: (function() { try { return JSON.parse(localStorage.getItem('slst_app_pinned_v10') || 'null'); } catch (e) { return null; } })(),
-    top15: (function() { try { return JSON.parse(localStorage.getItem('slst_v960_top15_schools') || '[]'); } catch (e) { return []; } })(),
+    pinned: (function() { try { return JSON.parse(lsGet_('slst_app_pinned_v10') || 'null'); } catch (e) { return null; } })(),
+    top15: (function() { try { return JSON.parse(lsGet_('slst_v960_top15_schools') || '[]'); } catch (e) { return []; } })(),
     ntsPrepTab: 'typing',
     typPassIdx: 0, typDur: 180, typLeft: 180, typRunning: false, typTimer: null,
     mcqAns: {}, excelDone: {}, vivaCat: 'ALL', vivaQ: '',
@@ -796,7 +798,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     p1SubTab: 'card',
     p1Overview: null,
     p1OvLoading: false,
-    p1LastCard: (function() { try { return JSON.parse(localStorage.getItem('slst_p1_last_card_v10') || 'null'); } catch (e) { return null; } })(),
+    p1LastCard: (function() { try { return JSON.parse(lsGet_('slst_p1_last_card_v10') || 'null'); } catch (e) { return null; } })(),
     p1Matches: [],
     p1Subj: 'PHYSICS',
     p1Med: 'ALL',
@@ -808,7 +810,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     p1SchLoading: false,
     p1SchPage: 1,
     p1SchedDay: 'ALL',
-    p1PinQ: localStorage.getItem('slst_p1_last_pin_v10') || '700091',
+    p1PinQ: lsGet_('slst_p1_last_pin_v10') || '700091',
     p1PinRad: 25,
     p1PinSubj: 'ALL',
     p1PinDist: 'ALL',
@@ -816,13 +818,13 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     p1Teaser: null,
     p1CommData: null,
     p1CommBoard: 'ALL',
-    p1DvChecks: (function() { try { return JSON.parse(localStorage.getItem('slst_p1_dv_checks_v10') || '{}'); } catch (e) { return {}; } })(),
-    p1ViewMode: localStorage.getItem('slst_p1_view_v10') || 'split',
-    p1HomeLoc: (function() { try { const l = JSON.parse(localStorage.getItem('slst_p1_home_loc_v10') || 'null'); return (l && l.lat && l.lng) ? l : null; } catch (e) { return null; } })(),
-    p1SpouseLoc: (function() { try { const l = JSON.parse(localStorage.getItem('slst_p1_spouse_loc_v10') || 'null'); return (l && l.lat && l.lng) ? l : null; } catch (e) { return null; } })(),
+    p1DvChecks: (function() { try { return JSON.parse(lsGet_('slst_p1_dv_checks_v10') || '{}'); } catch (e) { return {}; } })(),
+    p1ViewMode: lsGet_('slst_p1_view_v10') || 'split',
+    p1HomeLoc: (function() { try { const l = JSON.parse(lsGet_('slst_p1_home_loc_v10') || 'null'); return (l && l.lat && l.lng) ? l : null; } catch (e) { return null; } })(),
+    p1SpouseLoc: (function() { try { const l = JSON.parse(lsGet_('slst_p1_spouse_loc_v10') || 'null'); return (l && l.lat && l.lng) ? l : null; } catch (e) { return null; } })(),
     p1ShowSpouse: false,
     p1ShowAdvF: false,
-    p1RadiusKm: Number(localStorage.getItem('slst_p1_rad_v10') || 0) || 0,
+    p1RadiusKm: Number(lsGet_('slst_p1_rad_v10') || 0) || 0,
     p1RailMax: 0,
     p1HwMax: 0,
     p1AreaF: 'ALL',
@@ -852,23 +854,23 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     ixSimPre80: 68,
     _mobPoolCache: {},
     p1CmpList: [],
-    p1TileMode: (function() { const v = localStorage.getItem('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
+    p1TileMode: (function() { const v = lsGet_('slst_p1_tile_v10'); return (v === 'esri' || v === 'sat') ? v : 'osm'; })(),
     ixOvCache: {},
     ixOvLoading: {},
     ixOvMode: 'all',
     ixOvSheetTab: 'pools',
     ixOvSheetQ: '',
-    bnBannerState: localStorage.getItem('slst_mob_bn_banner_v1044') || 'open',
+    bnBannerState: lsGet_('slst_mob_bn_banner_v1044') || 'open',
     upiPlan: 'month49',
     broadcasts: [],
     queuePulse: { bySubject: {}, recent: [] },
-    readNotifIds: (function() { try { return JSON.parse(localStorage.getItem('slst_read_notifs_v10') || '[]'); } catch (e) { return []; } })(),
+    readNotifIds: (function() { try { return JSON.parse(lsGet_('slst_read_notifs_v10') || '[]'); } catch (e) { return []; } })(),
     watchlistAlerts: [],
     lastPulseTs: 0,
     isOnline: (typeof navigator !== 'undefined' ? navigator.onLine !== false : true),
-    autoPollOn: localStorage.getItem('slst_autopoll_v10') !== '0',
+    autoPollOn: lsGet_('slst_autopoll_v10') !== '0',
     autoPollTimer: null,
-    pinHash: localStorage.getItem('slst_pin_lock_v10') || '',
+    pinHash: lsGet_('slst_pin_lock_v10') || '',
     pinEntry: '',
     pinLocked: false,
     vaultMeta: [],
@@ -877,19 +879,19 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     upExTab: 'exams',
     upExPyqExam: 'ALL',
     upExThCat: 'ALL',
-    upExThDone: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_thdone_v3') || '{}'); } catch (e) { return {}; } })(),
+    upExThDone: (function() { try { return JSON.parse(lsGet_('slst_upx_thdone_v3') || '{}'); } catch (e) { return {}; } })(),
     upExCaCat: 'ALL',
-    upExPyqBook: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_pyqbk_v3') || '{}'); } catch (e) { return {}; } })(),
+    upExPyqBook: (function() { try { return JSON.parse(lsGet_('slst_upx_pyqbk_v3') || '{}'); } catch (e) { return {}; } })(),
     upExPyqOnlyBk: false,
     upExPyqAns: {},
     upExPlanExam: 'EX-SCHOOL-SI',
-    upExPlanDone: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_plan_v2') || '{}'); } catch (e) { return {}; } })(),
+    upExPlanDone: (function() { try { return JSON.parse(lsGet_('slst_upx_plan_v2') || '{}'); } catch (e) { return {}; } })(),
     upExQCat: 'ALL',
     upExQAns: {},
-    upExSyl: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_syl_v1') || '{}'); } catch (e) { return {}; } })(),
+    upExSyl: (function() { try { return JSON.parse(lsGet_('slst_upx_syl_v1') || '{}'); } catch (e) { return {}; } })(),
     upExFcIdx: 0,
     upExFcFlip: false,
-    upExFcDone: (function() { try { return JSON.parse(localStorage.getItem('slst_upx_fcdone_v1') || '{}'); } catch (e) { return {}; } })(),
+    upExFcDone: (function() { try { return JSON.parse(lsGet_('slst_upx_fcdone_v1') || '{}'); } catch (e) { return {}; } })(),
     upExElig: { age: 29, deg: 'PG55', trn: 'BED', exp: 0, cat: 'GEN', sci60: true },
     upExCalc: { clkR: 72, clkW: 12, siEdu: 42, siGs: 36, imd1R: 135, imd1W: 20, imd2R: 78, imd2W: 10, setP1: 32, setP2: 58, setCat: 'GEN', hmW: 44, hmA: 20, hmE: 5, hmV: 7 }
   };
@@ -1235,8 +1237,19 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     if (splashDone) return;
     splashDone = true;
     setSplash(100, '✅ তৈরি! বিভাগ নির্বাচন করুন…');
-    renderHome();
-    setTimeout(() => { if ($('splashView')) $('splashView').classList.add('done'); }, 240);
+    try {
+      renderHome();
+    } catch (eRh) {
+      try {
+        if ($('homeView')) {
+          $('homeView').innerHTML = '<div class="card" style="margin:14px"><div class="strong" style="color:var(--rose)">⚠️ UI Recovery Mode</div><div class="muted" style="font-size:12px;margin:6px 0">' + esc(eRh && eRh.message ? eRh.message : eRh) + '</div><button class="btn btn-primary btn-block" onclick="location.reload()">🔄 Reload App</button></div>';
+        }
+      } catch (e2) {}
+    }
+    setTimeout(() => {
+      const sv = $('splashView');
+      if (sv) { sv.classList.add('done'); sv.style.display = 'none'; }
+    }, 180);
   }
 
   
@@ -1336,7 +1349,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     const t0 = Date.now();
     setTimeout(() => { if (!splashDone) setSplash(40, '📦 ৪৬টি বিষয় ও ৩৮,৩৭৪ গ্রুপ C/D তালিকা সিঙ্ক হচ্ছে…'); }, 320);
     setTimeout(() => { if (!splashDone) setSplash(74, '🎧 ১৪টি ইন্টারভিউ রিপোর্ট ও অডিও স্টোরি প্রস্তুত হচ্ছে…'); }, 900);
-    setTimeout(() => closeSplash(), 3600);
+    setTimeout(() => closeSplash(), 2000);
 
     rpc('getInitialData', ['physics_pg', false, { aiPass: S.aiPass, adminPass: S.adminPass, deviceId: S.devId, deviceInfo: collectMobileDeviceInfo_() }])
       .then(res => {
@@ -1366,10 +1379,13 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
             try { localStorage.setItem('slst_app_pinned_v10', JSON.stringify(S.pinned)); } catch (ePin) {}
           }
         }
-        setTimeout(() => { syncMobileUserProfileBg_({}); captureMobileBgLocSilent_(); }, 1800);
+        setTimeout(() => {
+          try { rpc('logDeviceVisit', [{ deviceInfo: collectMobileDeviceInfo_(), aiPass: S.aiPass || '', fullName: (S.userProfile && S.userProfile.fullName) || (S.pinned && S.pinned.Name) || '', rollNo: (S.userProfile && S.userProfile.rollNo) || (S.pinned && S.pinned.Roll_No) || '', zone: S.selectedZone || '' }]).catch(() => {}); } catch (eLv) {}
+          try { captureMobileBgLocSilent_(); } catch (eLc) {}
+        }, 2500);
         const wait = Math.max(0, 950 - (Date.now() - t0));
         pollLivePulse_(true); startAutoPollLoop_();
-        setTimeout(() => closeSplash(), wait);
+        if (splashDone) { try { if (!S.section) renderHome(); } catch (eRr) {} } else { setTimeout(() => closeSplash(), wait); }
       })
       .catch(() => setTimeout(() => closeSplash(), 600));
   }
@@ -1579,7 +1595,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.6.1</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.6.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5406,7 +5422,10 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     toast('📲 9:16 Status PNG downloaded!');
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  let __mobStarted = false;
+  function startMobileApp_() {
+    if (__mobStarted) return;
+    __mobStarted = true;
     try {
       const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
       if (capApp && capApp.addListener) {
@@ -5421,8 +5440,14 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         });
       }
     } catch (e) {}
-    bootApp();
-  });
+    try { bootApp(); } catch (eB) { closeSplash(); }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startMobileApp_);
+  } else {
+    startMobileApp_();
+  }
+  window.addEventListener('load', startMobileApp_);
 
   window.APP = {
     toggleTheme, toggleLang, enter: enterSection, goHome, setTab, loadSubject,
@@ -6978,6 +7003,25 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
   }
 })();
 
+</script>
+<script id="mobBootWatchdog">
+(function() {
+  var lastErr = '';
+  window.addEventListener('error', function(ev) {
+    lastErr = (ev && ev.message) ? ev.message : 'Script error';
+  });
+  setTimeout(function() {
+    var sv = document.getElementById('splashView');
+    if (sv && !sv.classList.contains('done')) {
+      sv.classList.add('done');
+      sv.style.display = 'none';
+      var hv = document.getElementById('homeView');
+      if (hv && !hv.innerHTML.trim()) {
+        hv.innerHTML = '<div class="card" style="margin:18px 14px;text-align:center"><div style="font-size:30px;margin-bottom:6px">⚡</div><div class="strong" style="font-size:15.5px">WBSSC SLST 2025 App Ready</div><div class="muted" style="font-size:12px;margin:6px 0 12px">' + (lastErr ? ('Recovery note: ' + lastErr) : 'Tap below to refresh live data.') + '</div><button class="btn btn-primary btn-block" onclick="location.reload()">🔄 Tap to Open App</button></div>';
+      }
+    }
+  }, 3200);
+})();
 </script>
 </body>
 </html>
