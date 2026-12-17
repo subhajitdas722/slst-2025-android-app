@@ -497,6 +497,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 .mzo-pop{margin-top:9px;padding:11px 12px;border-radius:14px;border:1.5px solid rgba(52,211,153,0.62);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card2))}
 
 </style>
+  <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
 <body>
 <div id="appRoot">
@@ -506,7 +507,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v11.6.2 ⚡ Instant Boot Fix + 📜 WBSSC Notice 2406</div>
+    <div class="sp-ver">v11.6.3 ✅ Instant Open Fix + 📜 WBSSC Notice 2406</div>
   </div>
 
   <main id="homeView"></main>
@@ -1595,7 +1596,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.6.2</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.6.3</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5205,7 +5206,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         ).join('') : '<div class="muted" style="font-size:11.2px;margin-bottom:8px">No ground-check reports yet.</div>';
         return '<div class="strong" style="font-size:12.4px;margin-bottom:6px">🛡️ Ground-Check / No-Vacancy Reports (' + vcl.length + ')</div>' + vcHtml;
       })() + '<div class="strong" style="font-size:12.4px;margin:8px 0 6px">🔴 Taken-School Reports (' + taken.length + ')</div>' + tkHtml;
-    } else {
+    } else if (tab === 'keys') {
       const k = String(S.mapsEmbedKey || d.mapsEmbedKey || '').trim();
       body =
         '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:9px">' +
@@ -7006,10 +7007,6 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 </script>
 <script id="mobBootWatchdog">
 (function() {
-  var lastErr = '';
-  window.addEventListener('error', function(ev) {
-    lastErr = (ev && ev.message) ? ev.message : 'Script error';
-  });
   setTimeout(function() {
     var sv = document.getElementById('splashView');
     if (sv && !sv.classList.contains('done')) {
@@ -7017,10 +7014,11 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       sv.style.display = 'none';
       var hv = document.getElementById('homeView');
       if (hv && !hv.innerHTML.trim()) {
-        hv.innerHTML = '<div class="card" style="margin:18px 14px;text-align:center"><div style="font-size:30px;margin-bottom:6px">⚡</div><div class="strong" style="font-size:15.5px">WBSSC SLST 2025 App Ready</div><div class="muted" style="font-size:12px;margin:6px 0 12px">' + (lastErr ? ('Recovery note: ' + lastErr) : 'Tap below to refresh live data.') + '</div><button class="btn btn-primary btn-block" onclick="location.reload()">🔄 Tap to Open App</button></div>';
+        var eMsg = String(window.__MOB_BOOT_ERR__ || '');
+        hv.innerHTML = '<div class="card" style="margin:18px 14px;text-align:center"><div style="font-size:30px;margin-bottom:6px">⚡</div><div class="strong" style="font-size:15.5px">WBSSC SLST 2025 App Recovery</div><div class="muted" style="font-size:12px;margin:6px 0 12px">' + (eMsg ? ('Error: ' + eMsg) : 'Tap below to refresh live data.') + '</div><div style="display:flex;gap:8px"><button class="btn btn-primary" style="flex:1" onclick="location.reload()">🔄 Reload App</button><button class="btn" onclick="try{localStorage.clear();if(window.caches)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});});}catch(e){}location.reload()">🧹 Clear Cache</button></div></div>';
       }
     }
-  }, 3200);
+  }, 3500);
 })();
 </script>
 </body>
