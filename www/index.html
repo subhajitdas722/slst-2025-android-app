@@ -507,7 +507,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v11.8.0 📚 Other Exams Master DB (42 Theory · 210 MCQs)</div>
+    <div class="sp-ver">v11.9.0 🧠 Admin User Intelligence & Duplicate Analyzer</div>
   </div>
 
   <main id="homeView"></main>
@@ -755,7 +755,8 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     aiPass: lsGet_('slst_ai_pass_v1') || lsGet_('phy_ai_pass_v1') || '',
     adminPass: lsGet_('slst_mob_admin_pass') || '',
     adminData: null,
-    adminTab: 'stats',
+    adminTab: 'stats', admLocQ: '', admLocQuick: 'ALL',
+    
     adminLoading: false,
     proUnlocked: Boolean(lsGet_('slst_mob_admin_pass')),
     aiStatus: null,
@@ -1775,7 +1776,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.8.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.9.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5521,36 +5522,98 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
         '<button class="btn btn-sm" onclick="APP.mobAdmTestPhoto()">📸 Test Photo</button></div>' +
         '<div id="mobAdmKeyOut" style="font-size:11.4px"></div></div>';
     } else if (tab === 'locs') {
-      const ld = d.deviceLocations || { totalDevices: 0, withLocation: 0, exactGpsCount: 0, byDistrict: [], recent: [] };
-      const dBars = (ld.byDistrict || []).map(x =>
-        '<div style="margin-bottom:7px"><div style="display:flex;justify-content:space-between;font-size:11.6px"><strong>' + esc(x.district) + '</strong><span class="mono" style="color:var(--accent)">' + x.count + ' (' + x.pct + '%)</span></div>' +
+      const ld = d.deviceLocations || { totalDevices: 0, rawRows: 0, estUniquePeople: 0, withLocation: 0, exactGpsCount: 0, byDistrict: [], bySection: [], bySubject: [], duplicates: {}, recent: [] };
+      const dup = ld.duplicates || {};
+      const exactCnt = dup.exactExtraRows || 0;
+      const rollDupCnt = (dup.sameRollMultiDevice || []).length;
+      const passDupCnt = (dup.samePassMultiDevice || []).length;
+      const hwDupCnt = (dup.sameHardwareCluster || []).length;
+      const profDupCnt = dup.userProfilesExactDupes || 0;
+      const totalAlerts = exactCnt + rollDupCnt + passDupCnt + hwDupCnt + profDupCnt;
+
+      const secBars = (ld.bySection || []).map(x =>
+        '<div style="margin-bottom:5px"><div style="display:flex;justify-content:space-between;font-size:11.2px"><strong>' + esc(x.section) + '</strong><span class="mono" style="color:var(--vio)">' + x.count + ' (' + x.pct + '%)</span></div>' +
+        '<div class="bar-bg"><div class="bar-fg" style="width:' + Math.min(100, x.pct) + '%;background:linear-gradient(90deg,#7c3aed,#38bdf8)"></div></div></div>'
+      ).join('');
+      const dBars = (ld.byDistrict || []).slice(0, 8).map(x =>
+        '<div style="margin-bottom:5px"><div style="display:flex;justify-content:space-between;font-size:11.2px"><strong>' + esc(x.district) + '</strong><span class="mono" style="color:var(--accent)">' + x.count + ' (' + x.pct + '%)</span></div>' +
         '<div class="bar-bg"><div class="bar-fg" style="width:' + Math.min(100, x.pct) + '%"></div></div></div>'
       ).join('');
-      const rCards = (ld.recent || []).slice(0, 30).map(r => {
-        const mapBtn = (r.lat && r.lng) ? ('<a class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:10.5px;color:var(--accent)" target="_blank" href="https://www.google.com/maps?q=' + r.lat + ',' + r.lng + '">🗺️ Map</a>') : '';
+      const subjPills = (ld.bySubject || []).slice(0, 10).map(x =>
+        '<span class="pill p-em" style="font-size:9.3px;margin:2px">' + esc(x.subject) + ' (' + x.count + ')</span>'
+      ).join('');
+
+      const dupLines = [];
+      if (exactCnt > 0) dupLines.push('• <strong>Exact Duplicate Device_IDs:</strong> ' + exactCnt + ' extra row(s) — tap Clean Dupes!');
+      if (rollDupCnt > 0) dupLines.push('• <strong>Same Roll Multi-Device (' + rollDupCnt + '):</strong> ' + (dup.sameRollMultiDevice || []).slice(0, 4).map(x => esc(x.name) + ' (' + x.deviceCount + ' dev)').join(', '));
+      if (passDupCnt > 0) dupLines.push('• <strong>Shared Pro Passes (' + passDupCnt + '):</strong> ' + (dup.samePassMultiDevice || []).slice(0, 4).map(x => esc(x.pass) + ' (' + x.deviceCount + ' dev' + (x.isSharingRisk?' ⚠️':'') + ')').join(', '));
+      if (hwDupCnt > 0) dupLines.push('• <strong>Same Hardware + PIN / Incognito:</strong> ' + hwDupCnt + ' cluster(s)');
+      if (profDupCnt > 0) dupLines.push('• <strong>User_Profiles Exact Dupes:</strong> ' + profDupCnt + ' row(s)');
+
+      const qLow = String(S.admLocQ || '').trim().toLowerCase();
+      const qk = S.admLocQuick || 'ALL';
+      const filtered = (ld.recent || []).filter(r => {
+        if (qk === 'SELECTED' && !(r.selections && r.selections.length)) return false;
+        if (qk === 'MULTI' && !r.isMultiSelected) return false;
+        if (qk === 'PRO' && !r.pass) return false;
+        if (qk === 'HIFREE' && !(!r.pass && r.visits >= 3 && (r.name || r.roll || (r.selections && r.selections.length)))) return false;
+        if (qk === 'DUPES' && !(r.dupFlags && r.dupFlags.length)) return false;
+        if (qLow) {
+          const hay = [r.name, r.roll, r.subject, r.district, r.place, r.pin, r.pass, r.primarySection, r.deviceId].join(' ').toLowerCase();
+          if (hay.indexOf(qLow) < 0) return false;
+        }
+        return true;
+      });
+
+      const rCards = filtered.slice(0, 45).map(r => {
+        const mapBtn = (r.lat && r.lng) ? ('<a class="btn btn-sm" style="min-height:24px;padding:1px 7px;font-size:10px;color:var(--accent)" target="_blank" href="https://www.google.com/maps?q=' + r.lat + ',' + r.lng + '">🗺️ Map</a>') : '';
         const nearTxt = (Array.isArray(r.nearbySchools) && r.nearbySchools.length)
-          ? '<div style="font-size:10.2px;color:var(--em);margin-top:3px">🏫 ' + r.nearbySchools.map(s => esc(s.school) + ' (' + s.km + ' km)').join(' · ') + '</div>'
+          ? '<div style="font-size:10px;color:var(--em);margin-top:3px">🏫 ' + r.nearbySchools.map(s => esc(s.school) + ' (' + s.km + ' km)').join(' · ') + '</div>'
           : '';
-        return '<div class="adm-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong style="font-size:12.2px">' + esc(r.name || 'Guest') + '</strong>' + mapBtn + '</div>' +
-          '<div class="mono muted" style="font-size:10.3px">' + esc(r.roll || r.deviceId) + (r.zone ? (' · Z' + esc(r.zone)) : '') + ' · ' + esc(r.platform + ' / ' + r.os) + '</div>' +
-          '<div style="font-size:11.2px;margin-top:3px">📍 <strong>' + esc(r.district || 'Unresolved') + (r.pin ? (' · ' + esc(r.pin)) : '') + '</strong>' + (r.place ? (' — ' + esc(r.place)) : '') + (r.acc ? (' (±' + r.acc + 'm)') : '') + ' <span class="pill ' + (r.source==='EXACT_GPS'?'p-em':'p-amb') + '" style="font-size:9px;padding:1px 6px">' + esc(r.source) + '</span></div>' +
+        const selsHtml = (r.selections && r.selections.length)
+          ? '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">' +
+            (r.isMultiSelected ? '<span class="pill p-em" style="font-size:8.8px">🏆 MULTI-SELECTED</span>' : '') +
+            r.selections.map(s => '<span class="pill ' + (/Final Panel/i.test(s.section)?'p-em':(/Waiting/i.test(s.section)?'p-amb':(/IX–X/i.test(s.section)?'p-cyan':'p-vio'))) + '" style="font-size:8.8px">' + esc(s.section) + (s.score ? (' · ' + s.score + '/' + s.maxScore) : '') + (s.rank ? (' · ' + esc(s.rank)) : '') + '</span>').join('') + '</div>'
+          : '<div style="margin-top:3px"><span class="pill p-muted" style="font-size:8.8px">' + esc(r.primarySection || 'Guest') + '</span></div>';
+        const dupHtml = (r.dupFlags && r.dupFlags.length)
+          ? '<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px">' + r.dupFlags.map(f => '<span class="pill p-rose" style="font-size:8.6px">⚠️ ' + esc(f) + '</span>').join('') + '</div>'
+          : '';
+        return '<div class="adm-row" style="border-left:3.5px solid ' + (r.isMultiSelected?'var(--em)':(r.dupFlags&&r.dupFlags.length?'var(--rose)':'var(--accent)')) + '">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:5px"><strong style="font-size:12.4px">' + esc(r.name || 'Guest') + (r.pass ? (' <span class="pill p-vio" style="font-size:8.6px">👑 ' + esc(r.pass) + '</span>') : '') + '</strong>' + mapBtn + '</div>' +
+          '<div class="mono muted" style="font-size:10px">' + esc(r.roll || r.deviceId) + (r.subject ? (' · ' + esc(r.subject)) : '') + '</div>' +
+          '<div style="font-size:10.4px;margin-top:2px">' + esc([r.medium, r.category, r.gender].filter(Boolean).join(' · ')) + (r.zoneName ? (' · <strong style="color:var(--accent)">' + esc(r.zoneName) + '</strong>') : '') + (r.zoneMismatch ? ' <span class="pill p-amb" style="font-size:8.5px">🧭 Inter-Zone</span>' : '') + '</div>' +
+          selsHtml + dupHtml +
+          '<div style="font-size:10.8px;margin-top:4px">📍 <strong>' + esc(r.district || 'Unresolved') + (r.pin ? (' · ' + esc(r.pin)) : '') + '</strong>' + (r.place ? (' — ' + esc(r.place)) : '') + ' <span class="pill ' + (r.source==='EXACT_GPS'?'p-em':'p-amb') + '" style="font-size:8.6px;padding:1px 5px">' + esc(r.source) + '</span></div>' +
           nearTxt +
-          '<div class="muted" style="font-size:9.8px;margin-top:2px">Last seen: ' + esc(r.lastSeen) + ' · ' + r.visits + ' visits</div></div>';
+          '<div class="muted" style="font-size:9.5px;margin-top:2px">' + esc(r.platform + ' · ' + r.os) + ' · <strong>' + r.visits + '×</strong>' + (r.top15Count ? (' · 📋 Top-15: ' + r.top15Count) : '') + ' · ' + esc(r.lastSeen) + '</div></div>';
       }).join('');
+
       body =
         '<div class="adm-stat-grid">' +
-        '<div class="kpi-box"><div class="kpi-l">Devices</div><div class="kpi-v mono" style="font-size:16px;color:var(--accent)">' + (ld.totalDevices || 0) + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">Located</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + (ld.withLocation || 0) + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">Exact GPS</div><div class="kpi-v mono" style="font-size:16px;color:var(--amb)">' + (ld.exactGpsCount || 0) + '</div></div></div>' +
-        '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:9px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px"><span class="strong" style="font-size:12.5px">📊 District Demand (Admin Only)</span><button class="btn btn-sm" style="min-height:28px;padding:2px 8px;font-size:10.6px" onclick="APP.refreshMobAdminLocs()">🔄 Sync</button></div>' + (dBars || '<div class="muted" style="font-size:11.2px">No district records yet.</div>') + '</div>' +
-        '<div class="strong" style="font-size:12.2px;margin-bottom:6px">🕒 Recent User Logins (Hidden from Candidates)</div>' + (rCards || '<div class="muted" style="font-size:11.2px">No logins recorded yet.</div>');
+        '<div class="kpi-box"><div class="kpi-l">Raw / Unique</div><div class="kpi-v mono" style="font-size:14px;color:var(--accent)">' + (ld.rawRows || ld.totalDevices || 0) + ' / ' + (ld.estUniquePeople || ld.totalDevices || 0) + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Selected / Multi</div><div class="kpi-v mono" style="font-size:14px;color:var(--em)">' + (ld.selectedCount || 0) + ' / ' + (ld.multiSelectedCount || 0) + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Hi-Free / Dupes</div><div class="kpi-v mono" style="font-size:14px;color:' + (totalAlerts?'var(--rose)':'var(--amb)') + '">' + (ld.highIntentFreeCount || 0) + ' / ' + exactCnt + '</div></div></div>' +
+        '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">' +
+        '<button class="btn btn-sm" style="flex:1;min-height:32px;font-size:10.8px" onclick="APP.refreshMobAdminLocs()">🔄 Sync</button>' +
+        '<button class="btn btn-sm" style="flex:1;min-height:32px;font-size:10.8px;color:var(--rose);border-color:rgba(251,113,133,0.5)" onclick="APP.mobAdminDedupeDevices()">🧹 Clean Dupes</button>' +
+        '<button class="btn btn-em btn-sm" style="min-height:32px;font-size:10.8px" onclick="APP.mobExportAdminUsersCsv()">📥 CSV</button></div>' +
+        '<div class="card" style="background:' + (totalAlerts?'var(--rose-bg)':'var(--em-bg)') + ';border-color:' + (totalAlerts?'rgba(251,113,133,0.55)':'rgba(52,211,153,0.55)') + ';padding:10px;margin-bottom:8px;font-size:10.8px;line-height:1.48">' +
+        '<div class="strong" style="font-size:11.6px;margin-bottom:3px">' + (totalAlerts ? ('🚨 Duplicate Audit (' + (ld.inflationPct || 0) + '% inflation)') : '✅ Duplicate Audit Clean') + '</div>' +
+        (dupLines.length ? dupLines.join('<br>') : 'Zero exact duplicate Device_IDs or shared passes found.') + '</div>' +
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:8px"><div class="strong" style="font-size:11.8px;margin-bottom:6px">🏛️ Selection Sections &amp; Active Subjects</div>' + (secBars || '<div class="muted" style="font-size:11px">No data yet.</div>') + (subjPills ? ('<div style="margin-top:6px">' + subjPills + '</div>') : '') + '</div>' +
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:8px"><div class="strong" style="font-size:11.8px;margin-bottom:6px">📍 Top Login Districts (GPS: ' + (ld.exactGpsCount || 0) + ' · Inter-Zone: ' + (ld.zoneMismatchCount || 0) + ')</div>' + (dBars || '<div class="muted" style="font-size:11px">No district records yet.</div>') + '</div>' +
+        '<input type="search" value="' + esc(S.admLocQ || '') + '" placeholder="🔍 Search Name, Roll, Subject, District…" style="min-height:38px;font-size:12.6px;margin-bottom:6px" oninput="APP.mobSetAdmLocFilter(\'q\',this.value)">' +
+        '<div class="rail" style="margin-bottom:8px">' +
+        [['ALL','All (' + (ld.recent||[]).length + ')'],['SELECTED','✅ Selected'],['MULTI','🏆 Multi'],['PRO','👑 Pro'],['HIFREE','🔥 Hi-Free'],['DUPES','🚨 Dupes']].map(([id,l]) =>
+          '<button class="rpill ' + (qk===id?'active':'') + '" style="min-height:28px;padding:2px 9px;font-size:10.2px" onclick="APP.mobSetAdmLocFilter(\'quick\',\'' + id + '\')">' + l + '</button>'
+        ).join('') + '</div>' +
+        (rCards || '<div class="muted" style="font-size:11.2px;text-align:center;padding:12px">No matching candidate records.</div>');
     }
-
     openSheet(
       '<div class="sheet-head"><div><span class="pill p-em">🛡️ ADMIN UNLOCKED</span><div class="strong" style="font-size:15.5px;margin-top:3px">Owner Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
       '<div class="seg-bar" style="grid-template-columns:repeat(5,1fr);margin-bottom:10px">' +
       '<button class="seg-btn ' + (tab==='stats'?'active':'') + '" onclick="APP.openAdminSheet(\'stats\')">📊 Stats</button>' +
-      '<button class="seg-btn ' + (tab==='locs'?'active':'') + '" onclick="APP.openAdminSheet(\'locs\')">📍 Locs</button>' +
+      '<button class="seg-btn ' + (tab==='locs'?'active':'') + '" onclick="APP.openAdminSheet(\'locs\')">🧠 Users</button>' +
       '<button class="seg-btn ' + (tab==='upi'?'active':'') + '" onclick="APP.openAdminSheet(\'upi\')">💳 UPI (' + pendList.length + ')</button>' +
       '<button class="seg-btn ' + (tab==='hall'?'active':'') + '" onclick="APP.openAdminSheet(\'hall\')">🏛️ Hall</button>' +
       '<button class="seg-btn ' + (tab==='keys'?'active':'') + '" onclick="APP.openAdminSheet(\'keys\')">🗺️ Keys</button></div>' +
@@ -6167,9 +6230,44 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
           if (!S.adminData) S.adminData = {};
           S.adminData.deviceLocations = res;
           renderAdminSheetBody_();
-          toast('📍 Locations synced (' + (res.withLocation || 0) + ' located)');
+          toast('🧠 User Intelligence synced (' + (res.estUniquePeople || res.totalDevices || 0) + ' unique · ' + (res.selectedCount || 0) + ' selected)');
         }
       }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobSetAdmLocFilter(k, v) {
+      if (k === 'q') S.admLocQ = v;
+      else if (k === 'quick') S.admLocQuick = v;
+      renderAdminSheetBody_();
+    },
+    mobAdminDedupeDevices() {
+      if (!S.adminPass) return;
+      if (!confirm('Merge exact duplicate Device_ID rows in Device_Registry & User_Profiles? Visits will be summed safely.')) return;
+      toast('⏳ Cleaning duplicate rows…');
+      rpc('adminDeduplicateDeviceRegistry', [S.adminPass]).then(res => {
+        if (res && res.ok) {
+          if (!S.adminData) S.adminData = {};
+          S.adminData.deviceLocations = res;
+          renderAdminSheetBody_();
+          toast(res.message || '✅ Duplicates merged cleanly!');
+        }
+      }).catch(e => toast('⚠️ ' + e.message));
+    },
+    mobExportAdminUsersCsv() {
+      const ld = S.adminData && S.adminData.deviceLocations;
+      if (!ld || !Array.isArray(ld.recent) || !ld.recent.length) { toast('No user records to export yet.'); return; }
+      const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      const hdr = ['Name','Roll_No','Subject','Medium','Category','Gender','Zone','Primary_Section','Selections','Pro_Pass','Visits','District','PIN','Zone_Mismatch','Duplicate_Flags','Last_Seen','Device_ID'];
+      const lines = [hdr.map(q).join(',')];
+      ld.recent.forEach(r => {
+        const sTxt = (r.selections || []).map(s => s.section + ' (' + s.subject + (s.score ? (' ' + s.score + '/' + s.maxScore) : '') + ')').join(' | ');
+        lines.push([r.name||'Guest',r.roll||'',r.subject||'',r.medium||'',r.category||'',r.gender||'',r.zoneName||r.zone||'',r.primarySection||'',sTxt,r.pass||'',r.visits||1,r.district||'',r.pin||'',r.zoneMismatch?'YES':'NO',(r.dupFlags||[]).join('; '),r.lastSeen||'',r.deviceId||''].map(q).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'WBSSC_Admin_Users_' + new Date().toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('📥 Exported ' + ld.recent.length + ' rows to CSV!');
     },
     pickHomeZone(zCode) {
       S.selectedZone = String(zCode || '');
