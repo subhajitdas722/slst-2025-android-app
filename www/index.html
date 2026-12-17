@@ -507,7 +507,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     <div class="sp-sub">একাদশ-দ্বাদশ · নবম-দশম · গ্রুপ C ও গ্রুপ D<br>অল-ইন-ওয়ান মেরিট, কাউন্সেলিং ও প্রস্তুতি অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v11.7.1 🔊 Uninterrupted Audio Fix + SC Order 78751</div>
+    <div class="sp-ver">v11.7.2 🔗 Auto API-Config Fix + 🔊 Uninterrupted Audio</div>
   </div>
 
   <main id="homeView"></main>
@@ -564,7 +564,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 </div>
 <div id="appToast"></div>
 
-<script src="apk-config.js"></script>
+<script src="apk-config.js" onerror="var s=document.createElement('script');s.src='www/apk-config.js';document.head.appendChild(s);"></script>
 <script id="wbsscMobileAppV10">
 
 (function WBSSC_MOBILE_APP_V10() {
@@ -1200,16 +1200,32 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
   }
 
 
+  function getActiveApiUrl_() {
+    try {
+      const sp = new URLSearchParams(window.location.search || '');
+      const qApi = String(sp.get('api') || sp.get('apiUrl') || '').trim();
+      if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/i.test(qApi)) {
+        lsSet_('slst_custom_api_url_v1', qApi);
+        return qApi;
+      }
+    } catch (e) {}
+    const saved = String(lsGet_('slst_custom_api_url_v1') || '').trim();
+    if (/^https?:\/\//i.test(saved) && saved.indexOf('REPLACE_WITH') < 0) return saved;
+    const cfg = window.__SLST_APK_CONFIG__ || {};
+    const cfgUrl = String(cfg.apiUrl || '').trim();
+    if (/^https?:\/\//i.test(cfgUrl) && cfgUrl.indexOf('REPLACE_WITH') < 0) return cfgUrl;
+    return '';
+  }
+
   function rpc(fnName, args) {
     return new Promise((resolve, reject) => {
       if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName].apply(null, args || []);
         return;
       }
-      const cfg = window.__SLST_APK_CONFIG__ || {};
-      const url = String(cfg.apiUrl || '').trim();
-      if (!url || url.indexOf('REPLACE_WITH') >= 0) {
-        reject(new Error('API URL missing in apk-config.js'));
+      const url = getActiveApiUrl_();
+      if (!url) {
+        reject(new Error('API URL not connected yet — paste your Apps Script /exec URL below or in apk-config.js'));
         return;
       }
       const attempt = (n) => {
@@ -1756,7 +1772,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.7.1</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WBSSC SLST v11.7.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5135,6 +5151,20 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     );
   }
 
+
+  function openApiConfigSheet() {
+    const cur = getActiveApiUrl_();
+    openSheet(
+      '<div class="sheet-head"><div><span class="pill p-cyan">🔗 LIVE SERVER CONNECTION</span><div class="strong" style="font-size:15.5px;margin-top:3px">Apps Script Web App API URL</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div class="card" style="background:var(--card2);padding:12px;margin-bottom:10px;font-size:11.6px;line-height:1.5">' +
+      'Paste your Google Apps Script deployment URL (ends in <span class="mono">/exec</span>). This saves permanently on this device and works even without <span class="mono">apk-config.js</span>.</div>' +
+      '<input id="mobApiCfgInp" value="' + esc(cur) + '" placeholder="https://script.google.com/macros/s/AKfycb.../exec" style="font-size:12.2px;margin-bottom:9px">' +
+      '<div style="display:flex;gap:7px">' +
+      '<button class="btn btn-primary" style="flex:1" onclick="APP.saveMobApiUrl(\'mobApiCfgInp\', false)">💾 Save &amp; Sync Now</button>' +
+      '<button class="btn" style="color:var(--rose)" onclick="APP.clearMobApiUrl()">Reset</button></div>'
+    );
+  }
+
   function openQuickSettings() {
     const bn = S.lang === 'bn';
     openSheet(
@@ -5144,6 +5174,7 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
       '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔑 Counselling Pro Pass</div><div class="muted" style="font-size:10.8px">' + ((S.proUnlocked || S.adminPass) ? '👑 Full Pro Unlocked on this device' : 'Unlock Interactive Map, Radius &amp; SUBHA AI') + '</div></div><button class="btn btn-sm btn-amb" onclick="APP.openProPass()">' + ((S.proUnlocked || S.adminPass) ? 'Status' : 'Unlock') + '</button></div>' +
       '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔄 60s Live Hall Auto-Sync</div><div class="muted" style="font-size:10.8px">Auto-refresh Taken Schools &amp; Queue SL</div></div><button class="btn btn-sm ' + (S.autoPollOn?'btn-em':'') + '" onclick="APP.toggleAutoPoll();APP.openQuickSettings()">' + (S.autoPollOn ? '🟢 ON' : 'OFF') + '</button></div>' +
       '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔒 4-Digit Privacy PIN</div><div class="muted" style="font-size:10.8px">' + (S.pinHash ? '🟢 Active — protects Vault &amp; Top-15' : 'Set a quick keypad lock') + '</div></div><button class="btn btn-sm" onclick="APP.openPinSetupSheet()">Manage</button></div>' +
+      '<div class="qs-row"><div><div class="strong" style="font-size:12.8px">🔗 Live Server API URL</div><div class="muted" style="font-size:10.8px">' + (getActiveApiUrl_() ? '🟢 Connected to Google Apps Script' : '⚠️ Missing — tap to paste /exec URL') + '</div></div><button class="btn btn-sm ' + (getActiveApiUrl_() ? '' : 'btn-amb') + '" onclick="APP.openApiConfigSheet()">' + (getActiveApiUrl_() ? 'Edit' : 'Connect') + '</button></div>' +
       (S.adminPass ? '<button class="btn btn-em btn-block" style="margin-bottom:8px" onclick="APP.openAdminSheet()">🛡️ Open Owner Admin Dashboard</button>' : '') +
       '<div class="card" style="background:var(--card2);padding:10px;margin-top:4px"><div class="strong" style="font-size:12px;color:var(--accent);margin-bottom:4px">✨ New in v11.0.0 Smart Cockpit</div><div class="muted" style="font-size:11px;line-height:1.5">• Universal 4-Exam Search right on Home<br>• IX–X Expected Interview Marks (/20) + Dual-Path UR Predictor<br>• 14-Code Vacancy Discrepancy Shield &amp; HM Ground Checks<br>• Real Google Maps School Photos + Auto-Rooftop 360°<br>• 🔔 Live Notifications, Queue Speedometer, Offline Doc Vault &amp; Upcoming Exams Hub</div></div>'
     );
@@ -5223,12 +5254,23 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
 
   function renderAdminSheetBody_(errMsg) {
     if (!S.adminPass || (!S.adminData && !S.adminLoading)) {
+      const curApi = getActiveApiUrl_();
+      const apiBox = (!curApi || (errMsg && /API URL/i.test(errMsg)))
+        ? ('<div style="text-align:left;padding:10px;border-radius:12px;background:var(--amb-bg);border:1.3px solid rgba(251,191,36,0.55);margin-bottom:10px">' +
+           '<div class="strong" style="font-size:12px;color:var(--amb);margin-bottom:4px">🔗 Step 1: Connect Your Google Apps Script URL</div>' +
+           '<div class="muted" style="font-size:10.8px;margin-bottom:6px">Paste your deployed Web App <span class="mono">https://script.google.com/macros/s/…/exec</span> URL once (saved permanently on this device).</div>' +
+           '<input id="mobAdmApiUrlInp" value="' + esc(curApi) + '" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:12px;min-height:38px;margin-bottom:6px">' +
+           '<button class="btn btn-em btn-sm btn-block" onclick="APP.saveMobApiUrl(\'mobAdmApiUrlInp\', true)">💾 Save &amp; Connect Server URL</button></div>')
+        : ('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.4);margin-bottom:10px;font-size:10.8px">' +
+           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected</span>' +
+           '<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:10px" onclick="APP.openApiConfigSheet()">Change URL</button></div>');
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
         '<div class="card" style="background:var(--card2);text-align:center;padding:16px">' +
         '<div style="font-size:30px;margin-bottom:6px">🔐</div>' +
         '<div class="strong" style="font-size:14px;margin-bottom:4px">Enter Owner Admin Passcode</div>' +
         '<div class="muted" style="font-size:11.5px;margin-bottom:10px">Unlocks live traffic, UPI UTR approvals, Pass Code issuer, Taken-School moderation, Maps API keys &amp; auto-unlocks all Pro features on this device.</div>' +
+        apiBox +
         '<input id="mobAdmPassInp" type="password" placeholder="Admin passcode…" style="text-align:center;margin-bottom:8px" onkeydown="if(event.key===\'Enter\')APP.unlockMobAdmin()">' +
         (errMsg ? ('<div style="color:var(--rose);font-size:11.6px;margin-bottom:8px">⚠️ ' + esc(errMsg) + '</div>') : '') +
         '<button class="btn btn-primary btn-block" onclick="APP.unlockMobAdmin()">🛡️ Unlock Admin Dashboard</button></div>'
@@ -5669,7 +5711,37 @@ html[data-theme="light"] .sc-stay-hero{background:linear-gradient(140deg,rgba(22
     openProPass: openProPassSheet, openRadarSheet, openPulseSheet, openAlertSheet,
     openOfflinePacket, openSubmitExpSheet, downloadStoryCard,
     tapAdminOrb, openAdminSheet,
+    openApiConfigSheet,
+    saveMobApiUrl(inpId, stayInAdmin) {
+      const u = String(($(inpId) || {}).value || '').trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/i.test(u) && !/^https?:\/\//i.test(u)) {
+        toast('⚠️ Paste a valid https://script.google.com/macros/s/.../exec URL');
+        return;
+      }
+      lsSet_('slst_custom_api_url_v1', u);
+      window.__SLST_APK_CONFIG__ = Object.assign(window.__SLST_APK_CONFIG__ || {}, { apiUrl: u });
+      toast('✅ Server API URL saved! Syncing live data…');
+      bootApp();
+      if (stayInAdmin) renderAdminSheetBody_();
+      else closeSheet();
+    },
+    clearMobApiUrl() {
+      try { localStorage.removeItem('slst_custom_api_url_v1'); } catch (e) {}
+      toast('API override cleared (using apk-config.js)');
+      openApiConfigSheet();
+    },
     unlockMobAdmin() {
+      const apiEl = $('mobAdmApiUrlInp');
+      if (apiEl && apiEl.value && /^https?:\/\//i.test(apiEl.value.trim())) {
+        const u = apiEl.value.trim();
+        lsSet_('slst_custom_api_url_v1', u);
+        window.__SLST_APK_CONFIG__ = Object.assign(window.__SLST_APK_CONFIG__ || {}, { apiUrl: u });
+      }
+      if (!getActiveApiUrl_()) {
+        toast('⚠️ First paste your Apps Script /exec URL above!');
+        if (apiEl) apiEl.focus();
+        return;
+      }
       const val = String(($('mobAdmPassInp') || {}).value || '').trim();
       if (!val) { toast('Enter admin passcode'); return; }
       S.adminPass = val;
