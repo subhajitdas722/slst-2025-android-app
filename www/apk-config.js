@@ -4,5 +4,5 @@
 // Replace the URL below with your deployed Google Apps Script Web App URL (ends in /exec).
 window.__SLST_APK_CONFIG__ = {
   apiUrl: "https://script.google.com/macros/s/AKfycbwQF2qgeU4jAlhE3t8mz1AWzreiMib5QTlh3v7PBvIBGRK5EVG4n3FB8ZaJyqjgvOrH/exec",
-  appVersion: "11.8.0"
+  appVersion: "12.1.0"
 };
