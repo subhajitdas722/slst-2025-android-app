@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.5.2</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.6.1</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -855,6 +855,60 @@ html[data-theme="light"] .spq-gen-hero,body.light-theme .spq-gen-hero{background
 .spq-tag-ai{background:rgba(139,92,246,0.2);color:#c4b5fd}
 html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ede9fe;color:#6d28d9}
 
+
+/* === v12.6.0 / v13.6.0 EXAM COMMAND OS · PRO ACCOUNT & ACTIVITY CLOUD · FORENSICS · AI TUTOR === */
+.pos-modal-bd{position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,0.82);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:12px}
+.pos-modal-bd.open{display:flex}
+.pos-modal{background:var(--surface,var(--card,#0f172a));color:var(--text,#f1f5f9);border:1.5px solid rgba(56,189,248,0.42);border-radius:20px;max-width:740px;width:100%;max-height:90vh;overflow-y:auto;padding:16px 18px;box-shadow:0 24px 64px rgba(0,0,0,0.6)}
+.pos-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--border,rgba(148,163,184,0.2))}
+.pos-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pos-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px;margin:10px 0}
+.pos-kpi{padding:9px 8px;border-radius:12px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.18));text-align:center}
+.pos-kpi .v{font-size:17px;font-weight:900;color:#38bdf8;line-height:1.15}
+.pos-kpi .k{font-size:10px;font-weight:800;color:var(--muted,#94a3b8);text-transform:uppercase;margin-top:2px}
+.pos-act-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:11px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.16));margin-bottom:6px;font-size:11.8px}
+.pos-spot-inp{width:100%;padding:12px 14px;border-radius:13px;border:1.6px solid rgba(56,189,248,0.52);background:var(--surface-2,var(--card2,#16223d));color:var(--text,#f1f5f9);font-size:14.5px;font-weight:700;outline:none;margin-bottom:10px}
+.pos-spot-it{width:100%;text-align:left;padding:9px 12px;border-radius:11px;border:1px solid var(--border,rgba(148,163,184,0.18));background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));color:var(--text,#f1f5f9);margin-bottom:6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:inherit;transition:0.14s}
+.pos-spot-it:hover{border-color:#38bdf8;background:rgba(56,189,248,0.14)}
+.spq-cmd-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,rgba(15,23,42,0.88),rgba(30,58,138,0.34));border:1.3px solid rgba(56,189,248,0.38)}
+html[data-theme="light"] .spq-cmd-bar,body.light-theme .spq-cmd-bar{background:linear-gradient(135deg,#f8fafc,#e0f2fe);border-color:#93c5fd}
+.spq-mission-pills{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.spq-pro-pill{border:1.3px solid rgba(251,191,36,0.55);background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(124,58,237,0.2));color:#fbbf24;padding:5.5px 11px;border-radius:999px;font-size:11.5px;font-weight:900;cursor:pointer;font-family:inherit}
+.spq-pro-pill.is-in{border-color:rgba(16,185,129,0.65);background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(56,189,248,0.18));color:#34d399}
+html[data-theme="light"] .spq-pro-pill,body.light-theme .spq-pro-pill{color:#b45309;background:#fef3c7}
+html[data-theme="light"] .spq-pro-pill.is-in,body.light-theme .spq-pro-pill.is-in{color:#047857;background:#d1fae5}
+
+/* Desktop Split-Pane Focus Studio & Zen Exam Mode */
+@media(min-width:960px){
+  .spq-split-wrap{display:grid;grid-template-columns:1.12fr 0.88fr;gap:14px;align-items:start}
+  .spq-split-right{position:sticky;top:14px;max-height:84vh;overflow-y:auto}
+}
+body.spq-zen-mode header,body.spq-zen-mode .app-topbar,body.spq-zen-mode #bottomNav,body.spq-zen-mode .nav-bar,body.spq-zen-mode .spq-hero,body.spq-zen-mode .spq-cmd-bar,body.spq-zen-mode .spq-focus-bar{display:none!important}
+body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!important}
+
+/* Forensics: 2D Heatmap, Radar, Concept Graph, Temperament */
+.spq-for-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:8px}
+.spq-hm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px;margin-top:8px}
+.spq-hm-tile{padding:9px 10px;border-radius:12px;border:1.4px solid var(--border,rgba(148,163,184,0.2));background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));text-align:left;cursor:pointer;font-family:inherit;color:var(--text,#f1f5f9);transition:0.15s}
+.spq-hm-tile:hover{transform:translateY(-2px);border-color:#38bdf8}
+.spq-hm-tile.is-em{border-color:rgba(16,185,129,0.55);background:rgba(16,185,129,0.14)}
+.spq-hm-tile.is-amb{border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.14)}
+.spq-hm-tile.is-rose{border-color:rgba(244,63,94,0.55);background:rgba(244,63,94,0.14)}
+.spq-cg-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.spq-cg-node{padding:7px 11px;border-radius:12px;border:1.4px solid rgba(56,189,248,0.42);background:rgba(56,189,248,0.1);color:var(--text,#f1f5f9);font-size:11.6px;font-weight:800;cursor:pointer;font-family:inherit;transition:0.14s}
+.spq-cg-node:hover{background:rgba(56,189,248,0.25);transform:translateY(-1px)}
+.spq-temp-box{margin-top:10px;padding:11px 13px;border-radius:13px;background:linear-gradient(135deg,rgba(124,58,237,0.14),rgba(56,189,248,0.1));border:1.3px solid rgba(139,92,246,0.42)}
+
+/* Scratchpad Canvas, Socratic Tutor, Notes, Podcast, Audits */
+.spq-pad-wrap{margin-top:10px;padding:11px 12px;border-radius:13px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1.4px solid rgba(56,189,248,0.45)}
+.spq-pad-cv{width:100%;height:200px;background:#ffffff;border:1.5px solid #94a3b8;border-radius:10px;cursor:crosshair;touch-action:none;display:block;margin:8px 0}
+.spq-soc-box{margin-top:10px;padding:11px 12px;border-radius:13px;background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(56,189,248,0.1));border:1.4px solid rgba(16,185,129,0.45)}
+.spq-soc-msg{padding:8px 10px;border-radius:10px;background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.2));font-size:12.2px;line-height:1.48;margin-bottom:7px}
+.spq-note-row{display:flex;gap:6px;margin-top:8px;align-items:center}
+.spq-note-row input{flex:1;padding:7px 10px;border-radius:9px;border:1px solid var(--border,rgba(148,163,184,0.28));background:var(--surface-2,var(--card2,#16223d));color:var(--text,#f1f5f9);font-size:12px}
+.spq-pod-box{padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(124,58,237,0.14));border:1.4px solid rgba(245,158,11,0.45);margin-bottom:10px}
+.spq-voice-bar{padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(244,63,94,0.18),rgba(124,58,237,0.16));border:1.4px solid rgba(244,63,94,0.45);margin-bottom:9px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -866,7 +920,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.5.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.6.1 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -882,6 +936,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
       </div>
       <div class="tb-acts">
         <button class="tb-icon-btn bell-btn" onclick="APP.openNotifCenter()" title="Notifications &amp; Live Alerts">🔔<span class="bell-dot js-bell-cnt hidden">0</span></button>
+        <button class="tb-icon-btn js-pro-acct-btn" onclick="WB_PRO_OS.openAccountModal('account')" title="Pro Member Login &amp; Activity">👤</button>
         <button class="tb-icon-btn" onclick="APP.openAiSheet()" title="SUBHA AI">🤖</button>
         <button class="tb-icon-btn js-theme-ico" onclick="APP.toggleTheme()" title="Theme">🌙</button>
       </div>
@@ -2120,7 +2175,8 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
         '<div><div class="strong" style="font-size:14.6px">WB Govt Exams Super-App</div>' +
         '<div class="sync-pill" style="color:var(--em)">6 Separated Boards · Offline Ready</div></div></div>' +
         '<div style="display:flex;gap:6px;align-items:center">' +
-        '<button class="hm-icon-btn bell-btn" onclick="APP.openNotifCenter()">🔔<span class="bell-dot js-bell-cnt ' + (unread0?'':'hidden') + '">' + (unread0>9?'9+':unread0) + '</span></button>' +
+        '<button class="hm-icon-btn js-pro-acct-btn" onclick="WB_PRO_OS.openAccountModal('account')" title="Pro Login &amp; Activity">👤</button>
+        <button class="hm-icon-btn bell-btn" onclick="APP.openNotifCenter()">🔔<span class="bell-dot js-bell-cnt ' + (unread0?'':'hidden') + '">' + (unread0>9?'9+':unread0) + '</span></button>' +
         '<button class="hm-icon-btn js-theme-ico" onclick="APP.toggleTheme()">' + (S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')) + '</button>' +
         '<button class="hm-icon-btn" onclick="APP.toggleLang();renderHome()">' + (bn?'EN':'বাং') + '</button>' +
         '<button class="hm-icon-btn" onclick="APP.openQuickSettings()">⚙️</button></div></div>' +
@@ -2135,7 +2191,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.5.2 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.6.1 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2345,7 +2401,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.5.2</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.6.1</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -9211,7 +9267,9 @@ window.WB_GATEWAY = (function() {
     getPanelRows: function() { return Array.isArray(S.panelRows) ? S.panelRows : []; },
     askAi: function(prompt) { openAiSheet(prompt); },
     getAiAuth: function() { return { adminPass: S.adminPass || '', aiPass: S.aiPass || '', deviceId: S.devId || 'mob' }; },
-    openProPass: function() { openProPassSheet('buy'); }
+    openProPass: function() { openProPassSheet('buy'); },
+    speak: function(txt) { playNeuralVoice(txt, { label: 'Audio Revision Briefing' }); },
+    setAiPass: function(code) { S.aiPass = code; lsSet_('slst_app_aipass_v10', code); }
   };
 
   window.APP = {
@@ -10989,6 +11047,693 @@ window.WB_GATEWAY = (function() {
 
 
 // ==================== v12.3.0 / v13.3.0 WBSSC 2ND SLST 2025 SMART RANK-BUILDING PYQ & CBT STUDIO ====================
+
+// ==================== v12.6.0 / v13.6.0 GLOBAL EXAM COMMAND OS · PRO LOGIN & ACTIVITY CLOUD ====================
+window.WB_PRO_OS = (function() {
+  const LS_PRO_SESS = 'wb_pro_member_session_v1';
+  const LS_ACT_BUF  = 'wb_pro_activity_local_v1';
+  const LS_MISSION  = 'wb_pro_mission_role_v1';
+  const LS_PENDING  = 'wb_pro_act_pending_v1';
+
+  const MISSIONS = [
+    { id: 'slst_prep',   ico: '🎯', lbl: 'SLST / Mock Prep',        tip: 'Prioritizes 2025 PYQs, Forensics Heatmap, AI Papers & Timed CBT' },
+    { id: 'ix_viva',     ico: '🎤', lbl: 'IX–X Interview & Demo',   tip: 'Highlights 4-Min Demo Timer, Real Board Qs & Subject Concept Drills' },
+    { id: 'xi_counsel',  ico: '🏫', lbl: 'XI–XII Counselling',      tip: 'Focuses on Phase-1 School Map, OMR Cutoffs & Supreme Court Tracker' },
+    { id: 'multi_exam',  ico: '💼', lbl: 'Multi-Exam (WBPSC/TET)',  tip: 'Balances Clerkship, WBCS, Police, TET & SSC IMD alongside SLST' }
+  ];
+
+  let SESS = (function() {
+    try { return JSON.parse(localStorage.getItem(LS_PRO_SESS) || 'null'); } catch (e) { return null; }
+  })();
+  let LOCAL_ACTS = (function() {
+    try { const a = JSON.parse(localStorage.getItem(LS_ACT_BUF) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  })();
+  let PENDING_ACTS = (function() {
+    try { const a = JSON.parse(localStorage.getItem(LS_PENDING) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  })();
+  let MISSION = (function() {
+    try { return localStorage.getItem(LS_MISSION) || 'slst_prep'; } catch (e) { return 'slst_prep'; }
+  })();
+
+  let modalTab = 'account'; // 'account' | 'activity' | 'offline' | 'admin'
+  let actFilter = 'ALL';
+  let serverActs = [];
+  let adminData = null;
+  let adminLoading = false;
+  let loginErr = '';
+  let loginBusy = false;
+  let syncMsg = '';
+  let flushTimer = null;
+  let actPolicy = (function() {
+    try {
+      const p = JSON.parse(localStorage.getItem('wb_pro_act_policy_v1') || 'null');
+      if (p && typeof p === 'object') return p;
+    } catch (e) {}
+    return { showStudy: true, showAi: true, showNotes: true, showSecurity: false, allowCsv: true };
+  })();
+  function savePolicyLocal_(pol) {
+    if (!pol || typeof pol !== 'object') return;
+    actPolicy = {
+      showStudy: pol.showStudy !== false,
+      showAi: pol.showAi !== false,
+      showNotes: pol.showNotes !== false,
+      showSecurity: Boolean(pol.showSecurity),
+      allowCsv: pol.allowCsv !== false
+    };
+    try { localStorage.setItem('wb_pro_act_policy_v1', JSON.stringify(actPolicy)); } catch (e) {}
+  }
+  function applyActPolicyLocal_(rows, isAdm) {
+    if (isAdm) return rows || [];
+    return (rows || []).filter(function(ev) {
+      const t = String(ev && ev.eventType || '').toUpperCase();
+      if (/ADMIN_/.test(t)) return false;
+      if (/PRO_LOGIN|PRO_LOGOUT|PRO_REGISTER|CLOUD_SYNC|SPLIT_PANE|ZEN_MODE|MISSION_SWITCH/.test(t)) return Boolean(actPolicy.showSecurity);
+      if (/CBT|QUIZ|DRILL|VOICE|ADAPTIVE/.test(t)) return Boolean(actPolicy.showStudy);
+      if (/AI_|SIMILAR|SCRATCHPAD|SOCRATIC|AUDIO/.test(t)) return Boolean(actPolicy.showAi);
+      if (/NOTE|BOOKMARK|CONCEPT/.test(t)) return Boolean(actPolicy.showNotes);
+      return Boolean(actPolicy.showStudy);
+    });
+  }
+
+  function isMob_() {
+    return typeof window.__WB_MOB_RPC__ === 'function';
+  }
+  function platform_() { return isMob_() ? 'Android App' : 'Website'; }
+  function esc_(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function notify_(msg) {
+    if (typeof window.toast === 'function') window.toast(msg);
+  }
+  function getDevId_() {
+    if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.getAiAuth === 'function') {
+      return window.__WB_MOB_PYQ_BRIDGE__.getAiAuth().deviceId || 'mob_dev';
+    }
+    if (typeof getOrCreateDeviceId_ === 'function') return getOrCreateDeviceId_();
+    return 'web_dev';
+  }
+  function getAdminPass_() {
+    if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.getAiAuth === 'function') {
+      return window.__WB_MOB_PYQ_BRIDGE__.getAiAuth().adminPass || '';
+    }
+    return (typeof adminPass !== 'undefined' && adminPass) ? adminPass : '';
+  }
+
+  function rpcCall_(fnName, argObj) {
+    return new Promise(function(resolve, reject) {
+      try {
+        if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName](argObj);
+        } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+          window.__WB_MOB_RPC__(fnName, [argObj]).then(resolve).catch(reject);
+        } else {
+          reject(new Error('Live server unavailable offline.'));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function saveSess_() {
+    try {
+      if (SESS) localStorage.setItem(LS_PRO_SESS, JSON.stringify(SESS));
+      else localStorage.removeItem(LS_PRO_SESS);
+    } catch (e) {}
+    updateHeaderBadges_();
+  }
+  function saveActs_() {
+    try {
+      if (LOCAL_ACTS.length > 220) LOCAL_ACTS = LOCAL_ACTS.slice(0, 220);
+      localStorage.setItem(LS_ACT_BUF, JSON.stringify(LOCAL_ACTS));
+      localStorage.setItem(LS_PENDING, JSON.stringify(PENDING_ACTS.slice(0, 40)));
+    } catch (e) {}
+  }
+
+  function updateHeaderBadges_() {
+    const lbls = document.querySelectorAll('.js-pro-acct-lbl');
+    lbls.forEach(function(el) {
+      el.textContent = SESS && SESS.profile ? ('👑 ' + SESS.profile.displayName.split(' ')[0]) : 'Pro Login';
+    });
+    const btns = document.querySelectorAll('.js-pro-acct-btn');
+    btns.forEach(function(b) {
+      if (SESS && SESS.profile) b.classList.add('is-in');
+      else b.classList.remove('is-in');
+    });
+  }
+
+  function flushPendingActs_() {
+    if (!PENDING_ACTS.length) return;
+    const batch = PENDING_ACTS.slice(0, 15);
+    const payload = {
+      passCode: SESS && SESS.passCode ? SESS.passCode : ((window.__WB_MOB_PYQ_BRIDGE__ && window.__WB_MOB_PYQ_BRIDGE__.getAiAuth().aiPass) || (typeof activeAiPassCode !== 'undefined' && activeAiPassCode) || 'GUEST'),
+      userName: SESS && SESS.profile ? SESS.profile.displayName : 'Guest',
+      platform: platform_(),
+      events: batch
+    };
+    rpcCall_('logProUserActivity', payload).then(function(res) {
+      if (res && res.ok) {
+        PENDING_ACTS = PENDING_ACTS.slice(batch.length);
+        saveActs_();
+      }
+    }).catch(function() {});
+  }
+
+  function track_(eventType, subject, val, durSec, details) {
+    const now = new Date();
+    const pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+    const ts = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+    const ev = {
+      ts: ts,
+      passCode: (SESS && SESS.passCode) || 'GUEST',
+      userName: (SESS && SESS.profile && SESS.profile.displayName) || 'Local User',
+      platform: platform_(),
+      eventType: String(eventType || 'ACTION').toUpperCase(),
+      subject: String(subject || ''),
+      val: val == null ? '' : String(val),
+      durSec: Number(durSec) || 0,
+      details: String(details || '')
+    };
+    LOCAL_ACTS.unshift(ev);
+    PENDING_ACTS.push(ev);
+    saveActs_();
+
+    // Debounced background push to Google Sheets Pro_Activity_Log (immediate for major events!)
+    const immediate = /LOGIN|CBT_COMPLETE|AI_PAPER_GEN|SCRATCHPAD|AUDIT|CLOUD_SYNC/.test(ev.eventType);
+    if (flushTimer) clearTimeout(flushTimer);
+    flushTimer = setTimeout(flushPendingActs_, immediate ? 500 : 8000);
+  }
+
+  function ensureModals_() {
+    if (!document.getElementById('wbProOsModal')) {
+      const m = document.createElement('div');
+      m.id = 'wbProOsModal';
+      m.className = 'pos-modal-bd';
+      m.onclick = function(ev) { if (ev.target === m) m.classList.remove('open'); };
+      m.innerHTML = '<div class="pos-modal" id="wbProOsBody"></div>';
+      document.body.appendChild(m);
+    }
+    if (!document.getElementById('wbSpotModal')) {
+      const s = document.createElement('div');
+      s.id = 'wbSpotModal';
+      s.className = 'pos-modal-bd';
+      s.onclick = function(ev) { if (ev.target === s) s.classList.remove('open'); };
+      s.innerHTML = '<div class="pos-modal" style="max-width:620px">' +
+        '<div class="pos-head"><strong style="font-size:15px">⌘ Smart Command Palette (PYQs · AI Papers · Forensics · Pro Cloud)</strong>' +
+        '<button type="button" class="spq-btn" onclick="WB_PRO_OS.closeSpotlight()">✕ Esc</button></div>' +
+        '<input id="wbSpotInput" class="pos-spot-inp" placeholder="Type Physics Q16, Carnot, Heatmap, Binder, Generate Paper, Pro Login, Mistakes…" oninput="WB_PRO_OS.renderSpotResults(this.value)">' +
+        '<div id="wbSpotList"></div></div>';
+      document.body.appendChild(s);
+    }
+  }
+
+  function calcStorageStats_() {
+    let totalBytes = 0, pyqBytes = 0, simBytes = 0, aiBytes = 0, actBytes = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        const v = localStorage.getItem(k) || '';
+        const b = (k.length + v.length) * 2;
+        totalBytes += b;
+        if (k.indexOf('slst2025_pyq') >= 0) pyqBytes += b;
+        else if (k.indexOf('slst2025_sim') >= 0) simBytes += b;
+        else if (k.indexOf('slst2025_ai_papers') >= 0) aiBytes += b;
+        else if (k.indexOf('wb_pro_') >= 0) actBytes += b;
+      }
+    } catch (e) {}
+    const kb = function(x) { return (x / 1024).toFixed(1) + ' KB'; };
+    return { total: kb(totalBytes), pyq: kb(pyqBytes), sim: kb(simBytes), ai: kb(aiBytes), act: kb(actBytes) };
+  }
+
+  function renderModal_() {
+    ensureModals_();
+    const box = document.getElementById('wbProOsBody');
+    if (!box) return;
+    const isAdmin = Boolean(getAdminPass_() || (SESS && SESS.profile && SESS.profile.isAdmin));
+    const isIn = Boolean(SESS && SESS.profile);
+
+    const tabsHtml = '<div class="pos-tabs">' +
+      '<button type="button" class="spq-btn ' + (modalTab === 'account' ? 'active' : '') + '" onclick="WB_PRO_OS.setTab(\'account\')">' + (isIn ? '👑 My Pro Account' : '🔐 Pro Login') + '</button>' +
+      '<button type="button" class="spq-btn em ' + (modalTab === 'activity' ? 'active' : '') + '" onclick="WB_PRO_OS.setTab(\'activity\')">📊 Activity Log (' + Math.max(LOCAL_ACTS.length, serverActs.length) + ')</button>' +
+      '<button type="button" class="spq-btn amb ' + (modalTab === 'offline' ? 'active' : '') + '" onclick="WB_PRO_OS.setTab(\'offline\')">📦 Offline Packs</button>' +
+      (isAdmin ? '<button type="button" class="spq-btn vio ' + (modalTab === 'admin' ? 'active' : '') + '" onclick="WB_PRO_OS.setTab(\'admin\')">🛡️ Admin Pro Monitor</button>' : '') +
+      '</div>';
+
+    let contentHtml = '';
+    if (modalTab === 'account') {
+      if (!isIn) {
+        const preCode = (window.__WB_MOB_PYQ_BRIDGE__ && window.__WB_MOB_PYQ_BRIDGE__.getAiAuth().aiPass) || (typeof activeAiPassCode !== 'undefined' && activeAiPassCode) || '';
+        contentHtml = '<div style="padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(124,58,237,0.16),rgba(56,189,248,0.14));border:1.4px solid rgba(139,92,246,0.45);margin-bottom:12px">' +
+          '<div style="font-weight:900;font-size:14.5px;margin-bottom:4px">👑 Pro Member Cloud Login &amp; Activity Sync</div>' +
+          '<div style="font-size:12px;color:var(--muted,#94a3b8);line-height:1.48">Sign in with your <strong>Pro Pass Code</strong> (or Admin Passcode) and a <strong>4-Digit Personal PIN</strong> to sync your Bookmarks, Mistakes, Personal Notes, CBT History, Streak &amp; Activity Log across Website &amp; Android App! First-time Pro members automatically create their Cloud Profile.</div></div>' +
+          (loginErr ? '<div style="padding:9px 11px;border-radius:10px;background:rgba(244,63,94,0.15);border:1px solid rgba(244,63,94,0.45);color:#fb7185;font-size:12px;font-weight:800;margin-bottom:10px">⚠️ ' + esc_(loginErr) + '</div>' : '') +
+          '<div class="spq-grid">' +
+          '<div class="spq-fld"><label>Pro Pass Code (Required)</label><input id="proLoginCode" value="' + esc_(preCode) + '" placeholder="SUBHA-XXXX-XXX" style="font-family:monospace;text-transform:uppercase"></div>' +
+          '<div class="spq-fld"><label>4-Digit Personal PIN (Required)</label><input id="proLoginPin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 2025"></div>' +
+          '<div class="spq-fld"><label>Your Display Name (1st Login)</label><input id="proLoginName" placeholder="e.g. Anirban Sen"></div>' +
+          '<div class="spq-fld"><label>Roll No. / Target Exam (Optional)</label><input id="proLoginRoll" placeholder="Optional Roll / Subject"></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+          '<button type="button" class="spq-btn em-solid" ' + (loginBusy ? 'disabled' : '') + ' onclick="WB_PRO_OS.submitLogin()">' + (loginBusy ? '⏳ Authenticating…' : '🔓 Sign In / Activate Cloud Profile') + '</button>' +
+          '<button type="button" class="spq-btn amb active" onclick="WB_PRO_OS.closeAccountModal();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.openProPassFromSim()">🔑 Need a Pro Pass? (₹25 / ₹49)</button>' +
+          '</div>';
+      } else {
+        const pr = SESS.profile;
+        contentHtml = '<div style="padding:13px 15px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.16),rgba(56,189,248,0.14));border:1.5px solid rgba(16,185,129,0.48);margin-bottom:11px">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">' +
+          '<div><div style="font-size:16px;font-weight:900">👑 ' + esc_(pr.displayName) + '</div>' +
+          '<div style="font-size:11.6px;color:var(--muted,#94a3b8);margin-top:2px">Pass: <strong style="color:#38bdf8;font-family:monospace">' + esc_(pr.passCode) + '</strong> · Plan: <strong>' + esc_(pr.plan) + '</strong> · Valid: ' + esc_(pr.expiresOn) + (pr.rollNo ? (' · Roll: ' + esc_(pr.rollNo)) : '') + '</div></div>' +
+          '<span class="spq-tag spq-tag-pg">☁️ Cloud Active</span></div></div>' +
+          '<div class="pos-kpi-row">' +
+          '<div class="pos-kpi"><div class="v">' + (pr.totalLogins || 1) + '</div><div class="k">Sessions</div></div>' +
+          '<div class="pos-kpi"><div class="v" style="color:#10b981">' + (pr.totalQsSolved || 0) + '</div><div class="k">Qs Solved</div></div>' +
+          '<div class="pos-kpi"><div class="v" style="color:#a78bfa">' + (pr.totalCbts || 0) + '</div><div class="k">CBTs Done</div></div>' +
+          '<div class="pos-kpi"><div class="v" style="color:#f59e0b">' + (pr.bestCbtPct || 0) + '%</div><div class="k">Best CBT</div></div>' +
+          '<div class="pos-kpi"><div class="v" style="color:#fb7185">🔥 ' + (pr.streakDays || 1) + 'd</div><div class="k">Streak</div></div>' +
+          '</div>' +
+          (syncMsg ? '<div style="font-size:11.8px;color:#34d399;font-weight:800;margin-bottom:8px">✓ ' + esc_(syncMsg) + '</div>' : '') +
+          '<div class="spq-btn-grp">' +
+          '<button type="button" class="spq-btn em-solid" onclick="WB_PRO_OS.syncCloudNow(true)">☁️ Sync Progress to Cloud Now</button>' +
+          '<button type="button" class="spq-btn active" onclick="WB_PRO_OS.setTab(\'activity\')">📊 View My Activity Log</button>' +
+          '<button type="button" class="spq-btn rose active" onclick="WB_PRO_OS.logout()">🚪 Sign Out</button>' +
+          '</div>';
+      }
+    } else if (modalTab === 'activity') {
+      const merged = applyActPolicyLocal_(serverActs.length ? serverActs : LOCAL_ACTS, isAdmin);
+      const filtered = actFilter === 'ALL' ? merged : merged.filter(function(a) {
+        if (actFilter === 'CBT') return /CBT|VOICE|DRILL/.test(a.eventType);
+        if (actFilter === 'AI') return /AI_|SIMILAR|SCRATCHPAD|SOCRATIC|AUDIO/.test(a.eventType);
+        if (actFilter === 'QUIZ') return /QUIZ|BOOKMARK|NOTE/.test(a.eventType);
+        return true;
+      });
+      const totMins = Math.round(merged.reduce(function(acc, x) { return acc + (Number(x.durSec) || 0); }, 0) / 60);
+      contentHtml = '<div class="pos-kpi-row">' +
+        '<div class="pos-kpi"><div class="v">' + merged.length + '</div><div class="k">Total Events</div></div>' +
+        '<div class="pos-kpi"><div class="v" style="color:#10b981">' + merged.filter(function(x) { return /CBT_COMPLETE/.test(x.eventType); }).length + '</div><div class="k">CBT Runs</div></div>' +
+        '<div class="pos-kpi"><div class="v" style="color:#a78bfa">' + merged.filter(function(x) { return /AI_|SIMILAR|SCRATCHPAD|SOCRATIC/.test(x.eventType); }).length + '</div><div class="k">AI Tools Used</div></div>' +
+        '<div class="pos-kpi"><div class="v" style="color:#f59e0b">' + totMins + 'm</div><div class="k">Tracked Time</div></div>' +
+        '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px">' +
+        '<div class="spq-btn-grp">' +
+        ['ALL', 'CBT', 'QUIZ', 'AI'].map(function(f) {
+          return '<button type="button" class="spq-btn ' + (actFilter === f ? 'active' : '') + '" style="padding:4px 9px;font-size:11px" onclick="WB_PRO_OS.setActFilter(\'' + f + '\')">' + f + '</button>';
+        }).join('') +
+        '</div>' +
+        '<div class="spq-btn-grp">' +
+        (isIn ? '<button type="button" class="spq-btn" style="padding:4px 9px;font-size:11px" onclick="WB_PRO_OS.loadServerActivity()">🔄 Refresh Cloud</button>' : '') +
+        ((isAdmin || actPolicy.allowCsv) ? '<button type="button" class="spq-btn em-solid" style="padding:4px 9px;font-size:11px" onclick="WB_PRO_OS.exportActivityCsv(false)">📥 Export CSV</button>' : '') +
+        '</div></div>' +
+        (filtered.length
+          ? '<div style="max-height:46vh;overflow-y:auto">' + filtered.slice(0, 60).map(function(ev) {
+              return '<div class="pos-act-row"><div><strong style="color:#38bdf8">' + esc_(ev.eventType) + '</strong>' +
+                (ev.subject ? (' · <span>' + esc_(ev.subject) + '</span>') : '') +
+                (ev.details ? ('<div style="font-size:11px;color:var(--muted,#94a3b8);margin-top:2px">' + esc_(ev.details) + '</div>') : '') +
+                '</div><div style="text-align:right;flex-shrink:0">' +
+                (ev.val ? ('<div style="font-weight:900;color:#10b981">' + esc_(ev.val) + '</div>') : '') +
+                '<div style="font-size:10.3px;color:var(--muted,#94a3b8)">' + esc_(ev.ts) + ' · ' + esc_(ev.platform || '') + '</div></div></div>';
+            }).join('') + '</div>'
+          : '<div style="text-align:center;padding:22px;color:var(--muted,#94a3b8);font-size:12.3px">No activity recorded yet. Solve a question, run a CBT, or use AI tools to start tracking!</div>');
+    } else if (modalTab === 'offline') {
+      const st = calcStorageStats_();
+      const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+      contentHtml = '<div style="padding:11px 13px;border-radius:13px;background:rgba(16,185,129,0.14);border:1.4px solid rgba(16,185,129,0.48);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<div><strong style="font-size:13.5px">' + (online ? '🟢 Connected Online · Offline Cache Active' : '🟠 Offline Mode Active — Cached Packs Ready') + '</strong>' +
+        '<div style="font-size:11.3px;color:var(--muted,#94a3b8)">Your 20 Official 2025 Papers (1,181 Qs + 21 Diagrams), Saved AI Papers &amp; Study Binder work with zero internet!</div></div>' +
+        '<span class="spq-tag spq-tag-pg">Offline Ready ✓</span></div>' +
+        '<div class="pos-kpi-row">' +
+        '<div class="pos-kpi"><div class="v">' + st.total + '</div><div class="k">Total LocalStorage</div></div>' +
+        '<div class="pos-kpi"><div class="v" style="color:#10b981">' + st.pyq + '</div><div class="k">PYQ Progress</div></div>' +
+        '<div class="pos-kpi"><div class="v" style="color:#a78bfa">' + st.ai + '</div><div class="k">Saved AI Papers</div></div>' +
+        '<div class="pos-kpi"><div class="v" style="color:#f59e0b">' + st.sim + '</div><div class="k">Saved Similar Qs</div></div>' +
+        '</div>' +
+        '<div class="pos-act-row"><div><strong>📚 2025 Official SLST Master Bank (IndexedDB)</strong><div style="font-size:11px;color:var(--muted,#94a3b8)">20 Papers · 1,181 Bilingual MCQs · 21 Inline Vector Diagrams</div></div><span class="spq-tag spq-tag-pg" style="color:#10b981">Offline Ready ✓</span></div>' +
+        '<div class="pos-act-row"><div><strong>🤖 Saved AI Papers Database</strong><div style="font-size:11px;color:var(--muted,#94a3b8)">Synced locally from Google Sheets (`AI_Mock_Papers`)</div></div><button type="button" class="spq-btn" style="padding:4px 9px;font-size:11px" onclick="if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.refreshAiDb()">🔄 Pin Latest</button></div>' +
+        '<div class="pos-act-row"><div><strong>📊 Pending Activity Events Queue</strong><div style="font-size:11px;color:var(--muted,#94a3b8)">' + PENDING_ACTS.length + ' event(s) waiting to sync to Pro_Activity_Log</div></div><button type="button" class="spq-btn em-solid" style="padding:4px 9px;font-size:11px" onclick="WB_PRO_OS.flushNow()">☁️ Flush Now</button></div>';
+    } else if (modalTab === 'admin' && isAdmin) {
+      if (adminLoading) {
+        contentHtml = '<div style="text-align:center;padding:24px;font-weight:800">⏳ Loading live Pro User Accounts, Activity Feed &amp; AI Question Audits…</div>';
+      } else if (!adminData) {
+        contentHtml = '<div style="text-align:center;padding:20px"><button type="button" class="spq-btn vio active" onclick="WB_PRO_OS.loadAdminMonitor()">🛡️ Load All Pro Activity &amp; AI Audits</button></div>';
+      } else {
+        const accs = adminData.accounts || [];
+        const logs = adminData.recentAll || [];
+        const auds = adminData.audits || [];
+        const pendAuds = auds.filter(function(a) { return a.status === 'PENDING'; });
+        contentHtml = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+          '<strong style="font-size:13px">🛡️ Admin Master Pro &amp; Self-Healing Audit Monitor</strong>' +
+          '<div class="spq-btn-grp"><button type="button" class="spq-btn" style="padding:4px 9px;font-size:11px" onclick="WB_PRO_OS.loadAdminMonitor()">↻ Refresh</button>' +
+          '<button type="button" class="spq-btn em-solid" style="padding:4px 9px;font-size:11px" onclick="WB_PRO_OS.exportActivityCsv(true)">📥 Export All CSV</button></div></div>' +
+          '<div class="pos-kpi-row">' +
+          '<div class="pos-kpi"><div class="v">' + accs.length + '</div><div class="k">Pro Accounts</div></div>' +
+          '<div class="pos-kpi"><div class="v" style="color:#10b981">' + logs.length + '</div><div class="k">Recent Events</div></div>' +
+          '<div class="pos-kpi"><div class="v" style="color:#fb7185">' + pendAuds.length + '</div><div class="k">Pending AI Flags</div></div>' +
+          '</div>' +
+          (pendAuds.length ? (
+            '<div style="margin:10px 0"><strong style="font-size:12.3px;color:#fbbf24">⚑ Pending Flagged AI Questions (Self-Healing Queue)</strong>' +
+            pendAuds.map(function(a) {
+              return '<div class="pos-act-row" style="border-color:rgba(245,158,11,0.5)"><div><strong>' + esc_(a.qid) + '</strong> · by ' + esc_(a.by) +
+                '<div style="font-size:11px;color:var(--muted,#94a3b8)">Note: ' + esc_(a.note || 'Flagged') + '</div>' +
+                '<div style="font-size:11.2px;color:#34d399;margin-top:2px">' + esc_(a.aiVerdict) + '</div></div>' +
+                '<div class="spq-btn-grp" style="flex-shrink:0">' +
+                (a.fixJson ? '<button type="button" class="spq-btn em-solid" style="padding:4px 8px;font-size:10.5px" onclick="WB_PRO_OS.approveAudit(\'' + esc_(a.auditId) + '\',\'apply\')">✅ Apply Fix</button>' : '') +
+                '<button type="button" class="spq-btn" style="padding:4px 8px;font-size:10.5px" onclick="WB_PRO_OS.approveAudit(\'' + esc_(a.auditId) + '\',\'dismiss\')">✕</button></div></div>';
+            }).join('') + '</div>'
+          ) : '') +
+          (function() {
+            const pol = (adminData && adminData.policy) || actPolicy;
+            return '<div style="margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1.2px solid rgba(56,189,248,0.38)">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">' +
+              '<strong style="font-size:12px;color:#38bdf8">⚙️ Pro Member Activity Visibility Policy (Admin ALWAYS Sees All)</strong>' +
+              '<button type="button" class="spq-btn em-solid" style="padding:3.5px 9px;font-size:10.8px" onclick="WB_PRO_OS.saveAdminPolicy()">💾 Save Policy</button></div>' +
+              '<div class="spq-chk-row" style="margin-top:4px;font-size:11.3px">' +
+              '<label><input type="checkbox" id="polStudy" ' + (pol.showStudy !== false ? 'checked' : '') + '>🎯 Quiz &amp; CBT</label>' +
+              '<label><input type="checkbox" id="polAi" ' + (pol.showAi !== false ? 'checked' : '') + '>🤖 AI Tools</label>' +
+              '<label><input type="checkbox" id="polNotes" ' + (pol.showNotes !== false ? 'checked' : '') + '>📝 Notes &amp; Graph</label>' +
+              '<label><input type="checkbox" id="polSec" ' + (pol.showSecurity ? 'checked' : '') + '>🔐 Login / Sync / UI</label>' +
+              '<label><input type="checkbox" id="polCsv" ' + (pol.allowCsv !== false ? 'checked' : '') + '>📥 Allow Pro CSV Export</label>' +
+              '</div></div>';
+          })() +
+          '<strong style="font-size:12.3px">👑 Registered Pro Members (' + accs.length + ')</strong>' +
+          '<div style="overflow-x:auto;margin-bottom:10px"><table class="spq-ov-tbl"><thead><tr><th>Name / Pass</th><th>Plan</th><th>Qs / CBTs / Best</th><th>Last Login</th><th>PIN Control</th></tr></thead><tbody>' +
+          accs.slice(0, 35).map(function(u) {
+            const safeNm = esc_(u.displayName).replace(/'/g, '&#39;');
+            return '<tr><td><strong>' + esc_(u.displayName) + '</strong><div style="font-size:10px;opacity:0.75">' + esc_(u.passCode) + '</div></td><td>' + esc_(u.plan) + '</td><td>' + u.qsSolved + ' Q · ' + u.cbts + ' CBT · <strong>' + u.bestPct + '%</strong></td><td>' + esc_(u.lastLogin) + '</td><td><button type="button" class="spq-btn amb active" style="padding:3.5px 8px;font-size:10.5px" onclick="WB_PRO_OS.adminResetPin(\'' + esc_(u.passCode) + '\',\'' + safeNm + '\')">🔑 Reset PIN</button></td></tr>';
+          }).join('') + '</tbody></table></div>' +
+          '<strong style="font-size:12.3px">📜 Live Portal-Wide Activity Feed</strong>' +
+          '<div style="max-height:240px;overflow-y:auto;margin-top:6px">' + logs.slice(0, 50).map(function(ev) {
+            return '<div class="pos-act-row"><div><strong>' + esc_(ev.userName) + '</strong> <span style="opacity:0.7">(' + esc_(ev.passCode) + ')</span> · <strong style="color:#38bdf8">' + esc_(ev.eventType) + '</strong> ' + esc_(ev.subject) + '</div>' +
+              '<div style="text-align:right;font-size:10.5px;color:var(--muted,#94a3b8)">' + esc_(ev.val) + ' · ' + esc_(ev.ts) + '</div></div>';
+          }).join('') + '</div>';
+      }
+    }
+
+    box.innerHTML = '<div class="pos-head">' +
+      '<div><strong style="font-size:15.5px">👑 WBSSC Pro Command OS · Account &amp; Activity Cloud</strong>' +
+      '<div style="font-size:11px;color:var(--muted,#94a3b8)">Cross-Device Sync (Website ↔ Android App) · Real-Time Activity Tracker</div></div>' +
+      '<button type="button" class="spq-btn" onclick="WB_PRO_OS.closeAccountModal()">✕ Close</button></div>' +
+      tabsHtml + contentHtml;
+  }
+
+  // Global Ctrl+K shortcut for Smart Command Palette
+  if (!window.__WB_PRO_OS_KB__) {
+    window.__WB_PRO_OS_KB__ = true;
+    document.addEventListener('keydown', function(ev) {
+      if ((ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k') {
+        if (document.getElementById('slstPyqWebRoot') && !document.getElementById('slstPyqWebRoot').closest('.hidden')) {
+          ev.preventDefault();
+          window.WB_PRO_OS.openSpotlight();
+        }
+      } else if (ev.key === 'Escape') {
+        const sm = document.getElementById('wbSpotModal');
+        if (sm && sm.classList.contains('open')) sm.classList.remove('open');
+        const pm = document.getElementById('wbProOsModal');
+        if (pm && pm.classList.contains('open')) pm.classList.remove('open');
+      }
+    });
+  }
+
+  setTimeout(updateHeaderBadges_, 500);
+
+  return {
+    MISSIONS: MISSIONS,
+    getMission: function() { return MISSION; },
+    setMission: function(id) {
+      MISSION = id || 'slst_prep';
+      try { localStorage.setItem(LS_MISSION, MISSION); } catch (e) {}
+      track_('MISSION_SWITCH', MISSION, '', 0, 'Switched workspace mission');
+      if (window.SLST_PYQ_HUB && typeof window.SLST_PYQ_HUB.onMissionChanged === 'function') window.SLST_PYQ_HUB.onMissionChanged(MISSION);
+      notify_('🎯 Workspace adapted to: ' + ((MISSIONS.find(function(m) { return m.id === MISSION; }) || {}).lbl || MISSION));
+    },
+    getSession: function() { return SESS; },
+    track: track_,
+    flushNow: function() { flushPendingActs_(); notify_('☁️ Syncing queued activity events…'); renderModal_(); },
+    openAccountModal: function(tabOpt) {
+      if (tabOpt) modalTab = tabOpt;
+      loginErr = '';
+      ensureModals_();
+      document.getElementById('wbProOsModal').classList.add('open');
+      renderModal_();
+      if (modalTab === 'activity' && SESS && SESS.passCode && !serverActs.length) this.loadServerActivity();
+      if (modalTab === 'admin') this.loadAdminMonitor();
+    },
+    closeAccountModal: function() {
+      const m = document.getElementById('wbProOsModal');
+      if (m) m.classList.remove('open');
+    },
+    setTab: function(t) {
+      modalTab = t;
+      renderModal_();
+      if (t === 'activity' && SESS && SESS.passCode) this.loadServerActivity();
+      if (t === 'admin') this.loadAdminMonitor();
+    },
+    setActFilter: function(f) { actFilter = f; renderModal_(); },
+    submitLogin: function() {
+      const code = ((document.getElementById('proLoginCode') || {}).value || '').trim();
+      const pin  = ((document.getElementById('proLoginPin') || {}).value || '').trim();
+      const name = ((document.getElementById('proLoginName') || {}).value || '').trim();
+      const roll = ((document.getElementById('proLoginRoll') || {}).value || '').trim();
+      loginErr = '';
+      if (!code || !/^\d{4}$/.test(pin)) {
+        loginErr = 'Enter both your Pro Pass Code and a 4-digit PIN.';
+        renderModal_();
+        return;
+      }
+      loginBusy = true;
+      renderModal_();
+
+      rpcCall_('proUserAuthLogin', {
+        passCode: code, pin: pin, displayName: name, rollNo: roll,
+        missionRole: MISSION, deviceId: getDevId_(), platform: platform_()
+      }).then(function(res) {
+        loginBusy = false;
+        if (!res || !res.ok) {
+          loginErr = (res && res.error) || 'Login failed. Check your Pass Code and 4-digit PIN.';
+          renderModal_();
+          return;
+        }
+        SESS = { passCode: res.profile.passCode, pin: pin, profile: res.profile, loggedAt: Date.now() };
+        serverActs = Array.isArray(res.recentLogs) ? res.recentLogs : [];
+        if (res.activityPolicy) savePolicyLocal_(res.activityPolicy);
+        saveSess_();
+
+        // Also activate the SUBHA AI Pass across Website / Mobile App seamlessly!
+        if (!res.profile.isAdmin) {
+          try { localStorage.setItem('subha_ai_pass_code', res.profile.passCode); } catch (e) {}
+          if (typeof activeAiPassCode !== 'undefined') { try { activeAiPassCode = res.profile.passCode; } catch (e) {} }
+          if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.setAiPass === 'function') {
+            window.__WB_MOB_PYQ_BRIDGE__.setAiPass(res.profile.passCode);
+          }
+        }
+        // Pull & merge Cloud Progress into SLST_PYQ_HUB
+        if (res.cloudProgress && window.SLST_PYQ_HUB && typeof window.SLST_PYQ_HUB.applyCloudState === 'function') {
+          window.SLST_PYQ_HUB.applyCloudState(res.cloudProgress);
+        }
+        if (res.profile.missionRole) {
+          MISSION = res.profile.missionRole;
+          try { localStorage.setItem(LS_MISSION, MISSION); } catch (e) {}
+        }
+        syncMsg = res.isFirstLogin ? 'Pro Cloud Account Created & Activated!' : 'Welcome back! Progress synced from Cloud.';
+        notify_('👑 Signed in as ' + res.profile.displayName);
+        renderModal_();
+        if (window.SLST_PYQ_HUB && typeof window.SLST_PYQ_HUB.onMissionChanged === 'function') window.SLST_PYQ_HUB.onMissionChanged(MISSION);
+      }).catch(function(err) {
+        loginBusy = false;
+        loginErr = String(err && err.message ? err.message : (err || 'Network error during Pro Login.'));
+        renderModal_();
+      });
+    },
+    logout: function() {
+      track_('PRO_LOGOUT', '', '', 0, 'User signed out');
+      flushPendingActs_();
+      SESS = null;
+      serverActs = [];
+      syncMsg = '';
+      saveSess_();
+      notify_('Signed out of Pro Cloud Account.');
+      renderModal_();
+      if (window.SLST_PYQ_HUB && typeof window.SLST_PYQ_HUB.onMissionChanged === 'function') window.SLST_PYQ_HUB.onMissionChanged(MISSION);
+    },
+    syncCloudNow: function(showToast) {
+      if (!SESS || !SESS.passCode || !SESS.pin) return;
+      const state = (window.SLST_PYQ_HUB && typeof window.SLST_PYQ_HUB.exportCloudState === 'function')
+        ? window.SLST_PYQ_HUB.exportCloudState()
+        : { progress: {}, stats: {} };
+      rpcCall_('proUserSyncProgress', {
+        passCode: SESS.passCode,
+        pin: SESS.pin,
+        displayName: SESS.profile.displayName,
+        rollNo: SESS.profile.rollNo || '',
+        missionRole: MISSION,
+        focusSubject: (state.progress && state.progress.myPaper) || 'XI-XII_PHY',
+        platform: platform_(),
+        progress: state.progress || {},
+        stats: state.stats || {},
+        logSync: Boolean(showToast)
+      }).then(function(res) {
+        if (res && res.ok) {
+          if (state.stats) {
+            SESS.profile.totalQsSolved = state.stats.totalQsSolved || SESS.profile.totalQsSolved;
+            SESS.profile.totalCbts = state.stats.totalCbts || SESS.profile.totalCbts;
+            SESS.profile.bestCbtPct = Math.max(SESS.profile.bestCbtPct || 0, state.stats.bestCbtPct || 0);
+            SESS.profile.streakDays = state.stats.streakDays || SESS.profile.streakDays;
+            saveSess_();
+          }
+          syncMsg = 'Synced to Cloud at ' + res.syncedAt;
+          if (showToast) { notify_('☁️ Cloud Progress Synced!'); renderModal_(); }
+        }
+      }).catch(function() {});
+    },
+    loadServerActivity: function() {
+      if (!SESS || !SESS.passCode) return;
+      rpcCall_('getProUserActivity', { passCode: SESS.passCode, adminPass: getAdminPass_() }).then(function(res) {
+        if (res && res.ok && Array.isArray(res.logs)) {
+          serverActs = res.logs;
+          if (res.policy) savePolicyLocal_(res.policy);
+          renderModal_();
+        }
+      }).catch(function() {});
+    },
+    loadAdminMonitor: function() {
+      const ap = getAdminPass_();
+      if (!ap) return;
+      adminLoading = true;
+      renderModal_();
+      rpcCall_('adminGetAllProActivity', { adminPass: ap }).then(function(res) {
+        adminLoading = false;
+        if (res && res.ok) { adminData = res; if (res.policy) savePolicyLocal_(res.policy); }
+        else notify_((res && res.error) || 'Could not load Admin monitor.');
+        renderModal_();
+      }).catch(function(e) {
+        adminLoading = false;
+        notify_('Admin monitor error: ' + (e.message || e));
+        renderModal_();
+      });
+    },
+    adminResetPin: function(targetPassCode, userName) {
+      const ap = getAdminPass_();
+      if (!ap) { notify_('Admin login required.'); return; }
+      const inp = prompt(
+        'Reset 4-Digit PIN for ' + (userName || targetPassCode) + ' (' + targetPassCode + ')\n\n' +
+        '• Leave BLANK and click OK to clear their PIN (user can choose a brand-new 4-digit PIN on next login).\n' +
+        '• OR type a 4-digit temporary PIN (e.g. 1234):',
+        ''
+      );
+      if (inp === null) return;
+      const cleanPin = inp.trim();
+      if (cleanPin && !/^\d{4}$/.test(cleanPin)) {
+        notify_('Please enter exactly 4 digits or leave blank.');
+        return;
+      }
+      rpcCall_('adminResetProUserPin', { adminPass: ap, targetPassCode: targetPassCode, newPin: cleanPin }).then(function(res) {
+        if (res && res.ok) {
+          notify_(res.message || '🔑 PIN reset complete!');
+          window.WB_PRO_OS.loadAdminMonitor();
+        } else {
+          notify_((res && res.error) || 'PIN reset failed.');
+        }
+      }).catch(function(e) { notify_('PIN reset error: ' + (e.message || e)); });
+    },
+    saveAdminPolicy: function() {
+      const ap = getAdminPass_();
+      if (!ap) { notify_('Admin login required.'); return; }
+      const pol = {
+        adminPass: ap,
+        showStudy: Boolean((document.getElementById('polStudy') || {}).checked),
+        showAi: Boolean((document.getElementById('polAi') || {}).checked),
+        showNotes: Boolean((document.getElementById('polNotes') || {}).checked),
+        showSecurity: Boolean((document.getElementById('polSec') || {}).checked),
+        allowCsv: Boolean((document.getElementById('polCsv') || {}).checked)
+      };
+      rpcCall_('adminSaveActivityPolicy', pol).then(function(res) {
+        if (res && res.ok) {
+          savePolicyLocal_(res.policy);
+          if (adminData) adminData.policy = res.policy;
+          notify_(res.message || '✅ Activity Visibility Policy saved!');
+          renderModal_();
+        } else {
+          notify_((res && res.error) || 'Could not save policy.');
+        }
+      }).catch(function(e) { notify_('Save policy error: ' + (e.message || e)); });
+    },
+    approveAudit: function(auditId, mode) {
+      const ap = getAdminPass_();
+      if (!ap) return;
+      rpcCall_('adminApproveAiAudit', { adminPass: ap, auditId: auditId, mode: mode }).then(function(res) {
+        if (res && res.ok) {
+          notify_(res.message || 'Audit updated!');
+          window.WB_PRO_OS.loadAdminMonitor();
+          if (window.SLST_PYQ_HUB) window.SLST_PYQ_HUB.refreshAiDb();
+        } else {
+          notify_((res && res.error) || 'Failed to apply audit.');
+        }
+      }).catch(function(e) { notify_('Audit error: ' + (e.message || e)); });
+    },
+    exportActivityCsv: function(isAllAdmin) {
+      const rows = isAllAdmin ? ((adminData && adminData.recentAll) || []) : (serverActs.length ? serverActs : LOCAL_ACTS);
+      if (!rows.length) { notify_('No activity rows to export.'); return; }
+      const q = function(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      const hdr = ['Timestamp', 'Pass_Code', 'User_Name', 'Platform', 'Event_Type', 'Subject', 'Value', 'Duration_Sec', 'Details'];
+      const lines = [hdr.join(',')].concat(rows.map(function(r) {
+        return [r.ts, r.passCode, r.userName, r.platform, r.eventType, r.subject, r.val, r.durSec || 0, r.details].map(q).join(',');
+      }));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = (isAllAdmin ? 'WBSSC_All_Pro_Activity_' : 'My_SLST_Activity_') + new Date().toISOString().slice(0, 10) + '.csv';
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      notify_('📥 Activity CSV downloaded!');
+    },
+    openSpotlight: function() {
+      ensureModals_();
+      document.getElementById('wbSpotModal').classList.add('open');
+      const inp = document.getElementById('wbSpotInput');
+      if (inp) { inp.value = ''; setTimeout(function() { inp.focus(); }, 60); }
+      this.renderSpotResults('');
+    },
+    closeSpotlight: function() {
+      const s = document.getElementById('wbSpotModal');
+      if (s) s.classList.remove('open');
+    },
+    renderSpotResults: function(query) {
+      const box = document.getElementById('wbSpotList');
+      if (!box) return;
+      const q = String(query || '').trim().toLowerCase();
+      const cmds = [
+        { k: 'pro login account cloud sync pin', ico: '👑', title: SESS && SESS.profile ? ('My Pro Account (' + SESS.profile.displayName + ')') : 'Pro Member Login & Cloud Sync', sub: 'Sync bookmarks, mistakes & activity across devices', act: 'WB_PRO_OS.closeSpotlight();WB_PRO_OS.openAccountModal(\'account\')' },
+        { k: 'activity log history timeline csv', ico: '📊', title: 'My Live Activity Log & Analytics', sub: 'Inspect every quiz, CBT, AI tool & study session', act: 'WB_PRO_OS.closeSpotlight();WB_PRO_OS.openAccountModal(\'activity\')' },
+        { k: 'forensics heatmap radar readiness omr', ico: '🧠', title: 'Open Forensics, 2D Heatmap & 5-Axis Radar', sub: 'Tap red chapters to launch instant repair drills', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.setMode(\'forensics\')' },
+        { k: 'binder notes audio podcast revision', ico: '📚', title: 'Open Smart Study Binder & Audio Podcast', sub: 'All saved Qs, notes & Bengali commute briefings', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.setMode(\'binder\')' },
+        { k: 'generate paper ai mock predictor svg', ico: '🤖', title: 'AI Full Paper Builder & Next-Exam Predictor', sub: 'Generate 60-Q papers with SVG diagrams saved to DB', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.setMode(\'aigen\')' },
+        { k: 'daily capsule 10 min sprint', ico: '⚡', title: 'Launch 10-Min Daily Capsule (10 Qs)', sub: 'Build your daily study streak right now', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.startDailyCapsule()' },
+        { k: 'mistakes drill clear notebook', ico: '❌', title: 'Launch Mistake-Clearing Timed Drill', sub: 'Auto-clears mistakes once solved correctly', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.startMistakeDrill()' },
+        { k: 'offline pack cache storage', ico: '📦', title: 'Visual Offline Pack Manager', sub: 'Inspect IndexedDB & localStorage cached banks', act: 'WB_PRO_OS.closeSpotlight();WB_PRO_OS.openAccountModal(\'offline\')' }
+      ];
+      let items = cmds.filter(function(c) { return !q || c.k.indexOf(q) >= 0 || c.title.toLowerCase().indexOf(q) >= 0; });
+
+      // Search inside SLST_PYQ_HUB live questions (Official + AI DB) if query >= 2 chars
+      if (q.length >= 2 && window.SLST_PYQ_HUB && typeof window.SLST_PYQ_HUB.searchQuick === 'function') {
+        const qHits = window.SLST_PYQ_HUB.searchQuick(q, 8);
+        qHits.forEach(function(hit) {
+          items.push({
+            ico: hit.hasDiagram ? '📐' : (hit.isMock ? '🤖' : '📝'),
+            title: hit.subject + ' Q' + hit.qNo + ': ' + hit.stem.slice(0, 72) + (hit.stem.length > 72 ? '…' : ''),
+            sub: hit.level + ' · ' + hit.topic,
+            act: 'WB_PRO_OS.closeSpotlight();SLST_PYQ_HUB.jumpToQid(\'' + esc_(hit.id) + '\')'
+          });
+        });
+      }
+
+      box.innerHTML = items.length
+        ? '<div style="max-height:52vh;overflow-y:auto">' + items.slice(0, 12).map(function(it) {
+            return '<button type="button" class="pos-spot-it" onclick="' + it.act + '"><div><strong>' + it.ico + ' ' + esc_(it.title) + '</strong><div style="font-size:11px;color:var(--muted,#94a3b8)">' + esc_(it.sub) + '</div></div><span style="color:#38bdf8;font-weight:900">→</span></button>';
+          }).join('') + '</div>'
+        : '<div style="text-align:center;padding:18px;color:var(--muted,#94a3b8);font-size:12.5px">No matching commands or questions for "' + esc_(query) + '".</div>';
+    }
+  };
+})();
+
+
 window.SLST_PYQ_HUB = (function() {
   const LS_PROG = 'slst2025_pyq_prog_v1';
   const LS_SNAP = 'slst2025_cbt_snap_v2';
@@ -11005,6 +11750,334 @@ window.SLST_PYQ_HUB = (function() {
     } catch (e) { return {}; }
   })();
   const SIM_UI = {}; // { [qid]: { open, loading, err, trialExhausted, picks:{}, revealAll } }
+
+  // === v12.6.0 / v13.6.0 COMMAND OS · FORENSICS · SCRATCHPAD · SOCRATIC · AUDIO PODCAST · BINDER ===
+  const PAD_UI = {};    // { [qid]: { open, checking, feedback, err, color } }
+  const SOC_UI = {};    // { [qid]: { open, loading, step, msgs:[], err } }
+  const NOTE_UI = {};   // { [qid]: true (editing) }
+  const POD_ST = { paperId: 'XI-XII_PHY', topic: '', loading: false, script: '', err: '', playing: false };
+  const VOICE_DRILL = { active: false, listening: false, msg: '' };
+  let splitPane = false;
+  let zenMode = false;
+
+  const CONCEPT_CLUSTERS = [
+    { name: 'Optics & Waves',      kw: /optic|lens|mirror|refract|diffract|interfer|polariz|laser|wave|doppler|sound/i, ico: '🔦' },
+    { name: 'Electricity & Mag',   kw: /current|resist|potentiometer|circuit|capacitor|magnet|induct|faraday|gauss|maxwell|transistor|diode|logic/i, ico: '⚡' },
+    { name: 'Mechanics & Fluids',  kw: /inertia|torque|velocity|terminal|gravitat|kepler|bernoulli|viscos|surface tension|shm|oscillat|lagrang|hamilton/i, ico: '⚙️' },
+    { name: 'Thermal & Quantum',   kw: /carnot|entropy|thermo|heat|boltzmann|quantum|schr|photoelectric|compton|nuclear|radioact|relativ/i, ico: '🔥' },
+    { name: 'Organic & Spectroscopy', kw: /nmr|ir |alkene|alkyne|benzene|aldehyde|ketone|acid|ester|sn1|sn2|isomer|stereochem|hybrid|aromatic/i, ico: '🧪' },
+    { name: 'Calculus & Linear Alg',  kw: /integrat|differentiat|limit|series|matrix|eigen|determinant|vector|conic|bisect|euler|differential eq/i, ico: '∑' },
+    { name: 'Cell, Genetics & Physio', kw: /cell|mitosis|dna|rna|mendel|enzyme|photosynth|nephron|hormone|vitamin|neuron|immune|ecolog/i, ico: '🧬' },
+    { name: 'History, Polity & Geo',   kw: /sultan|mughal|gandhi|revolt|article|amendment|parliament|census|river|monsoon|soil|rock|kothari|rte/i, ico: '🏛️' }
+  ];
+
+  function trackAct_(type, subj, val, durSec, details) {
+    if (window.WB_PRO_OS && typeof window.WB_PRO_OS.track === 'function') {
+      window.WB_PRO_OS.track(type, subj, val, durSec, details);
+    }
+  }
+
+  function speakTextAny_(txt) {
+    if (!txt) return;
+    if (typeof speakSubhaText === 'function') { speakSubhaText(txt); return; }
+    if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.speak === 'function') {
+      window.__WB_MOB_PYQ_BRIDGE__.speak(txt); return;
+    }
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(txt).slice(0, 1200));
+        u.lang = /[\u0980-\u09FF]/.test(txt) ? 'bn-IN' : 'en-IN';
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+  }
+
+  function renderCmdStripHtml_() {
+    const sess = window.WB_PRO_OS && window.WB_PRO_OS.getSession ? window.WB_PRO_OS.getSession() : null;
+    const mis = window.WB_PRO_OS ? window.WB_PRO_OS.getMission() : 'slst_prep';
+    const missions = (window.WB_PRO_OS && window.WB_PRO_OS.MISSIONS) || [];
+    const proBtnTxt = sess && sess.profile ? ('👑 ' + sess.profile.displayName.split(' ')[0] + ' · ☁️ Sync') : '🔐 Pro Login & Activity';
+    return '<div class="spq-cmd-bar">' +
+      '<div class="spq-mission-pills">' +
+      '<span style="font-size:10.5px;font-weight:800;color:var(--muted,#94a3b8);text-transform:uppercase">Mission:</span>' +
+      missions.map(function(m) {
+        return '<button type="button" class="spq-allied-chip ' + (mis === m.id ? 'is-my' : '') + '" title="' + esc_(m.tip) + '" onclick="WB_PRO_OS.setMission(\'' + m.id + '\')">' + m.ico + ' ' + esc_(m.lbl) + '</button>';
+      }).join('') +
+      '</div>' +
+      '<div class="spq-btn-grp">' +
+      '<button type="button" class="spq-btn" style="padding:5px 9px;font-size:11.2px" onclick="WB_PRO_OS.openSpotlight()" title="Smart Search (Ctrl+K)">⌘ Search</button>' +
+      '<button type="button" class="spq-btn ' + (splitPane ? 'active' : '') + '" style="padding:5px 9px;font-size:11.2px" onclick="SLST_PYQ_HUB.toggleSplitPane()" title="Desktop 2-Column Focus Studio">🖥️ Split</button>' +
+      '<button type="button" class="spq-pro-pill js-pro-acct-btn ' + (sess && sess.profile ? 'is-in' : '') + '" onclick="WB_PRO_OS.openAccountModal(\'account\')">' + esc_(proBtnTxt) + '</button>' +
+      '</div></div>';
+  }
+
+  function renderScratchpadHtml_(q) {
+    const p = PAD_UI[q.id];
+    if (!p || !p.open) return '';
+    return '<div class="spq-pad-wrap">' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px">' +
+      '<strong style="font-size:12px;color:#38bdf8">✏️ Digital Rough-Work Scratchpad (Draw Equation / Steps)</strong>' +
+      '<div class="spq-btn-grp">' +
+      '<button type="button" class="spq-btn" style="padding:3px 7px;font-size:10.5px" onclick="SLST_PYQ_HUB.setPadColor(\'' + esc_(q.id) + '\',\'#0f172a\')">⚫ Pen</button>' +
+      '<button type="button" class="spq-btn" style="padding:3px 7px;font-size:10.5px" onclick="SLST_PYQ_HUB.setPadColor(\'' + esc_(q.id) + '\',\'#2563eb\')">🔵 Blue</button>' +
+      '<button type="button" class="spq-btn" style="padding:3px 7px;font-size:10.5px" onclick="SLST_PYQ_HUB.setPadColor(\'' + esc_(q.id) + '\',\'#ffffff\')">⬜ Erase</button>' +
+      '<button type="button" class="spq-btn" style="padding:3px 7px;font-size:10.5px" onclick="SLST_PYQ_HUB.clearPad(\'' + esc_(q.id) + '\')">🗑 Clear</button>' +
+      '<button type="button" class="spq-btn em-solid" style="padding:3.5px 9px;font-size:11px" ' + (p.checking ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.checkPadAi(\'' + esc_(q.id) + '\')">' + (p.checking ? '⏳ Checking Steps…' : '🔍 AI Check My Working') + '</button>' +
+      '</div></div>' +
+      '<canvas class="spq-pad-cv" data-qid="' + esc_(q.id) + '" id="spqPad_' + esc_(q.id) + '" width="560" height="200"></canvas>' +
+      (p.err ? '<div style="font-size:11.5px;color:#fb7185;font-weight:700">⚠️ ' + esc_(p.err) + '</div>' : '') +
+      (p.feedback ? '<div class="spq-exp" style="margin-top:6px"><strong>🔍 AI Step-Error Check:</strong><div style="margin-top:4px">' + fmtSimText_(p.feedback, q.paperId) + '</div></div>' : '') +
+      '</div>';
+  }
+
+  function renderSocraticHtml_(q) {
+    const sc = SOC_UI[q.id];
+    if (!sc || !sc.open) return '';
+    return '<div class="spq-soc-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px">' +
+      '<strong style="font-size:12.2px;color:#10b981">🧠 Socratic Guided Tutor (Step ' + (sc.step || 1) + '/4 — No Spoilers!)</strong>' +
+      '<button type="button" class="spq-btn" style="padding:3px 8px;font-size:10.5px" onclick="SLST_PYQ_HUB.toggleSocratic(\'' + esc_(q.id) + '\')">✕ Hide</button></div>' +
+      (sc.msgs || []).map(function(m) {
+        return '<div class="spq-soc-msg"><strong>' + (m.who === 'ai' ? '🤖 Tutor:' : '👤 You:') + '</strong> ' + fmtSimText_(m.txt, q.paperId) + '</div>';
+      }).join('') +
+      (sc.loading ? '<div style="font-size:11.5px;color:#38bdf8;font-weight:700;margin-bottom:6px">⏳ Preparing your next guiding nudge…</div>' : '') +
+      (sc.err ? '<div style="font-size:11.5px;color:#fb7185;font-weight:700;margin-bottom:6px">⚠️ ' + esc_(sc.err) + '</div>' : '') +
+      ((sc.step || 1) < 4 ? (
+        '<div class="spq-note-row">' +
+        '<input id="spqSocInp_' + esc_(q.id) + '" placeholder="Type your formula / next step guess…" onkeydown="if(event.key===\'Enter\')SLST_PYQ_HUB.sendSocratic(\'' + esc_(q.id) + '\')">' +
+        '<button type="button" class="spq-btn em-solid" style="padding:6px 10px;font-size:11.2px" ' + (sc.loading ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.sendSocratic(\'' + esc_(q.id) + '\')">Next Nudge →</button></div>'
+      ) : '') +
+      '</div>';
+  }
+
+  function bindVisiblePads_() {
+    const cvs = document.querySelectorAll('.spq-pad-cv');
+    cvs.forEach(function(cv) {
+      if (cv.dataset.bound) return;
+      cv.dataset.bound = '1';
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      let drawing = false;
+      const getPt = function(ev) {
+        const r = cv.getBoundingClientRect();
+        const t = ev.touches ? ev.touches[0] : ev;
+        return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+      };
+      const start = function(ev) {
+        ev.preventDefault();
+        drawing = true;
+        const p = getPt(ev);
+        const st = PAD_UI[cv.dataset.qid] || {};
+        ctx.strokeStyle = st.color || '#0f172a';
+        ctx.lineWidth = (st.color === '#ffffff') ? 16 : 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const move = function(ev) {
+        if (!drawing) return;
+        ev.preventDefault();
+        const p = getPt(ev);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = function() { drawing = false; };
+      cv.addEventListener('mousedown', start);
+      cv.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      cv.addEventListener('touchstart', start, { passive: false });
+      cv.addEventListener('touchmove', move, { passive: false });
+      cv.addEventListener('touchend', end);
+    });
+  }
+
+  function renderForensicsTabHtml_() {
+    const pid = (ST.paper && ST.paper !== 'ALL') ? ST.paper : getMyPaperId_();
+    const pObj = (DB.meta.papers || []).find(function(x) { return x.paperId === pid; }) || DB.meta.papers[0];
+    const pQs = DB.questions.filter(function(q) { return q.paperId === pid; });
+
+    // Compute per-chapter accuracy for 2D Heatmap
+    const chapMap = {};
+    let totRight = 0, totAtt = 0, diagRight = 0, diagAtt = 0, trapRight = 0, trapAtt = 0;
+    pQs.forEach(function(q) {
+      const tp = q.topic || 'General';
+      if (!chapMap[tp]) chapMap[tp] = { total: 0, att: 0, right: 0, mk: 0 };
+      chapMap[tp].total++;
+      const a = PROG.ans[q.id];
+      if (a !== undefined && q.correctIndex >= 0) {
+        chapMap[tp].att++; totAtt++;
+        if (a === q.correctIndex) { chapMap[tp].right++; totRight++; }
+        if (q.hasDiagram) { diagAtt++; if (a === q.correctIndex) diagRight++; }
+        if (OVERLAP_MAP[q.id]) { trapAtt++; if (a === q.correctIndex) trapRight++; }
+      }
+      if (PROG.mk[q.id]) chapMap[tp].mk++;
+    });
+
+    const hist = (PROG.history || []).slice(0, 6);
+    const avgPct = hist.length ? Math.round(hist.reduce(function(s, h) { return s + (h.pct || 0); }, 0) / hist.length) : (totAtt ? Math.round((totRight / totAtt) * 100) : 55);
+    const avgSec = hist.length ? Math.round(hist.reduce(function(s, h) { return s + (h.avgSec || 75); }, 0) / hist.length) : 75;
+    const speedScore = Math.max(20, Math.min(100, Math.round(125 - avgSec * 0.7)));
+    const accScore = totAtt ? Math.round((totRight / totAtt) * 100) : avgPct;
+    const diagScore = diagAtt ? Math.round((diagRight / diagAtt) * 100) : Math.max(40, accScore - 5);
+    const trapScore = trapAtt ? Math.round((trapRight / trapAtt) * 100) : Math.max(45, accScore - 8);
+    const stamScore = hist.length && hist[0].staminaPct != null ? hist[0].staminaPct : Math.min(95, Math.max(50, avgPct));
+
+    // Build 5-Axis SVG Readiness Radar
+    const axes = [
+      { lbl: 'Accuracy', val: accScore },
+      { lbl: 'Speed', val: speedScore },
+      { lbl: 'Diagrams', val: diagScore },
+      { lbl: 'Traps', val: trapScore },
+      { lbl: 'Stamina', val: stamScore }
+    ];
+    const cx = 140, cy = 122, R = 82;
+    const pt = function(idx, frac) {
+      const ang = -Math.PI / 2 + (idx * 2 * Math.PI / 5);
+      return [cx + Math.cos(ang) * R * frac, cy + Math.sin(ang) * R * frac];
+    };
+    const rings = [0.33, 0.66, 1].map(function(fr) {
+      const pts = [0, 1, 2, 3, 4].map(function(i) { const p = pt(i, fr); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      return '<polygon points="' + pts + '" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>';
+    }).join('');
+    const spokes = [0, 1, 2, 3, 4].map(function(i) {
+      const p = pt(i, 1), lp = pt(i, 1.24);
+      return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="rgba(148,163,184,0.28)"/>' +
+        '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">' + axes[i].lbl + ' ' + axes[i].val + '%</text>';
+    }).join('');
+    const polyPts = axes.map(function(a, i) {
+      const p = pt(i, Math.max(0.15, a.val / 100));
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ');
+    const radarSvg = '<svg viewBox="0 0 280 248" style="width:100%;max-width:290px;display:block;margin:0 auto">' +
+      rings + spokes +
+      '<polygon points="' + polyPts + '" fill="rgba(56,189,248,0.26)" stroke="#38bdf8" stroke-width="2.4"/>' +
+      '</svg>';
+
+    // Predicted OMR & Mark-Gain Levers
+    const omr = getLiveOmrStats_(pid);
+    const predOmr = Math.min(60, Math.round((avgPct / 100) * 60));
+    const gapSafe = Math.max(0, omr.safe - predOmr);
+    const mkCnt = Object.keys(PROG.mk).filter(function(k) { return PROG.mk[k]; }).length;
+    const chaps = Object.keys(chapMap).map(function(k) {
+      const c = chapMap[k];
+      const pct = c.att ? Math.round((c.right / c.att) * 100) : -1;
+      return { name: k, total: c.total, att: c.att, right: c.right, mk: c.mk, pct: pct };
+    }).sort(function(a, b) {
+      const pa = a.pct < 0 ? 50 : a.pct, pb = b.pct < 0 ? 50 : b.pct;
+      return pa - pb;
+    });
+
+    const heatHtml = chaps.map(function(c) {
+      const cls = c.pct < 0 ? '' : (c.pct >= 75 ? 'is-em' : (c.pct >= 45 ? 'is-amb' : 'is-rose'));
+      const status = c.pct < 0 ? 'Unattempted' : (c.pct + '% Acc (' + c.right + '/' + c.att + ')');
+      return '<button type="button" class="spq-hm-tile ' + cls + '" onclick="SLST_PYQ_HUB.startChapterRepairDrill(\'' + esc_(pid) + '\',\'' + esc_(c.name).replace(/'/g, "\\'") + '\')" title="Tap to launch instant repair drill on this chapter">' +
+        '<div style="font-size:11.6px;font-weight:800;line-height:1.25">' + esc_(c.name) + '</div>' +
+        '<div style="font-size:10.5px;color:var(--muted,#94a3b8);margin-top:3px">' + c.total + ' Qs · <strong>' + status + '</strong>' + (c.mk ? (' · <span style="color:#fb7185">❌ ' + c.mk + '</span>') : '') + '</div>' +
+        '</button>';
+    }).join('');
+
+    // Auto-Pacing Study Calendar
+    const pac = PROG.pacing || { targetDate: '2027-05-15', dailyMins: 45 };
+    const daysLeft = Math.max(1, Math.ceil((new Date(pac.targetDate + 'T00:00:00') - new Date()) / 86400000));
+    const remQs = Math.max(0, pQs.length - totAtt);
+    const qPerDay = Math.max(5, Math.min(25, Math.ceil((remQs + mkCnt * 2) / Math.min(daysLeft, 30))));
+
+    // Interactive Concept Dependency Graph
+    const cgHtml = CONCEPT_CLUSTERS.map(function(cl, idx) {
+      const cnt = DB.questions.filter(function(q) { return cl.kw.test(q.topic + ' ' + q.question); }).length;
+      return '<button type="button" class="spq-cg-node" onclick="SLST_PYQ_HUB.jumpConceptCluster(' + idx + ')">' + cl.ico + ' ' + esc_(cl.name) + ' <span style="color:#38bdf8">(' + cnt + ' Qs)</span></button>';
+    }).join('');
+
+    return '<div class="spq-panel">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">' +
+      '<div><strong style="font-size:15px">📊 Executive Readiness Forensics — ' + esc_(pObj.icon) + ' ' + esc_(pObj.level) + ' ' + esc_(pObj.subject) + '</strong>' +
+      '<div style="font-size:11.4px;color:var(--muted,#94a3b8)">5-Axis Radar · Predicted 2025 OMR Trajectory · Clickable 2D Syllabus Heatmap</div></div>' +
+      '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.startAdaptiveWeakMock(\'' + esc_(pid) + '\')">⚡ Launch Weak-Spot Adaptive Mock</button>' +
+      '</div>' +
+      '<div class="spq-for-grid">' +
+      '<div style="padding:10px;border-radius:13px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.18))">' +
+      '<div style="font-size:12px;font-weight:800;text-align:center;margin-bottom:4px">🕸️ 5-Axis Exam Readiness Radar</div>' + radarSvg + '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">' +
+      '<div class="spq-omr-box" style="border-color:rgba(56,189,248,0.45)"><div class="k">📈 Predicted Exam-Day OMR Trajectory</div>' +
+      '<div class="v" style="font-size:22px;color:' + (predOmr >= omr.safe ? '#10b981' : (predOmr >= omr.strong ? '#38bdf8' : '#f59e0b')) + '">' + predOmr + ' / 60 <span style="font-size:12px;font-weight:700;color:var(--muted,#94a3b8)">(2025 Safe: ' + omr.safe + '/60)</span></div>' +
+      '<div style="font-size:11.5px;margin-top:4px;line-height:1.45">' + (gapSafe > 0 ? ('🎯 <strong>Mark-Gain Lever:</strong> Clearing <strong>' + Math.max(3, mkCnt) + '</strong> mistakes &amp; drilling your red chapters projects <strong>+' + Math.min(gapSafe + 2, 10) + ' OMR marks</strong> into Fresher Safe Zone!') : '🏆 Tracking inside the 2025 Fresher Safe Zone! Keep speed ≤75s/Q.') + '</div></div>' +
+      '<div class="spq-omr-box"><div class="k">🗓️ Auto-Pacing Study Calendar (' + daysLeft + ' Days Left)</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">' +
+      '<input type="date" value="' + esc_(pac.targetDate) + '" style="padding:5px 7px;border-radius:8px;font-size:11.5px;background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);border:1px solid var(--border,rgba(148,163,184,0.28))" onchange="SLST_PYQ_HUB.setPacing(\'targetDate\',this.value)">' +
+      '<select style="padding:5px 7px;border-radius:8px;font-size:11.5px;background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);border:1px solid var(--border,rgba(148,163,184,0.28))" onchange="SLST_PYQ_HUB.setPacing(\'dailyMins\',this.value)">' +
+      [30, 45, 60, 90].map(function(m) { return '<option value="' + m + '" ' + (Number(pac.dailyMins) === m ? 'selected' : '') + '>' + m + ' mins/day</option>'; }).join('') +
+      '</select></div>' +
+      '<div style="font-size:11.5px;font-weight:700;color:#34d399">Today\'s Calm Quota: ' + qPerDay + ' PYQs · 1 Diagram Q · ' + Math.min(5, Math.max(2, mkCnt)) + ' Mistake Clears</div></div>' +
+      '</div></div></div>' +
+      '<div class="spq-panel"><strong style="font-size:13.8px">🔥 Interactive 2D Syllabus Heatmap (Tap Any Chapter → Instant Repair Drill)</strong>' +
+      '<div style="font-size:11.2px;color:var(--muted,#94a3b8);margin-top:2px">🟢 Strong (≥75%) · 🟡 Medium (45–74%) · 🔴 Weak (&lt;45% — Tap to Repair!)</div>' +
+      '<div class="spq-hm-grid">' + heatHtml + '</div></div>' +
+      '<div class="spq-panel"><strong style="font-size:13.8px">🗺️ Cross-Exam Concept Dependency Map (IX–X ↔ XI–XII ↔ AI DB)</strong>' +
+      '<div style="font-size:11.2px;color:var(--muted,#94a3b8);margin-top:2px">Click any concept cluster to stream ALL official PYQs, inline diagrams &amp; saved AI questions together.</div>' +
+      '<div class="spq-cg-grid">' + cgHtml + '</div></div>';
+  }
+
+  function renderBinderTabHtml_() {
+    const notesMap = PROG.notes || {};
+    const bmIds = Object.keys(PROG.bm).filter(function(k) { return PROG.bm[k]; });
+    const mkIds = Object.keys(PROG.mk).filter(function(k) { return PROG.mk[k]; });
+    const noteIds = Object.keys(notesMap).filter(function(k) { return notesMap[k]; });
+    const simIds = Object.keys(SIM_CACHE || {});
+
+    const allIdsMap = {};
+    bmIds.concat(mkIds, noteIds, simIds).forEach(function(id) { if (Q_MAP.has(id)) allIdsMap[id] = Q_MAP.get(id); });
+    const allList = Object.keys(allIdsMap).map(function(k) { return allIdsMap[k]; });
+
+    // Chapter options for Bilingual Audio Revision Podcast
+    const pid = (ST.paper && ST.paper !== 'ALL') ? ST.paper : getMyPaperId_();
+    const pObj = (DB.meta.papers || []).find(function(x) { return x.paperId === pid; }) || DB.meta.papers[0];
+    const topics = [];
+    const seen = {};
+    DB.questions.filter(function(q) { return q.paperId === pid; }).forEach(function(q) {
+      if (q.topic && !seen[q.topic]) { seen[q.topic] = 1; topics.push(q.topic); }
+    });
+    if (!POD_ST.topic || !seen[POD_ST.topic]) POD_ST.topic = topics[0] || (pObj ? pObj.subject : 'Physics');
+
+    const podHtml = '<div class="spq-pod-box">' +
+      '<div style="font-size:13.5px;font-weight:900;margin-bottom:4px">🎧 Bilingual Audio Revision Podcast (Commute Mode · EN + বাংলা)</div>' +
+      '<div style="font-size:11.5px;color:var(--muted,#94a3b8);margin-bottom:8px">Turn any chapter\'s official 2025 questions, key formulas &amp; WBSSC traps into a crisp 2-minute spoken briefing using Studio Neural Voice.</div>' +
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">' +
+      '<select style="flex:1;min-width:190px;padding:7px 9px;border-radius:10px;background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);border:1px solid var(--border,rgba(148,163,184,0.28));font-size:12px" onchange="SLST_PYQ_HUB.setPodTopic(this.value)">' +
+      topics.map(function(t) { return '<option value="' + esc_(t) + '" ' + (POD_ST.topic === t ? 'selected' : '') + '>' + esc_(pObj.subject) + ' · ' + esc_(t) + '</option>'; }).join('') +
+      '</select>' +
+      '<button type="button" class="spq-btn amb active" ' + (POD_ST.loading ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.generateAudioPod(\'' + esc_(pid) + '\')">' + (POD_ST.loading ? '⏳ Writing Script…' : '🎙️ Generate &amp; Listen (2-Min)') + '</button>' +
+      (POD_ST.script ? '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.replayAudioPod()">🔊 Replay</button>' : '') +
+      '</div>' +
+      (POD_ST.err ? '<div style="font-size:11.5px;color:#fb7185;font-weight:700;margin-top:6px">⚠️ ' + esc_(POD_ST.err) + '</div>' : '') +
+      (POD_ST.script ? '<div style="margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--surface,var(--card,#10192e));font-size:12px;line-height:1.55;max-height:150px;overflow-y:auto">' + esc_(POD_ST.script) + '</div>' : '') +
+      '</div>';
+
+    const itemsHtml = allList.length
+      ? allList.slice(0, 60).map(function(q) {
+          const badges = (PROG.bm[q.id] ? '<span class="spq-tag spq-tag-diag">★ Saved</span>' : '') +
+            (PROG.mk[q.id] ? '<span class="spq-tag spq-tag-flag">❌ Mistake</span>' : '') +
+            (SIM_CACHE[q.id] ? '<span class="spq-tag spq-tag-ai">✨ 2 Similar Saved</span>' : '');
+          return '<div class="pos-act-row" style="flex-direction:column;gap:5px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:6px;flex-wrap:wrap">' +
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center"><strong>' + esc_(q.subject) + ' Q' + q.qNo + '</strong> <span class="spq-tag spq-tag-topic">' + esc_(q.topic) + '</span> ' + badges + '</div>' +
+            '<button type="button" class="spq-btn active" style="padding:3.5px 8px;font-size:10.8px" onclick="SLST_PYQ_HUB.jumpToQid(\'' + esc_(q.id) + '\')">Open Q →</button></div>' +
+            '<div style="font-size:12.3px;font-weight:700">' + fmtSimText_(q.question, q.paperId) + '</div>' +
+            (notesMap[q.id] ? '<div style="font-size:11.5px;color:#fbbf24;background:rgba(245,158,11,0.12);padding:5px 8px;border-radius:8px;width:100%">📝 <strong>My Note:</strong> ' + esc_(notesMap[q.id]) + '</div>' : '') +
+            '</div>';
+        }).join('')
+      : '<div style="text-align:center;padding:22px;color:var(--muted,#94a3b8);font-size:12.3px">Your Smart Study Binder is empty! Save questions (☆ Save), add personal notes (📝 Note), or generate Similar Qs to build your revision binder.</div>';
+
+    return podHtml +
+      '<div class="spq-panel">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+      '<div><strong style="font-size:14.5px">📚 Unified Smart Study Binder (' + allList.length + ' Items)</strong>' +
+      '<div style="font-size:11.2px;color:var(--muted,#94a3b8)">⭐ Saved (' + bmIds.length + ') · ❌ Mistakes (' + mkIds.length + ') · 📝 Personal Notes (' + noteIds.length + ') · ✨ Similar Qs (' + simIds.length + ')</div></div>' +
+      '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.printRevisionSheet()">🖨️ Export Unified A4 Binder</button>' +
+      '</div>' + itemsHtml + '</div>';
+  }
+
 
   function saveSimCache_() {
     try {
@@ -11219,6 +12292,9 @@ window.SLST_PYQ_HUB = (function() {
     ans: {},             // { [qid]: canonicalOptionIndex }
     rev: {},
     qSecs: {},           // { [qid]: secondsSpent }
+    firstPick: {},       // { [qid]: firstCanonIdx }
+    flips: {},           // { [qid]: count }
+    pickSec: {},         // { [qid]: secsWhenPicked }
     secs: 5400,
     totalSecs: 5400,
     timer: null,
@@ -11235,10 +12311,14 @@ window.SLST_PYQ_HUB = (function() {
         mk: raw.mk && typeof raw.mk === 'object' ? raw.mk : {},
         myPaper: typeof raw.myPaper === 'string' ? raw.myPaper : '',
         history: Array.isArray(raw.history) ? raw.history.slice(0, 25) : [],
-        streak: raw.streak && typeof raw.streak === 'object' ? raw.streak : { count: 0, lastDate: '' }
+        streak: raw.streak && typeof raw.streak === 'object' ? raw.streak : { count: 0, lastDate: '' },
+        notes: raw.notes && typeof raw.notes === 'object' ? raw.notes : {},
+        pacing: raw.pacing && typeof raw.pacing === 'object' ? raw.pacing : { targetDate: '2027-05-15', dailyMins: 45 },
+        audits: raw.audits && typeof raw.audits === 'object' ? raw.audits : {},
+        studySecs: Number(raw.studySecs) || 0
       };
     } catch (e) {
-      return { ans: {}, bm: {}, mk: {}, myPaper: '', history: [], streak: { count: 0, lastDate: '' } };
+      return { ans: {}, bm: {}, mk: {}, myPaper: '', history: [], streak: { count: 0, lastDate: '' }, notes: {}, pacing: { targetDate: '2027-05-15', dailyMins: 45 }, audits: {}, studySecs: 0 };
     }
   })();
 
@@ -11913,6 +12993,7 @@ window.SLST_PYQ_HUB = (function() {
       '</div>' +
       '<div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
       '<button type="button" class="spq-btn vio active" ' + (AI_GEN.running ? 'disabled style="opacity:0.6"' : '') + ' onclick="SLST_PYQ_HUB.startAiPaperGen()">🚀 Generate &amp; Save ' + AI_GEN.totalQs + '-Q Paper to Database</button>' +
+      '<button type="button" class="spq-btn amb active" ' + (AI_GEN.running ? 'disabled style="opacity:0.6"' : '') + ' onclick="SLST_PYQ_HUB.startPredictorPaper()">🔮 High-Probability Predictor Set</button>' +
       '<button type="button" class="spq-btn" onclick="SLST_PYQ_HUB.refreshAiDb()">🔄 Sync Saved DB (' + savedList.length + ')</button>' +
       '</div>' +
       progHtml + errHtml + doneBanner +
@@ -12048,7 +13129,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.5.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.6.1 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -12063,7 +13144,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.5.2 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.6.1 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
@@ -12361,6 +13442,8 @@ window.SLST_PYQ_HUB = (function() {
       recallHtml = '<div class="spq-act-row">' +
         '<button type="button" class="spq-btn ' + (hintOn ? 'active' : '') + '" style="padding:5px 10px;font-size:11.2px" onclick="SLST_PYQ_HUB.toggleHint(\'' + esc_(q.id) + '\')">💡 ' + (hintOn ? 'Hide Hint' : 'Step-1 Hint / Formula') + '</button>' +
         '<button type="button" class="spq-btn em-solid" style="padding:5px 10px;font-size:11.2px" onclick="SLST_PYQ_HUB.revealAns(\'' + esc_(q.id) + '\')">👁️ Step-2 Reveal Answer</button>' +
+        '<button type="button" class="spq-btn" style="padding:5px 9px;font-size:11.2px" onclick="SLST_PYQ_HUB.togglePad(\'' + esc_(q.id) + '\')">✏️ Scratchpad</button>' +
+        '<button type="button" class="spq-btn em" style="padding:5px 9px;font-size:11.2px" onclick="SLST_PYQ_HUB.toggleSocratic(\'' + esc_(q.id) + '\')">🧠 Guide Me</button>' +
         '</div>' +
         (hintOn ? ('<div class="spq-hint-box"><strong>💡 Concept Hint:</strong> ' + fmtMath_(makeHint_(q), q.paperId) + '</div>') : '');
     }
@@ -12374,6 +13457,10 @@ window.SLST_PYQ_HUB = (function() {
       (q.explanation ? '<div style="margin-top:4px;opacity:0.96"><strong>🔎 Solution &amp; Concept Note:</strong> ' + fmtSimText_(q.explanation, q.paperId) + '</div>' : '') +
       '<div class="spq-act-row">' +
       '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'explain\')">🤖 Ask SUBHA AI: Explain in বাংলা</button>' +
+      '<button type="button" class="spq-btn" style="padding:4.5px 9px;font-size:11px" onclick="SLST_PYQ_HUB.togglePad(\'' + esc_(q.id) + '\')">✏️ Scratchpad</button>' +
+      '<button type="button" class="spq-btn" style="padding:4.5px 9px;font-size:11px" onclick="SLST_PYQ_HUB.toggleSocratic(\'' + esc_(q.id) + '\')">🧠 Socratic</button>' +
+      '<button type="button" class="spq-btn" style="padding:4.5px 9px;font-size:11px" onclick="SLST_PYQ_HUB.toggleNoteEdit(\'' + esc_(q.id) + '\')">📝 ' + ((PROG.notes && PROG.notes[q.id]) ? 'Edit Note' : 'Note') + '</button>' +
+      (q.isMock ? ('<button type="button" class="spq-btn ' + (PROG.audits && PROG.audits[q.id] === 'verify' ? 'em active' : '') + '" style="padding:4px 8px;font-size:10.5px" onclick="SLST_PYQ_HUB.auditAiQ(\'' + esc_(q.id) + '\',\'verify\')">👍 Verify</button><button type="button" class="spq-btn ' + (PROG.audits && PROG.audits[q.id] === 'flag' ? 'rose active' : '') + '" style="padding:4px 8px;font-size:10.5px" onclick="SLST_PYQ_HUB.auditAiQ(\'' + esc_(q.id) + '\',\'flag\')">⚑ Flag</button>') : '') +
       '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.toggleSimilarQs(\'' + esc_(q.id) + '\')">' +
       ((SIM_UI[q.id] && SIM_UI[q.id].open) ? '▾ Hide Similar Practice Qs' : (SIM_CACHE[q.id] ? '✨ 2 Similar Practice Qs (Saved)' : '✨ 2 Similar Practice Qs')) +
       '</button>' +
@@ -12394,8 +13481,20 @@ window.SLST_PYQ_HUB = (function() {
       '<span style="font-size:10.5px;color:var(--muted,#94a3b8);font-weight:700">' + esc_(q.examCode) + ' · ' + esc_(q.examDate) + '</span>' +
       (!isCbt ? bmBtn : '') +
       '</div></div>' +
-      qHtml + twistHtml + diagHtml + '<div class="spq-opts">' + optsHtml + '</div>' + recallHtml + expHtml +
-      '</article>';
+      (function() {
+      const noteVal = (PROG.notes && PROG.notes[q.id]) || '';
+      const noteH = !isCbt ? (
+        (NOTE_UI[q.id]
+          ? '<div class="spq-note-row"><input id="spqNoteInp_' + esc_(q.id) + '" value="' + esc_(noteVal) + '" placeholder="Add 1-line personal revision note…" onkeydown="if(event.key==='Enter')SLST_PYQ_HUB.saveNote('' + esc_(q.id) + '')"><button type="button" class="spq-btn em-solid" style="padding:6px 10px;font-size:11px" onclick="SLST_PYQ_HUB.saveNote('' + esc_(q.id) + '')">💾 Save</button></div>'
+          : (noteVal ? '<div style="margin-top:7px;padding:6px 9px;border-radius:9px;background:rgba(245,158,11,0.12);border-left:3px solid #f59e0b;font-size:11.6px">📝 <strong>My Note:</strong> ' + esc_(noteVal) + '</div>' : ''))
+      ) : '';
+      const padH = !isCbt ? renderScratchpadHtml_(q) : '';
+      const socH = !isCbt ? renderSocraticHtml_(q) : '';
+      if (!isCbt && splitPane && ST.focusView) {
+        return '<div class="spq-split-wrap"><div>' + qHtml + twistHtml + diagHtml + '<div class="spq-opts">' + optsHtml + '</div></div><div class="spq-split-right">' + recallHtml + expHtml + noteH + padH + socH + '</div></div></article>';
+      }
+      return qHtml + twistHtml + diagHtml + '<div class="spq-opts">' + optsHtml + '</div>' + recallHtml + expHtml + noteH + padH + socH + '</article>';
+    })()
   }
 
   function renderCbtHistoryHtml_() {
@@ -12472,6 +13571,8 @@ window.SLST_PYQ_HUB = (function() {
       '<button type="button" class="spq-btn vio ' + (ST.mode === 'cbt' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'cbt\')">⏱️ Timed CBT</button>' +
       '<button type="button" class="spq-btn amb ' + (ST.mode === 'overlaps' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'overlaps\')">🔁 Repeats (' + ((meta.crossPaperOverlaps || []).length) + ')</button>' +
       '<button type="button" class="spq-btn vio ' + (ST.mode === 'aigen' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'aigen\')">🤖 AI Paper Studio (' + ((AI_SAVED.papers || []).length) + ')</button>' +
+      '<button type="button" class="spq-btn ' + (ST.mode === 'forensics' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'forensics\')">📊 Forensics</button>' +
+      '<button type="button" class="spq-btn amb ' + (ST.mode === 'binder' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'binder\')">📚 Binder &amp; Audio</button>' +
       '</div>' +
       '<div class="spq-btn-grp">' +
       '<button type="button" class="spq-btn ' + (ST.lang === 'both' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setLang(\'both\')">EN+বাং</button>' +
@@ -12483,6 +13584,10 @@ window.SLST_PYQ_HUB = (function() {
 
     if (ST.mode === 'aigen') {
       bodyHtml = modeBar + '</div>' + renderAiPaperStudioHtml_();
+    } else if (ST.mode === 'forensics') {
+      bodyHtml = modeBar + '</div>' + renderForensicsTabHtml_();
+    } else if (ST.mode === 'binder') {
+      bodyHtml = modeBar + '</div>' + renderBinderTabHtml_();
     } else if (ST.mode === 'overlaps') {
       const ovs = meta.crossPaperOverlaps || [];
       bodyHtml = modeBar + '</div><div class="spq-panel">' +
@@ -12547,6 +13652,7 @@ window.SLST_PYQ_HUB = (function() {
           '<span id="spqQSecPill" class="spq-tag spq-tag-pg" style="font-size:12px;padding:4.5px 9px">⏱ This Q: ' + curSec + 's</span>' +
           '<span id="spqCbtTimer" class="spq-tag spq-tag-flag" style="font-size:13px;padding:5px 10px">⏱ ' + fmtTime_(CBT.secs) + '</span>' +
           '<button type="button" class="spq-btn amb ' + (CBT.rev[curQ.id] ? 'active' : '') + '" onclick="SLST_PYQ_HUB.cbtToggleRev()">★ Mark</button>' +
+          '<button type="button" class="spq-btn ' + (zenMode ? 'vio active' : '') + '" onclick="SLST_PYQ_HUB.toggleZenMode()">' + (zenMode ? '🧘 Exit Zen' : '🧘 Zen') + '</button>' +
           '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.submitCbt()">✓ Submit</button>' +
           '</div></div></div>' +
           renderCardHtml_(curQ, true) +
@@ -12632,7 +13738,30 @@ window.SLST_PYQ_HUB = (function() {
           '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.downloadStatusCard(' + right + ',' + denom + ',' + pct + ',' + avgSec + ',' + eq60 + ')">📸 Download 9:16 Status Card (PNG)</button>' +
           '<button type="button" class="spq-btn amb active" onclick="SLST_PYQ_HUB.shareWaScore(' + right + ',' + denom + ',' + pct + ',' + avgSec + ')">💬 Challenge on WhatsApp</button>' +
           '</div>' +
-          slowHtml + topicHtml + '</div>' + cardsHtml;
+          (function() {
+          let rToW = 0, wToR = 0, rushW = 0, h1R = 0, h1T = 0, h2R = 0, h2T = 0;
+          const mid = Math.ceil(CBT.items.length / 2);
+          CBT.items.forEach(function(q, idx) {
+            if (q.correctIndex < 0) return;
+            const a = CBT.ans[q.id], fp = CBT.firstPick ? CBT.firstPick[q.id] : undefined;
+            if (fp !== undefined && a !== undefined && fp !== a) {
+              if (fp === q.correctIndex && a !== q.correctIndex) rToW++;
+              else if (fp !== q.correctIndex && a === q.correctIndex) wToR++;
+            }
+            const ps = (CBT.pickSec && CBT.pickSec[q.id]) || CBT.qSecs[q.id] || 0;
+            if (a !== undefined && a !== q.correctIndex && ps > 0 && ps <= 12) rushW++;
+            if (idx < mid) { h1T++; if (a === q.correctIndex) h1R++; }
+            else { h2T++; if (a === q.correctIndex) h2R++; }
+          });
+          const p1 = h1T ? Math.round((h1R / h1T) * 100) : 0;
+          const p2 = h2T ? Math.round((h2R / h2T) * 100) : 0;
+          return '<div class="spq-temp-box"><strong style="font-size:12.6px;color:#c4b5fd">🧠 Exam Temperament &amp; Psychology Forensics</strong>' +
+            '<div class="spq-radar-grid" style="margin:7px 0 2px">' +
+            '<div class="spq-stat-box"><div class="big" style="color:' + (rToW > 0 ? '#fb7185' : '#10b981') + '">' + rToW + ' R→W / ' + wToR + ' W→R</div><div class="sub">First-Instinct Option Flips</div></div>' +
+            '<div class="spq-stat-box"><div class="big" style="color:' + (p2 < p1 - 12 ? '#f59e0b' : '#34d399') + '">' + p1 + '% → ' + p2 + '%</div><div class="sub">Stamina Curve (1st → 2nd Half)</div></div>' +
+            '<div class="spq-stat-box"><div class="big" style="color:' + (rushW > 0 ? '#fb7185' : '#10b981') + '">' + rushW + ' Rush Errors</div><div class="sub">Wrong Answers Clicked &lt;12s</div></div>' +
+            '</div></div>';
+        })() + slowHtml + topicHtml + '</div>' + cardsHtml;
       }
     } else {
       // Study / Quiz Browse View
@@ -12708,8 +13837,8 @@ window.SLST_PYQ_HUB = (function() {
         cardsBlock = '<div class="spq-swipe-bar">' +
           '<strong style="font-size:12.5px">🃏 Card ' + (ST.focusIdx + 1) + ' / ' + filtered.length + '</strong>' +
           '<div class="spq-swipe-prog"><div class="spq-swipe-fill" style="width:' + fPct + '%"></div></div>' +
-          '<span style="font-size:11px;color:var(--muted,#94a3b8)">Swipe ← / →</span>' +
-          '</div>' +
+          '<button type="button" class="spq-btn ' + (VOICE_DRILL.active ? 'rose active' : '') + '" style="padding:3.5px 9px;font-size:10.8px" onclick="SLST_PYQ_HUB.toggleVoiceDrill()">' + (VOICE_DRILL.active ? '⏹ Stop Voice' : '🎙️ Hands-Free') + '</button></div>' +
+          (VOICE_DRILL.active ? ('<div class="spq-voice-bar"><span style="font-size:11.6px;font-weight:700">' + esc_(VOICE_DRILL.msg) + '</span><div class="spq-btn-grp"><button type="button" class="spq-btn active" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.speakCurrentFocusCard()">🔊 Read Q</button><button type="button" class="spq-btn em-solid" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.listenVoiceAnswer()">🎙️ Speak A/B/C/D</button></div></div>') : '') +
           '<div id="spqSwipeZone">' + renderCardHtml_(fQ, false) + '</div>' +
           '<div class="spq-swipe-nav">' +
           '<button type="button" class="spq-btn" ' + (ST.focusIdx <= 0 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.stepFocus(-1)">← Previous Card</button>' +
@@ -12738,7 +13867,9 @@ window.SLST_PYQ_HUB = (function() {
       bodyHtml = modeBar + filtersHtml + blueprintHtml + cardsBlock + footTools;
     }
 
-    root.innerHTML = '<div class="spq-shell">' + heroHtml + focusBarHtml + bodyHtml + '</div>';
+    const cmdStripHtml = !CBT.active ? renderCmdStripHtml_() : '';
+    root.innerHTML = '<div class="spq-shell">' + cmdStripHtml + heroHtml + focusBarHtml + bodyHtml + '</div>';
+    bindVisiblePads_();
 
     // Attach touch-swipe gesture in 1-Card Focus mode
     const sz = document.getElementById('spqSwipeZone');
@@ -12773,7 +13904,7 @@ window.SLST_PYQ_HUB = (function() {
     CBT.items.forEach(function(q) {
       CBT.optOrds[q.id] = CBT.shuffleOpt ? shuffleArr_([0, 1, 2, 3]) : [0, 1, 2, 3];
     });
-    CBT.idx = 0; CBT.ans = {}; CBT.rev = {}; CBT.qSecs = {}; CBT.clearedMistakes = 0;
+    CBT.idx = 0; CBT.ans = {}; CBT.rev = {}; CBT.qSecs = {}; CBT.firstPick = {}; CBT.flips = {}; CBT.pickSec = {}; CBT.clearedMistakes = 0;
     CBT.totalSecs = Math.max(60, (Number(opts.mins) || 90) * 60);
     CBT.secs = CBT.totalSecs;
     CBT.active = true; CBT.done = false;
@@ -12876,6 +14007,7 @@ window.SLST_PYQ_HUB = (function() {
         else delete PROG.mk[qid];
       }
       saveProg_();
+      trackAct_('QUIZ_ANSWER', q ? q.subject : '', (q && idx === q.correctIndex) ? 'Right' : 'Wrong', 0, q ? ('Q' + q.qNo + ' · ' + q.topic) : qid);
       render_();
     },
     toggleBm: function(qid) {
@@ -12971,7 +14103,17 @@ window.SLST_PYQ_HUB = (function() {
       render_();
     },
     discardSnap: function() { clearCbtSnap_(); render_(); },
-    cbtPick: function(qid, idx) { CBT.ans[qid] = idx; saveCbtSnap_(); render_(); },
+    cbtPick: function(qid, idx) {
+      if (!CBT.firstPick) CBT.firstPick = {};
+      if (!CBT.flips) CBT.flips = {};
+      if (!CBT.pickSec) CBT.pickSec = {};
+      if (CBT.firstPick[qid] === undefined) CBT.firstPick[qid] = idx;
+      else if (CBT.ans[qid] !== idx) CBT.flips[qid] = (CBT.flips[qid] || 0) + 1;
+      CBT.ans[qid] = idx;
+      CBT.pickSec[qid] = CBT.qSecs[qid] || 1;
+      saveCbtSnap_();
+      render_();
+    },
     cbtJump: function(i) {
       if (i < 0 || i >= CBT.items.length) return;
       CBT.idx = i;
@@ -13020,6 +14162,10 @@ window.SLST_PYQ_HUB = (function() {
         pct: pct,
         avgSec: avgSec
       });
+      PROG.studySecs = (PROG.studySecs || 0) + elapsed;
+      if (zenMode) { zenMode = false; document.body.classList.remove('spq-zen-mode'); }
+      trackAct_('CBT_COMPLETE', CBT.paperLabel, right + '/' + denom + ' (' + pct + '%)', elapsed, 'Avg ' + avgSec + 's/Q · Cleared ' + cleared + ' mistakes');
+      if (window.WB_PRO_OS) window.WB_PRO_OS.syncCloudNow(false);
       if (PROG.history.length > 25) PROG.history = PROG.history.slice(0, 25);
       saveProg_();
       CBT.active = false;
@@ -13036,6 +14182,319 @@ window.SLST_PYQ_HUB = (function() {
       PROG.history = [];
       saveProg_();
       render_();
+    },
+    onMissionChanged: function() { render_(); },
+    toggleSplitPane: function() {
+      splitPane = !splitPane;
+      if (splitPane) { ST.focusView = true; ST.mode = (ST.mode === 'study' || ST.mode === 'quiz') ? ST.mode : 'study'; }
+      trackAct_('SPLIT_PANE', ST.paper, splitPane ? 'ON' : 'OFF', 0, 'Toggled Desktop Split-Pane Focus Studio');
+      render_();
+    },
+    toggleZenMode: function() {
+      zenMode = !zenMode;
+      document.body.classList.toggle('spq-zen-mode', zenMode);
+      trackAct_('ZEN_MODE', CBT.paperId, zenMode ? 'ON' : 'OFF', 0, 'Toggled Zen Exam Mode');
+      render_();
+    },
+    exportCloudState: function() {
+      const att = Object.keys(PROG.ans || {}).length;
+      const hist = PROG.history || [];
+      const best = hist.reduce(function(m, h) { return Math.max(m, h.pct || 0); }, 0);
+      return {
+        progress: PROG,
+        stats: {
+          totalQsSolved: att,
+          totalCbts: hist.length,
+          bestCbtPct: best,
+          streakDays: (PROG.streak && PROG.streak.count) || 1,
+          studyMins: Math.round((PROG.studySecs || 0) / 60)
+        }
+      };
+    },
+    applyCloudState: function(cloud) {
+      if (!cloud || typeof cloud !== 'object') return;
+      if (cloud.ans) PROG.ans = Object.assign({}, PROG.ans, cloud.ans);
+      if (cloud.bm) PROG.bm = Object.assign({}, PROG.bm, cloud.bm);
+      if (cloud.mk) PROG.mk = Object.assign({}, PROG.mk, cloud.mk);
+      if (cloud.notes) PROG.notes = Object.assign({}, PROG.notes || {}, cloud.notes);
+      if (cloud.pacing) PROG.pacing = cloud.pacing;
+      if (cloud.myPaper) PROG.myPaper = cloud.myPaper;
+      if (Array.isArray(cloud.history) && cloud.history.length > (PROG.history || []).length) PROG.history = cloud.history.slice(0, 25);
+      if (cloud.streak && (cloud.streak.count || 0) > ((PROG.streak && PROG.streak.count) || 0)) PROG.streak = cloud.streak;
+      saveProg_();
+      render_();
+    },
+    searchQuick: function(qLow, limit) {
+      if (!DB || !DB.questions) return [];
+      const out = [];
+      const mQ = qLow.match(/q\s*(\d+)/);
+      for (let i = 0; i < DB.questions.length && out.length < (limit || 8); i++) {
+        const q = DB.questions[i];
+        const hay = (q.subject + ' ' + q.level + ' q' + q.qNo + ' ' + q.topic + ' ' + q.question).toLowerCase();
+        if (hay.indexOf(qLow) >= 0 || (mQ && Number(mQ[1]) === q.qNo && qLow.indexOf(q.subject.toLowerCase().slice(0, 4)) >= 0)) {
+          out.push({ id: q.id, qNo: q.qNo, subject: q.subject, level: q.level, topic: q.topic, stem: q.question, hasDiagram: q.hasDiagram, isMock: q.isMock });
+        }
+      }
+      return out;
+    },
+    togglePad: function(qid) {
+      if (!PAD_UI[qid]) PAD_UI[qid] = { open: false, checking: false, feedback: '', err: '', color: '#0f172a' };
+      PAD_UI[qid].open = !PAD_UI[qid].open;
+      render_();
+    },
+    setPadColor: function(qid, col) {
+      if (!PAD_UI[qid]) PAD_UI[qid] = { open: true, color: col };
+      PAD_UI[qid].color = col;
+    },
+    clearPad: function(qid) {
+      const cv = document.getElementById('spqPad_' + qid);
+      if (cv) {
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, cv.width, cv.height);
+      }
+      if (PAD_UI[qid]) { PAD_UI[qid].feedback = ''; PAD_UI[qid].err = ''; }
+      render_();
+    },
+    checkPadAi: function(qid) {
+      const q = Q_MAP.get(qid);
+      const cv = document.getElementById('spqPad_' + qid);
+      if (!q || !cv) return;
+      const dataUrl = cv.toDataURL('image/png');
+      if (!PAD_UI[qid]) PAD_UI[qid] = { open: true };
+      PAD_UI[qid].checking = true; PAD_UI[qid].err = '';
+      render_();
+      const auth = getAiAuth_();
+      const req = {
+        question: q.question, subject: q.subject, correctAnswer: q.correctAnswer,
+        imageBase64: dataUrl, adminPass: auth.adminPass, aiPass: auth.aiPass, deviceId: auth.deviceId
+      };
+      const done = function(res) {
+        PAD_UI[qid].checking = false;
+        if (res && res.ok) {
+          PAD_UI[qid].feedback = res.feedback;
+          trackAct_('SCRATCHPAD_CHECK', q.subject, 'Q' + q.qNo, 0, 'Checked handwritten working via Gemini Vision');
+        } else {
+          PAD_UI[qid].err = (res && res.error) || 'Could not inspect scratchpad.';
+        }
+        render_();
+      };
+      const fail = function(e) { PAD_UI[qid].checking = false; PAD_UI[qid].err = String(e && e.message ? e.message : e); render_(); };
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).checkSlstScratchpadWorking(req);
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('checkSlstScratchpadWorking', [req]).then(done).catch(fail);
+      } else { fail('Online connection required for Vision step check.'); }
+    },
+    toggleSocratic: function(qid) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      if (!SOC_UI[qid]) SOC_UI[qid] = { open: false, loading: false, step: 1, msgs: [], err: '' };
+      SOC_UI[qid].open = !SOC_UI[qid].open;
+      if (SOC_UI[qid].open && !SOC_UI[qid].msgs.length) {
+        this.sendSocratic(qid, true);
+        return;
+      }
+      render_();
+    },
+    sendSocratic: function(qid, isInit) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      if (!SOC_UI[qid]) SOC_UI[qid] = { open: true, loading: false, step: 1, msgs: [], err: '' };
+      const sc = SOC_UI[qid];
+      let replyTxt = '';
+      if (!isInit) {
+        const inp = document.getElementById('spqSocInp_' + qid);
+        replyTxt = inp ? inp.value.trim() : '';
+        if (replyTxt) sc.msgs.push({ who: 'user', txt: replyTxt });
+        sc.step = Math.min(4, (sc.step || 1) + 1);
+      }
+      sc.loading = true; sc.err = '';
+      render_();
+      const auth = getAiAuth_();
+      const req = {
+        question: q.question, subject: q.subject, topic: q.topic, correctAnswer: q.correctAnswer,
+        stepNum: sc.step, studentReply: replyTxt, adminPass: auth.adminPass, aiPass: auth.aiPass, deviceId: auth.deviceId
+      };
+      const done = function(res) {
+        sc.loading = false;
+        if (res && res.ok) {
+          sc.msgs.push({ who: 'ai', txt: res.reply });
+          trackAct_('SOCRATIC_TUTOR', q.subject, 'Step ' + sc.step, 0, 'Guided tutoring on Q' + q.qNo);
+        } else {
+          sc.err = (res && res.error) || 'Socratic tutor unavailable.';
+        }
+        render_();
+      };
+      const fail = function(e) { sc.loading = false; sc.err = String(e && e.message ? e.message : e); render_(); };
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).askSlstSocraticStep(req);
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('askSlstSocraticStep', [req]).then(done).catch(fail);
+      } else { fail('Online connection required for Socratic Tutor.'); }
+    },
+    toggleNoteEdit: function(qid) { NOTE_UI[qid] = !NOTE_UI[qid]; render_(); },
+    saveNote: function(qid) {
+      const inp = document.getElementById('spqNoteInp_' + qid);
+      if (!inp) return;
+      if (!PROG.notes) PROG.notes = {};
+      const val = inp.value.trim();
+      if (val) PROG.notes[qid] = val; else delete PROG.notes[qid];
+      NOTE_UI[qid] = false;
+      saveProg_();
+      const q = Q_MAP.get(qid);
+      trackAct_('NOTE_SAVED', q ? q.subject : '', q ? ('Q' + q.qNo) : qid, 0, val.slice(0, 80));
+      notify_('📝 Personal note saved to Study Binder!');
+      if (window.WB_PRO_OS) window.WB_PRO_OS.syncCloudNow(false);
+      render_();
+    },
+    auditAiQ: function(qid, action) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      let note = '';
+      if (action === 'flag') {
+        note = prompt('Briefly describe the error in this AI question (e.g. wrong option / calculation slip):', '') || '';
+        if (!note.trim()) return;
+      }
+      if (!PROG.audits) PROG.audits = {};
+      PROG.audits[qid] = action;
+      saveProg_();
+      const sess = window.WB_PRO_OS && window.WB_PRO_OS.getSession();
+      const req = {
+        qid: q.id, paperId: q.paperId, action: action, note: note,
+        reportedBy: (sess && sess.profile && sess.profile.displayName) || 'Candidate',
+        question: q.question, options: q.options, correctIndex: q.correctIndex
+      };
+      notify_(action === 'flag' ? '⚑ Sending to AI Auto-Verifier & Admin Audit Queue…' : '👍 Marked Verified!');
+      const done = function(res) {
+        trackAct_('AI_AUDIT_' + action.toUpperCase(), q.subject, 'Q' + q.qNo, 0, (res && res.aiVerdict) || note);
+        if (action === 'flag' && res && res.aiVerdict) notify_('AI Audit: ' + res.aiVerdict.slice(0, 95));
+      };
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).auditSlstAiQuestion(req);
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('auditSlstAiQuestion', [req]).then(done);
+      }
+      render_();
+    },
+    setPacing: function(k, v) {
+      if (!PROG.pacing) PROG.pacing = { targetDate: '2027-05-15', dailyMins: 45 };
+      PROG.pacing[k] = k === 'dailyMins' ? Number(v) : v;
+      saveProg_();
+      render_();
+    },
+    startChapterRepairDrill: function(pid, topicName) {
+      if (!DB) return;
+      const items = DB.questions.filter(function(q) { return q.paperId === pid && q.topic === topicName; });
+      if (!items.length) return;
+      trackAct_('CHAPTER_DRILL', topicName, items.length + ' Qs', 0, 'Launched from 2D Heatmap');
+      launchCbtItems_(items.slice(0, 15), { kind: 'repair', paperId: pid, label: '🔥 Chapter Repair: ' + topicName, mins: Math.max(8, Math.ceil(items.length * 1.5)) });
+    },
+    startAdaptiveWeakMock: function(pid) {
+      if (!DB) return;
+      const pQs = DB.questions.filter(function(q) { return q.paperId === pid; });
+      const mkQs = pQs.filter(function(q) { return PROG.mk[q.id]; });
+      const unatt = pQs.filter(function(q) { return PROG.ans[q.id] === undefined && !PROG.mk[q.id]; });
+      const rest = pQs.filter(function(q) { return PROG.ans[q.id] !== undefined && !PROG.mk[q.id]; });
+      const mix = mkQs.concat(shuffleArr_(unatt), shuffleArr_(rest)).slice(0, Math.min(30, pQs.length));
+      trackAct_('ADAPTIVE_MOCK', pid, mix.length + ' Qs', 0, 'Weak-Spot Weighted Mock launched');
+      launchCbtItems_(mix, { kind: 'adaptive', paperId: pid, label: '⚡ Adaptive Weak-Spot Mock (' + mix.length + ' Qs)', mins: Math.max(15, Math.ceil(mix.length * 1.5)) });
+    },
+    jumpConceptCluster: function(idx) {
+      const cl = CONCEPT_CLUSTERS[idx];
+      if (!cl || !DB) return;
+      ST.mode = 'study'; ST.level = 'ALL'; ST.paper = 'ALL'; ST.topic = 'ALL';
+      ST.diagOnly = false; ST.numOnly = false; ST.bmOnly = false; ST.mkOnly = false;
+      ST.search = cl.name.split(' ')[0];
+      ST.page = 1; ST.focusIdx = 0;
+      trackAct_('CONCEPT_GRAPH', cl.name, '', 0, 'Explored cross-exam concept cluster');
+      render_();
+    },
+    setPodTopic: function(tp) { POD_ST.topic = tp; POD_ST.script = ''; POD_ST.err = ''; render_(); },
+    generateAudioPod: function(pid) {
+      if (!DB) return;
+      const pObj = (DB.meta.papers || []).find(function(x) { return x.paperId === pid; }) || DB.meta.papers[0];
+      const qs = DB.questions.filter(function(q) { return q.paperId === pid && q.topic === POD_ST.topic; }).slice(0, 8);
+      const samples = qs.map(function(q) { return 'Q: ' + q.question + ' | Ans: ' + q.correctAnswer; });
+      POD_ST.loading = true; POD_ST.err = '';
+      render_();
+      const auth = getAiAuth_();
+      const req = { subject: pObj.subject, topic: POD_ST.topic, sampleQs: samples, adminPass: auth.adminPass, aiPass: auth.aiPass, deviceId: auth.deviceId };
+      const done = function(res) {
+        POD_ST.loading = false;
+        if (res && res.ok && res.script) {
+          POD_ST.script = res.script;
+          trackAct_('AUDIO_BRIEFING', pObj.subject + ' · ' + POD_ST.topic, res.cached ? 'Cached' : 'Fresh', 120, 'Played Bilingual Audio Revision Podcast');
+          speakTextAny_(res.script);
+        } else {
+          POD_ST.err = (res && res.error) || 'Audio podcast generation failed.';
+        }
+        render_();
+      };
+      const fail = function(e) { POD_ST.loading = false; POD_ST.err = String(e && e.message ? e.message : e); render_(); };
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).generateChapterAudioScript(req);
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('generateChapterAudioScript', [req]).then(done).catch(fail);
+      } else { fail('Online connection required to generate chapter audio script.'); }
+    },
+    replayAudioPod: function() { if (POD_ST.script) speakTextAny_(POD_ST.script); },
+    toggleVoiceDrill: function() {
+      VOICE_DRILL.active = !VOICE_DRILL.active;
+      VOICE_DRILL.msg = VOICE_DRILL.active ? 'Reading question aloud… Say "Option A/B/C/D" or tap Listen!' : '';
+      if (VOICE_DRILL.active) {
+        trackAct_('VOICE_DRILL', ST.paper, 'ON', 0, 'Started Hands-Free Voice Flashcards');
+        this.speakCurrentFocusCard();
+      } else if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      render_();
+    },
+    speakCurrentFocusCard: function() {
+      const list = getFiltered_();
+      const q = list[ST.focusIdx];
+      if (!q) return;
+      const txt = 'Question ' + q.qNo + '. ' + q.question + '. Option A: ' + (q.options[0] || '') + '. Option B: ' + (q.options[1] || '') + '. Option C: ' + (q.options[2] || '') + '. Option D: ' + (q.options[3] || '');
+      speakTextAny_(txt);
+    },
+    listenVoiceAnswer: function() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { notify_('Voice recognition not supported on this browser; use thumb buttons.'); return; }
+      const list = getFiltered_();
+      const q = list[ST.focusIdx];
+      if (!q) return;
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      VOICE_DRILL.listening = true; VOICE_DRILL.msg = '🎙️ Listening… Say "Option A", "B", "C", or "D"';
+      render_();
+      rec.onresult = function(ev) {
+        VOICE_DRILL.listening = false;
+        const said = String((ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || '').toLowerCase();
+        let pick = -1;
+        if (/\b(a|one|1|first)\b/.test(said)) pick = 0;
+        else if (/\b(b|two|2|second)\b/.test(said)) pick = 1;
+        else if (/\b(c|three|3|third)\b/.test(said)) pick = 2;
+        else if (/\b(d|four|4|fourth)\b/.test(said)) pick = 3;
+        if (pick >= 0) {
+          ST.mode = 'quiz';
+          window.SLST_PYQ_HUB.quizPick(q.id, pick);
+          const ok = pick === q.correctIndex;
+          VOICE_DRILL.msg = 'You said "' + said + '" → ' + (ok ? '✅ Correct!' : ('❌ Answer is Option ' + (q.correctLetter || 'A')));
+          speakTextAny_(ok ? 'Correct! Great job.' : ('Not quite. The verified answer is Option ' + (q.correctLetter || 'A') + ', ' + q.correctAnswer));
+          setTimeout(function() { if (VOICE_DRILL.active) { window.SLST_PYQ_HUB.stepFocus(1); window.SLST_PYQ_HUB.speakCurrentFocusCard(); } }, 2800);
+        } else {
+          VOICE_DRILL.msg = 'Heard "' + said + '" — please say Option A, B, C, or D.';
+          render_();
+        }
+      };
+      rec.onerror = function() { VOICE_DRILL.listening = false; VOICE_DRILL.msg = 'Could not hear clearly. Tap Speak again.'; render_(); };
+      rec.start();
+    },
+    startPredictorPaper: function() {
+      AI_GEN.predictorMode = true;
+      AI_GEN.difficulty = 'High-Difficulty Rank Booster';
+      AI_GEN.activeTitle = '🔮 High-Probability Predictor: ' + AI_GEN.level + ' ' + AI_GEN.subject;
+      this.startAiPaperGen();
     },
     setAiGen: function(k, v) {
       if (k === 'totalQs') AI_GEN.totalQs = Number(v) || 60;
@@ -13086,6 +14545,8 @@ window.SLST_PYQ_HUB = (function() {
           AI_GEN.lastBuiltPaperId = AI_GEN.activePaperId;
           aiDbSynced = false;
           fetchSavedAiPapers_(true);
+          AI_GEN.predictorMode = false;
+          trackAct_('AI_PAPER_GEN', AI_GEN.subject, AI_GEN.genCount + ' Qs', 0, 'Saved ' + AI_GEN.activeTitle + ' (' + AI_GEN.genDiagCount + ' Diagrams)');
           notify_('🎉 Saved ' + AI_GEN.genCount + '-Q AI Paper permanently to Database!');
         }
         render_();
@@ -13112,6 +14573,7 @@ window.SLST_PYQ_HUB = (function() {
         icon: info.icon,
         difficulty: AI_GEN.difficulty,
         focusChapters: AI_GEN.focus,
+        predictorMode: Boolean(AI_GEN.predictorMode),
         batchIndex: nextB,
         totalBatches: AI_GEN.totalBatches,
         batchSize: bSize,
@@ -13308,6 +14770,7 @@ window.SLST_PYQ_HUB = (function() {
         if (res && res.ok && Array.isArray(res.items) && res.items.length) {
           SIM_CACHE[qid] = { items: res.items, cached: Boolean(res.cached), model: res.model || 'Gemini', ts: Date.now() };
           saveSimCache_();
+          trackAct_('SIMILAR_QS', q.subject, 'Q' + q.qNo, 0, res.cached ? 'Loaded from Shared Cache' : 'Generated fresh 2 similar Qs');
           render_();
         } else {
           SIM_UI[qid].err = (res && res.error) ? res.error : 'Could not generate 2 similar questions right now. Please retry.';
