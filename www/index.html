@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.4.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.5.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -799,7 +799,8 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
 
 
 /* === v12.3.1 / v13.3.1 SUBHA AI LATEX & TEXTBOOK EQUATION RENDERER === */
-.m-eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.05em;letter-spacing:0.015em;display:inline}
+.m-eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.04em;letter-spacing:0.015em;display:inline;padding:0 1.5px}
+.m-eq .m-sub,.m-eq .m-sup{margin-right:1px}
 .m-var{font-style:italic}
 .m-rm{font-style:normal;font-family:inherit}
 .m-blk{display:block;margin:9px 0;padding:10px 14px;border-radius:11px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);text-align:center;overflow-x:auto;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.12em;line-height:1.55}
@@ -840,6 +841,20 @@ html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{backgrou
 @keyframes spqSpin{to{transform:rotate(360deg)}}
 .spq-sim-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed rgba(148,163,184,0.2);font-size:11px;color:var(--muted,#94a3b8)}
 
+
+/* === v12.5.0 / v13.5.0 AI FULL PAPER GENERATOR + PICTURE Qs + PERMANENT DB === */
+.spq-gen-hero{border-radius:15px;padding:13px 15px;background:linear-gradient(135deg,rgba(124,58,237,0.22),rgba(2,132,199,0.16));border:1.5px solid rgba(139,92,246,0.48);margin-bottom:10px}
+html[data-theme="light"] .spq-gen-hero,body.light-theme .spq-gen-hero{background:linear-gradient(135deg,#f5f3ff,#e0f2fe);border-color:#a78bfa}
+.spq-prog-wrap{margin:11px 0;padding:11px 13px;border-radius:13px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.05)));border:1.4px solid rgba(56,189,248,0.45)}
+.spq-prog-track{height:10px;border-radius:999px;background:rgba(148,163,184,0.22);overflow:hidden;margin:7px 0}
+.spq-prog-bar{height:100%;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#38bdf8,#10b981);transition:width 0.35s ease}
+.spq-db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:10px;margin-top:10px}
+.spq-db-card{background:var(--surface,var(--card,#10192e));border:1.3px solid var(--border,rgba(148,163,184,0.22));border-left:4px solid #8b5cf6;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:7px}
+.spq-db-card-title{font-size:13.8px;font-weight:900;line-height:1.3;color:var(--text,#f1f5f9)}
+.spq-db-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:10.8px;color:var(--muted,#94a3b8)}
+.spq-tag-ai{background:rgba(139,92,246,0.2);color:#c4b5fd}
+html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ede9fe;color:#6d28d9}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -851,7 +866,7 @@ html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{backgrou
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.4.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.5.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2120,7 +2135,7 @@ html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{backgrou
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.4.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.5.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2311,6 +2326,7 @@ html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{backgrou
           <button class="xi-qbtn" onclick="event.stopPropagation();APP.openSlstPyq('study')">📖 Study</button>
           <button class="xi-qbtn" style="background:var(--amb-bg);border-color:rgba(251,191,36,0.48)" onclick="event.stopPropagation();APP.openSlstPyq('study','ALL',true)">📐 21 Diag</button>
           <button class="xi-qbtn" style="background:var(--em-bg);border-color:rgba(52,211,153,0.48)" onclick="event.stopPropagation();APP.openSlstPyq('cbt')">⏱️ 60-Q CBT</button>
+          <button class="xi-qbtn" style="background:var(--vio-bg);border-color:rgba(192,132,252,0.52);grid-column:span 3" onclick="event.stopPropagation();APP.openSlstPyq('aigen')">🤖 AI Full Paper Builder &amp; Saved DB (60 Qs + Picture Diagrams)</button>
         </div>
       </div>
 
@@ -2329,7 +2345,7 @@ html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{backgrou
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.4.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.5.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -2573,7 +2589,7 @@ html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{backgrou
     else if (S.section === 'PYQ2025' || String(S.tab || '').indexOf('pyq_') === 0) {
       body.innerHTML = '<div id="slstPyqMobRoot"></div>';
       if (window.SLST_PYQ_HUB) {
-        const m = S.tab === 'pyq_quiz' ? 'quiz' : (S.tab === 'pyq_cbt' ? 'cbt' : 'study');
+        const m = S.tab === 'pyq_aigen' ? 'aigen' : (S.tab === 'pyq_quiz' ? 'quiz' : (S.tab === 'pyq_cbt' ? 'cbt' : 'study'));
         window.SLST_PYQ_HUB.mount('slstPyqMobRoot', { mode: m, diagOnly: S.tab === 'pyq_diag' });
       }
     }
@@ -4884,7 +4900,7 @@ const SUBHA_TEX_SYMS_ = {
   therefore:'∴', because:'∵', angle:'∠', measuredangle:'∡', triangle:'△', perp:'⊥', parallel:'∥',
   degree:'°', deg:'°', ldots:'…', cdots:'⋯', dots:'…', vdots:'⋮', ddots:'⋱',
   prime:'′', langle:'⟨', rangle:'⟩', lceil:'⌈', rceil:'⌉', lfloor:'⌊', rfloor:'⌋',
-  quad:'&nbsp;&nbsp;', qquad:'&nbsp;&nbsp;&nbsp;&nbsp;'
+  ohm:'Ω', micro:'μ', angstrom:'Å', AA:'Å', celsius:'°C', textdegree:'°', textmu:'μ', textomega:'Ω', quad:'&nbsp;&nbsp;', qquad:'&nbsp;&nbsp;&nbsp;&nbsp;'
 };
 const SUBHA_TEX_FUNCS_ = {
   sin:1, cos:1, tan:1, cot:1, sec:1, csc:1, arcsin:1, arccos:1, arctan:1,
@@ -5196,22 +5212,32 @@ function fmtInlineMd_(str) {
   const mToks = [];
   const putM = function(h) { const id = mToks.length; mToks.push(h); return '\uE002' + id + '\uE003'; };
 
+  // 0. Repair accidental double-escaped backslashes in LaTeX commands (e.g. \\mu or \\text{A})
+  raw = raw.replace(/\\\\(?=(?:d|t|c)?frac\b|sqrt\b|text\b|mathrm\b|mathbf\b|textbf\b|mathbb\b|ce\b|vec\b|hat\b|bar\b|overline\b|dot\b|ddot\b|left\b|right\b|int\b|sum\b|lim\b|times\b|cdot\b|pm\b|mp\b|neq\b|leq\b|geq\b|approx\b|propto\b|infty\b|partial\b|nabla\b|rightarrow\b|to\b|circ\b|degree\b|alpha\b|beta\b|gamma\b|delta\b|Delta\b|epsilon\b|theta\b|Theta\b|lambda\b|Lambda\b|mu\b|nu\b|pi\b|Pi\b|rho\b|sigma\b|Sigma\b|tau\b|phi\b|Phi\b|psi\b|Psi\b|omega\b|Omega\b|ohm\b|micro\b|angstrom\b)/g, '\\');
+
   // 1. Protect inline display $$...$$ and \[...\]
   raw = raw.replace(/\$\$([\s\S]+?)\$\$/g, function(_, ex) { return putM(renderSubhaLatex_(ex, true)); });
   raw = raw.replace(/\\\[([\s\S]+?)\\\]/g, function(_, ex) { return putM(renderSubhaLatex_(ex, true)); });
   // 2. Protect inline \(...\)
   raw = raw.replace(/\\\(([\s\S]+?)\\\)/g, function(_, ex) { return putM(renderSubhaLatex_(ex, false)); });
-  // 3. Protect inline $...$ (guard against currency like "$50 and $100" by requiring no leading space after opening $ and no trailing space before closing $, unless it has LaTeX commands/symbols)
+  // 3. Protect inline $...$ (guard against currency like "$50 and $100")
   raw = raw.replace(/(^|[^\\])\$([^\$\n]+?)\$/g, function(m, pre, ex) {
     if (/^\s|\s$/.test(ex)) return m;
-    // Avoid matching currency spans like "$50 to $100" (digits + English words + no math operators)
     if (/^\d[\d,\.]*\s+[a-z]{2,}/i.test(ex.trim()) && !/[\\^_=+\-*/<>]/.test(ex)) return m;
     return pre + putM(renderSubhaLatex_(ex, false));
   });
-  // 4. Also catch bare LaTeX commands outside $...$ (e.g. \frac{3}{2} or \sqrt{2} if model omitted $)
-  raw = raw.replace(/(\\(?:d|t|c)?frac\{[^{}]+\}\{[^{}]+\}|\\sqrt\{[^{}]+\})/g, function(m) {
+  // 4. Catch ALL bare LaTeX commands outside $...$ (e.g., 10 \mu\text{A}, \frac{3}{2}, \sqrt{2}, 2 \times 10^{-5}, \Omega, \beta, \ce{H2O})
+  raw = raw.replace(/(\\(?:d|t|c)?frac\s*\{(?:[^{}]|\{[^{}]*\})+\}\s*\{(?:[^{}]|\{[^{}]*\})+\}|\\sqrt(?:\[[^\]]*\])?\s*\{(?:[^{}]|\{[^{}]*\})+\}|\\(?:text|mathrm|mathbf|textbf|mathbb|operatorname|mbox|ce|vec|overrightarrow|hat|bar|overline|dot|ddot|xrightarrow|xleftarrow)\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\(?:left|right|big|Big|displaystyle|textstyle|quad|qquad|,|;|:)\b|\\[A-Za-z]+|\^\{[^{}]+\}|_\{[^{}]+\})/g, function(m) {
+    // Only convert bare \word if it's a known LaTeX symbol/func/brace command (avoid breaking Windows paths)
+    if (m.charAt(0) === '\\' && m.indexOf('{') < 0) {
+      const cmd = m.slice(1);
+      if (cmd === 'left' || cmd === 'right' || cmd === 'big' || cmd === 'Big' || cmd === 'displaystyle' || cmd === 'textstyle') return '';
+      if (!SUBHA_TEX_SYMS_[cmd] && !SUBHA_TEX_FUNCS_[cmd] && cmd !== ',' && cmd !== ';' && cmd !== ':') return m;
+    }
     return putM(renderSubhaLatex_(m, false));
   });
+  // 4b. Clean up stray bare LaTeX spacing tokens like \, or \; left outside $...$
+  raw = raw.replace(/\\[,;:!]/g, '&nbsp;');
 
   let s = esc(raw);
   s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -9174,7 +9200,7 @@ window.WB_GATEWAY = (function() {
     toggleTheme, toggleLang, enter: enterSection, goHome, setTab, loadSubject,
     openSlstPyq(modeOpt, levelOpt, diagOnlyOpt) {
       S.section = 'PYQ2025';
-      S.tab = diagOnlyOpt ? 'pyq_diag' : (modeOpt === 'cbt' ? 'pyq_cbt' : (modeOpt === 'quiz' ? 'pyq_quiz' : 'pyq_study'));
+      S.tab = diagOnlyOpt ? 'pyq_diag' : (modeOpt === 'aigen' ? 'pyq_aigen' : (modeOpt === 'cbt' ? 'pyq_cbt' : (modeOpt === 'quiz' ? 'pyq_quiz' : 'pyq_study')));
       $('homeView').classList.add('hidden');
       if ($('boardView')) $('boardView').classList.add('hidden');
       $('secView').classList.remove('hidden');
@@ -10987,7 +11013,8 @@ window.SLST_PYQ_HUB = (function() {
   function fmtSimText_(txt, paperId) {
     const s = String(txt == null ? '' : txt);
     if (!s) return '';
-    if (typeof window.__WB_FMT_AI_MD__ === 'function' && /(\$|\\\(|\\\[|\\frac|\\dfrac|\\sqrt|\\int|\\sum|\\lim|\\vec|\\hat|\\ce|\\theta|\\alpha|\\beta|\\pi|\\times|\\cdot)/.test(s)) {
+    // Route ANY string containing $...$, \(...\), \[...\], braced ^{...}/_{...}, or ANY \LaTeXCommand through the full LaTeX renderer!
+    if (typeof window.__WB_FMT_AI_MD__ === 'function' && /(\$|\\\(|\\\[|\\[A-Za-z]+|\\[,;:!]|\^\{|_\{)/.test(s)) {
       return window.__WB_FMT_AI_MD__(s);
     }
     return fmtMath_(s, paperId);
@@ -11650,6 +11677,235 @@ window.SLST_PYQ_HUB = (function() {
     return bits.join(' · ');
   }
 
+
+  // === v12.5.0 / v13.5.0 AI FULL QUESTION PAPER GENERATOR + PERMANENT SHEETS DB ===
+  const LS_AI_DB = 'slst2025_ai_papers_db_v1';
+  const ALL_SLST_SUBJS = {
+    'XI-XII (PG)': [
+      ['Physics', 'পদার্থবিদ্যা', 'Φ'], ['Chemistry', 'রসায়ন', '⚗️'], ['Mathematics', 'গণিত', '∑'],
+      ['Biological Science', 'জীবন বিজ্ঞান', '🧬'], ['Computer Science', 'কম্পিউটার সায়েন্স', '💻'],
+      ['Computer Application', 'কম্পিউটার অ্যাপ্লিকেশন', '🖥️'], ['Economics', 'অর্থনীতি', '📈'],
+      ['Commerce', 'বাণিজ্য', '💼'], ['Accountancy', 'হিসাবশাস্ত্র', '🧾'],
+      ['Bengali', 'বাংলা', 'অ'], ['English', 'ইংরেজি', 'Aa'], ['History', 'ইতিহাস', '🏛️'],
+      ['Geography', 'ভূগোল', '🌍'], ['Political Science', 'রাষ্ট্রবিজ্ঞান', '⚖️'],
+      ['Philosophy', 'দর্শন', '🦉'], ['Education', 'শিক্ষাবিজ্ঞান', '🎓'],
+      ['Sanskrit', 'সংস্কৃত', 'ॐ'], ['Nutrition', 'পুষ্টিবিজ্ঞান', '🥗'],
+      ['Psychology', 'মনোবিজ্ঞান', '🧩'], ['Sociology', 'সমাজতত্ত্ব', '🤝'],
+      ['Environmental Studies', 'পরিবেশবিদ্যা', '🌿'], ['Statistics', 'পরিসংখ্যান', '📊'],
+      ['Home Management & Home Nursing', 'হোম ম্যানেজমেন্ট', '🏥'], ['Home Science', 'গার্হস্থ্য বিজ্ঞান', '🏠'],
+      ['Physical Education', 'শারীরশিক্ষা', '🏃'], ['Music', 'সংগীত', '🎵'],
+      ['Agriculture', 'কৃষিবিজ্ঞান', '🌾'], ['Agronomy', 'অ্যাগ্রোনমি', '🌱'],
+      ['Anthropology', 'নৃবিজ্ঞান', '🦴'], ['Hindi', 'হিন্দি', 'हि'],
+      ['Urdu', 'উর্দু', 'اُ'], ['Arabic', 'আরবি', 'ع'], ['Santhali', 'সাঁওতালি', 'ᱥ']
+    ],
+    'IX-X (GRAD)': [
+      ['Physical Science', 'ভৌতবিজ্ঞান (IX–X)', '⚛️'], ['Life Science', 'জীবন বিজ্ঞান (IX–X)', '🌱'],
+      ['Mathematics', 'গণিত (IX–X)', 'π'], ['Bengali', 'বাংলা (IX–X)', 'ব'],
+      ['English', 'ইংরেজি (IX–X)', 'En'], ['History', 'ইতিহাস (IX–X)', '📜'],
+      ['Geography', 'ভূগোল (IX–X)', '🗺️'], ['Hindi', 'হিন্দি (IX–X)', 'हि'],
+      ['Nepali', 'নেপালি (IX–X)', 'ने'], ['Telugu', 'তেলেগু (IX–X)', 'తె'], ['Urdu', 'উর্দু (IX–X)', 'اُ']
+    ]
+  };
+
+  let AI_SAVED = (function() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_AI_DB) || 'null');
+      if (raw && Array.isArray(raw.papers) && Array.isArray(raw.questions)) return raw;
+    } catch (e) {}
+    return { papers: [], questions: [] };
+  })();
+  let aiDbSynced = false;
+  let aiDbSyncing = false;
+
+  const AI_GEN = {
+    level: 'XI-XII (PG)',
+    subject: 'Physics',
+    totalQs: 60,        // 60 | 30 | 15
+    diagMode: 'auto',   // 'auto' (2/15) | 'high' (3/15) | 'none' (0)
+    difficulty: 'Official WBSSC 2025 Standard',
+    focus: '',
+    customTitle: '',
+    running: false,
+    stopReq: false,
+    curBatch: 0,
+    totalBatches: 4,
+    genCount: 0,
+    genDiagCount: 0,
+    activePaperId: '',
+    activeTitle: '',
+    statusMsg: '',
+    err: '',
+    trialExhausted: false,
+    lastBuiltPaperId: ''
+  };
+
+  function saveAiDbLocal_() {
+    try { localStorage.setItem(LS_AI_DB, JSON.stringify(AI_SAVED)); } catch (e) {}
+  }
+
+  function mergeAiPapersIntoDb_() {
+    if (!DB || !DB.meta || !Array.isArray(DB.questions)) return;
+    // Strip previous AI papers/questions before re-merging cleanly
+    DB.meta.papers = (DB.meta.papers || []).filter(function(p) { return !p.isAiPaper; });
+    DB.questions = DB.questions.filter(function(q) { return !q.isMock; });
+    (AI_SAVED.papers || []).forEach(function(ap) {
+      DB.meta.papers.push(ap);
+    });
+    (AI_SAVED.questions || []).forEach(function(aq) {
+      DB.questions.push(aq);
+    });
+    Q_MAP = new Map();
+    DB.questions.forEach(function(q) { Q_MAP.set(q.id, q); });
+  }
+
+  function fetchSavedAiPapers_(forceOpt) {
+    if (aiDbSyncing) return;
+    if (aiDbSynced && !forceOpt) return;
+    aiDbSyncing = true;
+
+    const done = function(res) {
+      aiDbSyncing = false;
+      aiDbSynced = true;
+      if (res && res.ok && res.jsonStr) {
+        try {
+          const parsed = JSON.parse(res.jsonStr);
+          if (parsed && Array.isArray(parsed.papers) && Array.isArray(parsed.questions)) {
+            AI_SAVED = parsed;
+            saveAiDbLocal_();
+            mergeAiPapersIntoDb_();
+            render_();
+          }
+        } catch (eP) {}
+      }
+    };
+    const fail = function() { aiDbSyncing = false; };
+
+    try {
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).getSavedAiPapers();
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('getSavedAiPapers', []).then(done).catch(fail);
+      } else {
+        aiDbSyncing = false;
+      }
+    } catch (e) { aiDbSyncing = false; }
+  }
+
+  function getAiSubjInfo_(lvl, name) {
+    const list = ALL_SLST_SUBJS[lvl] || ALL_SLST_SUBJS['XI-XII (PG)'];
+    const hit = list.find(function(x) { return x[0] === name; }) || list[0];
+    return { subject: hit[0], subjectBn: hit[1], icon: hit[2] };
+  }
+
+  function renderAiPaperStudioHtml_() {
+    const subList = ALL_SLST_SUBJS[AI_GEN.level] || ALL_SLST_SUBJS['XI-XII (PG)'];
+    if (!subList.some(function(x) { return x[0] === AI_GEN.subject; })) AI_GEN.subject = subList[0][0];
+    const auth = getAiAuth_();
+    const isAdmin = Boolean(auth.adminPass);
+
+    const subjOpts = subList.map(function(s) {
+      return '<option value="' + esc_(s[0]) + '" ' + (AI_GEN.subject === s[0] ? 'selected' : '') + '>' + esc_(s[2]) + ' ' + esc_(s[0]) + ' (' + esc_(s[1]) + ')</option>';
+    }).join('');
+
+    const pct = AI_GEN.totalBatches ? Math.min(100, Math.round((AI_GEN.genCount / Math.max(1, AI_GEN.totalQs)) * 100)) : 0;
+
+    const progHtml = AI_GEN.running ? (
+      '<div class="spq-prog-wrap">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<strong style="font-size:12.8px;color:#38bdf8">⚡ ' + esc_(AI_GEN.statusMsg || ('Generating Batch ' + AI_GEN.curBatch + '/' + AI_GEN.totalBatches + '…')) + '</strong>' +
+      '<span class="spq-tag spq-tag-pg">' + AI_GEN.genCount + ' / ' + AI_GEN.totalQs + ' Qs · 📐 ' + AI_GEN.genDiagCount + ' Diagrams Saved</span>' +
+      '</div>' +
+      '<div class="spq-prog-track"><div class="spq-prog-bar" style="width:' + Math.max(6, pct) + '%"></div></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.2px;color:var(--muted,#94a3b8)">' +
+      '<span>Every batch auto-saves permanently to your Google Sheets Database (`AI_Mock_Papers` + `AI_Mock_Questions`).</span>' +
+      '<button type="button" class="spq-btn rose active" style="padding:4px 10px;font-size:11px" onclick="SLST_PYQ_HUB.stopAiPaperGen()">⏹ Stop &amp; Keep Saved Qs</button>' +
+      '</div></div>'
+    ) : '';
+
+    const errHtml = AI_GEN.err ? (
+      '<div style="margin:9px 0;padding:10px 12px;border-radius:11px;background:rgba(244,63,94,0.14);border:1.2px solid rgba(244,63,94,0.45);font-size:12px">' +
+      '<div style="font-weight:800;color:#fb7185;margin-bottom:6px">⚠️ ' + esc_(AI_GEN.err) + '</div>' +
+      '<div class="spq-btn-grp">' +
+      (AI_GEN.trialExhausted ? '<button type="button" class="spq-btn amb active" onclick="SLST_PYQ_HUB.openProPassFromSim()">🔓 Unlock Pro Pass</button>' : '') +
+      (AI_GEN.activePaperId && AI_GEN.genCount < AI_GEN.totalQs ? '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.resumeAiPaperGen()">▶ Resume Remaining Batches</button>' : '') +
+      '</div></div>'
+    ) : '';
+
+    const doneBanner = (!AI_GEN.running && AI_GEN.lastBuiltPaperId) ? (
+      '<div class="spq-twist-box" style="background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.5)">' +
+      '<span>🎉 <strong>Saved Permanently to Database!</strong> ' + esc_(AI_GEN.activeTitle) + ' (' + AI_GEN.genCount + ' Qs · 📐 ' + AI_GEN.genDiagCount + ' Picture Qs)</span>' +
+      '<div class="spq-btn-grp">' +
+      '<button type="button" class="spq-btn active" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.jumpPaper(\'' + esc_(AI_GEN.lastBuiltPaperId) + '\')">📖 Study Paper</button>' +
+      '<button type="button" class="spq-btn em-solid" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.quickStartPaperCbt(\'' + esc_(AI_GEN.lastBuiltPaperId) + '\')">⏱️ Start Timed CBT</button>' +
+      '</div></div>'
+    ) : '';
+
+    const savedList = AI_SAVED.papers || [];
+    const dbCardsHtml = savedList.length
+      ? '<div class="spq-db-grid">' + savedList.map(function(ap) {
+          return '<div class="spq-db-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">' +
+            '<span class="spq-tag spq-tag-ai">' + esc_(ap.icon || '🤖') + ' ' + esc_(ap.level) + ' · ' + esc_(ap.subject) + '</span>' +
+            '<span class="spq-tag spq-tag-pg">💾 Saved DB</span>' +
+            '</div>' +
+            '<div class="spq-db-card-title">' + esc_(ap.title || (ap.level + ' ' + ap.subject + ' AI Paper')) + '</div>' +
+            '<div class="spq-db-meta">' +
+            '<span>✅ <strong>' + ap.extractedCount + '</strong> Bilingual Qs</span>' +
+            (ap.diagramCount ? '<span>· 📐 <strong>' + ap.diagramCount + '</strong> Picture Qs</span>' : '') +
+            '<span>· 📅 ' + esc_(ap.createdAt || ap.examDate) + '</span>' +
+            '</div>' +
+            '<div class="spq-btn-grp" style="margin-top:4px">' +
+            '<button type="button" class="spq-btn active" style="padding:5px 9px;font-size:11.2px" onclick="SLST_PYQ_HUB.jumpPaper(\'' + esc_(ap.paperId) + '\')">📖 Study</button>' +
+            '<button type="button" class="spq-btn em-solid" style="padding:5px 9px;font-size:11.2px" onclick="SLST_PYQ_HUB.quickStartPaperCbt(\'' + esc_(ap.paperId) + '\')">⏱️ Timed CBT</button>' +
+            '<button type="button" class="spq-btn" style="padding:5px 9px;font-size:11.2px" onclick="SLST_PYQ_HUB.printPaperBooklet(\'' + esc_(ap.paperId) + '\')">🖨️ A4 Paper</button>' +
+            (isAdmin ? '<button type="button" class="spq-btn rose active" style="padding:5px 8px;font-size:11px" onclick="SLST_PYQ_HUB.deleteAiPaper(\'' + esc_(ap.paperId) + '\')" title="Admin Delete Paper">🗑️</button>' : '') +
+            '</div></div>';
+        }).join('') + '</div>'
+      : '<div style="padding:18px;text-align:center;color:var(--muted,#94a3b8);font-size:12.3px;border:1px dashed var(--border,rgba(148,163,184,0.28));border-radius:12px;margin-top:8px">' +
+        'No AI Question Papers saved in your Google Sheets Database yet. Generate your first <strong>Full 60-Q or 15-Q Paper with Picture Diagrams</strong> above — it will save permanently for all future visitors!</div>';
+
+    return '<div class="spq-panel">' +
+      '<div class="spq-gen-hero">' +
+      '<div style="font-size:10.5px;font-weight:900;color:#a78bfa;letter-spacing:0.5px;text-transform:uppercase">🤖 AI FULL QUESTION PAPER BUILDER · PERMANENT GOOGLE SHEETS DATABASE</div>' +
+      '<div style="font-size:15.5px;font-weight:900;margin:3px 0">Generate Full WBSSC SLST Papers (Up to 60 Qs + Crisp Picture-Based SVG Diagrams)</div>' +
+      '<div style="font-size:11.8px;color:var(--muted,#94a3b8);line-height:1.45">Supports ALL <strong>33 XI–XII (PG)</strong> &amp; <strong>11 IX–X (GRAD)</strong> subjects (including missing 2025 subjects like Economics, Commerce, Computer Science &amp; Psychology). Generates in fast 15-Q batches with proper LaTeX equations &amp; inline diagrams, and <strong>saves permanently in your database</strong> for every future candidate!</div>' +
+      '</div>' +
+      '<div class="spq-grid">' +
+      '<div class="spq-fld"><label>Exam Level</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'level\',this.value)">' +
+      '<option value="XI-XII (PG)" ' + (AI_GEN.level === 'XI-XII (PG)' ? 'selected' : '') + '>Classes XI–XII (PG · 33 Subjects)</option>' +
+      '<option value="IX-X (GRAD)" ' + (AI_GEN.level === 'IX-X (GRAD)' ? 'selected' : '') + '>Classes IX–X (GRAD · 11 Subjects)</option>' +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Subject (All 44 Official Subjects)</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'subject\',this.value)">' + subjOpts + '</select></div>' +
+      '<div class="spq-fld"><label>Question Paper Length</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'totalQs\',this.value)">' +
+      '<option value="60" ' + (AI_GEN.totalQs === 60 ? 'selected' : '') + '>Full Official Paper — 60 Qs (4×15 Batches · 90m)</option>' +
+      '<option value="30" ' + (AI_GEN.totalQs === 30 ? 'selected' : '') + '>Half Mock Paper — 30 Qs (2×15 Batches · 45m)</option>' +
+      '<option value="15" ' + (AI_GEN.totalQs === 15 ? 'selected' : '') + '>Quick Practice Set — 15 Qs (1 Batch · 22m)</option>' +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Picture / Diagram Questions</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'diagMode\',this.value)">' +
+      '<option value="auto" ' + (AI_GEN.diagMode === 'auto' ? 'selected' : '') + '>📐 Standard (2 Diagrams / 15 Qs → 8 in Full 60-Q)</option>' +
+      '<option value="high" ' + (AI_GEN.diagMode === 'high' ? 'selected' : '') + '>📐 High Visual (3 Diagrams / 15 Qs → 12 in Full 60-Q)</option>' +
+      '<option value="none" ' + (AI_GEN.diagMode === 'none' ? 'selected' : '') + '>Text &amp; Equations Only (0 Diagrams)</option>' +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Difficulty Standard</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'difficulty\',this.value)">' +
+      '<option value="Official WBSSC 2025 Standard" ' + (AI_GEN.difficulty === 'Official WBSSC 2025 Standard' ? 'selected' : '') + '>Official WBSSC 2025 Standard</option>' +
+      '<option value="High-Difficulty Rank Booster" ' + (AI_GEN.difficulty === 'High-Difficulty Rank Booster' ? 'selected' : '') + '>High-Difficulty Rank Booster</option>' +
+      '<option value="Conceptual & Numerical Heavy" ' + (AI_GEN.difficulty === 'Conceptual & Numerical Heavy' ? 'selected' : '') + '>Conceptual &amp; Numerical Heavy</option>' +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Focus Chapters / Custom Title (Optional)</label><input type="text" ' + (AI_GEN.running ? 'disabled' : '') + ' value="' + esc_(AI_GEN.focus) + '" placeholder="e.g. Optics, Circuits, Quantum…" oninput="SLST_PYQ_HUB.setAiGen(\'focus\',this.value)"></div>' +
+      '</div>' +
+      '<div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+      '<button type="button" class="spq-btn vio active" ' + (AI_GEN.running ? 'disabled style="opacity:0.6"' : '') + ' onclick="SLST_PYQ_HUB.startAiPaperGen()">🚀 Generate &amp; Save ' + AI_GEN.totalQs + '-Q Paper to Database</button>' +
+      '<button type="button" class="spq-btn" onclick="SLST_PYQ_HUB.refreshAiDb()">🔄 Sync Saved DB (' + savedList.length + ')</button>' +
+      '</div>' +
+      progHtml + errHtml + doneBanner +
+      '</div>' +
+      '<div class="spq-panel">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+      '<div><strong style="font-size:14.2px">💾 Saved AI Question Papers Database (' + savedList.length + ' Papers · ' + (AI_SAVED.questions || []).length + ' Qs)</strong>' +
+      '<div style="font-size:11.3px;color:var(--muted,#94a3b8)">Permanently stored in Google Sheets (`AI_Mock_Papers` &amp; `AI_Mock_Questions`) — 100% Free for all future candidates to Study, CBT &amp; Print!</div></div>' +
+      '</div>' + dbCardsHtml + '</div>';
+  }
+
   function openPyqIdb_() {
     return new Promise(function(resolve, reject) {
       if (!window.indexedDB) { reject(new Error('No IDB')); return; }
@@ -11705,7 +11961,9 @@ window.SLST_PYQ_HUB = (function() {
     DB = obj;
     Q_MAP = new Map();
     DB.questions.forEach(function(q) { Q_MAP.set(q.id, q); });
+    mergeAiPapersIntoDb_();
     buildOverlapIndex_();
+    setTimeout(function() { fetchSavedAiPapers_(false); }, 250);
     if (!PROG.myPaper) {
       const det = mapPortalSubjectToPaper_();
       if (det) { PROG.myPaper = det; CBT.paperId = det; }
@@ -11772,7 +12030,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.3.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.5.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -11787,7 +12045,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.3.0 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.5.0 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
@@ -12030,12 +12288,12 @@ window.SLST_PYQ_HUB = (function() {
     const sameText = q.question === q.questionBn;
     let qHtml = '';
     if (ST.lang === 'en' || sameText) {
-      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtMath_(ST.lang === 'bn' ? q.questionBn : q.question, q.paperId) + '</div>';
+      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtSimText_(ST.lang === 'bn' ? q.questionBn : q.question, q.paperId) + '</div>';
     } else if (ST.lang === 'bn') {
-      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtMath_(q.questionBn, q.paperId) + '</div>';
+      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtSimText_(q.questionBn, q.paperId) + '</div>';
     } else {
-      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtMath_(q.question, q.paperId) + '</div>' +
-        '<div class="spq-q-bn">' + fmtMath_(q.questionBn, q.paperId) + '</div>';
+      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtSimText_(q.question, q.paperId) + '</div>' +
+        '<div class="spq-q-bn">' + fmtSimText_(q.questionBn, q.paperId) + '</div>';
     }
 
     let diagHtml = '';
@@ -12068,7 +12326,7 @@ window.SLST_PYQ_HUB = (function() {
       }
       const oEn = (q.options && q.options[canonIdx]) || '';
       const oBn = (q.optionsBn && q.optionsBn[canonIdx]) || '';
-      const txt = ST.lang === 'bn' ? fmtMath_(oBn, q.paperId) : (ST.lang === 'en' || oEn === oBn ? fmtMath_(oEn, q.paperId) : (fmtMath_(oEn, q.paperId) + ' <span style="opacity:0.74">/ ' + fmtMath_(oBn, q.paperId) + '</span>'));
+      const txt = ST.lang === 'bn' ? fmtSimText_(oBn, q.paperId) : (ST.lang === 'en' || oEn === oBn ? fmtSimText_(oEn, q.paperId) : (fmtSimText_(oEn, q.paperId) + ' <span style="opacity:0.74">/ ' + fmtSimText_(oBn, q.paperId) + '</span>'));
       const letT = ST.lang === 'bn' ? LET_BN[dispIdx] : LET_EN[dispIdx];
       const act = isCbt ? ('SLST_PYQ_HUB.cbtPick(\'' + esc_(q.id) + '\',' + canonIdx + ')') : ('SLST_PYQ_HUB.quizPick(\'' + esc_(q.id) + '\',' + canonIdx + ')');
       return '<button type="button" class="' + cls + '" onclick="' + act + '"><span class="spq-let">' + letT + '</span><span>' + txt + '</span></button>';
@@ -12093,9 +12351,9 @@ window.SLST_PYQ_HUB = (function() {
       '<div class="spq-exp">' +
       '<strong>✅ Verified Answer: ' +
       (q.correctLetter ? '(' + esc_(q.correctLetter) + ') ' : '') +
-      fmtMath_(ST.lang === 'bn' ? (q.correctAnswerBn || q.correctAnswer) : q.correctAnswer, q.paperId) + '</strong>' +
+      fmtSimText_(ST.lang === 'bn' ? (q.correctAnswerBn || q.correctAnswer) : q.correctAnswer, q.paperId) + '</strong>' +
       (q.correctIndex < 0 ? ' <span class="spq-tag spq-tag-flag">Official Booklet Note</span>' : '') +
-      (q.explanation ? '<div style="margin-top:4px;opacity:0.96"><strong>🔎 Solution &amp; Concept Note:</strong> ' + fmtMath_(q.explanation, q.paperId) + '</div>' : '') +
+      (q.explanation ? '<div style="margin-top:4px;opacity:0.96"><strong>🔎 Solution &amp; Concept Note:</strong> ' + fmtSimText_(q.explanation, q.paperId) + '</div>' : '') +
       '<div class="spq-act-row">' +
       '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'explain\')">🤖 Ask SUBHA AI: Explain in বাংলা</button>' +
       '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.toggleSimilarQs(\'' + esc_(q.id) + '\')">' +
@@ -12110,6 +12368,7 @@ window.SLST_PYQ_HUB = (function() {
       '<span class="spq-tag ' + lvlCls + '">' + esc_(q.icon || '📘') + ' ' + esc_(q.level) + ' · ' + esc_(q.subject) + '</span>' +
       '<span class="spq-tag spq-tag-topic">' + esc_(q.topic) + '</span>' +
       (q.difficulty && q.difficulty !== 'Easy' ? '<span class="spq-tag ' + (q.difficulty === 'Hard' ? 'spq-tag-flag' : 'spq-tag-diag') + '">' + esc_(q.difficulty) + '</span>' : '') +
+      (q.isMock ? '<span class="spq-tag spq-tag-ai">🤖 AI Mock DB</span>' : '') +
       (q.hasDiagram ? '<span class="spq-tag spq-tag-diag">📐 Diagram</span>' : '') +
       (q.scanFlag ? '<span class="spq-tag spq-tag-flag">⚑ ' + esc_(q.scanFlag) + '</span>' : '') +
       '</div>' +
@@ -12194,6 +12453,7 @@ window.SLST_PYQ_HUB = (function() {
       '<button type="button" class="spq-btn em ' + (ST.mode === 'quiz' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'quiz\')">🎯 Quiz</button>' +
       '<button type="button" class="spq-btn vio ' + (ST.mode === 'cbt' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'cbt\')">⏱️ Timed CBT</button>' +
       '<button type="button" class="spq-btn amb ' + (ST.mode === 'overlaps' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'overlaps\')">🔁 Repeats (' + ((meta.crossPaperOverlaps || []).length) + ')</button>' +
+      '<button type="button" class="spq-btn vio ' + (ST.mode === 'aigen' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setMode(\'aigen\')">🤖 AI Paper Studio (' + ((AI_SAVED.papers || []).length) + ')</button>' +
       '</div>' +
       '<div class="spq-btn-grp">' +
       '<button type="button" class="spq-btn ' + (ST.lang === 'both' ? 'active' : '') + '" onclick="SLST_PYQ_HUB.setLang(\'both\')">EN+বাং</button>' +
@@ -12203,7 +12463,9 @@ window.SLST_PYQ_HUB = (function() {
 
     let bodyHtml = '';
 
-    if (ST.mode === 'overlaps') {
+    if (ST.mode === 'aigen') {
+      bodyHtml = modeBar + '</div>' + renderAiPaperStudioHtml_();
+    } else if (ST.mode === 'overlaps') {
       const ovs = meta.crossPaperOverlaps || [];
       bodyHtml = modeBar + '</div><div class="spq-panel">' +
         '<div style="font-weight:900;font-size:14.5px;margin-bottom:4px">🔁 WBSSC Cross-Level &amp; Cross-Subject Repeats &amp; Mirror Traps (All 20 Papers)</div>' +
@@ -12227,7 +12489,7 @@ window.SLST_PYQ_HUB = (function() {
         ) : '';
 
         const pOpts = papers.map(function(p) {
-          return '<option value="' + esc_(p.paperId) + '" ' + (CBT.paperId === p.paperId ? 'selected' : '') + '>' + esc_(p.icon) + ' ' + esc_(p.level) + ' — ' + esc_(p.subject) + ' (' + p.extractedCount + ' Qs' + (p.diagramCount ? ' · ' + p.diagramCount + ' Diag' : '') + ')</option>';
+          return '<option value="' + esc_(p.paperId) + '" ' + (CBT.paperId === p.paperId ? 'selected' : '') + '>' + (p.isAiPaper ? '🤖 [AI DB] ' : '') + esc_(p.icon) + ' ' + esc_(p.level) + ' — ' + esc_(p.subject) + ' (' + p.extractedCount + ' Qs' + (p.diagramCount ? ' · ' + p.diagramCount + ' Diag' : '') + ')</option>';
         }).join('');
 
         bodyHtml = modeBar + resumeHtml +
@@ -12382,7 +12644,7 @@ window.SLST_PYQ_HUB = (function() {
 
       const pOptsHtml = '<option value="ALL">All Papers (' + lvlPapers.length + ')</option>' +
         lvlPapers.map(function(p) {
-          return '<option value="' + esc_(p.paperId) + '" ' + (ST.paper === p.paperId ? 'selected' : '') + '>' + esc_(p.icon) + ' ' + esc_(p.level.split(' ')[0]) + ' ' + esc_(p.subject) + ' (' + p.extractedCount + ' Qs' + (p.diagramCount ? ' · ' + p.diagramCount + ' Diag' : '') + ')</option>';
+          return '<option value="' + esc_(p.paperId) + '" ' + (ST.paper === p.paperId ? 'selected' : '') + '>' + (p.isAiPaper ? '🤖 [AI DB] ' : '') + esc_(p.icon) + ' ' + esc_(p.level.split(' ')[0]) + ' ' + esc_(p.subject) + ' (' + p.extractedCount + ' Qs' + (p.diagramCount ? ' · ' + p.diagramCount + ' Diag' : '') + ')</option>';
         }).join('');
 
       const tOptsHtml = '<option value="ALL">All Topics (' + topicSet.length + ')</option>' +
@@ -12402,7 +12664,7 @@ window.SLST_PYQ_HUB = (function() {
         '</div>' +
         '<div class="spq-chip-row">' +
         '<div class="spq-btn-grp">' +
-        '<button type="button" class="spq-btn amb ' + (ST.diagOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'diagOnly\')">📐 Diagrams (21)</button>' +
+        '<button type="button" class="spq-btn amb ' + (ST.diagOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'diagOnly\')">📐 Diagrams (' + DB.questions.filter(function(x){return x.hasDiagram;}).length + ')</button>' +
         '<button type="button" class="spq-btn ' + (ST.numOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'numOnly\')">🧮 Numericals/Eq</button>' +
         '<button type="button" class="spq-btn amb ' + (ST.bmOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'bmOnly\')">⭐ Saved (' + bmCnt + ')</button>' +
         '<button type="button" class="spq-btn rose ' + (ST.mkOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'mkOnly\')">❌ Mistakes (' + mkCnt + ')</button>' +
@@ -12562,7 +12824,7 @@ window.SLST_PYQ_HUB = (function() {
       render_();
     },
     jumpPaper: function(pid) {
-      ST.mode = (ST.mode === 'overlaps' || ST.mode === 'cbt') ? 'study' : ST.mode;
+      ST.mode = (ST.mode === 'overlaps' || ST.mode === 'cbt' || ST.mode === 'aigen') ? 'study' : ST.mode;
       ST.level = 'ALL'; ST.paper = pid; ST.topic = 'ALL'; ST.search = '';
       ST.diagOnly = false; ST.numOnly = false; ST.bmOnly = false; ST.mkOnly = false;
       ST.page = 1; ST.focusIdx = 0; CBT.paperId = pid;
@@ -12757,6 +13019,203 @@ window.SLST_PYQ_HUB = (function() {
       saveProg_();
       render_();
     },
+    setAiGen: function(k, v) {
+      if (k === 'totalQs') AI_GEN.totalQs = Number(v) || 60;
+      else AI_GEN[k] = v;
+      if (k === 'level') {
+        const list = ALL_SLST_SUBJS[AI_GEN.level] || ALL_SLST_SUBJS['XI-XII (PG)'];
+        AI_GEN.subject = list[0][0];
+      }
+      render_();
+    },
+    refreshAiDb: function() {
+      aiDbSynced = false;
+      fetchSavedAiPapers_(true);
+      notify_('🔄 Syncing saved AI papers from Google Sheets Database…');
+    },
+    stopAiPaperGen: function() {
+      AI_GEN.stopReq = true;
+      AI_GEN.statusMsg = 'Stopping after current batch completes (all saved Qs will be kept)…';
+      render_();
+    },
+    startAiPaperGen: function() {
+      if (AI_GEN.running) return;
+      const total = Number(AI_GEN.totalQs) || 60;
+      AI_GEN.totalBatches = Math.ceil(total / 15);
+      AI_GEN.curBatch = 0;
+      AI_GEN.genCount = 0;
+      AI_GEN.genDiagCount = 0;
+      AI_GEN.activePaperId = '';
+      AI_GEN.activeTitle = '';
+      AI_GEN.lastBuiltPaperId = '';
+      AI_GEN.err = '';
+      AI_GEN.trialExhausted = false;
+      AI_GEN.stopReq = false;
+      AI_GEN._prevTopics = [];
+      this._runNextAiBatch();
+    },
+    resumeAiPaperGen: function() {
+      if (AI_GEN.running) return;
+      AI_GEN.err = '';
+      AI_GEN.trialExhausted = false;
+      AI_GEN.stopReq = false;
+      this._runNextAiBatch();
+    },
+    _runNextAiBatch: function() {
+      if (AI_GEN.stopReq || AI_GEN.curBatch >= AI_GEN.totalBatches) {
+        AI_GEN.running = false;
+        if (AI_GEN.activePaperId && AI_GEN.genCount > 0) {
+          AI_GEN.lastBuiltPaperId = AI_GEN.activePaperId;
+          aiDbSynced = false;
+          fetchSavedAiPapers_(true);
+          notify_('🎉 Saved ' + AI_GEN.genCount + '-Q AI Paper permanently to Database!');
+        }
+        render_();
+        return;
+      }
+
+      const nextB = AI_GEN.curBatch + 1;
+      const rem = AI_GEN.totalQs - AI_GEN.genCount;
+      const bSize = Math.min(15, Math.max(5, rem));
+      const diagPerBatch = AI_GEN.diagMode === 'none' ? 0 : (AI_GEN.diagMode === 'high' ? 3 : 2);
+      const info = getAiSubjInfo_(AI_GEN.level, AI_GEN.subject);
+      const auth = getAiAuth_();
+
+      AI_GEN.running = true;
+      AI_GEN.statusMsg = 'Batch ' + nextB + '/' + AI_GEN.totalBatches + ': Generating Q' + (AI_GEN.genCount + 1) + '–Q' + (AI_GEN.genCount + bSize) + (diagPerBatch ? (' (+ ' + diagPerBatch + ' SVG Diagrams)') : '') + ' & saving to DB…';
+      render_();
+
+      const req = {
+        paperId: AI_GEN.activePaperId,
+        title: AI_GEN.activeTitle,
+        level: AI_GEN.level,
+        subject: info.subject,
+        subjectBn: info.subjectBn,
+        icon: info.icon,
+        difficulty: AI_GEN.difficulty,
+        focusChapters: AI_GEN.focus,
+        batchIndex: nextB,
+        totalBatches: AI_GEN.totalBatches,
+        batchSize: bSize,
+        startQNo: AI_GEN.genCount + 1,
+        diagramCount: diagPerBatch,
+        prevTopics: AI_GEN._prevTopics || [],
+        adminPass: auth.adminPass,
+        aiPass: auth.aiPass,
+        deviceId: auth.deviceId
+      };
+
+      const done = function(res) {
+        if (!res || !res.ok) {
+          AI_GEN.running = false;
+          AI_GEN.err = (res && res.error) ? res.error : ('Batch ' + nextB + ' failed. You can tap Resume Remaining Batches.');
+          AI_GEN.trialExhausted = Boolean(res && res.trialExhausted);
+          render_();
+          return;
+        }
+        AI_GEN.curBatch = nextB;
+        AI_GEN.activePaperId = res.paperId || AI_GEN.activePaperId;
+        AI_GEN.activeTitle = res.paperTitle || AI_GEN.activeTitle;
+        const newQs = Array.isArray(res.questions) ? res.questions : [];
+        AI_GEN.genCount += newQs.length;
+        AI_GEN.genDiagCount += (Number(res.diagramCount) || 0);
+        if (!AI_GEN._prevTopics) AI_GEN._prevTopics = [];
+        newQs.forEach(function(nq) {
+          AI_GEN._prevTopics.push(nq.topic + ': ' + String(nq.question || '').slice(0, 65));
+        });
+
+        // Immediately push into local AI_SAVED + live DB so user sees it right away!
+        let pObj = (AI_SAVED.papers || []).find(function(x) { return x.paperId === AI_GEN.activePaperId; });
+        if (!pObj) {
+          pObj = {
+            paperId: AI_GEN.activePaperId, title: AI_GEN.activeTitle,
+            subjectKey: info.subject.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+            subject: info.subject, subjectBn: info.subjectBn, level: AI_GEN.level, icon: info.icon,
+            examCode: 'AI-SLST/2026', examDate: todayIso_(), extractedCount: 0,
+            expectedCount: AI_GEN.totalQs, diagramCount: 0, difficulty: AI_GEN.difficulty,
+            createdAt: todayIso_(), isAiPaper: true
+          };
+          AI_SAVED.papers.unshift(pObj);
+        }
+        newQs.forEach(function(nq) {
+          AI_SAVED.questions.push(nq);
+          pObj.extractedCount++;
+          if (nq.hasDiagram) pObj.diagramCount++;
+        });
+        saveAiDbLocal_();
+        mergeAiPapersIntoDb_();
+        window.SLST_PYQ_HUB._runNextAiBatch();
+      };
+
+      const fail = function(err) {
+        AI_GEN.running = false;
+        AI_GEN.err = String(err && err.message ? err.message : (err || 'Network error during batch ' + nextB));
+        render_();
+      };
+
+      try {
+        if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.withSuccessHandler(done).withFailureHandler(fail).generateSlstAiPaperBatch(req);
+        } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+          window.__WB_MOB_RPC__('generateSlstAiPaperBatch', [req]).then(done).catch(fail);
+        } else {
+          fail('Live server connection required to generate & save new AI question papers.');
+        }
+      } catch (syncErr) {
+        fail('Server function generateSlstAiPaperBatch not deployed yet. Replace Code.gs & deploy New Version.');
+      }
+    },
+    deleteAiPaper: function(pid) {
+      const auth = getAiAuth_();
+      if (!auth.adminPass) { notify_('Admin login required to delete saved papers.'); return; }
+      if (!confirm('Delete this saved AI paper permanently from Google Sheets?')) return;
+      const done = function(res) {
+        if (res && res.ok) {
+          AI_SAVED.papers = (AI_SAVED.papers || []).filter(function(p) { return p.paperId !== pid; });
+          AI_SAVED.questions = (AI_SAVED.questions || []).filter(function(q) { return q.paperId !== pid; });
+          saveAiDbLocal_();
+          mergeAiPapersIntoDb_();
+          notify_('🗑️ Deleted AI paper from Database.');
+          render_();
+        } else {
+          notify_((res && res.error) || 'Delete failed.');
+        }
+      };
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).deleteSavedAiPaper({ paperId: pid, adminPass: auth.adminPass });
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('deleteSavedAiPaper', [{ paperId: pid, adminPass: auth.adminPass }]).then(done);
+      }
+    },
+    printPaperBooklet: function(pid) {
+      if (!DB) return;
+      const p = (DB.meta.papers || []).find(function(x) { return x.paperId === pid; });
+      const list = DB.questions.filter(function(q) { return q.paperId === pid; });
+      if (!list.length) { notify_('No questions in this paper!'); return; }
+      const title = (p && p.title) ? p.title : ('WBSSC SLST ' + (p ? (p.level + ' ' + p.subject) : pid));
+      const qHtml = list.map(function(q, idx) {
+        const opts = [0, 1, 2, 3].map(function(i) {
+          const e = (q.options && q.options[i]) || '';
+          const b = (q.optionsBn && q.optionsBn[i]) || e;
+          const t = (e === b) ? fmtSimText_(e, q.paperId) : (fmtSimText_(e, q.paperId) + ' / ' + fmtSimText_(b, q.paperId));
+          return '<div><strong>(' + LET_EN[i] + ')</strong> ' + t + '</div>';
+        }).join('');
+        return '<div class="p-q"><div class="p-t"><strong>Q' + (idx + 1) + '.</strong> ' + fmtSimText_(q.question, q.paperId) + '</div>' +
+          (q.questionBn && q.questionBn !== q.question ? '<div class="p-bn">' + fmtSimText_(q.questionBn, q.paperId) + '</div>' : '') +
+          (q.hasDiagram && q.diagramSvg ? '<div class="p-dg">' + q.diagramSvg + '</div>' : '') +
+          '<div class="p-opts">' + opts + '</div></div>';
+      }).join('');
+      const keyHtml = '<div style="page-break-before:always"><h2>Answer Key &amp; Solutions — ' + esc_(title) + '</h2>' +
+        list.map(function(q, idx) {
+          return '<div class="p-a"><strong>Q' + (idx + 1) + ': (' + (q.correctLetter || 'A') + ')</strong> ' + fmtSimText_(q.correctAnswer, q.paperId) +
+            (q.explanation ? (' — ' + fmtSimText_(q.explanation, q.paperId)) : '') + '</div>';
+        }).join('') + '</div>';
+      const w = window.open('', '_blank');
+      if (!w) { notify_('Allow pop-ups to print A4 Exam Booklet.'); return; }
+      const css = 'body{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#0f172a;margin:18px;line-height:1.45}h1{font-size:17px;margin:0 0 3px}h2{font-size:15px;margin:0 0 8px}small{color:#475569;display:block;margin-bottom:12px;border-bottom:2px solid #0f172a;padding-bottom:6px}.p-q{border-bottom:1px solid #e2e8f0;padding:8px 0;page-break-inside:avoid}.p-t{font-size:12.6px;font-weight:700}.p-bn{font-size:12px;color:#1e293b;margin-top:2px}.p-dg svg{max-width:420px;height:auto;margin:6px 0}.p-opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:11.8px;margin-top:5px}.p-a{font-size:11.5px;padding:4px 0;border-bottom:1px dashed #cbd5e1}.m-sup,.m-sub{font-size:0.74em;line-height:0;position:relative}.m-sup{top:-0.48em}.m-sub{bottom:-0.25em}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-family:"Cambria Math",Georgia,serif}.m-frac>.m-num{border-bottom:1.2px solid #0f172a;padding:0 3px}.m-sqrt{display:inline-flex;align-items:stretch;vertical-align:middle}.m-rad-body{border-top:1.2px solid #0f172a;padding:1px 2px 0}.m-int{display:inline-flex;align-items:center;vertical-align:middle}.m-int-sym{font-size:1.5em}.m-int-lim{display:inline-flex;flex-direction:column;font-size:0.65em}.m-mat,.m-det{display:inline-grid;gap:2px 8px;vertical-align:middle;border-left:1.5px solid #0f172a;border-right:1.5px solid #0f172a;padding:2px 6px}';
+      w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc_(title) + '</title><style>' + css + '</style></head><body><h1>' + esc_(title) + '</h1><small>WBSSC 2nd SLST Exam Pattern · ' + list.length + ' MCQs · Full Marks: ' + list.length + ' · Time: ' + Math.round(list.length * 1.5) + ' Mins · No Negative Marking</small>' + qHtml + keyHtml + '<scr' + 'ipt>setTimeout(function(){window.print();},300);</scr' + 'ipt></body></html>');
+      w.document.close();
+    },
     toggleSimilarQs: function(qid) {
       const q = Q_MAP.get(qid);
       if (!q) return;
@@ -12907,11 +13366,11 @@ window.SLST_PYQ_HUB = (function() {
       const rowsHtml = sourceList.map(function(q, idx) {
         const tag = PROG.mk[q.id] ? '[MISTAKE]' : (PROG.bm[q.id] ? '[SAVED]' : '');
         return '<div class="p-q"><div class="p-h"><strong>#' + (idx + 1) + ' · ' + esc_(q.level) + ' ' + esc_(q.subject) + ' Q' + q.qNo + '</strong> (' + esc_(q.topic) + ') <span style="color:#b91c1c">' + tag + '</span></div>' +
-          '<div class="p-t">' + fmtMath_(q.question, q.paperId) + '</div>' +
-          (q.questionBn && q.questionBn !== q.question ? '<div class="p-bn">' + fmtMath_(q.questionBn, q.paperId) + '</div>' : '') +
+          '<div class="p-t">' + fmtSimText_(q.question, q.paperId) + '</div>' +
+          (q.questionBn && q.questionBn !== q.question ? '<div class="p-bn">' + fmtSimText_(q.questionBn, q.paperId) + '</div>' : '') +
           (q.hasDiagram && q.diagramSvg ? '<div class="p-dg">' + q.diagramSvg + '</div>' : '') +
           '<div class="p-a"><strong>✅ Ans:</strong> ' + (q.correctLetter ? '(' + esc_(q.correctLetter) + ') ' : '') + fmtMath_(q.correctAnswer, q.paperId) +
-          (q.explanation ? (' — ' + fmtMath_(q.explanation, q.paperId)) : '') + '</div></div>';
+          (q.explanation ? (' — ' + fmtSimText_(q.explanation, q.paperId)) : '') + '</div></div>';
       }).join('');
 
       const w = window.open('', '_blank');
