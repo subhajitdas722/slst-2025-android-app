@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.1.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.3.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -724,6 +724,79 @@ html[data-theme="light"] .spq-tag-flag,body.light-theme .spq-tag-flag{background
 .spq-ov-tbl th{font-size:11px;color:var(--muted,#94a3b8);text-transform:uppercase}
 .sc-pyq{border-color:rgba(129,140,248,0.52)!important;background:linear-gradient(135deg,rgba(79,70,229,0.17),var(--card,#10192e) 65%)!important}
 
+
+/* === v12.2.0 / v13.2.0 TEXTBOOK MATH & CHEMISTRY EQUATION TYPOGRAPHY === */
+.m-eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;letter-spacing:0.01em}
+.m-sup,.m-sub{font-size:0.74em;line-height:0;position:relative;vertical-align:baseline;font-weight:700}
+.m-sup{top:-0.48em}
+.m-sub{bottom:-0.25em}
+.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.12;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:0.94em}
+.m-frac>.m-num{display:block;padding:0 4px 1.5px;border-bottom:1.35px solid currentColor;text-align:center;white-space:nowrap}
+.m-frac>.m-den{display:block;padding:1.5px 4px 0;text-align:center;white-space:nowrap}
+.m-sqrt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif}
+.m-rad-sym{font-size:1.18em;line-height:1;padding-right:1px;display:inline-flex;align-items:center}
+.m-rad-body{border-top:1.35px solid currentColor;padding:1.5px 3px 0 2px;display:inline-flex;align-items:center;line-height:1.18}
+.m-int{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif}
+.m-int-sym{font-size:1.68em;line-height:0.9;font-weight:400}
+.m-int-lim{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:0.68em;line-height:1.05;margin-left:1px;min-height:2.1em;text-align:left}
+.m-sum{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif}
+.m-sum-sym{font-size:1.45em;line-height:0.95;font-weight:400}
+.m-sum-top,.m-sum-bot{font-size:0.66em;line-height:1.05;white-space:nowrap}
+.m-lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.02;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif}
+.m-lim-w{font-size:0.98em;font-weight:700}
+.m-lim-sub{font-size:0.66em;line-height:1.05;white-space:nowrap}
+.m-mat,.m-det{display:inline-grid;gap:2px 10px;vertical-align:middle;margin:2px 5px;padding:3px 7px;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:0.95em;line-height:1.2;text-align:center;position:relative}
+.m-mat{border-left:1.8px solid currentColor;border-right:1.8px solid currentColor;border-radius:4px}
+.m-mat::before,.m-mat::after{content:"";position:absolute;top:0;bottom:0;width:5px;border-top:1.8px solid currentColor;border-bottom:1.8px solid currentColor;pointer-events:none}
+.m-mat::before{left:-1px}
+.m-mat::after{right:-1px}
+.m-det{border-left:1.8px solid currentColor;border-right:1.8px solid currentColor;padding:3px 8px}
+.m-iso{display:inline-flex;flex-direction:column;align-items:flex-end;vertical-align:middle;font-size:0.66em;line-height:1.02;margin-right:1px;font-weight:700}
+.m-rxn{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1}
+.m-rxn-lbl{font-size:0.72em;font-weight:700;padding:0 3px}
+.m-rxn-arr{font-size:1.15em;line-height:0.78}
+.m-chem{font-family:"Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:0.01em}
+
+
+/* === v12.3.0 / v13.3.0 SLST SMART RANK-BUILDING COACHING STUDIO === */
+.spq-focus-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(129,140,248,0.12));border:1px solid rgba(56,189,248,0.34);border-radius:14px;padding:10px 13px}
+.spq-streak-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:rgba(245,158,11,0.18);color:#f59e0b;border:1px solid rgba(245,158,11,0.35)}
+.spq-allied-chip{border:1px solid var(--border,rgba(148,163,184,0.28));background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);padding:4.5px 9px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:0.15s}
+.spq-allied-chip:hover,.spq-allied-chip.is-my{border-color:#38bdf8;background:rgba(56,189,248,0.16);color:#38bdf8}
+.spq-bp{background:var(--surface,var(--card,#10192e));border:1px solid rgba(56,189,248,0.35);border-radius:16px;padding:13px 15px}
+.spq-bp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.spq-bp-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;margin-top:8px}
+.spq-bp-row{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:10px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.16));cursor:pointer;transition:0.15s;text-align:left}
+.spq-bp-row:hover,.spq-bp-row.is-act{border-color:#38bdf8;background:rgba(56,189,248,0.12)}
+.spq-bp-lbl{display:flex;justify-content:space-between;gap:6px;font-size:11.2px;font-weight:700;color:var(--text,#f1f5f9)}
+.spq-bp-track{height:6px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden}
+.spq-bp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#818cf8)}
+.spq-omr-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border,rgba(148,163,184,0.22))}
+.spq-omr-box{padding:8px 10px;border-radius:11px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.18))}
+.spq-omr-box .k{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted,#94a3b8);letter-spacing:0.3px}
+.spq-omr-box .v{font-size:15px;font-weight:900;margin-top:2px}
+.spq-twist-box{margin:7px 0 9px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.13);border:1px solid rgba(245,158,11,0.38);font-size:11.6px;line-height:1.42;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.spq-hint-box{margin-top:8px;padding:8px 11px;border-radius:10px;background:rgba(56,189,248,0.12);border-left:3.5px solid #38bdf8;font-size:12px;line-height:1.45;color:var(--text,#f1f5f9)}
+.spq-act-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+.spq-ai-btn{border:1px solid rgba(167,139,250,0.45);background:rgba(124,58,237,0.14);color:#c4b5fd;padding:5px 10px;border-radius:9px;font-size:11.2px;font-weight:800;cursor:pointer;font-family:inherit;transition:0.15s}
+.spq-ai-btn:hover{background:rgba(124,58,237,0.28);color:#fff}
+html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;background:#f3e8ff;border-color:#c4b5fd}
+.spq-swipe-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:13px;background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.2));margin-bottom:8px}
+.spq-swipe-prog{flex:1;height:7px;border-radius:999px;background:rgba(148,163,184,0.2);overflow:hidden}
+.spq-swipe-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#38bdf8)}
+.spq-swipe-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.spq-swipe-nav button{min-height:44px;font-size:13.5px;font-weight:800}
+.spq-resume-banner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:13px;background:rgba(245,158,11,0.16);border:1.5px solid rgba(245,158,11,0.52);margin-bottom:10px}
+.spq-radar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.spq-stat-box{padding:10px 11px;border-radius:12px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.18));text-align:center}
+.spq-stat-box .big{font-size:19px;font-weight:900;line-height:1.15}
+.spq-stat-box .sub{font-size:10.5px;color:var(--muted,#94a3b8);font-weight:700;margin-top:2px}
+.spq-chk-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:9px;font-size:12px;font-weight:700}
+.spq-chk-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.spq-chk-row input[type="checkbox"]{width:16px;height:16px;accent-color:#38bdf8}
+.spq-spark-wrap{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.16))}
+.spq-foot-tools{display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:13px;background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.16));font-size:11.5px}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -735,7 +808,7 @@ html[data-theme="light"] .spq-tag-flag,body.light-theme .spq-tag-flag{background
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.1.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.3.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2004,7 +2077,7 @@ html[data-theme="light"] .spq-tag-flag,body.light-theme .spq-tag-flag{background
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.1.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.3.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2213,7 +2286,7 @@ html[data-theme="light"] .spq-tag-flag,body.light-theme .spq-tag-flag{background
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.1.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.3.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -8584,6 +8657,16 @@ window.WB_GATEWAY = (function() {
     window.scrollTo(0, 0);
   };
 
+  window.__WB_MOB_PYQ_BRIDGE__ = {
+    getActiveSubject: function() {
+      if (S.activeSubject) return S.activeSubject;
+      if (S.pinned) return { key: S.pinned._subKey || '', name: S.pinned._subName || '', level: S.pinned._sec || '' };
+      return null;
+    },
+    getPanelRows: function() { return Array.isArray(S.panelRows) ? S.panelRows : []; },
+    askAi: function(prompt) { openAiSheet(prompt); }
+  };
+
   window.APP = {
     toggleTheme, toggleLang, enter: enterSection, goHome, setTab, loadSubject,
     openSlstPyq(modeOpt, levelOpt, diagOnlyOpt) {
@@ -10358,28 +10441,91 @@ window.WB_GATEWAY = (function() {
 })();
 
 
-// ==================== v12.1.0 / v13.1.0 WBSSC 2ND SLST 2025 OFFICIAL PYQ & CBT HUB ====================
+// ==================== v12.3.0 / v13.3.0 WBSSC 2ND SLST 2025 SMART RANK-BUILDING PYQ & CBT STUDIO ====================
 window.SLST_PYQ_HUB = (function() {
   const LS_PROG = 'slst2025_pyq_prog_v1';
+  const LS_SNAP = 'slst2025_cbt_snap_v2';
+  const IDB_NAME = 'SLST_PYQ_2025_IDB_V1';
+  const IDB_STORE = 'bank';
+  const IDB_KEY = 'master_2025_20p_1181q_21d';
   const LET_EN = ['A', 'B', 'C', 'D'];
   const LET_BN = ['ক', 'খ', 'গ', 'ঘ'];
 
+  // Curated allied practice papers for cross-subject & cross-level reinforcement
+  const ALLIED_MAP = {
+    'XI-XII_PHY': ['IX-X_PHYSCI', 'XI-XII_MATH', 'XI-XII_CHEM'],
+    'XI-XII_CHEM': ['IX-X_PHYSCI', 'XI-XII_NUT', 'XI-XII_BIOSCI'],
+    'XI-XII_MATH': ['IX-X_MATH', 'XI-XII_PHY'],
+    'XI-XII_BIOSCI': ['IX-X_BIO', 'XI-XII_NUT', 'XI-XII_CHEM'],
+    'XI-XII_BEN': ['IX-X_BEN', 'XI-XII_SANS'],
+    'XI-XII_ENG': ['IX-X_ENG'],
+    'XI-XII_HIST': ['IX-X_HIST', 'XI-XII_POLSCI'],
+    'XI-XII_GEO': ['IX-X_GEO', 'XI-XII_BIOSCI'],
+    'XI-XII_POLSCI': ['XI-XII_HIST', 'XI-XII_EDU', 'XI-XII_PHIL'],
+    'XI-XII_PHIL': ['XI-XII_EDU', 'XI-XII_POLSCI'],
+    'XI-XII_EDU': ['XI-XII_PHIL', 'XI-XII_POLSCI'],
+    'XI-XII_SANS': ['XI-XII_BEN', 'IX-X_BEN'],
+    'XI-XII_NUT': ['XI-XII_BIOSCI', 'IX-X_BIO', 'XI-XII_CHEM'],
+    'IX-X_MATH': ['XI-XII_MATH', 'IX-X_PHYSCI'],
+    'IX-X_PHYSCI': ['XI-XII_PHY', 'XI-XII_CHEM', 'IX-X_MATH'],
+    'IX-X_BIO': ['XI-XII_BIOSCI', 'XI-XII_NUT'],
+    'IX-X_BEN': ['XI-XII_BEN', 'XI-XII_SANS'],
+    'IX-X_ENG': ['XI-XII_ENG'],
+    'IX-X_HIST': ['XI-XII_HIST', 'XI-XII_POLSCI'],
+    'IX-X_GEO': ['XI-XII_GEO']
+  };
+
+  // Calibrated 2025 WBSSC 2nd SLST OMR target bands (/60) used offline when live subject rows aren't loaded
+  const OMR_BENCH = {
+    'XI-XII_PHY':    { comp: 44, strong: 49, safe: 53, note: 'High numerical weightage; 50+ OMR gives strong Fresher buffer' },
+    'XI-XII_CHEM':   { comp: 42, strong: 47, safe: 52, note: 'Balanced Organic/Physical/Inorganic; 48+ puts Freshers ahead' },
+    'XI-XII_MATH':   { comp: 43, strong: 48, safe: 52, note: 'Speed in Real Analysis & Linear Algebra decides top rank' },
+    'XI-XII_BIOSCI': { comp: 47, strong: 51, safe: 55, note: 'High-scoring paper; accuracy above 52/60 needed for UR Fresher' },
+    'XI-XII_BEN':    { comp: 48, strong: 52, safe: 56, note: 'Very competitive cutoff; avoid silly slips on literature dates' },
+    'XI-XII_ENG':    { comp: 47, strong: 51, safe: 55, note: 'Shared XI–XII & IX–X texts control ~20+ marks' },
+    'XI-XII_HIST':   { comp: 46, strong: 50, safe: 54, note: 'Chronology & Modern India statements drive top scores' },
+    'XI-XII_GEO':    { comp: 46, strong: 50, safe: 54, note: 'Geomorphology & Cartography are consistent scoring anchors' },
+    'XI-XII_POLSCI': { comp: 45, strong: 49, safe: 53, note: 'Articles, Amendments & Political Thinkers cover >60% marks' },
+    'XI-XII_PHIL':   { comp: 46, strong: 50, safe: 54, note: 'Indian Darshana + Symbolic Logic are near-100% scoring' },
+    'XI-XII_EDU':    { comp: 46, strong: 50, safe: 54, note: 'Commissions, Learning Theories & Stats formulas repeat often' },
+    'XI-XII_SANS':   { comp: 48, strong: 52, safe: 56, note: 'Grammar (Vyakarana) & Sahitya accuracy separates panel ranks' },
+    'XI-XII_NUT':    { comp: 46, strong: 50, safe: 54, note: 'RDA values, Vitamins & Clinical Nutrition dominate' },
+    'IX-X_MATH':     { comp: 45, strong: 50, safe: 54, note: 'Calculus & 3D Geometry speed determines 1.6x to Final Panel jump' },
+    'IX-X_PHYSCI':   { comp: 46, strong: 50, safe: 54, note: 'Watch mirror traps vs XI–XII Physics (e.g. terminal velocity!)' },
+    'IX-X_BIO':      { comp: 48, strong: 52, safe: 56, note: 'High OMR competition; Physiology & Ecology need 90%+ accuracy' },
+    'IX-X_BEN':      { comp: 49, strong: 53, safe: 56, note: 'Top OMR density subject; grammar & chhanda decide final panel' },
+    'IX-X_ENG':      { comp: 48, strong: 52, safe: 55, note: '24 Qs come from shared canon texts — master every poem line' },
+    'IX-X_HIST':     { comp: 47, strong: 51, safe: 55, note: 'Delhi Sultanate & National Movement overlap strongly with PG' },
+    'IX-X_GEO':      { comp: 47, strong: 51, safe: 55, note: 'Physical Geo & India Census facts yield quick marks' }
+  };
+
   let DB = null;
   let Q_MAP = new Map();
+  let OVERLAP_MAP = {};
   let loading = false;
   let loadErr = '';
+  let loadStage = 'Connecting to WBSSC 2025 PYQ Server…';
+  let loadTimer = null;
   let targetId = 'slstPyqWebRoot';
+  let swipeStartX = 0;
 
   const ST = {
-    mode: 'study',      // 'study' | 'quiz' | 'cbt' | 'overlaps'
-    lang: 'both',       // 'both' | 'en' | 'bn'
-    level: 'ALL',       // 'ALL' | 'XI-XII (PG)' | 'IX-X (GRAD)'
+    mode: 'study',       // 'study' | 'quiz' | 'cbt' | 'overlaps'
+    lang: 'both',        // 'both' | 'en' | 'bn'
+    level: 'ALL',        // 'ALL' | 'XI-XII (PG)' | 'IX-X (GRAD)'
     paper: 'ALL',
     topic: 'ALL',
     search: '',
     diagOnly: false,
+    numOnly: false,
     bmOnly: false,
     mkOnly: false,
+    hideAns: false,      // Active recall blur toggle in Study mode
+    focusView: false,    // 1-Card Focus / Swipe Mode
+    focusIdx: 0,
+    bpOpen: true,        // Paper Intelligence Blueprint expanded
+    hints: {},           // { [qid]: true }
+    reveals: {},         // { [qid]: true }
     page: 1,
     perPage: 15
   };
@@ -10387,15 +10533,22 @@ window.SLST_PYQ_HUB = (function() {
   const CBT = {
     active: false,
     done: false,
+    kind: 'full',        // 'full' | 'daily' | 'mistakes'
     paperId: 'XI-XII_PHY',
     mins: 90,
+    shuffleQ: false,
+    shuffleOpt: false,
     items: [],
+    optOrds: {},         // { [qid]: [0,1,2,3] }
     idx: 0,
-    ans: {},
+    ans: {},             // { [qid]: canonicalOptionIndex }
     rev: {},
+    qSecs: {},           // { [qid]: secondsSpent }
     secs: 5400,
+    totalSecs: 5400,
     timer: null,
-    paperLabel: ''
+    paperLabel: '',
+    clearedMistakes: 0
   };
 
   const PROG = (function() {
@@ -10404,15 +10557,69 @@ window.SLST_PYQ_HUB = (function() {
       return {
         ans: raw.ans && typeof raw.ans === 'object' ? raw.ans : {},
         bm: raw.bm && typeof raw.bm === 'object' ? raw.bm : {},
-        mk: raw.mk && typeof raw.mk === 'object' ? raw.mk : {}
+        mk: raw.mk && typeof raw.mk === 'object' ? raw.mk : {},
+        myPaper: typeof raw.myPaper === 'string' ? raw.myPaper : '',
+        history: Array.isArray(raw.history) ? raw.history.slice(0, 25) : [],
+        streak: raw.streak && typeof raw.streak === 'object' ? raw.streak : { count: 0, lastDate: '' }
       };
     } catch (e) {
-      return { ans: {}, bm: {}, mk: {} };
+      return { ans: {}, bm: {}, mk: {}, myPaper: '', history: [], streak: { count: 0, lastDate: '' } };
     }
   })();
 
+  function todayIso_() {
+    const d = new Date();
+    const m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+
+  function touchStreak_() {
+    const td = todayIso_();
+    if (!PROG.streak) PROG.streak = { count: 0, lastDate: '' };
+    if (PROG.streak.lastDate === td) return;
+    if (PROG.streak.lastDate) {
+      const prev = new Date(PROG.streak.lastDate + 'T00:00:00');
+      const cur = new Date(td + 'T00:00:00');
+      const diffDays = Math.round((cur - prev) / 86400000);
+      PROG.streak.count = (diffDays === 1) ? (PROG.streak.count + 1) : 1;
+    } else {
+      PROG.streak.count = 1;
+    }
+    PROG.streak.lastDate = td;
+  }
+
   function saveProg_() {
     try { localStorage.setItem(LS_PROG, JSON.stringify(PROG)); } catch (e) {}
+  }
+
+  function saveCbtSnap_() {
+    if (!CBT.active) return;
+    try {
+      const snap = {
+        kind: CBT.kind, paperId: CBT.paperId, paperLabel: CBT.paperLabel,
+        mins: CBT.mins, shuffleQ: CBT.shuffleQ, shuffleOpt: CBT.shuffleOpt,
+        itemIds: CBT.items.map(function(x) { return x.id; }),
+        optOrds: CBT.optOrds, idx: CBT.idx, ans: CBT.ans, rev: CBT.rev,
+        qSecs: CBT.qSecs, secs: CBT.secs, totalSecs: CBT.totalSecs, savedAt: Date.now()
+      };
+      localStorage.setItem(LS_SNAP, JSON.stringify(snap));
+    } catch (e) {}
+  }
+
+  function getCbtSnap_() {
+    try {
+      const s = JSON.parse(localStorage.getItem(LS_SNAP) || 'null');
+      if (s && Array.isArray(s.itemIds) && s.itemIds.length > 0 && s.secs > 0) return s;
+    } catch (e) {}
+    return null;
+  }
+
+  function clearCbtSnap_() {
+    try { localStorage.removeItem(LS_SNAP); } catch (e) {}
+  }
+
+  function notify_(msg) {
+    if (typeof window.toast === 'function') window.toast(msg);
   }
 
   function esc_(s) {
@@ -10420,12 +10627,461 @@ window.SLST_PYQ_HUB = (function() {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
     });
   }
+  const SCI_PIDS_ = {
+    'XI-XII_PHY': 1, 'XI-XII_CHEM': 1, 'XI-XII_MATH': 1,
+    'IX-X_MATH': 1, 'IX-X_PHYSCI': 1, 'XI-XII_NUT': 1,
+    'XI-XII_BIOSCI': 1, 'IX-X_BIO': 1, 'XI-XII_EDU': 1
+  };
+  const UNIT_DEN_ = /^(sec|s|kg|g|d|cal|cm|m|mol|L|min|hr|h|yr|day|km|ml|mL|mg|W|K|Pa|V|A|Hz|C|F|J|N)$/i;
+  const PROSE_WORDS_ = /^(an|or|are|and|not|the|for|with|from|to|in|of|on|by|at|as|is|be|no|yes|male|female|panel|waiting|left|right|top|bottom|commission|criteria|upavasa|arandhana|period|institutional|processing|food|design|master|all|none|both|true|false|new|old)$/i;
+
+  function fmtAtom_(s, isSci) {
+    if (!s) return '';
+    let t = s;
+
+    // 1. Nuclear isotopes: 92U238, 90Th234, 91Pa234, 88Ra223, 4He, 16O, 1H NMR
+    t = t.replace(/\b(92|90|91|88)(U|Th|Pa|Ra)(238|235|234|231|223)\b/g, function(_, z, sym, a) {
+      return '<span class="m-iso"><span>' + a + '</span><span>' + z + '</span></span>' + sym;
+    });
+    t = t.replace(/\b(4)(He)\b|\b(16)(O)\b|\b(1)(H)(\s+NMR)\b/g, function(_, a1, s1, a2, s2, a3, s3, tail) {
+      if (s1) return '<sup class="m-sup">' + a1 + '</sup>' + s1;
+      if (s2) return '<sup class="m-sup">' + a2 + '</sup>' + s2;
+      return '<sup class="m-sup">' + a3 + '</sup>' + s3 + tail;
+    });
+
+    // 2. Chemical coordination complexes & ions: [Mn(H2O)6]3+, [Fe(CN)6]4-, [Co(NH3)5(NO2)]Cl2, [Cu(NH3)4(H2O)]SO4, [Pt(NH3)3(Br)(NO2)Cl]Cl, K4[Fe(CN)6]
+    t = t.replace(/(\[[A-Za-z0-9\(\)]+\])(\d?[+\-])(?=\s|$|[,.;:)\]])/g, function(_, cplx, chg) {
+      const inner = cplx.replace(/([A-Za-z\)])(\d+)/g, '$1<sub class="m-sub">$2</sub>');
+      return '<span class="m-chem">' + inner + '<sup class="m-sup">' + chg.replace('-', '−') + '</sup></span>';
+    });
+    t = t.replace(/(K4|K3)?(\[(?:Co|Mn|Cr|Fe|Cu|Pt)[A-Za-z0-9\(\)]+\])([A-Za-z0-9]*)/g, function(_, pre, cplx, post) {
+      const f = function(x) { return x ? x.replace(/([A-Za-z\)])(\d+)/g, '$1<sub class="m-sub">$2</sub>') : ''; };
+      return '<span class="m-chem">' + f(pre) + f(cplx) + f(post) + '</span>';
+    });
+
+    // 3. Explicit charges with caret: S2O8^2-, SO4^2-, NO3^-, ClO3^-, H^+, e^-, e^+, O2^+, O2^-
+    t = t.replace(/([A-Za-z0-9\)]+)\^([0-9]*[+\-])(?=\s|$|[,.;:)\]])/g, function(_, base, chg) {
+      const b = base.replace(/([A-Za-z\)])(\d+)/g, '$1<sub class="m-sub">$2</sub>');
+      return b + '<sup class="m-sup">' + chg.replace('-', '−') + '</sup>';
+    });
+
+    // 4. Chemical ions without caret: O2+, O2-, I3-, 2I-, 2Br-, 2H+, H+, CH3-N(+)≡C(-), CH3-N(-)≡C(+)
+    t = t.replace(/\b(O2|I3)([+\-])(?=\s|$|[,.;:)\]])/g, function(_, base, chg) {
+      return base.replace(/(\d+)/g, '<sub class="m-sub">$1</sub>') + '<sup class="m-sup">' + chg.replace('-', '−') + '</sup>';
+    });
+    t = t.replace(/(\b\d*|\s)(I|Br|Cl|F|H|OH)([+\-])(?=\s|$|[,.;:)\]])/g, function(m, pre, el, chg) {
+      if (el === 'I' && pre === '' && chg === '-') return m; // avoid I-এর
+      return pre + el + '<sup class="m-sup">' + chg.replace('-', '−') + '</sup>';
+    });
+    t = t.replace(/N\(\+\)≡C\(-\)/g, 'N<sup class="m-sup">+</sup>≡C<sup class="m-sup">−</sup>');
+    t = t.replace(/N\(-\)≡C\(\+\)/g, 'N<sup class="m-sup">−</sup>≡C<sup class="m-sup">+</sup>');
+
+    // 5. Chemical formulas & biomolecules (safe across all subjects!)
+    t = t.replace(/\b(H2S2O8|H2S2O7|H2SO5|H2SO4|H2O2|H2O|H3BO3|B2H6|CO2|CS2|SO4|NO2|NO3|NH3|NH4Cl|NH4NO3|NaNH2|NaHCO3|Na2SO4|KMnO4|CrO5|PCl5|PCl3|BrCl3|Cl2O|Cl2|Br2|I2|O2|N2|H2|F2|CH4|CH3COONa|CH3COOH|CH3NH2|CH3NHCH3|CH3CN|CHCl3|CH3O|CH3|CH2|C2H5|C6H12O6|Al2|K2SO4|FeSO4|Cr2|FADH2|NADH2|NaCl|CaCO3|HCl|HBr|HI|HF)\b/g, function(m) {
+      return '<span class="m-chem">' + m.replace(/([A-Za-z\)])(\d+)/g, '$1<sub class="m-sub">$2</sub>') + '</span>';
+    });
+    t = t.replace(/\((NH4|SO4|SCN|CH3|H2O|NO2|CN)\)(\d+)/g, function(_, grp, num) {
+      const g = grp.replace(/([A-Za-z])(\d+)/g, '$1<sub class="m-sub">$2</sub>');
+      return '<span class="m-chem">(' + g + ')<sub class="m-sub">' + num + '</sub></span>';
+    });
+    // Vitamin D3, B1, B12, B7
+    t = t.replace(/\b(Vitamin[\s\-]+|ভিটামিন[\s\-]+)(D|B)(\d+)\b/g, '$1$2<sub class="m-sub">$3</sub>');
+    // Hybridizations: sp3d2, sp3d, sp3, sp2
+    t = t.replace(/\b(sp)(3)(d)(2)\b/g, 'sp<sup class="m-sup">3</sup>d<sup class="m-sup">2</sup>');
+    t = t.replace(/\b(sp)(3)(d)\b/g, 'sp<sup class="m-sup">3</sup>d');
+    t = t.replace(/\b(sp)([23])\b/g, 'sp<sup class="m-sup">$2</sup>');
+    // SN1 / SN2
+    t = t.replace(/\bS(N[12])\b/g, 'S<sub class="m-sub">$1</sub>');
+
+    // 6. Nested superscript like 2^(2^3), 2^(3^2), 3^(2^2)
+    t = t.replace(/(\d+|\w)\^\((\d+)\^(\d+)\)/g, '$1<sup class="m-sup">$2<sup class="m-sup">$3</sup></sup>');
+
+    // 7. Parenthesized superscripts: 10^(-18), PV^(1/2), e^(-√x), (Weight)^(1/3), tan^(-1), ohm^(-1), x^(n-1)
+    t = t.replace(/([A-Za-z0-9\)\]|πθωαβγδλμρσΔΛηφνẋθ̇]+)\^\(([^()]+)\)/g, function(_, base, exp) {
+      const eClean = exp.replace(/-/g, '−').replace(/√([A-Za-z0-9]+)/g, '<span class="m-sqrt"><span class="m-rad-sym">√</span><span class="m-rad-body">$1</span></span>');
+      return base + '<sup class="m-sup">' + eClean + '</sup>';
+    });
+
+    // 8. Simple superscripts: x^2, r^3, 10^5, a^2, sin^5, AA^T, R^3, Δ^10, n^n, PV^γ, p^2, q^2
+    t = t.replace(/([A-Za-z0-9\)\]|πθωαβγδλμρσΔΛηφνẋθ̇]+)\^([A-Za-z0-9γ∞]+)(?![A-Za-z0-9])/g, '$1<sup class="m-sup">$2</sup>');
+
+    // 9. Parenthesized subscripts: J_(n-2), a_(n+1)
+    t = t.replace(/([A-Za-zα-ωΑ-ΩΔΛηφν])_\(([^()]+)\)/g, function(_, base, sub) {
+      return base + '<sub class="m-sub">' + sub.replace(/-/g, '−') + '</sub>';
+    });
+
+    // 10. Underscore subscripts: R_c, X_L, X_C, V_A, Δp_x, K_eq, K_M, W_isobaric, W_সমচাপীয়, T_b, η_g, k_f, p_1, x_i, ν̄_e, p̂_x
+    t = t.replace(/([A-Za-zα-ωΑ-ΩΔΛηφν̂̄]+)_([A-Za-z0-9α-ωΑ-Ω\u0980-\u09FF]+)/g, '$1<sub class="m-sub">$2</sub>');
+
+    // 11. Science-only un-underscored indexed variables: m1, m2, m3, ω0, ω1, ω2, T1, T2, P1, P2, V1, V2, V0, E0, B0, Λ0, f1, f2, p1, p2, p3, x1, x2, x3, Q1, Q2, τ0
+    if (isSci) {
+      t = t.replace(/\b(m|ω|T|P|V|E|B|Λ|f|p|x|Q|τ|I)([0-3])\b/g, function(m, v, d) {
+        if (v === 'I' && d !== '0') return m;
+        return v + '<sub class="m-sub">' + d + '</sub>';
+      });
+      // Combinatorics nCr, (n-1)C(r-1)
+      t = t.replace(/\(n-1\)C\(r-1\)/g, '<sup class="m-sup">n−1</sup>C<sub class="m-sub">r−1</sub>');
+      t = t.replace(/\bnCr\b/g, '<sup class="m-sup">n</sup>C<sub class="m-sub">r</sub>');
+      // pKa -> pK_a
+      t = t.replace(/\bpKa\b/g, 'pK<sub class="m-sub">a</sub>');
+    }
+
+    // 12. Simple single-token √2, √3, √5, √x, √I, √T, √M, √b
+    t = t.replace(/√([A-Za-z0-9α-ωΑ-Ω]+)/g, '<span class="m-sqrt"><span class="m-rad-sym">√</span><span class="m-rad-body">$1</span></span>');
+
+    return t;
+  }
+
+  function fmtFracPass_(s, put) {
+    let t = s;
+    const mkFrac = function(num, den) {
+      // Strip redundant outer parens around num/den
+      let n = num.trim(), d = den.trim();
+      if (n.charAt(0) === '(' && n.charAt(n.length - 1) === ')' && n.indexOf('(', 1) < 0) n = n.slice(1, -1).trim();
+      if (d.charAt(0) === '(' && d.charAt(d.length - 1) === ')' && d.indexOf('(', 1) < 0) d = d.slice(1, -1).trim();
+      return put('<span class="m-frac"><span class="m-num">' + fmtAtom_(n, true) + '</span><span class="m-den">' + fmtAtom_(d, true) + '</span></span>');
+    };
+
+    // 1. (expr) / (expr)
+    t = t.replace(/\(([^()]+)\)\s*\/\s*\(([^()]+)\)/g, function(m, n, d) {
+      if (PROSE_WORDS_.test(n.trim()) || PROSE_WORDS_.test(d.trim())) return m;
+      return mkFrac(n, d);
+    });
+
+    // 2. (expr) / token  e.g. (x-1)/2, (m-1)f / m, (K + 1)/2, (sin nx)/n^2
+    t = t.replace(/\(([^()]+)\)([A-Za-zα-ω]*)\s*\/\s*([A-Za-z0-9\^_α-ωπℏ√!\.\-]+)(?![A-Za-z0-9_])/g, function(m, n, mul, d) {
+      if (PROSE_WORDS_.test(n.trim()) || PROSE_WORDS_.test(d.trim()) || UNIT_DEN_.test(d.trim()) && !/^[mngabclpxyrt]$/.test(d.trim())) return m;
+      // Avoid matching dates or normal text inside parens like (Male/Female)
+      if (/^[A-Za-z]{4,}$/.test(d.trim())) return m;
+      return mkFrac(mul ? ('(' + n + ')' + mul) : n, d);
+    });
+
+    // 3. token / (expr)  e.g. h/(4π), 1/(n-1), 1/(2n), Ke^2 / (ℏc), mf / (m+1), f1 f2 / (f1 + f2), dx/(x log x), a_n/(a_n+1), n/(1^2+n^2)
+    t = t.replace(/([A-Za-z0-9\^_α-ωπℏ∂ẋθ̇\|⃗!\-]+(?:\s+[A-Za-z0-9\^_α-ωπℏ∂\|⃗]+)?)\s*\/\s*\(([^()]+)\)/g, function(m, n, d) {
+      const nt = n.trim(), dt = d.trim();
+      if (PROSE_WORDS_.test(nt) || PROSE_WORDS_.test(dt)) return m;
+      // Avoid grabbing English words before single-letter numerator like "is 1/(n-1)" or "for 1/(4πε0)"
+      const parts = nt.split(/\s+/);
+      if (parts.length === 2 && /^[A-Za-z]{3,}$/.test(parts[0]) && !/^(sin|cos|tan|log|exp|det|sin\^|cos\^)/.test(parts[0])) {
+        return parts[0] + ' ' + mkFrac(parts[1], dt);
+      }
+      return mkFrac(nt, dt);
+    });
+
+    // 4. Compact mathematical token / token: a^2/4, 1/r^2, ∂f/∂x, dy/dx, d^3x/dt^3, π^2 / 4, 2π/3, E0/c, Q1/T1, x/a, b / a, T / 2, rp / 4, v/√2, 1/e, 2/3, 4/5
+    t = t.replace(/(^|[\s(\[=+\-·×,;:])([A-Za-z0-9\^_α-ωπℏ∂ẋθ̇!√]+)\s*\/\s*([A-Za-z0-9\^_α-ωπℏ∂!√]+)(?=$|[\s)\].,;:=+\-·×])/g, function(m, pre, n, d) {
+      // Skip units like m/s, m/sec, g/kg, mg/d, J/cal, cm/s, kcal/g, ohm/m, and English words like a/an, is/are, Q/R
+      if (/^(m|cm|km|g|mg|kg|J|kcal|mol|L|mL)$/i.test(n) && UNIT_DEN_.test(d)) return m;
+      if (/^(sec|min|hr|cal|kg|gm|day|mol|equiv|cm|mm|km|Hz|Pa)$/i.test(d)) return m;
+      if (PROSE_WORDS_.test(n) || PROSE_WORDS_.test(d)) return m;
+      if (/^[A-Z]{2,}$/.test(n) && /^[A-Z]{2,}$/.test(d)) return m; // e.g. EN/BN, SC/ST, MF/F
+      if (/^[A-Za-z]{4,}$/.test(n) || /^[A-Za-z]{4,}$/.test(d)) return m; // normal words
+      // Skip score ratios like 47/60 or 60/60
+      if (/^\d{2,}$/.test(n) && /^\d{2,}$/.test(d)) return m;
+      return pre + mkFrac(n, d);
+    });
+
+    return t;
+  }
+
+  function fmtMath_(raw, paperId) {
+    if (raw == null || raw === '') return '';
+    const isSci = Boolean(SCI_PIDS_[paperId]);
+    let s = esc_(raw);
+    const toks = [];
+    const put = function(h) { const id = toks.length; toks.push(h); return '\uE000' + id + '\uE001'; };
+
+    // A. Matrices & Determinants: det([[a,b],[c,d]]) and [[0,1,2],[-1,0,3],[-2,-3,0]]
+    s = s.replace(/(det\()?\s*\[\s*(\[[^\[\]]+\](?:\s*,\s*\[[^\[\]]+\])+)\s*\](\))?/g, function(_, isDet, body, closeP) {
+      const rows = body.match(/\[[^\[\]]+\]/g) || [];
+      let cols = 1;
+      const cells = [];
+      rows.forEach(function(r) {
+        const parts = r.slice(1, -1).split(',');
+        if (parts.length > cols) cols = parts.length;
+        parts.forEach(function(p) { cells.push('<span>' + fmtAtom_(p.trim(), true) + '</span>'); });
+      });
+      const cls = isDet ? 'm-det' : 'm-mat';
+      const tail = (isDet && !closeP) ? '' : ((!isDet && closeP) ? ')' : '');
+      return put('<span class="' + cls + '" style="grid-template-columns:repeat(' + cols + ',auto)">' + cells.join('') + '</span>') + tail;
+    });
+
+    // B. Labeled Nuclear / Organic Reaction Arrows: --(α)--> , --(β-)--> , --[(i) 50% aq. NaOH, (ii) H+]-->
+    s = s.replace(/--(?:\(([^()]+)\)|\[([^\[\]]+)\])--&gt;/g, function(_, p1, p2) {
+      const lbl = fmtAtom_(p1 || p2 || '', true);
+      return put('<span class="m-rxn"><span class="m-rxn-lbl">' + lbl + '</span><span class="m-rxn-arr">⟶</span></span>');
+    });
+
+    // C. Definite Integrals: ∫_0^(π/4), ∫_0^π, ∫_(-1)^3, ∫_0^∞, ∫_e^(e^2), ∫_0^x
+    s = s.replace(/∫_(?:\(([^()]+)\)|([A-Za-z0-9∞πe\-]+))\^(?:\(([^()]+)\)|([A-Za-z0-9∞πx]+))/g, function(_, l1, l2, u1, u2) {
+      const bot = fmtAtom_((l1 || l2 || '').replace(/-/g, '−'), true);
+      const top = fmtAtom_((u1 || u2 || '').replace(/-/g, '−'), true);
+      return put('<span class="m-int"><span class="m-int-sym">∫</span><span class="m-int-lim"><span>' + top + '</span><span>' + bot + '</span></span></span>');
+    });
+
+    // D. Summations with limits: Σ_(n=1)^∞
+    s = s.replace(/Σ_\(([^()]+)\)\^([A-Za-z0-9∞]+)/g, function(_, bot, top) {
+      return put('<span class="m-sum"><span class="m-sum-top">' + fmtAtom_(top, true) + '</span><span class="m-sum-sym">∑</span><span class="m-sum-bot">' + fmtAtom_(bot, true) + '</span></span>');
+    });
+
+    // E. Limits: lim_((x,y)→(0,0)), lim_(n→∞), lim_(x→c)
+    s = s.replace(/lim_\((\([^()]+\)→\([^()]+\)|[^()]+)\)/g, function(_, sub) {
+      return put('<span class="m-lim"><span class="m-lim-w">lim</span><span class="m-lim-sub">' + fmtAtom_(sub, true) + '</span></span>');
+    });
+
+    // F. Square roots with parenthesized bodies (handles 1 level of nested parens like √(l / (g cos θ)) and √(8RT/(πM)))
+    s = s.replace(/√\(((?:[^()]+|\([^()]*\))+)\)/g, function(_, inner) {
+      let body = isSci ? fmtFracPass_(inner, put) : inner;
+      body = fmtAtom_(body, isSci);
+      return put('<span class="m-sqrt"><span class="m-rad-sym">√</span><span class="m-rad-body">' + body + '</span></span>');
+    });
+
+    // G. Fractions (only in Science / Math / Stats / Bio papers — zero prose damage!)
+    if (isSci) {
+      // Special clean handling for exp((2abxt - a^2 x^2 - b^2 t^2)/c^2)
+      s = s.replace(/exp\(\(([^()]+)\)\/([A-Za-z0-9\^]+)\)/g, function(_, num, den) {
+        return 'exp(' + put('<span class="m-frac"><span class="m-num">' + fmtAtom_(num.replace(/\s-\s/g, ' − '), true) + '</span><span class="m-den">' + fmtAtom_(den, true) + '</span></span>') + ')';
+      });
+      s = fmtFracPass_(s, put);
+    }
+
+    // H. Superscripts, subscripts, chemistry, isotopes, simple √x
+    s = fmtAtom_(s, isSci);
+
+    // I. Restore protected HTML tokens (2 passes for nested tokens like fraction inside sqrt)
+    for (let pass = 0; pass < 3; pass++) {
+      if (s.indexOf('\uE000') < 0) break;
+      s = s.replace(/\uE000(\d+)\uE001/g, function(_, idx) { return toks[Number(idx)] || ''; });
+    }
+    return s;
+  }
+
+  function isNumericalQ_(q) {
+    if (!q) return false;
+    const blob = (q.question || '') + ' ' + ((q.options || []).join(' '));
+    return /(\^|∫|Σ|lim_|√|∂|dy\/dx|\[\[|×\s*10|pH|pKa|K_eq|Λ0|\d+\s*(?:cm|m\/s|kg|Hz|Ω|V|A|J|cal|mol|μs|nm|Å|°C|K|Pa|N)\b)/i.test(blob);
+  }
+
+  function mapPortalSubjectToPaper_() {
+    let subKey = '', subName = '', lvl = '';
+    try {
+      if (typeof activeSubject === 'object' && activeSubject) {
+        subKey = String(activeSubject.key || '').toLowerCase();
+        subName = String(activeSubject.name || '').toLowerCase();
+        lvl = String(activeSubject.level || '').toUpperCase();
+      } else if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.getActiveSubject === 'function') {
+        const ms = window.__WB_MOB_PYQ_BRIDGE__.getActiveSubject();
+        if (ms) {
+          subKey = String(ms.key || '').toLowerCase();
+          subName = String(ms.name || '').toLowerCase();
+          lvl = String(ms.level || '').toUpperCase();
+        }
+      }
+    } catch (e) {}
+    const isIx = lvl.indexOf('IX') === 0 || subKey.indexOf('9_10') >= 0 || subKey.indexOf('ix') >= 0;
+    const hay = subKey + ' ' + subName;
+    if (!hay.trim()) return '';
+    if (isIx) {
+      if (/phys/.test(hay)) return 'IX-X_PHYSCI';
+      if (/math/.test(hay)) return 'IX-X_MATH';
+      if (/bio|life/.test(hay)) return 'IX-X_BIO';
+      if (/beng/.test(hay)) return 'IX-X_BEN';
+      if (/eng/.test(hay)) return 'IX-X_ENG';
+      if (/hist/.test(hay)) return 'IX-X_HIST';
+      if (/geo/.test(hay)) return 'IX-X_GEO';
+    } else {
+      if (/phys/.test(hay)) return 'XI-XII_PHY';
+      if (/chem/.test(hay)) return 'XI-XII_CHEM';
+      if (/math/.test(hay)) return 'XI-XII_MATH';
+      if (/bio|life/.test(hay)) return 'XI-XII_BIOSCI';
+      if (/beng/.test(hay)) return 'XI-XII_BEN';
+      if (/eng/.test(hay)) return 'XI-XII_ENG';
+      if (/hist/.test(hay)) return 'XI-XII_HIST';
+      if (/geo/.test(hay)) return 'XI-XII_GEO';
+      if (/pol/.test(hay)) return 'XI-XII_POLSCI';
+      if (/phil/.test(hay)) return 'XI-XII_PHIL';
+      if (/edu/.test(hay)) return 'XI-XII_EDU';
+      if (/sans/.test(hay)) return 'XI-XII_SANS';
+      if (/nut/.test(hay)) return 'XI-XII_NUT';
+    }
+    return '';
+  }
+
+  function getMyPaperId_() {
+    if (PROG.myPaper && DB && (DB.meta.papers || []).some(function(p) { return p.paperId === PROG.myPaper; })) {
+      return PROG.myPaper;
+    }
+    return mapPortalSubjectToPaper_() || 'XI-XII_PHY';
+  }
+
+  function getLiveOmrStats_(paperId) {
+    const portalPid = mapPortalSubjectToPaper_();
+    const bench = OMR_BENCH[paperId] || { comp: 45, strong: 50, safe: 54, note: 'Target 50+/60 OMR for a safe Final Panel margin.' };
+    if (portalPid && portalPid === paperId) {
+      try {
+        let rows = [];
+        if (typeof rawPanelUnique !== 'undefined' && Array.isArray(rawPanelUnique) && rawPanelUnique.length) rows = rawPanelUnique;
+        else if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.getPanelRows === 'function') rows = window.__WB_MOB_PYQ_BRIDGE__.getPanelRows() || [];
+        const omrs = [];
+        const freshOmrs = [];
+        rows.forEach(function(r) {
+          const v = Number(r.OMR != null ? r.OMR : (r.Written != null ? r.Written : (r.omr != null ? r.omr : NaN)));
+          if (isFinite(v) && v >= 15 && v <= 60) {
+            omrs.push(v);
+            const exp = Number(r.Experience != null ? r.Experience : (r.Exp != null ? r.Exp : -1));
+            if (exp === 0) freshOmrs.push(v);
+          }
+        });
+        if (omrs.length >= 10) {
+          omrs.sort(function(a, b) { return a - b; });
+          const med = omrs[Math.floor(omrs.length * 0.5)];
+          const p25 = omrs[Math.floor(omrs.length * 0.25)];
+          const top = omrs[omrs.length - 1];
+          let fMed = bench.safe;
+          if (freshOmrs.length >= 5) {
+            freshOmrs.sort(function(a, b) { return a - b; });
+            fMed = freshOmrs[Math.floor(freshOmrs.length * 0.5)];
+          }
+          return {
+            live: true,
+            sampleN: omrs.length,
+            comp: Math.round(p25),
+            strong: Math.round(med),
+            safe: Math.min(60, Math.round(Math.max(med + 2, fMed))),
+            top: Math.round(top),
+            note: 'Live 2025 Final Panel OMR (' + omrs.length + ' candidates): Median ' + med + '/60 · Highest ' + top + '/60' + (freshOmrs.length >= 5 ? (' · Fresher Median ' + fMed + '/60') : '')
+          };
+        }
+      } catch (e) {}
+    }
+    return { live: false, sampleN: 0, comp: bench.comp, strong: bench.strong, safe: bench.safe, top: 59, note: bench.note };
+  }
+
+  function buildOverlapIndex_() {
+    OVERLAP_MAP = {};
+    if (!DB || !DB.meta || !Array.isArray(DB.meta.crossPaperOverlaps)) return;
+    const parseRef = function(str) {
+      const s = String(str || '');
+      const isIx = s.indexOf('IX-X') >= 0 && s.indexOf('XI-XII') < 0;
+      let pid = '';
+      if (/Physic(?:s|\s*Q)/i.test(s) && !/Physical/i.test(s)) pid = 'XI-XII_PHY';
+      else if (/Physical\s*Sci/i.test(s)) pid = 'IX-X_PHYSCI';
+      else if (/Chem/i.test(s)) pid = 'XI-XII_CHEM';
+      else if (/Math/i.test(s)) pid = isIx ? 'IX-X_MATH' : 'XI-XII_MATH';
+      else if (/Bio\s*Sci/i.test(s)) pid = 'XI-XII_BIOSCI';
+      else if (/Biology/i.test(s)) pid = 'IX-X_BIO';
+      else if (/Bengali/i.test(s)) pid = isIx ? 'IX-X_BEN' : 'XI-XII_BEN';
+      else if (/English/i.test(s)) pid = isIx ? 'IX-X_ENG' : 'XI-XII_ENG';
+      else if (/Hist/i.test(s)) pid = isIx ? 'IX-X_HIST' : 'XI-XII_HIST';
+      else if (/Geo/i.test(s)) pid = isIx ? 'IX-X_GEO' : 'XI-XII_GEO';
+      else if (/Pol\s*Sci/i.test(s)) pid = 'XI-XII_POLSCI';
+      else if (/Phil/i.test(s)) pid = 'XI-XII_PHIL';
+      else if (/Edu/i.test(s)) pid = 'XI-XII_EDU';
+      if (!pid) return [];
+      const qms = s.match(/Q(\d+)/g) || [];
+      return qms.map(function(m) {
+        const num = Number(m.slice(1));
+        return pid + '_Q' + (num < 10 ? '0' : '') + num;
+      });
+    };
+    DB.meta.crossPaperOverlaps.forEach(function(o) {
+      const ids1 = parseRef(o.paper_1);
+      const ids2 = parseRef(o.paper_2);
+      ids1.forEach(function(id, idx) {
+        OVERLAP_MAP[id] = { type: o.type, otherLabel: o.paper_2, otherId: ids2[idx] || ids2[0] || '', concept: o.concept };
+      });
+      ids2.forEach(function(id, idx) {
+        OVERLAP_MAP[id] = { type: o.type, otherLabel: o.paper_1, otherId: ids1[idx] || ids1[0] || '', concept: o.concept };
+      });
+    });
+  }
+
+  function makeHint_(q) {
+    const bits = ['Chapter: ' + (q.topic || q.subject)];
+    if (q.hasDiagram) bits.push('Inspect the diagram carefully (tap to zoom) before eliminating options.');
+    const exp = String(q.explanation || '').trim();
+    if (exp) {
+      // Reveal conceptual clue / formula up to first => or -> without revealing final value
+      const arrowIdx = exp.search(/(=>|->|→)/);
+      if (arrowIdx > 8) {
+        bits.push('Key Rule / Formula: ' + exp.slice(0, arrowIdx).trim());
+      } else {
+        const ansClean = String(q.correctAnswer || '').toLowerCase();
+        const words = exp.split(/\s+/);
+        if (words.length >= 6 && exp.toLowerCase().indexOf(ansClean) < 0) {
+          bits.push('Concept Clue: ' + words.slice(0, Math.min(10, words.length - 2)).join(' ') + '…');
+        } else {
+          bits.push('Eliminate extreme/contradictory choices using core ' + (q.topic || q.subject) + ' fundamentals.');
+        }
+      }
+    } else {
+      bits.push('Recall the standard WBSSC textbook definition/theorem under "' + (q.topic || q.subject) + '".');
+    }
+    return bits.join(' · ');
+  }
+
+  function openPyqIdb_() {
+    return new Promise(function(resolve, reject) {
+      if (!window.indexedDB) { reject(new Error('No IDB')); return; }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function(ev) {
+        const db = ev.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function(ev) { resolve(ev.target.result); };
+      req.onerror = function() { reject(req.error); };
+    });
+  }
+
+  function idbGetPyq_() {
+    return openPyqIdb_().then(function(db) {
+      return new Promise(function(resolve) {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = function() { resolve(req.result || null); };
+          req.onerror = function() { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    }).catch(function() { return null; });
+  }
+
+  function idbPutPyq_(obj) {
+    return openPyqIdb_().then(function(db) {
+      return new Promise(function(resolve) {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(obj, IDB_KEY);
+          tx.oncomplete = function() { resolve(true); };
+          tx.onerror = function() { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    }).catch(function() { return false; });
+  }
+
+  function clearLoadWatchdog_() {
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+  }
+
+  function setLoadStage_(txt) {
+    loadStage = txt;
+    const el = document.getElementById('spqLoadStageTxt');
+    if (el) el.textContent = txt;
+  }
 
   function hydrateDb_(obj) {
     if (!obj || !Array.isArray(obj.questions)) return false;
+    clearLoadWatchdog_();
     DB = obj;
     Q_MAP = new Map();
     DB.questions.forEach(function(q) { Q_MAP.set(q.id, q); });
+    buildOverlapIndex_();
+    if (!PROG.myPaper) {
+      const det = mapPortalSubjectToPaper_();
+      if (det) { PROG.myPaper = det; CBT.paperId = det; }
+    } else {
+      CBT.paperId = PROG.myPaper;
+    }
     loading = false;
     loadErr = '';
     return true;
@@ -10446,45 +11102,100 @@ window.SLST_PYQ_HUB = (function() {
     if (loading) return false;
     loading = true;
     loadErr = '';
+    setLoadStage_('Checking instant offline cache…');
 
-    // 1. Mobile App 100% Offline Embedded Gzip+Base64 Bundle
     if (typeof window.__WB_SLST_PYQ_2025_GZ__ === 'string' && window.__WB_SLST_PYQ_2025_GZ__.length > 100 && typeof DecompressionStream !== 'undefined') {
+      setLoadStage_('⚡ Decoding embedded offline pack (1,181 Qs · 21 Diagrams)…');
       decodeGzB64_(window.__WB_SLST_PYQ_2025_GZ__).then(function(obj) {
         if (hydrateDb_(obj)) render_();
-        else { loading = false; fetchRemote_(); }
+        else { loading = false; fetchRemote_('GZ'); }
       }).catch(function() {
         loading = false;
-        fetchRemote_();
+        fetchRemote_('GZ');
       });
       return false;
     }
-    fetchRemote_();
+
+    idbGetPyq_().then(function(cached) {
+      if (cached && hydrateDb_(cached)) {
+        render_();
+        return;
+      }
+      const mode = (typeof DecompressionStream !== 'undefined') ? 'GZ' : 'RAW_STR';
+      fetchRemote_(mode);
+    }).catch(function() {
+      const mode = (typeof DecompressionStream !== 'undefined') ? 'GZ' : 'RAW_STR';
+      fetchRemote_(mode);
+    });
     return false;
   }
 
-  function fetchRemote_() {
+  function fetchRemote_(reqMode) {
+    const mode = reqMode || ((typeof DecompressionStream !== 'undefined') ? 'GZ' : 'RAW_STR');
     loading = true;
-    const done = function(res) {
-      loading = false;
-      const payload = res && res.data ? res.data : (res && res.questions ? res : null);
-      if (res && res.ok && hydrateDb_(payload)) {
-        render_();
-      } else {
-        loadErr = (res && res.error) ? res.error : 'Could not load SLST 2025 PYQ Bank. Please verify P1Data.html (v12.1.0) is saved & deployed.';
+    loadErr = '';
+    setLoadStage_(mode === 'GZ'
+      ? '⚡ Downloading compact 405 KB bank (first time only — cached offline after)…'
+      : (mode === 'RAW_STR' ? '⏳ Downloading bilingual question bank…' : ('⏳ Loading paper ' + mode + '…')));
+
+    clearLoadWatchdog_();
+    loadTimer = setTimeout(function() {
+      if (!DB && loading) {
+        loading = false;
+        loadErr = 'Server took too long to respond. Make sure v12.3.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
-    };
+    }, 18000);
+
     const fail = function(err) {
+      clearLoadWatchdog_();
       loading = false;
       loadErr = String(err && err.message ? err.message : (err || 'Network error loading PYQ bank'));
       render_();
     };
-    if (typeof window.google !== 'undefined' && google.script && google.script.run) {
-      google.script.run.withSuccessHandler(done).withFailureHandler(fail).getSlst2025PyqData('ALL');
-    } else if (typeof window.__WB_MOB_RPC__ === 'function') {
-      window.__WB_MOB_RPC__('getSlst2025PyqData', ['ALL']).then(done).catch(fail);
-    } else {
-      fail('Offline bundle unavailable & live server not connected.');
+
+    const done = function(res) {
+      clearLoadWatchdog_();
+      if (!res || !res.ok) {
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.3.0 Code.gs + P1Data.html & deploy New Version.');
+        return;
+      }
+      if (res.gz && typeof DecompressionStream !== 'undefined') {
+        setLoadStage_('⚡ Decompressing 20 papers & 21 diagrams…');
+        decodeGzB64_(res.gz).then(function(obj) {
+          if (hydrateDb_(obj)) { idbPutPyq_(obj); render_(); }
+          else fail('Decoded PYQ data was empty.');
+        }).catch(function() {
+          if (mode === 'GZ') fetchRemote_('RAW_STR');
+          else fail('Browser could not decompress PYQ bundle.');
+        });
+        return;
+      }
+      if (res.jsonStr) {
+        try {
+          const obj = JSON.parse(res.jsonStr);
+          if (hydrateDb_(obj)) { idbPutPyq_(obj); render_(); return; }
+        } catch (pe) { fail('JSON parse error: ' + pe.message); return; }
+      }
+      const payload = res.data ? res.data : (res.questions ? { meta: res.meta || { totalPapers: 1, totalQuestions: res.questions.length, totalDiagrams: 0, papers: [] }, questions: res.questions } : null);
+      if (payload && hydrateDb_(payload)) {
+        if ((payload.questions || []).length >= 1000) idbPutPyq_(payload);
+        render_();
+      } else {
+        fail('Empty response from getSlst2025PyqData.');
+      }
+    };
+
+    try {
+      if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+        google.script.run.withSuccessHandler(done).withFailureHandler(fail).getSlst2025PyqData(mode);
+      } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+        window.__WB_MOB_RPC__('getSlst2025PyqData', [mode]).then(done).catch(fail);
+      } else {
+        fail('Offline bundle unavailable & live server not connected.');
+      }
+    } catch (syncErr) {
+      fail('Server function getSlst2025PyqData not found in deployed Code.gs. Replace Code.gs & deploy New Version.');
     }
   }
 
@@ -10502,8 +11213,54 @@ window.SLST_PYQ_HUB = (function() {
     document.body.appendChild(d);
   }
 
+  // Desktop keyboard shortcuts during CBT & Zoom
+  if (!window.__SLST_PYQ_KB_BOUND__) {
+    window.__SLST_PYQ_KB_BOUND__ = true;
+    document.addEventListener('keydown', function(ev) {
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (ev.key === 'Escape') {
+        const zm = document.getElementById('slstPyqZoomModal');
+        if (zm && zm.classList.contains('open')) { zm.classList.remove('open'); return; }
+      }
+      if (!CBT.active) return;
+      const curQ = CBT.items[CBT.idx];
+      if (!curQ) return;
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); window.SLST_PYQ_HUB.cbtJump(CBT.idx + 1); }
+      else if (ev.key === 'ArrowLeft') { ev.preventDefault(); window.SLST_PYQ_HUB.cbtJump(CBT.idx - 1); }
+      else if (ev.key === 'm' || ev.key === 'M') { window.SLST_PYQ_HUB.cbtToggleRev(); }
+      else if (['1', '2', '3', '4'].indexOf(ev.key) >= 0) {
+        const dispIdx = Number(ev.key) - 1;
+        const ord = CBT.optOrds[curQ.id] || [0, 1, 2, 3];
+        if (ord[dispIdx] !== undefined) window.SLST_PYQ_HUB.cbtPick(curQ.id, ord[dispIdx]);
+      }
+    });
+  }
+
   function stopCbtTimer_() {
     if (CBT.timer) { clearInterval(CBT.timer); CBT.timer = null; }
+  }
+
+  function startCbtTicker_() {
+    stopCbtTimer_();
+    CBT.timer = setInterval(function() {
+      if (!CBT.active) { stopCbtTimer_(); return; }
+      CBT.secs--;
+      const curQ = CBT.items[CBT.idx];
+      if (curQ) {
+        CBT.qSecs[curQ.id] = (CBT.qSecs[curQ.id] || 0) + 1;
+        const qsEl = document.getElementById('spqQSecPill');
+        if (qsEl) {
+          const s = CBT.qSecs[curQ.id];
+          qsEl.textContent = '⏱ This Q: ' + s + 's';
+          qsEl.style.color = s >= 90 ? '#fb7185' : (s >= 60 ? '#f59e0b' : '#38bdf8');
+        }
+      }
+      const el = document.getElementById('spqCbtTimer');
+      if (el) el.textContent = '⏱ ' + fmtTime_(CBT.secs);
+      if (CBT.secs % 5 === 0) saveCbtSnap_();
+      if (CBT.secs <= 0) window.SLST_PYQ_HUB.submitCbt();
+    }, 1000);
   }
 
   function fmtTime_(s) {
@@ -10520,6 +11277,7 @@ window.SLST_PYQ_HUB = (function() {
       if (ST.paper !== 'ALL' && q.paperId !== ST.paper) return false;
       if (ST.topic !== 'ALL' && q.topic !== ST.topic) return false;
       if (ST.diagOnly && !q.hasDiagram) return false;
+      if (ST.numOnly && !isNumericalQ_(q)) return false;
       if (ST.bmOnly && !PROG.bm[q.id]) return false;
       if (ST.mkOnly && !PROG.mk[q.id]) return false;
       if (s) {
@@ -10530,18 +11288,124 @@ window.SLST_PYQ_HUB = (function() {
     });
   }
 
+  function renderFocusBarHtml_(papers) {
+    const myPid = getMyPaperId_();
+    const myP = papers.find(function(p) { return p.paperId === myPid; }) || papers[0];
+    if (!myP) return '';
+    const alliedIds = ALLIED_MAP[myPid] || [];
+    const alliedPapers = alliedIds.map(function(id) {
+      return papers.find(function(p) { return p.paperId === id; });
+    }).filter(Boolean);
+
+    const myQs = DB.questions.filter(function(q) { return q.paperId === myPid; });
+    let mRight = 0, mMk = 0;
+    myQs.forEach(function(q) {
+      if (PROG.ans[q.id] !== undefined && q.correctIndex >= 0 && PROG.ans[q.id] === q.correctIndex) mRight++;
+      if (PROG.mk[q.id]) mMk++;
+    });
+    const pct = myQs.length ? Math.round((mRight / myQs.length) * 100) : 0;
+    const stCnt = (PROG.streak && PROG.streak.count) ? PROG.streak.count : 0;
+
+    return '<div class="spq-focus-bar">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
+      '<span style="font-size:11px;font-weight:800;color:var(--muted,#94a3b8);text-transform:uppercase">⭐ My Focus:</span>' +
+      '<button type="button" class="spq-allied-chip is-my" onclick="SLST_PYQ_HUB.jumpPaper(\'' + esc_(myP.paperId) + '\')">' + esc_(myP.icon) + ' ' + esc_(myP.level.split(' ')[0]) + ' ' + esc_(myP.subject) + ' · ' + pct + '% Mastered</button>' +
+      (alliedPapers.length ? (
+        '<span style="font-size:10.5px;font-weight:800;color:var(--muted,#94a3b8);margin-left:2px">🔗 Allied:</span>' +
+        alliedPapers.map(function(ap) {
+          return '<button type="button" class="spq-allied-chip" onclick="SLST_PYQ_HUB.jumpPaper(\'' + esc_(ap.paperId) + '\')">' + esc_(ap.icon) + ' ' + esc_(ap.level.split(' ')[0]) + ' ' + esc_(ap.subject) + '</button>';
+        }).join('')
+      ) : '') +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">' +
+      '<span class="spq-streak-pill" title="Complete a Daily Capsule or CBT each day to grow your streak">🔥 Streak: ' + stCnt + 'd</span>' +
+      '<button type="button" class="spq-btn em-solid" style="padding:4.5px 10px;font-size:11.2px" onclick="SLST_PYQ_HUB.startDailyCapsule()">⚡ 10-Min Daily Capsule</button>' +
+      '</div></div>';
+  }
+
+  function renderBlueprintHtml_(paperId) {
+    if (!DB || !paperId || paperId === 'ALL') return '';
+    const p = (DB.meta.papers || []).find(function(x) { return x.paperId === paperId; });
+    if (!p) return '';
+    const pQs = DB.questions.filter(function(q) { return q.paperId === paperId; });
+    if (!pQs.length) return '';
+
+    const topicCounts = {};
+    let nEasy = 0, nMod = 0, nHard = 0, nDiag = 0, nNum = 0, nMastered = 0, nMk = 0;
+    pQs.forEach(function(q) {
+      const tp = q.topic || 'General';
+      topicCounts[tp] = (topicCounts[tp] || 0) + 1;
+      if (q.difficulty === 'Hard') nHard++;
+      else if (q.difficulty === 'Moderate') nMod++;
+      else nEasy++;
+      if (q.hasDiagram) nDiag++;
+      if (isNumericalQ_(q)) nNum++;
+      if (PROG.ans[q.id] !== undefined && q.correctIndex >= 0 && PROG.ans[q.id] === q.correctIndex) nMastered++;
+      if (PROG.mk[q.id]) nMk++;
+    });
+
+    const sortedTopics = Object.keys(topicCounts).map(function(k) {
+      return { name: k, cnt: topicCounts[k] };
+    }).sort(function(a, b) { return b.cnt - a.cnt; });
+    const maxCnt = sortedTopics[0] ? sortedTopics[0].cnt : 1;
+    const omr = getLiveOmrStats_(paperId);
+    const isMy = PROG.myPaper === paperId;
+    const mastPct = Math.round((nMastered / pQs.length) * 100);
+
+    if (!ST.bpOpen) {
+      return '<div class="spq-bp" style="padding:9px 14px">' +
+        '<div class="spq-bp-head" style="margin-bottom:0">' +
+        '<span style="font-size:12.5px;font-weight:800">📊 ' + esc_(p.icon) + ' ' + esc_(p.level) + ' ' + esc_(p.subject) + ' Intelligence Blueprint · ' + sortedTopics.length + ' Chapters · ' + mastPct + '% Mastered</span>' +
+        '<button type="button" class="spq-btn" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.toggleBp()">▾ Expand Blueprint</button>' +
+        '</div></div>';
+    }
+
+    const barsHtml = sortedTopics.slice(0, 10).map(function(t) {
+      const wPct = Math.max(8, Math.round((t.cnt / maxCnt) * 100));
+      const share = Math.round((t.cnt / pQs.length) * 100);
+      const isAct = ST.topic === t.name;
+      return '<button type="button" class="spq-bp-row ' + (isAct ? 'is-act' : '') + '" onclick="SLST_PYQ_HUB.clickBpTopic(\'' + esc_(t.name).replace(/'/g, "\\'") + '\')" title="Tap to filter to this chapter">' +
+        '<div class="spq-bp-lbl"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc_(t.name) + '</span><span style="color:#38bdf8;flex-shrink:0">' + t.cnt + ' Qs (' + share + '%)</span></div>' +
+        '<div class="spq-bp-track"><div class="spq-bp-fill" style="width:' + wPct + '%"></div></div>' +
+        '</button>';
+    }).join('');
+
+    return '<div class="spq-bp">' +
+      '<div class="spq-bp-head">' +
+      '<div>' +
+      '<div style="font-size:13.8px;font-weight:900">📊 Paper Intelligence Blueprint — ' + esc_(p.icon) + ' ' + esc_(p.level) + ' ' + esc_(p.subject) + '</div>' +
+      '<div style="font-size:11.2px;color:var(--muted,#94a3b8)">Tap any chapter bar to filter questions · ' + pQs.length + ' Qs · Easy ' + nEasy + ' · Moderate ' + nMod + ' · Hard ' + nHard + ' · 🧮 Numerical/Eq ' + nNum + (nDiag ? (' · 📐 Diagrams ' + nDiag) : '') + '</div>' +
+      '</div>' +
+      '<div class="spq-btn-grp">' +
+      '<button type="button" class="spq-btn ' + (isMy ? 'amb active' : '') + '" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.pinMyPaper(\'' + esc_(paperId) + '\')">' + (isMy ? '⭐ Pinned Focus' : '☆ Pin as My Subject') + '</button>' +
+      '<button type="button" class="spq-btn em-solid" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.quickStartPaperCbt(\'' + esc_(paperId) + '\')">⏱️ Full CBT</button>' +
+      '<button type="button" class="spq-btn" style="padding:4px 9px;font-size:11px" onclick="SLST_PYQ_HUB.toggleBp()">▴ Hide</button>' +
+      '</div></div>' +
+      '<div class="spq-bp-bars">' + barsHtml + '</div>' +
+      '<div class="spq-omr-strip">' +
+      '<div class="spq-omr-box"><div class="k">Your Mastery</div><div class="v" style="color:#10b981">' + nMastered + '/' + pQs.length + ' (' + mastPct + '%)</div><div style="font-size:10.3px;color:var(--muted,#94a3b8)">Mistakes Left: <strong style="color:#fb7185">' + nMk + '</strong></div></div>' +
+      '<div class="spq-omr-box"><div class="k">' + (omr.live ? '🟢 Live 2025 Panel OMR' : '🎯 2025 OMR Target') + '</div><div class="v" style="color:#38bdf8">' + omr.strong + ' – ' + omr.safe + ' / 60</div><div style="font-size:10.3px;color:var(--muted,#94a3b8)">Competitive: ' + omr.comp + '+ · Fresher Safe: ' + omr.safe + '+</div></div>' +
+      '<div class="spq-omr-box" style="grid-column:span 2"><div class="k">💡 WBSSC Strategy Insight</div><div style="font-size:11.6px;font-weight:700;margin-top:3px;line-height:1.4">' + esc_(omr.note) + '</div></div>' +
+      '</div></div>';
+  }
+
   function renderCardHtml_(q, isCbt) {
     const picked = isCbt ? CBT.ans[q.id] : PROG.ans[q.id];
-    const showAns = !isCbt && (ST.mode === 'study' || picked !== undefined);
+    const isRevealed = Boolean(ST.reveals[q.id]);
+    const showAns = !isCbt && (
+      (ST.mode === 'study' && (!ST.hideAns || isRevealed)) ||
+      (ST.mode === 'quiz' && (picked !== undefined || isRevealed)) ||
+      CBT.done
+    );
     const sameText = q.question === q.questionBn;
     let qHtml = '';
     if (ST.lang === 'en' || sameText) {
-      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + esc_(ST.lang === 'bn' ? q.questionBn : q.question) + '</div>';
+      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtMath_(ST.lang === 'bn' ? q.questionBn : q.question, q.paperId) + '</div>';
     } else if (ST.lang === 'bn') {
-      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + esc_(q.questionBn) + '</div>';
+      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtMath_(q.questionBn, q.paperId) + '</div>';
     } else {
-      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + esc_(q.question) + '</div>' +
-        '<div class="spq-q-bn">' + esc_(q.questionBn) + '</div>';
+      qHtml = '<div class="spq-q-en">Q' + q.qNo + '. ' + fmtMath_(q.question, q.paperId) + '</div>' +
+        '<div class="spq-q-bn">' + fmtMath_(q.questionBn, q.paperId) + '</div>';
     }
 
     let diagHtml = '';
@@ -10553,32 +11417,59 @@ window.SLST_PYQ_HUB = (function() {
         '</div>';
     }
 
-    const optsHtml = [0, 1, 2, 3].map(function(i) {
+    // WBSSC Twist / Mirror Alert Banner (outside active CBT so exam stays realistic)
+    const ov = !isCbt ? OVERLAP_MAP[q.id] : null;
+    let twistHtml = '';
+    if (ov) {
+      twistHtml = '<div class="spq-twist-box">' +
+        '<span>🔁 <strong>WBSSC ' + esc_(ov.type) + ':</strong> Paired with <strong>' + esc_(ov.otherLabel) + '</strong> — ' + fmtMath_(ov.concept, q.paperId) + '</span>' +
+        (ov.otherId && Q_MAP.has(ov.otherId) ? '<button type="button" class="spq-btn amb" style="padding:3px 8px;font-size:10.5px" onclick="SLST_PYQ_HUB.jumpToQid(\'' + esc_(ov.otherId) + '\')">Jump to Paired Q →</button>' : '') +
+        '</div>';
+    }
+
+    const optOrder = (isCbt && CBT.optOrds[q.id]) ? CBT.optOrds[q.id] : [0, 1, 2, 3];
+    const optsHtml = optOrder.map(function(canonIdx, dispIdx) {
       let cls = 'spq-opt';
       if (isCbt) {
-        if (picked === i) cls += ' is-pick';
+        if (picked === canonIdx) cls += ' is-pick';
       } else if (showAns) {
-        if (q.correctIndex >= 0 && i === q.correctIndex) cls += ' is-right';
-        else if (picked === i && q.correctIndex >= 0 && picked !== q.correctIndex) cls += ' is-wrong';
+        if (q.correctIndex >= 0 && canonIdx === q.correctIndex) cls += ' is-right';
+        else if (picked === canonIdx && q.correctIndex >= 0 && picked !== q.correctIndex) cls += ' is-wrong';
       }
-      const oEn = (q.options && q.options[i]) || '';
-      const oBn = (q.optionsBn && q.optionsBn[i]) || '';
-      const txt = ST.lang === 'bn' ? esc_(oBn) : (ST.lang === 'en' || oEn === oBn ? esc_(oEn) : (esc_(oEn) + ' <span style="opacity:0.74">/ ' + esc_(oBn) + '</span>'));
-      const letT = ST.lang === 'bn' ? LET_BN[i] : LET_EN[i];
-      const act = isCbt ? ('SLST_PYQ_HUB.cbtPick(\'' + esc_(q.id) + '\',' + i + ')') : ('SLST_PYQ_HUB.quizPick(\'' + esc_(q.id) + '\',' + i + ')');
+      const oEn = (q.options && q.options[canonIdx]) || '';
+      const oBn = (q.optionsBn && q.optionsBn[canonIdx]) || '';
+      const txt = ST.lang === 'bn' ? fmtMath_(oBn, q.paperId) : (ST.lang === 'en' || oEn === oBn ? fmtMath_(oEn, q.paperId) : (fmtMath_(oEn, q.paperId) + ' <span style="opacity:0.74">/ ' + fmtMath_(oBn, q.paperId) + '</span>'));
+      const letT = ST.lang === 'bn' ? LET_BN[dispIdx] : LET_EN[dispIdx];
+      const act = isCbt ? ('SLST_PYQ_HUB.cbtPick(\'' + esc_(q.id) + '\',' + canonIdx + ')') : ('SLST_PYQ_HUB.quizPick(\'' + esc_(q.id) + '\',' + canonIdx + ')');
       return '<button type="button" class="' + cls + '" onclick="' + act + '"><span class="spq-let">' + letT + '</span><span>' + txt + '</span></button>';
     }).join('');
 
     const lvlCls = String(q.level || '').indexOf('XI') === 0 ? 'spq-tag-pg' : 'spq-tag-grad';
     const bmOn = Boolean(PROG.bm[q.id]);
     const bmBtn = '<button type="button" class="spq-btn ' + (bmOn ? 'amb active' : '') + '" style="padding:3px 8px;font-size:10.5px" onclick="SLST_PYQ_HUB.toggleBm(\'' + esc_(q.id) + '\')">' + (bmOn ? '★ Saved' : '☆ Save') + '</button>';
+
+    // Progressive 2-step Hint / Reveal bar when answer is currently hidden
+    let recallHtml = '';
+    if (!isCbt && !showAns) {
+      const hintOn = Boolean(ST.hints[q.id]);
+      recallHtml = '<div class="spq-act-row">' +
+        '<button type="button" class="spq-btn ' + (hintOn ? 'active' : '') + '" style="padding:5px 10px;font-size:11.2px" onclick="SLST_PYQ_HUB.toggleHint(\'' + esc_(q.id) + '\')">💡 ' + (hintOn ? 'Hide Hint' : 'Step-1 Hint / Formula') + '</button>' +
+        '<button type="button" class="spq-btn em-solid" style="padding:5px 10px;font-size:11.2px" onclick="SLST_PYQ_HUB.revealAns(\'' + esc_(q.id) + '\')">👁️ Step-2 Reveal Answer</button>' +
+        '</div>' +
+        (hintOn ? ('<div class="spq-hint-box"><strong>💡 Concept Hint:</strong> ' + fmtMath_(makeHint_(q), q.paperId) + '</div>') : '');
+    }
+
     const expHtml = showAns ? (
-      '<div class="spq-exp"><strong>✅ Verified Answer: ' +
+      '<div class="spq-exp">' +
+      '<strong>✅ Verified Answer: ' +
       (q.correctLetter ? '(' + esc_(q.correctLetter) + ') ' : '') +
-      esc_(ST.lang === 'bn' ? (q.correctAnswerBn || q.correctAnswer) : q.correctAnswer) + '</strong>' +
+      fmtMath_(ST.lang === 'bn' ? (q.correctAnswerBn || q.correctAnswer) : q.correctAnswer, q.paperId) + '</strong>' +
       (q.correctIndex < 0 ? ' <span class="spq-tag spq-tag-flag">Official Booklet Note</span>' : '') +
-      (q.explanation ? '<div style="margin-top:4px;opacity:0.95">' + esc_(q.explanation) + '</div>' : '') +
-      '</div>'
+      (q.explanation ? '<div style="margin-top:4px;opacity:0.96"><strong>🔎 Solution &amp; Concept Note:</strong> ' + fmtMath_(q.explanation, q.paperId) + '</div>' : '') +
+      '<div class="spq-act-row">' +
+      '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'explain\')">🤖 Ask SUBHA AI: Explain in বাংলা</button>' +
+      '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'similar\')">✨ 2 Similar Practice Qs</button>' +
+      '</div></div>'
     ) : '';
 
     return '<article class="spq-card">' +
@@ -10586,6 +11477,7 @@ window.SLST_PYQ_HUB = (function() {
       '<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center">' +
       '<span class="spq-tag ' + lvlCls + '">' + esc_(q.icon || '📘') + ' ' + esc_(q.level) + ' · ' + esc_(q.subject) + '</span>' +
       '<span class="spq-tag spq-tag-topic">' + esc_(q.topic) + '</span>' +
+      (q.difficulty && q.difficulty !== 'Easy' ? '<span class="spq-tag ' + (q.difficulty === 'Hard' ? 'spq-tag-flag' : 'spq-tag-diag') + '">' + esc_(q.difficulty) + '</span>' : '') +
       (q.hasDiagram ? '<span class="spq-tag spq-tag-diag">📐 Diagram</span>' : '') +
       (q.scanFlag ? '<span class="spq-tag spq-tag-flag">⚑ ' + esc_(q.scanFlag) + '</span>' : '') +
       '</div>' +
@@ -10593,8 +11485,42 @@ window.SLST_PYQ_HUB = (function() {
       '<span style="font-size:10.5px;color:var(--muted,#94a3b8);font-weight:700">' + esc_(q.examCode) + ' · ' + esc_(q.examDate) + '</span>' +
       (!isCbt ? bmBtn : '') +
       '</div></div>' +
-      qHtml + diagHtml + '<div class="spq-opts">' + optsHtml + '</div>' + expHtml +
+      qHtml + twistHtml + diagHtml + '<div class="spq-opts">' + optsHtml + '</div>' + recallHtml + expHtml +
       '</article>';
+  }
+
+  function renderCbtHistoryHtml_() {
+    const hist = PROG.history || [];
+    if (!hist.length) return '';
+    const rev = hist.slice(0, 12).reverse();
+    let sparkHtml = '';
+    if (rev.length >= 2) {
+      const W = 420, H = 76, pad = 12;
+      const pts = rev.map(function(h, i) {
+        const x = pad + (i / (rev.length - 1)) * (W - 2 * pad);
+        const y = H - pad - (Math.min(100, Math.max(0, h.pct)) / 100) * (H - 2 * pad);
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      });
+      const dots = rev.map(function(h, i) {
+        const x = pad + (i / (rev.length - 1)) * (W - 2 * pad);
+        const y = H - pad - (Math.min(100, Math.max(0, h.pct)) / 100) * (H - 2 * pad);
+        return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.6" fill="#38bdf8"><title>' + esc_(h.label) + ': ' + h.pct + '%</title></circle>';
+      }).join('');
+      sparkHtml = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;max-height:84px;display:block;margin:6px 0">' +
+        '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>' +
+        '<polyline fill="none" stroke="#38bdf8" stroke-width="2.4" points="' + pts.join(' ') + '"/>' +
+        dots + '</svg>';
+    }
+    const rows = hist.slice(0, 8).map(function(h) {
+      return '<tr><td>' + esc_(h.date) + '</td><td><strong>' + esc_(h.label) + '</strong> <span style="opacity:0.7">(' + esc_(h.kind || 'full') + ')</span></td><td style="color:#10b981;font-weight:800">' + h.score + '/' + h.total + ' (' + h.pct + '%)</td><td>' + (h.avgSec || 0) + 's/Q</td></tr>';
+    }).join('');
+    return '<div class="spq-spark-wrap">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+      '<strong style="font-size:12.5px">📈 Your CBT Score Progress (' + hist.length + ' Attempts)</strong>' +
+      '<button type="button" class="spq-btn" style="padding:3px 8px;font-size:10.5px" onclick="SLST_PYQ_HUB.clearHistory()">Clear</button>' +
+      '</div>' + sparkHtml +
+      '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Pace</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</div>';
   }
 
   function render_() {
@@ -10604,9 +11530,9 @@ window.SLST_PYQ_HUB = (function() {
 
     if (!DB) {
       if (loadErr) {
-        root.innerHTML = '<div class="spq-panel" style="text-align:center;padding:24px"><div style="font-size:26px;margin-bottom:6px">⚠️</div><div style="font-weight:800;margin-bottom:6px">' + esc_(loadErr) + '</div><button type="button" class="spq-btn active" onclick="SLST_PYQ_HUB.retryLoad()">↻ Retry Load</button></div>';
+        root.innerHTML = '<div class="spq-panel" style="text-align:center;padding:24px"><div style="font-size:26px;margin-bottom:6px">⚠️</div><div style="font-weight:800;margin-bottom:10px;line-height:1.45">' + esc_(loadErr) + '</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="spq-btn active" onclick="SLST_PYQ_HUB.retryLoad()">↻ Retry Fast Load (405 KB)</button><button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.loadSinglePaper(\'XI-XII_PHY\')">⚡ Test Physics Paper Only</button></div></div>';
       } else {
-        root.innerHTML = '<div class="spq-panel" style="text-align:center;padding:28px"><div style="font-size:28px;margin-bottom:8px">📝</div><div style="font-weight:800;font-size:14.5px">Loading WBSSC 2nd SLST 2025 Official Question Bank…</div><div style="font-size:12px;color:var(--muted,#94a3b8);margin-top:4px">20 Official Papers · 1,181 Verified Bilingual MCQs · 21 Inline Diagrams</div></div>';
+        root.innerHTML = '<div class="spq-panel" style="text-align:center;padding:28px"><div style="font-size:28px;margin-bottom:8px">📝</div><div style="font-weight:800;font-size:14.5px">Loading WBSSC 2nd SLST 2025 Official Question Bank…</div><div id="spqLoadStageTxt" style="font-size:12.2px;color:var(--accent,#38bdf8);font-weight:700;margin-top:6px">' + esc_(loadStage) + '</div><div style="font-size:11.5px;color:var(--muted,#94a3b8);margin-top:4px">20 Official Papers · 1,181 Verified Bilingual MCQs · 21 Inline Diagrams</div></div>';
       }
       return;
     }
@@ -10617,15 +11543,17 @@ window.SLST_PYQ_HUB = (function() {
     const mkCnt = Object.keys(PROG.mk).filter(function(k) { return PROG.mk[k]; }).length;
 
     const heroHtml = '<div class="spq-hero">' +
-      '<div style="font-size:10.5px;font-weight:800;letter-spacing:0.6px;opacity:0.9;text-transform:uppercase">🏛️ WBSSC 2ND SLST 2025 · OFFICIAL QUESTION PAPERS &amp; CBT ENGINE</div>' +
-      '<h2>Official 7 Sept &amp; 14 Sept 2025 PYQ Bank (with 21 Inline Diagrams)</h2>' +
-      '<p>100% verified bilingual (English + বাংলা) questions extracted from official WBSSC booklets — strictly isolated inside the WBSSC workspace.</p>' +
+      '<div style="font-size:10.5px;font-weight:800;letter-spacing:0.6px;opacity:0.9;text-transform:uppercase">🏛️ WBSSC 2ND SLST 2025 · SMART RANK-BUILDING PYQ &amp; CBT COACHING STUDIO</div>' +
+      '<h2>Official 2025 Question Papers + Speed Radar + 2025 OMR Benchmarks</h2>' +
+      '<p>Master chapter weightage, drill weak mistakes, zoom 21 official diagrams, and benchmark your timed CBT score against real 2025 Final Panel OMR cutoffs.</p>' +
       '<div class="spq-pills">' +
-      '<span class="spq-pill">📚 ' + (meta.totalPapers || 20) + ' Papers (13 XI–XII + 7 IX–X)</span>' +
-      '<span class="spq-pill">✅ ' + (meta.totalQuestions || 1181) + ' Verified MCQs</span>' +
-      '<span class="spq-pill">📐 ' + (meta.totalDiagrams || 21) + ' Diagrams (Tap to Zoom)</span>' +
-      '<span class="spq-pill">⏱️ 60-Q Timed CBT (No Negative)</span>' +
+      '<span class="spq-pill">📚 ' + (meta.totalPapers || 20) + ' Papers · ' + (meta.totalQuestions || 1181) + ' Qs</span>' +
+      '<span class="spq-pill">📐 ' + (meta.totalDiagrams || 21) + ' Diagrams · Proper Equations</span>' +
+      '<span class="spq-pill">⏱️ Per-Q Speed Radar + Auto-Resume</span>' +
+      '<span class="spq-pill">🤖 1-Tap SUBHA AI + A4 Revision Print</span>' +
       '</div></div>';
+
+    const focusBarHtml = !CBT.active ? renderFocusBarHtml_(papers) : '';
 
     const modeBar = '<div class="spq-panel">' +
       '<div class="spq-mode-bar">' +
@@ -10646,19 +11574,31 @@ window.SLST_PYQ_HUB = (function() {
     if (ST.mode === 'overlaps') {
       const ovs = meta.crossPaperOverlaps || [];
       bodyHtml = modeBar + '</div><div class="spq-panel">' +
-        '<div style="font-weight:900;font-size:14.5px;margin-bottom:4px">🔁 Cross-Level &amp; Cross-Subject Repeats Discovered (All 20 Papers)</div>' +
-        '<div style="font-size:12px;color:var(--muted,#94a3b8);margin-bottom:8px">WBSSC reused identical theorems, historical facts, and mirror concepts across Class IX–X (7 Sept) and Class XI–XII (14 Sept) 2025!</div>' +
-        '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr><th>Type</th><th>Paper 1</th><th>Paper 2</th><th>Shared Concept</th><th>Verified Answer</th></tr></thead><tbody>' +
+        '<div style="font-weight:900;font-size:14.5px;margin-bottom:4px">🔁 WBSSC Cross-Level &amp; Cross-Subject Repeats &amp; Mirror Traps (All 20 Papers)</div>' +
+        '<div style="font-size:12px;color:var(--muted,#94a3b8);margin-bottom:8px">WBSSC reused identical theorems, historical facts, and flipped mirror questions across IX–X (7 Sept) and XI–XII (14 Sept) 2025!</div>' +
+        '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr><th>Type</th><th>Paper 1</th><th>Paper 2</th><th>Shared Concept / Trap</th><th>Verified Answer</th></tr></thead><tbody>' +
         ovs.map(function(o) {
-          return '<tr><td><strong>' + esc_(o.type) + '</strong></td><td>' + esc_(o.paper_1) + '</td><td>' + esc_(o.paper_2) + '</td><td>' + esc_(o.concept) + '</td><td style="color:#10b981;font-weight:700">' + esc_(o.answer) + '</td></tr>';
+          return '<tr><td><strong>' + esc_(o.type) + '</strong></td><td>' + esc_(o.paper_1) + '</td><td>' + esc_(o.paper_2) + '</td><td>' + fmtMath_(o.concept, 'XI-XII_MATH') + '</td><td style="color:#10b981;font-weight:700">' + fmtMath_(o.answer, 'XI-XII_MATH') + '</td></tr>';
         }).join('') +
         '</tbody></table></div></div>';
     } else if (ST.mode === 'cbt') {
       if (!CBT.active && !CBT.done) {
+        const snap = getCbtSnap_();
+        const resumeHtml = snap ? (
+          '<div class="spq-resume-banner">' +
+          '<div><strong style="color:#fbbf24">⏸️ Interrupted CBT Found: ' + esc_(snap.paperLabel) + '</strong>' +
+          '<div style="font-size:11.5px;color:var(--muted,#94a3b8)">Q ' + (snap.idx + 1) + '/' + snap.itemIds.length + ' · Answered: ' + Object.keys(snap.ans || {}).length + ' · Time Left: ' + fmtTime_(snap.secs) + '</div></div>' +
+          '<div class="spq-btn-grp">' +
+          '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.resumeCbt()">▶ Resume Test</button>' +
+          '<button type="button" class="spq-btn" onclick="SLST_PYQ_HUB.discardSnap()">✕ Discard</button>' +
+          '</div></div>'
+        ) : '';
+
         const pOpts = papers.map(function(p) {
           return '<option value="' + esc_(p.paperId) + '" ' + (CBT.paperId === p.paperId ? 'selected' : '') + '>' + esc_(p.icon) + ' ' + esc_(p.level) + ' — ' + esc_(p.subject) + ' (' + p.extractedCount + ' Qs' + (p.diagramCount ? ' · ' + p.diagramCount + ' Diag' : '') + ')</option>';
         }).join('');
-        bodyHtml = modeBar +
+
+        bodyHtml = modeBar + resumeHtml +
           '<div class="spq-grid">' +
           '<div class="spq-fld"><label>Select Official 2025 Paper</label><select onchange="SLST_PYQ_HUB.setCbtOpt(\'paperId\',this.value)">' + pOpts + '</select></div>' +
           '<div class="spq-fld"><label>Exam Duration</label><select onchange="SLST_PYQ_HUB.setCbtOpt(\'mins\',this.value)">' +
@@ -10666,13 +11606,21 @@ window.SLST_PYQ_HUB = (function() {
           '<option value="60" ' + (CBT.mins === 60 ? 'selected' : '') + '>60 Mins (Speed Drill)</option>' +
           '<option value="30" ' + (CBT.mins === 30 ? 'selected' : '') + '>30 Mins (Rapid Mock)</option>' +
           '</select></div></div>' +
+          '<div class="spq-chk-row">' +
+          '<label><input type="checkbox" ' + (CBT.shuffleQ ? 'checked' : '') + ' onchange="SLST_PYQ_HUB.setCbtOpt(\'shuffleQ\',this.checked)">🔀 Shuffle Questions</label>' +
+          '<label><input type="checkbox" ' + (CBT.shuffleOpt ? 'checked' : '') + ' onchange="SLST_PYQ_HUB.setCbtOpt(\'shuffleOpt\',this.checked)">🔀 Shuffle Options (A–D)</label>' +
+          '</div>' +
           '<div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
-          '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.startCbt()">▶ Launch Official Timed CBT</button>' +
-          '<span style="font-size:11.5px;color:var(--muted,#94a3b8)">60 Marks · +1 Correct · 0 Negative Marking · Full Review Sheet</span>' +
-          '</div></div>';
+          '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.startCbt(\'full\')">▶ Launch Full Official CBT</button>' +
+          '<button type="button" class="spq-btn active" onclick="SLST_PYQ_HUB.startDailyCapsule()">⚡ 10-Min Daily Capsule (10 Qs)</button>' +
+          '<button type="button" class="spq-btn rose active" ' + (mkCnt ? '' : 'disabled style="opacity:0.5;cursor:not-allowed"') + ' onclick="SLST_PYQ_HUB.startMistakeDrill()">❌ Mistake-Clearing Drill (' + mkCnt + ' Qs)</button>' +
+          '</div>' +
+          '<div style="font-size:11.2px;color:var(--muted,#94a3b8);margin-top:7px">Keys: 1–4 pick option · ←/→ Navigate · M Mark · Auto-saves progress every 5s · Benchmark vs Real 2025 OMR Cutoffs</div>' +
+          renderCbtHistoryHtml_() + '</div>';
       } else if (CBT.active) {
         const curQ = CBT.items[CBT.idx];
         const ansCnt = Object.keys(CBT.ans).length;
+        const curSec = CBT.qSecs[curQ.id] || 0;
         const palHtml = CBT.items.map(function(it, i) {
           let c = 'spq-pbtn';
           if (i === CBT.idx) c += ' cur';
@@ -10684,6 +11632,7 @@ window.SLST_PYQ_HUB = (function() {
           '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid var(--border,rgba(148,163,184,0.16))">' +
           '<div><strong>' + esc_(CBT.paperLabel) + '</strong><div style="font-size:11.5px;color:var(--muted,#94a3b8)">Q ' + (CBT.idx + 1) + ' / ' + CBT.items.length + ' · Answered: ' + ansCnt + '</div></div>' +
           '<div class="spq-btn-grp">' +
+          '<span id="spqQSecPill" class="spq-tag spq-tag-pg" style="font-size:12px;padding:4.5px 9px">⏱ This Q: ' + curSec + 's</span>' +
           '<span id="spqCbtTimer" class="spq-tag spq-tag-flag" style="font-size:13px;padding:5px 10px">⏱ ' + fmtTime_(CBT.secs) + '</span>' +
           '<button type="button" class="spq-btn amb ' + (CBT.rev[curQ.id] ? 'active' : '') + '" onclick="SLST_PYQ_HUB.cbtToggleRev()">★ Mark</button>' +
           '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.submitCbt()">✓ Submit</button>' +
@@ -10693,31 +11642,85 @@ window.SLST_PYQ_HUB = (function() {
           '<button type="button" class="spq-btn" ' + (CBT.idx <= 0 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.cbtJump(' + (CBT.idx - 1) + ')">← Previous</button>' +
           '<button type="button" class="spq-btn active" ' + (CBT.idx >= CBT.items.length - 1 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.cbtJump(' + (CBT.idx + 1) + ')">Next →</button>' +
           '</div>' +
-          '<div class="spq-panel"><div style="font-size:11.5px;font-weight:800;color:var(--muted,#94a3b8)">Question Palette (Green = Answered · Amber = Marked)</div><div class="spq-pal">' + palHtml + '</div></div>';
+          '<div class="spq-panel"><div style="font-size:11.5px;font-weight:800;color:var(--muted,#94a3b8)">Question Palette (Green = Answered · Amber = Marked · Auto-Saved)</div><div class="spq-pal">' + palHtml + '</div></div>';
       } else {
+        // PRO SCORECARD WITH SPEED RADAR, CHAPTER ACCURACY, 2025 OMR VERDICT & 9:16 SHARE CARD!
         let right = 0, wrong = 0, skip = 0, bonus = 0;
+        const topicStats = {};
         CBT.items.forEach(function(q) {
+          const tp = q.topic || 'General';
+          if (!topicStats[tp]) topicStats[tp] = { r: 0, w: 0, s: 0, tot: 0 };
           const a = CBT.ans[q.id];
           if (q.correctIndex < 0) { bonus++; return; }
-          if (a === undefined) skip++;
-          else if (a === q.correctIndex) right++;
-          else wrong++;
+          topicStats[tp].tot++;
+          if (a === undefined) { skip++; topicStats[tp].s++; }
+          else if (a === q.correctIndex) { right++; topicStats[tp].r++; }
+          else { wrong++; topicStats[tp].w++; }
         });
         const denom = Math.max(1, CBT.items.length - bonus);
         const pct = Math.round((right / denom) * 100);
+        const elapsed = Math.max(1, (CBT.totalSecs || 5400) - (CBT.secs || 0));
+        const avgSec = Math.round(elapsed / Math.max(1, CBT.items.length));
+        const eq60 = Math.round((right / denom) * 60);
+        const omr = getLiveOmrStats_(CBT.paperId);
+        let verdict = '', vCol = '#38bdf8';
+        if (eq60 >= omr.safe) { verdict = '🏆 Fresher Safe Zone (Above 2025 OMR Safe ' + omr.safe + '/60!)'; vCol = '#10b981'; }
+        else if (eq60 >= omr.strong) { verdict = '🟢 Strong Final Panel Zone (Need +' + (omr.safe - eq60) + ' for Fresher Safe)'; vCol = '#34d399'; }
+        else if (eq60 >= omr.comp) { verdict = '🟡 Competitive Borderline (Target +' + (omr.strong - eq60) + ' marks in weak chapters)'; vCol = '#f59e0b'; }
+        else { verdict = '🔴 Rebuild Mode (Drill weak chapters & mistakes to gain +' + (omr.comp - eq60) + ' marks)'; vCol = '#fb7185'; }
+
+        // Slowest 5 questions speed radar
+        const slowList = CBT.items.map(function(q, i) {
+          return { q: q, ord: i + 1, sec: CBT.qSecs[q.id] || 0, a: CBT.ans[q.id] };
+        }).filter(function(x) { return x.sec > 0; }).sort(function(a, b) { return b.sec - a.sec; }).slice(0, 5);
+
+        const slowHtml = slowList.length ? (
+          '<div style="margin-top:10px"><strong style="font-size:12.5px">🐢 Speed Radar — Slowest Questions (WBSSC Budget = 90s/Q)</strong>' +
+          '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr><th>#</th><th>Question</th><th>Time</th><th>Result</th></tr></thead><tbody>' +
+          slowList.map(function(x) {
+            const st = x.q.correctIndex < 0 ? '★ Note' : (x.a === undefined ? '○ Skipped' : (x.a === x.q.correctIndex ? '✓ Right' : '✗ Wrong'));
+            const stCol = st.indexOf('✓') === 0 ? '#10b981' : (st.indexOf('✗') === 0 ? '#fb7185' : '#94a3b8');
+            return '<tr><td><strong>Q' + x.q.qNo + '</strong></td><td>' + esc_(x.q.topic) + '</td><td style="font-weight:800;color:' + (x.sec >= 90 ? '#fb7185' : '#f59e0b') + '">' + x.sec + 's</td><td style="font-weight:800;color:' + stCol + '">' + st + '</td></tr>';
+          }).join('') +
+          '</tbody></table></div></div>'
+        ) : '';
+
+        // Topic-wise accuracy sorted weakest first
+        const topicRows = Object.keys(topicStats).map(function(k) {
+          const ts = topicStats[k];
+          return { name: k, r: ts.r, w: ts.w, s: ts.s, tot: ts.tot, acc: ts.tot ? Math.round((ts.r / ts.tot) * 100) : 0 };
+        }).sort(function(a, b) { return a.acc - b.acc; });
+
+        const topicHtml = topicRows.length ? (
+          '<div style="margin-top:10px"><strong style="font-size:12.5px">📊 Chapter-Wise Accuracy (Weakest Chapters Listed First)</strong>' +
+          '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr><th>Chapter / Topic</th><th>Right</th><th>Wrong</th><th>Skip</th><th>Accuracy</th></tr></thead><tbody>' +
+          topicRows.map(function(tr) {
+            const col = tr.acc >= 80 ? '#10b981' : (tr.acc >= 50 ? '#f59e0b' : '#fb7185');
+            return '<tr><td><strong>' + esc_(tr.name) + '</strong></td><td style="color:#10b981">' + tr.r + '</td><td style="color:#fb7185">' + tr.w + '</td><td>' + tr.s + '</td><td style="font-weight:900;color:' + col + '">' + tr.acc + '%</td></tr>';
+          }).join('') +
+          '</tbody></table></div></div>'
+        ) : '';
+
         const cardsHtml = CBT.items.map(function(q) { return renderCardHtml_(q, false); }).join('');
         bodyHtml = modeBar + '</div>' +
           '<div class="spq-panel">' +
-          '<div style="font-weight:900;font-size:16px;margin-bottom:8px">📊 CBT Scorecard — ' + esc_(CBT.paperLabel) + '</div>' +
-          '<div class="spq-btn-grp" style="margin-bottom:10px">' +
-          '<span class="spq-tag spq-tag-pg" style="font-size:12.5px;padding:5px 11px">Score: ' + right + ' / ' + denom + ' (' + pct + '%)</span>' +
-          '<span class="spq-tag" style="background:rgba(16,185,129,0.18);color:#10b981;font-size:12.5px;padding:5px 11px">✓ Correct: ' + right + '</span>' +
-          '<span class="spq-tag spq-tag-flag" style="font-size:12.5px;padding:5px 11px">✗ Wrong: ' + wrong + '</span>' +
-          '<span class="spq-tag spq-tag-topic" style="font-size:12.5px;padding:5px 11px">○ Skipped: ' + skip + '</span>' +
-          (bonus ? '<span class="spq-tag spq-tag-diag" style="font-size:12px;padding:5px 10px">★ Diagram/Bonus: ' + bonus + '</span>' : '') +
+          '<div style="font-weight:900;font-size:16px;margin-bottom:4px">📊 Pro CBT Report — ' + esc_(CBT.paperLabel) + '</div>' +
+          (CBT.kind === 'mistakes' && CBT.clearedMistakes > 0 ? '<div class="spq-twist-box" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.45)"><span>🎉 <strong>Mistake-Clearing Victory!</strong> You permanently cleared <strong>' + CBT.clearedMistakes + '</strong> question(s) from your Mistake Notebook!</span></div>' : '') +
+          '<div class="spq-radar-grid">' +
+          '<div class="spq-stat-box"><div class="big" style="color:#38bdf8">' + right + ' / ' + denom + '</div><div class="sub">Score (' + pct + '%) · ≈' + eq60 + '/60</div></div>' +
+          '<div class="spq-stat-box"><div class="big" style="color:#10b981">✓ ' + right + '</div><div class="sub">Correct · ✗ ' + wrong + ' Wrong · ○ ' + skip + ' Skip</div></div>' +
+          '<div class="spq-stat-box"><div class="big" style="color:' + (avgSec <= 75 ? '#10b981' : (avgSec <= 90 ? '#f59e0b' : '#fb7185')) + '">' + avgSec + 's/Q</div><div class="sub">Total ' + fmtTime_(elapsed) + ' (Budget 90s/Q)</div></div>' +
+          '<div class="spq-stat-box"><div class="big" style="color:#f59e0b">🔥 ' + ((PROG.streak && PROG.streak.count) || 1) + 'd</div><div class="sub">Daily Study Streak</div></div>' +
           '</div>' +
-          '<button type="button" class="spq-btn active" onclick="SLST_PYQ_HUB.resetCbt()">↻ Take Another Official Paper</button>' +
-          '</div>' + cardsHtml;
+          '<div style="padding:9px 12px;border-radius:11px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.05)));border-left:4px solid ' + vCol + ';font-size:12.5px;font-weight:800;margin-bottom:10px">' +
+          '🎯 2025 OMR Cutoff Benchmark: <span style="color:' + vCol + '">' + esc_(verdict) + '</span>' +
+          '<div style="font-size:11px;font-weight:600;color:var(--muted,#94a3b8);margin-top:2px">' + esc_(omr.note) + '</div></div>' +
+          '<div class="spq-btn-grp">' +
+          '<button type="button" class="spq-btn active" onclick="SLST_PYQ_HUB.resetCbt()">↻ Take Another Test</button>' +
+          '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.downloadStatusCard(' + right + ',' + denom + ',' + pct + ',' + avgSec + ',' + eq60 + ')">📸 Download 9:16 Status Card (PNG)</button>' +
+          '<button type="button" class="spq-btn amb active" onclick="SLST_PYQ_HUB.shareWaScore(' + right + ',' + denom + ',' + pct + ',' + avgSec + ')">💬 Challenge on WhatsApp</button>' +
+          '</div>' +
+          slowHtml + topicHtml + '</div>' + cardsHtml;
       }
     } else {
       // Study / Quiz Browse View
@@ -10736,7 +11739,7 @@ window.SLST_PYQ_HUB = (function() {
       const filtered = getFiltered_();
       const totalPages = Math.max(1, Math.ceil(filtered.length / ST.perPage));
       if (ST.page > totalPages) ST.page = totalPages;
-      const slice = filtered.slice((ST.page - 1) * ST.perPage, ST.page * ST.perPage);
+      if (ST.focusIdx >= filtered.length) ST.focusIdx = Math.max(0, filtered.length - 1);
 
       let scR = 0, scW = 0;
       Object.keys(PROG.ans).forEach(function(qid) {
@@ -10768,8 +11771,11 @@ window.SLST_PYQ_HUB = (function() {
         '<div class="spq-chip-row">' +
         '<div class="spq-btn-grp">' +
         '<button type="button" class="spq-btn amb ' + (ST.diagOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'diagOnly\')">📐 Diagrams (21)</button>' +
+        '<button type="button" class="spq-btn ' + (ST.numOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'numOnly\')">🧮 Numericals/Eq</button>' +
         '<button type="button" class="spq-btn amb ' + (ST.bmOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'bmOnly\')">⭐ Saved (' + bmCnt + ')</button>' +
         '<button type="button" class="spq-btn rose ' + (ST.mkOnly ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'mkOnly\')">❌ Mistakes (' + mkCnt + ')</button>' +
+        (ST.mode === 'study' ? '<button type="button" class="spq-btn vio ' + (ST.hideAns ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFlag(\'hideAns\')">' + (ST.hideAns ? '🙈 Recall ON' : '👁️ Hide Ans') + '</button>' : '') +
+        '<button type="button" class="spq-btn ' + (ST.focusView ? 'active' : '') + '" onclick="SLST_PYQ_HUB.toggleFocusView()">' + (ST.focusView ? '📄 List View' : '🃏 1-Card Focus') + '</button>' +
         '<span class="spq-tag spq-tag-topic">Showing ' + filtered.length + ' Qs</span>' +
         '</div>' +
         (ST.mode === 'quiz' ? (
@@ -10779,20 +11785,91 @@ window.SLST_PYQ_HUB = (function() {
         ) : '') +
         '</div></div>';
 
-      const cardsHtml = slice.length
-        ? slice.map(function(q) { return renderCardHtml_(q, false); }).join('')
-        : '<div class="spq-panel" style="text-align:center;color:var(--muted,#94a3b8);padding:24px">No matching questions found. Try clearing a filter above.</div>';
+      const blueprintHtml = renderBlueprintHtml_(ST.paper);
 
-      const pagerHtml = '<div class="spq-pager">' +
-        '<button type="button" class="spq-btn" ' + (ST.page <= 1 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.goPage(' + (ST.page - 1) + ')">← Prev</button>' +
-        '<span style="font-size:12.5px;font-weight:800">Page ' + ST.page + ' / ' + totalPages + '</span>' +
-        '<button type="button" class="spq-btn" ' + (ST.page >= totalPages ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.goPage(' + (ST.page + 1) + ')">Next →</button>' +
-        '</div>';
+      let cardsBlock = '';
+      if (!filtered.length) {
+        cardsBlock = '<div class="spq-panel" style="text-align:center;color:var(--muted,#94a3b8);padding:24px">No matching questions found. Try clearing a filter above.</div>';
+      } else if (ST.focusView) {
+        const fQ = filtered[ST.focusIdx];
+        const fPct = Math.round(((ST.focusIdx + 1) / filtered.length) * 100);
+        cardsBlock = '<div class="spq-swipe-bar">' +
+          '<strong style="font-size:12.5px">🃏 Card ' + (ST.focusIdx + 1) + ' / ' + filtered.length + '</strong>' +
+          '<div class="spq-swipe-prog"><div class="spq-swipe-fill" style="width:' + fPct + '%"></div></div>' +
+          '<span style="font-size:11px;color:var(--muted,#94a3b8)">Swipe ← / →</span>' +
+          '</div>' +
+          '<div id="spqSwipeZone">' + renderCardHtml_(fQ, false) + '</div>' +
+          '<div class="spq-swipe-nav">' +
+          '<button type="button" class="spq-btn" ' + (ST.focusIdx <= 0 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.stepFocus(-1)">← Previous Card</button>' +
+          '<button type="button" class="spq-btn active" ' + (ST.focusIdx >= filtered.length - 1 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.stepFocus(1)">Next Card →</button>' +
+          '</div>';
+      } else {
+        const slice = filtered.slice((ST.page - 1) * ST.perPage, ST.page * ST.perPage);
+        cardsBlock = slice.map(function(q) { return renderCardHtml_(q, false); }).join('') +
+          '<div class="spq-pager">' +
+          '<button type="button" class="spq-btn" ' + (ST.page <= 1 ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.goPage(' + (ST.page - 1) + ')">← Prev</button>' +
+          '<span style="font-size:12.5px;font-weight:800">Page ' + ST.page + ' / ' + totalPages + '</span>' +
+          '<button type="button" class="spq-btn" ' + (ST.page >= totalPages ? 'disabled' : '') + ' onclick="SLST_PYQ_HUB.goPage(' + (ST.page + 1) + ')">Next →</button>' +
+          '</div>';
+      }
 
-      bodyHtml = modeBar + filtersHtml + cardsHtml + pagerHtml;
+      const footTools = '<div class="spq-foot-tools">' +
+        '<div class="spq-btn-grp">' +
+        '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.printRevisionSheet()">🖨️ Print A4 Revision Sheet (' + (bmCnt + mkCnt > 0 ? ('Saved/Mistakes') : ('Current View')) + ')</button>' +
+        (mkCnt > 0 ? '<button type="button" class="spq-btn rose active" onclick="SLST_PYQ_HUB.startMistakeDrill()">❌ Clear ' + mkCnt + ' Mistakes (CBT)</button>' : '') +
+        '</div>' +
+        '<div class="spq-btn-grp">' +
+        '<button type="button" class="spq-btn" onclick="SLST_PYQ_HUB.exportBackup()">💾 Backup Progress</button>' +
+        '<button type="button" class="spq-btn" onclick="SLST_PYQ_HUB.importBackup()">📂 Restore</button>' +
+        '</div></div>';
+
+      bodyHtml = modeBar + filtersHtml + blueprintHtml + cardsBlock + footTools;
     }
 
-    root.innerHTML = '<div class="spq-shell">' + heroHtml + bodyHtml + '</div>';
+    root.innerHTML = '<div class="spq-shell">' + heroHtml + focusBarHtml + bodyHtml + '</div>';
+
+    // Attach touch-swipe gesture in 1-Card Focus mode
+    const sz = document.getElementById('spqSwipeZone');
+    if (sz) {
+      sz.addEventListener('touchstart', function(ev) {
+        if (ev.touches && ev.touches[0]) swipeStartX = ev.touches[0].clientX;
+      }, { passive: true });
+      sz.addEventListener('touchend', function(ev) {
+        if (!ev.changedTouches || !ev.changedTouches[0]) return;
+        const dx = ev.changedTouches[0].clientX - swipeStartX;
+        if (Math.abs(dx) > 55) window.SLST_PYQ_HUB.stepFocus(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+  }
+
+  function shuffleArr_(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function launchCbtItems_(items, opts) {
+    if (!items || !items.length) { notify_('No questions available for this test!'); return; }
+    CBT.kind = opts.kind || 'full';
+    CBT.paperId = opts.paperId || items[0].paperId;
+    CBT.paperLabel = opts.label || 'WBSSC SLST 2025 CBT';
+    CBT.items = CBT.shuffleQ && opts.allowShuffle !== false ? shuffleArr_(items) : items.slice();
+    CBT.optOrds = {};
+    CBT.items.forEach(function(q) {
+      CBT.optOrds[q.id] = CBT.shuffleOpt ? shuffleArr_([0, 1, 2, 3]) : [0, 1, 2, 3];
+    });
+    CBT.idx = 0; CBT.ans = {}; CBT.rev = {}; CBT.qSecs = {}; CBT.clearedMistakes = 0;
+    CBT.totalSecs = Math.max(60, (Number(opts.mins) || 90) * 60);
+    CBT.secs = CBT.totalSecs;
+    CBT.active = true; CBT.done = false;
+    ST.mode = 'cbt';
+    saveCbtSnap_();
+    startCbtTicker_();
+    render_();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
 
   let _searchT = null;
@@ -10805,38 +11882,83 @@ window.SLST_PYQ_HUB = (function() {
         if (opts.level) ST.level = opts.level;
         if (opts.paper) ST.paper = opts.paper;
         if (opts.diagOnly !== undefined) ST.diagOnly = Boolean(opts.diagOnly);
-        ST.page = 1;
+        ST.page = 1; ST.focusIdx = 0;
       }
       if (!ensureLoaded_()) render_();
       else render_();
     },
-    retryLoad: function() { DB = null; loading = false; loadErr = ''; ensureLoaded_(); render_(); },
+    retryLoad: function() { DB = null; loading = false; loadErr = ''; fetchRemote_(); render_(); },
+    loadSinglePaper: function(pid) { DB = null; loading = false; loadErr = ''; fetchRemote_(pid || 'XI-XII_PHY'); render_(); },
     setMode: function(m) {
-      if (m !== 'cbt') stopCbtTimer_();
+      if (m !== 'cbt') { stopCbtTimer_(); }
       ST.mode = m;
-      ST.page = 1;
+      ST.page = 1; ST.focusIdx = 0;
       render_();
     },
     setLang: function(l) { ST.lang = l; render_(); },
     setFilter: function(k, v) {
       ST[k] = v;
       if (k === 'level') { ST.paper = 'ALL'; ST.topic = 'ALL'; }
-      if (k === 'paper') { ST.topic = 'ALL'; }
-      ST.page = 1;
+      if (k === 'paper') { ST.topic = 'ALL'; if (v !== 'ALL') CBT.paperId = v; }
+      ST.page = 1; ST.focusIdx = 0;
       render_();
     },
     setSearch: function(v) {
-      ST.search = v;
-      ST.page = 1;
+      ST.search = v; ST.page = 1; ST.focusIdx = 0;
       if (_searchT) clearTimeout(_searchT);
       _searchT = setTimeout(render_, 180);
     },
-    toggleFlag: function(k) { ST[k] = !ST[k]; ST.page = 1; render_(); },
+    toggleFlag: function(k) { ST[k] = !ST[k]; ST.page = 1; ST.focusIdx = 0; render_(); },
+    toggleBp: function() { ST.bpOpen = !ST.bpOpen; render_(); },
+    toggleFocusView: function() { ST.focusView = !ST.focusView; ST.focusIdx = 0; render_(); },
+    stepFocus: function(delta) {
+      const n = getFiltered_().length;
+      ST.focusIdx = Math.max(0, Math.min(Math.max(0, n - 1), ST.focusIdx + delta));
+      render_();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    },
+    clickBpTopic: function(tp) {
+      ST.topic = (ST.topic === tp) ? 'ALL' : tp;
+      ST.page = 1; ST.focusIdx = 0;
+      render_();
+    },
+    pinMyPaper: function(pid) {
+      PROG.myPaper = pid;
+      CBT.paperId = pid;
+      saveProg_();
+      notify_('⭐ Pinned as your Focus Subject!');
+      render_();
+    },
+    jumpPaper: function(pid) {
+      ST.mode = (ST.mode === 'overlaps' || ST.mode === 'cbt') ? 'study' : ST.mode;
+      ST.level = 'ALL'; ST.paper = pid; ST.topic = 'ALL'; ST.search = '';
+      ST.diagOnly = false; ST.numOnly = false; ST.bmOnly = false; ST.mkOnly = false;
+      ST.page = 1; ST.focusIdx = 0; CBT.paperId = pid;
+      render_();
+    },
+    jumpToQid: function(qid) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      ST.mode = 'study'; ST.level = 'ALL'; ST.paper = q.paperId; ST.topic = 'ALL';
+      ST.diagOnly = false; ST.numOnly = false; ST.bmOnly = false; ST.mkOnly = false;
+      ST.search = String(q.question || '').slice(0, 28);
+      ST.page = 1; ST.focusIdx = 0;
+      render_();
+    },
+    toggleHint: function(qid) {
+      ST.hints[qid] = !ST.hints[qid];
+      render_();
+    },
+    revealAns: function(qid) {
+      ST.reveals[qid] = true;
+      render_();
+    },
     goPage: function(p) { ST.page = Math.max(1, p); render_(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} },
     quizPick: function(qid, idx) {
       if (ST.mode !== 'quiz') return;
       const q = Q_MAP.get(qid);
       PROG.ans[qid] = idx;
+      touchStreak_();
       if (q && q.correctIndex >= 0) {
         if (idx !== q.correctIndex) PROG.mk[qid] = true;
         else delete PROG.mk[qid];
@@ -10866,29 +11988,82 @@ window.SLST_PYQ_HUB = (function() {
       const m = document.getElementById('slstPyqZoomModal');
       if (m) m.classList.remove('open');
     },
-    setCbtOpt: function(k, v) { CBT[k] = (k === 'mins') ? Number(v) : v; },
-    startCbt: function() {
+    setCbtOpt: function(k, v) {
+      if (k === 'mins') CBT.mins = Number(v);
+      else if (k === 'shuffleQ' || k === 'shuffleOpt') CBT[k] = Boolean(v);
+      else CBT[k] = v;
+    },
+    quickStartPaperCbt: function(pid) {
+      CBT.paperId = pid;
+      this.startCbt('full');
+    },
+    startCbt: function(kindOpt) {
       if (!DB) return;
       const p = (DB.meta.papers || []).find(function(x) { return x.paperId === CBT.paperId; }) || DB.meta.papers[0];
-      CBT.paperId = p.paperId;
-      CBT.paperLabel = p.level + ' — ' + p.subject;
-      CBT.items = DB.questions.filter(function(q) { return q.paperId === p.paperId; });
-      CBT.idx = 0; CBT.ans = {}; CBT.rev = {};
-      CBT.secs = (Number(CBT.mins) || 90) * 60;
+      const qs = DB.questions.filter(function(q) { return q.paperId === p.paperId; });
+      launchCbtItems_(qs, { kind: kindOpt || 'full', paperId: p.paperId, label: p.level + ' — ' + p.subject, mins: CBT.mins || 90 });
+    },
+    startDailyCapsule: function() {
+      if (!DB) return;
+      const pid = (ST.paper && ST.paper !== 'ALL') ? ST.paper : getMyPaperId_();
+      const p = (DB.meta.papers || []).find(function(x) { return x.paperId === pid; }) || DB.meta.papers[0];
+      const pool = DB.questions.filter(function(q) { return q.paperId === p.paperId; });
+      // Deterministic daily offset from today's date so today's capsule is consistent
+      const td = todayIso_();
+      let seed = 0;
+      for (let i = 0; i < td.length; i++) seed = (seed * 31 + td.charCodeAt(i)) % 997;
+      const picked = [];
+      const used = {};
+      for (let k = 0; k < Math.min(10, pool.length); k++) {
+        let ix = (seed + k * 7) % pool.length;
+        while (used[ix]) ix = (ix + 1) % pool.length;
+        used[ix] = 1;
+        picked.push(pool[ix]);
+      }
+      launchCbtItems_(picked, { kind: 'daily', paperId: p.paperId, label: '⚡ Daily 10-Q Capsule — ' + p.subject + ' (' + td + ')', mins: 10, allowShuffle: false });
+    },
+    startMistakeDrill: function() {
+      if (!DB) return;
+      const mkIds = Object.keys(PROG.mk).filter(function(k) { return PROG.mk[k]; });
+      let items = mkIds.map(function(id) { return Q_MAP.get(id); }).filter(Boolean);
+      if (ST.paper && ST.paper !== 'ALL') {
+        const sub = items.filter(function(q) { return q.paperId === ST.paper; });
+        if (sub.length) items = sub;
+      }
+      if (!items.length) { notify_('🎉 Zero mistakes left to drill!'); return; }
+      const mins = Math.max(5, Math.min(60, Math.ceil(items.length * 1.5)));
+      launchCbtItems_(items, { kind: 'mistakes', paperId: items[0].paperId, label: '❌ Mistake-Clearing Drill (' + items.length + ' Qs)', mins: mins });
+    },
+    resumeCbt: function() {
+      const snap = getCbtSnap_();
+      if (!snap || !DB) return;
+      const items = snap.itemIds.map(function(id) { return Q_MAP.get(id); }).filter(Boolean);
+      if (!items.length) { clearCbtSnap_(); render_(); return; }
+      CBT.kind = snap.kind || 'full';
+      CBT.paperId = snap.paperId || items[0].paperId;
+      CBT.paperLabel = snap.paperLabel || 'Resumed CBT';
+      CBT.mins = snap.mins || 90;
+      CBT.shuffleQ = Boolean(snap.shuffleQ);
+      CBT.shuffleOpt = Boolean(snap.shuffleOpt);
+      CBT.items = items;
+      CBT.optOrds = snap.optOrds || {};
+      CBT.idx = Math.min(items.length - 1, snap.idx || 0);
+      CBT.ans = snap.ans || {};
+      CBT.rev = snap.rev || {};
+      CBT.qSecs = snap.qSecs || {};
+      CBT.secs = snap.secs || 600;
+      CBT.totalSecs = snap.totalSecs || (CBT.mins * 60);
       CBT.active = true; CBT.done = false;
-      stopCbtTimer_();
-      CBT.timer = setInterval(function() {
-        CBT.secs--;
-        const el = document.getElementById('spqCbtTimer');
-        if (el) el.textContent = '⏱ ' + fmtTime_(CBT.secs);
-        if (CBT.secs <= 0) window.SLST_PYQ_HUB.submitCbt();
-      }, 1000);
+      ST.mode = 'cbt';
+      startCbtTicker_();
       render_();
     },
-    cbtPick: function(qid, idx) { CBT.ans[qid] = idx; render_(); },
+    discardSnap: function() { clearCbtSnap_(); render_(); },
+    cbtPick: function(qid, idx) { CBT.ans[qid] = idx; saveCbtSnap_(); render_(); },
     cbtJump: function(i) {
       if (i < 0 || i >= CBT.items.length) return;
       CBT.idx = i;
+      saveCbtSnap_();
       render_();
     },
     cbtToggleRev: function() {
@@ -10896,27 +12071,230 @@ window.SLST_PYQ_HUB = (function() {
       if (!q) return;
       if (CBT.rev[q.id]) delete CBT.rev[q.id];
       else CBT.rev[q.id] = true;
+      saveCbtSnap_();
       render_();
     },
     submitCbt: function() {
       stopCbtTimer_();
+      clearCbtSnap_();
+      let right = 0, bonus = 0, cleared = 0;
       CBT.items.forEach(function(q) {
         const a = CBT.ans[q.id];
+        if (q.correctIndex < 0) { bonus++; return; }
         if (a !== undefined) {
           PROG.ans[q.id] = a;
-          if (q.correctIndex >= 0 && a !== q.correctIndex) PROG.mk[q.id] = true;
+          if (a === q.correctIndex) {
+            right++;
+            if (PROG.mk[q.id]) { delete PROG.mk[q.id]; cleared++; }
+          } else {
+            PROG.mk[q.id] = true;
+          }
         }
       });
+      CBT.clearedMistakes = cleared;
+      const denom = Math.max(1, CBT.items.length - bonus);
+      const pct = Math.round((right / denom) * 100);
+      const elapsed = Math.max(1, (CBT.totalSecs || 5400) - (CBT.secs || 0));
+      const avgSec = Math.round(elapsed / Math.max(1, CBT.items.length));
+      touchStreak_();
+      if (!Array.isArray(PROG.history)) PROG.history = [];
+      PROG.history.unshift({
+        date: todayIso_(),
+        kind: CBT.kind,
+        paperId: CBT.paperId,
+        label: CBT.paperLabel.replace(/^⚡\s*|^❌\s*/, '').slice(0, 36),
+        score: right,
+        total: denom,
+        pct: pct,
+        avgSec: avgSec
+      });
+      if (PROG.history.length > 25) PROG.history = PROG.history.slice(0, 25);
       saveProg_();
       CBT.active = false;
       CBT.done = true;
       render_();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
     },
     resetCbt: function() {
       stopCbtTimer_();
-      CBT.active = false;
-      CBT.done = false;
+      CBT.active = false; CBT.done = false;
       render_();
+    },
+    clearHistory: function() {
+      PROG.history = [];
+      saveProg_();
+      render_();
+    },
+    askSubhaAi: function(qid, intent) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      const optsLine = (q.options || []).map(function(o, i) { return '(' + LET_EN[i] + ') ' + o; }).join(' | ');
+      const prompt = intent === 'similar'
+        ? ('WBSSC 2nd SLST 2025 (' + q.level + ' ' + q.subject + ', Topic: ' + q.topic + ') Question: "' + q.question + '" [Answer: ' + q.correctAnswer + ']. Create 2 brand-new WBSSC-standard bilingual (English + বাংলা) MCQ practice questions on the exact same concept/trap with options (A)-(D) and concise step-by-step solutions.')
+        : ('Explain this WBSSC 2nd SLST 2025 (' + q.level + ' ' + q.subject + ' Q' + q.qNo + ') question in simple Bengali + English step-by-step, and explain briefly why the other options are wrong:\nQuestion: ' + q.question + '\nOptions: ' + optsLine + '\nVerified Answer: ' + q.correctAnswer);
+
+      // Mobile App native SUBHA AI hook
+      if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.askAi === 'function') {
+        window.__WB_MOB_PYQ_BRIDGE__.askAi(prompt);
+        return;
+      }
+      // Website native SUBHA AI hook
+      if (typeof openAiModal === 'function' && typeof sendAiQuickPrompt === 'function') {
+        try {
+          openAiModal();
+          setTimeout(function() {
+            const modal = document.getElementById('aiModalBackdrop') || document.getElementById('aiQueryInput');
+            if (modal) sendAiQuickPrompt(prompt);
+          }, 220);
+          return;
+        } catch (e) {}
+      }
+      // Graceful offline/standalone fallback: copy prompt to clipboard
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(prompt).then(function() {
+          notify_('📋 AI Prompt copied! Paste into SUBHA AI to get step-by-step Bengali explanation.');
+        }).catch(function() { notify_('SUBHA AI modal unavailable in standalone offline preview.'); });
+      } else {
+        notify_('Open inside the live WBSSC Portal or Mobile App to launch SUBHA AI directly.');
+      }
+    },
+    printRevisionSheet: function() {
+      if (!DB) return;
+      const bmIds = Object.keys(PROG.bm).filter(function(k) { return PROG.bm[k]; });
+      const mkIds = Object.keys(PROG.mk).filter(function(k) { return PROG.mk[k]; });
+      const uniq = {};
+      const list = [];
+      mkIds.concat(bmIds).forEach(function(id) {
+        if (!uniq[id] && Q_MAP.has(id)) { uniq[id] = 1; list.push(Q_MAP.get(id)); }
+      });
+      const sourceList = list.length ? list : getFiltered_().slice(0, 60);
+      if (!sourceList.length) { notify_('No questions to print!'); return; }
+      const title = list.length
+        ? ('My Last-Week SLST Revision Sheet (' + list.length + ' Saved & Mistake Qs)')
+        : ('WBSSC 2nd SLST 2025 Practice Sheet (' + sourceList.length + ' Qs)');
+
+      const rowsHtml = sourceList.map(function(q, idx) {
+        const tag = PROG.mk[q.id] ? '[MISTAKE]' : (PROG.bm[q.id] ? '[SAVED]' : '');
+        return '<div class="p-q"><div class="p-h"><strong>#' + (idx + 1) + ' · ' + esc_(q.level) + ' ' + esc_(q.subject) + ' Q' + q.qNo + '</strong> (' + esc_(q.topic) + ') <span style="color:#b91c1c">' + tag + '</span></div>' +
+          '<div class="p-t">' + fmtMath_(q.question, q.paperId) + '</div>' +
+          (q.questionBn && q.questionBn !== q.question ? '<div class="p-bn">' + fmtMath_(q.questionBn, q.paperId) + '</div>' : '') +
+          (q.hasDiagram && q.diagramSvg ? '<div class="p-dg">' + q.diagramSvg + '</div>' : '') +
+          '<div class="p-a"><strong>✅ Ans:</strong> ' + (q.correctLetter ? '(' + esc_(q.correctLetter) + ') ' : '') + fmtMath_(q.correctAnswer, q.paperId) +
+          (q.explanation ? (' — ' + fmtMath_(q.explanation, q.paperId)) : '') + '</div></div>';
+      }).join('');
+
+      const w = window.open('', '_blank');
+      if (!w) { notify_('Allow pop-ups to open the A4 Revision Print Sheet.'); return; }
+      const pCss = 'body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#0f172a;margin:18px;line-height:1.45}h1{font-size:17px;margin:0 0 4px}small{color:#475569;display:block;margin-bottom:14px}.p-q{border-bottom:1px solid #cbd5e1;padding:9px 0;page-break-inside:avoid}.p-h{font-size:11px;color:#334155;margin-bottom:3px}.p-t{font-size:13px;font-weight:700}.p-bn{font-size:12.2px;color:#1e293b;margin-top:2px}.p-dg svg{max-width:440px;height:auto;margin:6px 0}.p-a{font-size:12px;color:#065f46;margin-top:4px;background:#ecfdf5;padding:5px 8px;border-radius:6px}.m-sup,.m-sub{font-size:0.74em;line-height:0;position:relative}.m-sup{top:-0.48em}.m-sub{bottom:-0.25em}.m-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-family:"Cambria Math",Georgia,serif}.m-frac>.m-num{border-bottom:1.2px solid #0f172a;padding:0 3px}.m-sqrt{display:inline-flex;align-items:stretch;vertical-align:middle}.m-rad-body{border-top:1.2px solid #0f172a;padding:1px 2px 0}.m-int{display:inline-flex;align-items:center;vertical-align:middle}.m-int-sym{font-size:1.5em}.m-int-lim{display:inline-flex;flex-direction:column;font-size:0.65em}.m-sum,.m-lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}.m-mat,.m-det{display:inline-grid;gap:2px 8px;vertical-align:middle;border-left:1.5px solid #0f172a;border-right:1.5px solid #0f172a;padding:2px 6px}.m-iso{display:inline-flex;flex-direction:column;font-size:0.65em;vertical-align:middle}';
+      w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>' + esc_(title) + '</title><style>' + pCss + '</style></head><body><h1>' + esc_(title) + '</h1><small>Generated from WBSSC 2nd SLST 2025 Super-Portal · Official 2025 Bilingual PYQ Bank</small>' + rowsHtml + '<scr' + 'ipt>setTimeout(function(){window.print();},300);</scr' + 'ipt></body></html>');
+      w.document.close();
+    },
+    downloadStatusCard: function(right, denom, pct, avgSec, eq60) {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 1080; cv.height = 1920;
+        const c = cv.getContext('2d');
+        const g = c.createLinearGradient(0, 0, 1080, 1920);
+        g.addColorStop(0, '#040711'); g.addColorStop(0.48, '#0f172a'); g.addColorStop(1, '#1e3a8a');
+        c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+
+        // Decorative glowing circles
+        c.fillStyle = 'rgba(56,189,248,0.14)'; c.beginPath(); c.arc(160, 260, 260, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(16,185,129,0.12)'; c.beginPath(); c.arc(940, 1620, 300, 0, Math.PI * 2); c.fill();
+
+        // Top badge
+        c.fillStyle = 'rgba(56,189,248,0.2)';
+        c.fillRect(140, 150, 800, 74);
+        c.fillStyle = '#38bdf8'; c.font = 'bold 34px system-ui,sans-serif'; c.textAlign = 'center';
+        c.fillText('WBSSC 2ND SLST 2025 · OFFICIAL CBT', 540, 200);
+
+        // Paper title
+        c.fillStyle = '#ffffff'; c.font = '900 54px system-ui,sans-serif';
+        c.fillText(String(CBT.paperLabel || 'Official 2025 Paper').slice(0, 28), 540, 340);
+
+        // Giant Score Ring
+        c.strokeStyle = 'rgba(148,163,184,0.25)'; c.lineWidth = 28;
+        c.beginPath(); c.arc(540, 720, 240, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = pct >= 80 ? '#10b981' : (pct >= 60 ? '#38bdf8' : '#f59e0b');
+        c.beginPath(); c.arc(540, 720, 240, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * Math.min(100, pct) / 100)); c.stroke();
+
+        c.fillStyle = '#ffffff'; c.font = '900 128px system-ui,sans-serif';
+        c.fillText(right + '/' + denom, 540, 740);
+        c.fillStyle = '#38bdf8'; c.font = 'bold 46px system-ui,sans-serif';
+        c.fillText(pct + '% ACCURACY', 540, 825);
+
+        // Stats boxes
+        const stats = [
+          ['EQUIV. OMR', eq60 + ' / 60'],
+          ['AVG PACE', avgSec + ' sec/Q'],
+          ['STREAK', ((PROG.streak && PROG.streak.count) || 1) + ' Days']
+        ];
+        stats.forEach(function(st, i) {
+          const x = 90 + i * 315;
+          c.fillStyle = 'rgba(15,23,42,0.78)'; c.fillRect(x, 1060, 285, 190);
+          c.strokeStyle = 'rgba(56,189,248,0.45)'; c.lineWidth = 3; c.strokeRect(x, 1060, 285, 190);
+          c.fillStyle = '#94a3b8'; c.font = 'bold 28px system-ui,sans-serif'; c.fillText(st[0], x + 142, 1125);
+          c.fillStyle = '#34d399'; c.font = '900 46px system-ui,sans-serif'; c.fillText(st[1], x + 142, 1205);
+        });
+
+        // Challenge CTA
+        c.fillStyle = '#fbbf24'; c.font = '900 48px system-ui,sans-serif';
+        c.fillText('Can You Beat My Score? 🔥', 540, 1430);
+        c.fillStyle = '#cbd5e1'; c.font = '600 32px system-ui,sans-serif';
+        c.fillText('20 Official 2025 Papers · 1,181 Bilingual Qs · 21 Diagrams', 540, 1510);
+        c.fillStyle = '#38bdf8'; c.font = 'bold 34px system-ui,sans-serif';
+        c.fillText('WBSSC SLST 2025 Super-Portal (by Subhajit Das)', 540, 1690);
+        c.fillStyle = '#94a3b8'; c.font = '600 28px system-ui,sans-serif';
+        c.fillText('https://tinyurl.com/slst2025phy', 540, 1750);
+
+        const a = document.createElement('a');
+        a.download = 'SLST_2025_CBT_Score_' + right + 'of' + denom + '.png';
+        a.href = cv.toDataURL('image/png');
+        a.click();
+        notify_('📸 9:16 CBT Status Card downloaded!');
+      } catch (e) {
+        notify_('Could not generate image: ' + e.message);
+      }
+    },
+    shareWaScore: function(right, denom, pct, avgSec) {
+      const msg = '🏆 I just scored ' + right + '/' + denom + ' (' + pct + '% · ' + avgSec + 's/Q) in the Official WBSSC 2nd SLST 2025 CBT (' + CBT.paperLabel + ')!\n\nCan you beat my score? Practice all 20 Official 2025 Papers (1,181 Bilingual Qs + 21 Diagrams) free:\n🌐 https://tinyurl.com/slst2025phy';
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    },
+    exportBackup: function() {
+      try {
+        const blob = new Blob([JSON.stringify(PROG, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'SLST_2025_PYQ_Progress_' + todayIso_() + '.json';
+        a.click();
+        setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+        notify_('💾 Study progress backup downloaded!');
+      } catch (e) { notify_('Backup failed: ' + e.message); }
+    },
+    importBackup: function() {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = '.json,application/json';
+      inp.onchange = function() {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = function() {
+          try {
+            const obj = JSON.parse(String(rd.result || '{}'));
+            if (obj.ans && typeof obj.ans === 'object') PROG.ans = obj.ans;
+            if (obj.bm && typeof obj.bm === 'object') PROG.bm = obj.bm;
+            if (obj.mk && typeof obj.mk === 'object') PROG.mk = obj.mk;
+            if (Array.isArray(obj.history)) PROG.history = obj.history.slice(0, 25);
+            if (obj.streak && typeof obj.streak === 'object') PROG.streak = obj.streak;
+            if (typeof obj.myPaper === 'string') PROG.myPaper = obj.myPaper;
+            saveProg_();
+            notify_('✅ Study progress restored successfully!');
+            render_();
+          } catch (e) { notify_('Invalid backup JSON file.'); }
+        };
+        rd.readAsText(f);
+      };
+      inp.click();
     }
   };
 })();
