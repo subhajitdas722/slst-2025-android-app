@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.5.1</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.5.2</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -866,7 +866,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.5.1 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.5.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2135,7 +2135,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.5.1 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.5.2 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2345,7 +2345,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.5.1</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.5.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5207,8 +5207,26 @@ function stripLatexForSpeech_(raw) {
   return s;
 }
 
+function repairCorruptedLatex_(str) {
+  let s = String(str == null ? '' : str);
+  if (!s) return '';
+  // 1. Restore control chars from JSON-swallowed \t, \f, \b, \r, \n (\text -> <TAB>ext, \frac -> <FF>rac, etc.)
+  s = s.replace(/\t(extbf|extrm|extit|ext|frac|heta|imes|an|au|o|riangle|ilde|herefore)\b/g, '\\t$1');
+  s = s.replace(/\f(rac|orall)\b/g, '\\f$1');
+  s = s.replace(/\x08(eta|ar|egin|inom|mod|ullet|oldsymbol|ig|igg|ecause)\b/g, '\\b$1');
+  s = s.replace(/\r(ho|ightarrow|ightleftharpoons|ight|angle|ceil|floor)\b/g, '\\r$1');
+  s = s.replace(/\n(eq|abla|otin)\b/g, '\\n$1');
+  // 2. Restore space-mangled \text{...}, \frac{...}, \times (already saved in Sheets/cache)
+  s = s.replace(/(\$|[\d\)\}\s])ext\s*\{/g, '$1\\text{');
+  s = s.replace(/(^|[\$\d\)\}\s])ext\s+([A-Za-z\u03A9\u03BC\u00B0%][A-Za-z0-9\/\^\u00B0\u03BC\u03A9\-]*)(?=\$|\s|$|[,\.\)])/g, '$1\\text{$2}');
+  s = s.replace(/(\$|[\s\(\[\{=+\-])rac\s*\{/g, '$1\\frac{');
+  s = s.replace(/(\$|[\s\(\[\{=+\-\d])imes(?=\s*[\d\\a-zA-Z\(])/g, '$1\\times');
+  // 3. Fix stray Cyrillic И (U+0418) -> Greek Ohm Ω (U+03A9)
+  s = s.replace(/\u0418/g, '\u03A9');
+  return s;
+}
 function fmtInlineMd_(str) {
-  let raw = String(str || '');
+  let raw = repairCorruptedLatex_(str);
   const mToks = [];
   const putM = function(h) { const id = mToks.length; mToks.push(h); return '\uE002' + id + '\uE003'; };
 
@@ -5220,10 +5238,10 @@ function fmtInlineMd_(str) {
   raw = raw.replace(/\\\[([\s\S]+?)\\\]/g, function(_, ex) { return putM(renderSubhaLatex_(ex, true)); });
   // 2. Protect inline \(...\)
   raw = raw.replace(/\\\(([\s\S]+?)\\\)/g, function(_, ex) { return putM(renderSubhaLatex_(ex, false)); });
-  // 3. Protect inline $...$ (guard against currency like "$50 and $100")
+  // 3. Protect inline $...$ (guard ONLY against real currency spans like "$50 to $100", NEVER physics units like "$10 m$" or "$20 Ω$")
   raw = raw.replace(/(^|[^\\])\$([^\$\n]+?)\$/g, function(m, pre, ex) {
     if (/^\s|\s$/.test(ex)) return m;
-    if (/^\d[\d,\.]*\s+[a-z]{2,}/i.test(ex.trim()) && !/[\\^_=+\-*/<>]/.test(ex)) return m;
+    if (/^\d[\d,\.]*\s+(?:to|and|or|per|for|from|only|each|more|less|million|billion|crore|lakh|thousand|hundred|usd|dollars?)\b/i.test(ex.trim()) && !/[\\^_=+\-*/<>{}\u03A9\u03BC\u00B0\u03B1-\u03C9\u0391-\u03A9]/.test(ex)) return m;
     return pre + putM(renderSubhaLatex_(ex, false));
   });
   // 4. Catch ALL bare LaTeX commands outside $...$ (e.g., 10 \mu\text{A}, \frac{3}{2}, \sqrt{2}, 2 \times 10^{-5}, \Omega, \beta, \ce{H2O})
@@ -11014,7 +11032,7 @@ window.SLST_PYQ_HUB = (function() {
     const s = String(txt == null ? '' : txt);
     if (!s) return '';
     // Route ANY string containing $...$, \(...\), \[...\], braced ^{...}/_{...}, or ANY \LaTeXCommand through the full LaTeX renderer!
-    if (typeof window.__WB_FMT_AI_MD__ === 'function' && /(\$|\\\(|\\\[|\\[A-Za-z]+|\\[,;:!]|\^\{|_\{)/.test(s)) {
+    if (typeof window.__WB_FMT_AI_MD__ === 'function' && /(\$|\\\(|\\\[|\\[A-Za-z]+|\\[,;:!]|\^\{|_\{|[\x08\x09\x0c\x0d]|\bext\s*\{|\bext\s+[A-Za-z\u03A9\u03BC\u00B0%]|\brac\s*\{|\u0418)/.test(s)) {
       return window.__WB_FMT_AI_MD__(s);
     }
     return fmtMath_(s, paperId);
@@ -12030,7 +12048,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.5.1 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.5.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -12045,7 +12063,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.5.1 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.5.2 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
