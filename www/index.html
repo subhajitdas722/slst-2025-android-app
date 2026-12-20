@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.6.1</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.6.2</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -920,7 +920,7 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.6.1 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.6.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2175,8 +2175,8 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
         '<div><div class="strong" style="font-size:14.6px">WB Govt Exams Super-App</div>' +
         '<div class="sync-pill" style="color:var(--em)">6 Separated Boards · Offline Ready</div></div></div>' +
         '<div style="display:flex;gap:6px;align-items:center">' +
-        '<button class="hm-icon-btn js-pro-acct-btn" onclick="WB_PRO_OS.openAccountModal('account')" title="Pro Login &amp; Activity">👤</button>
-        <button class="hm-icon-btn bell-btn" onclick="APP.openNotifCenter()">🔔<span class="bell-dot js-bell-cnt ' + (unread0?'':'hidden') + '">' + (unread0>9?'9+':unread0) + '</span></button>' +
+        '<button class="hm-icon-btn js-pro-acct-btn" onclick="WB_PRO_OS.openAccountModal(\'account\')" title="Pro Login &amp; Activity">👤</button>' +
+        '<button class="hm-icon-btn bell-btn" onclick="APP.openNotifCenter()">🔔<span class="bell-dot js-bell-cnt ' + (unread0?'':'hidden') + '">' + (unread0>9?'9+':unread0) + '</span></button>' +
         '<button class="hm-icon-btn js-theme-ico" onclick="APP.toggleTheme()">' + (S.theme==='sunlight'?'🔆':(S.theme==='light'?'☀️':'🌙')) + '</button>' +
         '<button class="hm-icon-btn" onclick="APP.toggleLang();renderHome()">' + (bn?'EN':'বাং') + '</button>' +
         '<button class="hm-icon-btn" onclick="APP.openQuickSettings()">⚙️</button></div></div>' +
@@ -2191,7 +2191,7 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.6.1 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.6.2 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2401,7 +2401,7 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.6.1</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.6.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -13129,7 +13129,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.6.1 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.6.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -13144,7 +13144,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.6.1 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.6.2 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
@@ -13485,7 +13485,7 @@ window.SLST_PYQ_HUB = (function() {
       const noteVal = (PROG.notes && PROG.notes[q.id]) || '';
       const noteH = !isCbt ? (
         (NOTE_UI[q.id]
-          ? '<div class="spq-note-row"><input id="spqNoteInp_' + esc_(q.id) + '" value="' + esc_(noteVal) + '" placeholder="Add 1-line personal revision note…" onkeydown="if(event.key==='Enter')SLST_PYQ_HUB.saveNote('' + esc_(q.id) + '')"><button type="button" class="spq-btn em-solid" style="padding:6px 10px;font-size:11px" onclick="SLST_PYQ_HUB.saveNote('' + esc_(q.id) + '')">💾 Save</button></div>'
+          ? '<div class="spq-note-row"><input id="spqNoteInp_' + esc_(q.id) + '" value="' + esc_(noteVal) + '" placeholder="Add 1-line personal revision note…" onkeydown="if(event.key===\'Enter\')SLST_PYQ_HUB.saveNote(\'' + esc_(q.id) + '\')"><button type="button" class="spq-btn em-solid" style="padding:6px 10px;font-size:11px" onclick="SLST_PYQ_HUB.saveNote(\'' + esc_(q.id) + '\')">💾 Save</button></div>'
           : (noteVal ? '<div style="margin-top:7px;padding:6px 9px;border-radius:9px;background:rgba(245,158,11,0.12);border-left:3px solid #f59e0b;font-size:11.6px">📝 <strong>My Note:</strong> ' + esc_(noteVal) + '</div>' : ''))
       ) : '';
       const padH = !isCbt ? renderScratchpadHtml_(q) : '';
