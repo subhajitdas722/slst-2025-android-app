@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.3.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.4.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -797,6 +797,49 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
 .spq-spark-wrap{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.16))}
 .spq-foot-tools{display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:13px;background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.16));font-size:11.5px}
 
+
+/* === v12.3.1 / v13.3.1 SUBHA AI LATEX & TEXTBOOK EQUATION RENDERER === */
+.m-eq{font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.05em;letter-spacing:0.015em;display:inline}
+.m-var{font-style:italic}
+.m-rm{font-style:normal;font-family:inherit}
+.m-blk{display:block;margin:9px 0;padding:10px 14px;border-radius:11px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);text-align:center;overflow-x:auto;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:1.12em;line-height:1.55}
+html[data-theme="light"] .m-blk,body.light-theme .m-blk{background:#f0f9ff;border-color:#bae6fd;color:#0f172a}
+.m-vec{display:inline-flex;flex-direction:column;align-items:center;line-height:0.86;vertical-align:baseline}
+.m-vec-a{font-size:0.62em;line-height:0.55;margin-bottom:1px}
+.m-ovl{border-top:1.25px solid currentColor;padding-top:0.5px;display:inline-block;line-height:1.08}
+.m-rad-idx{font-size:0.62em;font-weight:800;margin-right:-2px;align-self:flex-start;line-height:1}
+.m-pmat{display:inline-grid;gap:2px 10px;vertical-align:middle;margin:2px 5px;padding:3px 9px;font-family:"Cambria Math","STIX Two Math","Times New Roman",Georgia,serif;font-size:0.95em;line-height:1.2;text-align:center;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:10px/50%}
+
+/* Mobile SUBHA AI Rich Markdown + LaTeX Bubble Styling */
+.chat-b.a{white-space:normal}
+.chat-b.a .ai-rich{display:flex;flex-direction:column;gap:5px}
+.chat-b.a .ai-rich-h{font-weight:900;font-size:13.4px;color:var(--accent);margin-top:4px}
+.chat-b.a .ai-rich-p{margin:0;line-height:1.52}
+.chat-b.a .ai-rich-list{margin:2px 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.chat-b.a .ai-rich-li{padding:6px 9px;border-radius:10px;background:rgba(148,163,184,0.1);border:1px solid var(--border);line-height:1.48}
+.chat-b.a .ai-rich-li::before{content:"• ";color:var(--accent);font-weight:900}
+.chat-b.a .ai-rich-note{padding:7px 9px;border-radius:9px;background:var(--amb-bg);border-left:3px solid var(--amb);font-size:12px}
+.chat-b.a .ai-rich-tbl-wrap{overflow-x:auto;margin:4px 0}
+.chat-b.a .ai-rich-tbl{width:100%;border-collapse:collapse;font-size:11.6px}
+.chat-b.a .ai-rich-tbl th,.chat-b.a .ai-rich-tbl td{padding:5px 7px;border:1px solid var(--border);text-align:left}
+.chat-b.a .ai-rich-tbl th{background:rgba(56,189,248,0.14);font-weight:800}
+
+
+/* === v12.4.0 / v13.4.0 INLINE 2 SIMILAR PRACTICE QUESTIONS DRAWER === */
+.spq-sim-drawer{margin-top:11px;padding:12px 13px;border-radius:13px;background:linear-gradient(135deg,rgba(124,58,237,0.10),rgba(56,189,248,0.08));border:1.5px solid rgba(139,92,246,0.42)}
+html[data-theme="light"] .spq-sim-drawer,body.light-theme .spq-sim-drawer{background:linear-gradient(135deg,#f5f3ff,#f0f9ff);border-color:#c4b5fd}
+.spq-sim-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;padding-bottom:8px;margin-bottom:9px;border-bottom:1px dashed rgba(139,92,246,0.34)}
+.spq-sim-title{font-size:12.6px;font-weight:900;color:#a78bfa;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+html[data-theme="light"] .spq-sim-title,body.light-theme .spq-sim-title{color:#6d28d9}
+.spq-sim-item{background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.22));border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.spq-sim-item:last-of-type{margin-bottom:0}
+.spq-sim-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.3px;font-weight:800;background:rgba(139,92,246,0.18);color:#c4b5fd;margin-bottom:6px}
+html[data-theme="light"] .spq-sim-badge,body.light-theme .spq-sim-badge{background:#ede9fe;color:#6d28d9}
+.spq-sim-load{display:flex;align-items:center;gap:10px;padding:10px 4px;font-size:12.3px;font-weight:700;color:var(--text,#f1f5f9)}
+.spq-sim-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(167,139,250,0.3);border-top-color:#a78bfa;animation:spqSpin 0.8s linear infinite;flex-shrink:0}
+@keyframes spqSpin{to{transform:rotate(360deg)}}
+.spq-sim-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed rgba(148,163,184,0.2);font-size:11px;color:var(--muted,#94a3b8)}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -808,7 +851,7 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.3.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.4.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -1265,7 +1308,7 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
   }
 
   function cleanSpokenText_(raw) {
-    return String(raw || '')
+    return stripLatexForSpeech_(raw)
       .replace(/https?:\/\/\S+/g, 'westbengalssc dot com')
       .replace(/^#{1,4}\s*/gm, '')
       .replace(/[*_`#~|•→↔️✓✕✅⚠️🎙️🔊🤖📌🎯🏆📊🏛️💼🏫⌨️]/g, ' ')
@@ -2077,7 +2120,7 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.3.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.4.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2286,7 +2329,7 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.3.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.4.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -4821,6 +4864,463 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
     if (presetPrompt) setTimeout(() => APP.sendAi(presetPrompt), 120);
   }
 
+
+// ==================== v12.3.1 / v13.3.1 SUBHA AI LATEX & TEXTBOOK EQUATION ENGINE ====================
+const SUBHA_TEX_SYMS_ = {
+  alpha:'α', beta:'β', gamma:'γ', delta:'δ', epsilon:'ε', varepsilon:'ε', zeta:'ζ', eta:'η',
+  theta:'θ', vartheta:'θ', iota:'ι', kappa:'κ', lambda:'λ', mu:'μ', nu:'ν', xi:'ξ',
+  pi:'π', varpi:'ϖ', rho:'ρ', varrho:'ϱ', sigma:'σ', varsigma:'ς', tau:'τ', upsilon:'υ',
+  phi:'φ', varphi:'φ', chi:'χ', psi:'ψ', omega:'ω',
+  Gamma:'Γ', Delta:'Δ', Theta:'Θ', Lambda:'Λ', Xi:'Ξ', Pi:'Π', Sigma:'Σ', Upsilon:'Υ',
+  Phi:'Φ', Psi:'Ψ', Omega:'Ω',
+  times:'×', cdot:'·', div:'÷', pm:'±', mp:'∓', ast:'∗', star:'★', circ:'∘', bullet:'•',
+  neq:'≠', ne:'≠', leq:'≤', le:'≤', geq:'≥', ge:'≥', approx:'≈', equiv:'≡', sim:'∼', simeq:'≃', cong:'≅', propto:'∝',
+  infty:'∞', partial:'∂', nabla:'∇', hbar:'ℏ', ell:'ℓ', Re:'ℜ', Im:'ℑ', wp:'℘', aleph:'ℵ',
+  rightarrow:'→', to:'→', leftarrow:'←', leftrightarrow:'↔', Rightarrow:'⇒', Leftarrow:'⇐',
+  Leftrightarrow:'⇔', iff:'⇔', mapsto:'↦', rightleftharpoons:'⇌', uparrow:'↑', downarrow:'↓',
+  in:'∈', notin:'∉', ni:'∋', subset:'⊂', subseteq:'⊆', supset:'⊃', supseteq:'⊇',
+  cup:'∪', cap:'∩', emptyset:'∅', varnothing:'∅', setminus:'∖',
+  forall:'∀', exists:'∃', neg:'¬', lnot:'¬', land:'∧', lor:'∨', vee:'∨', wedge:'∧',
+  therefore:'∴', because:'∵', angle:'∠', measuredangle:'∡', triangle:'△', perp:'⊥', parallel:'∥',
+  degree:'°', deg:'°', ldots:'…', cdots:'⋯', dots:'…', vdots:'⋮', ddots:'⋱',
+  prime:'′', langle:'⟨', rangle:'⟩', lceil:'⌈', rceil:'⌉', lfloor:'⌊', rfloor:'⌋',
+  quad:'&nbsp;&nbsp;', qquad:'&nbsp;&nbsp;&nbsp;&nbsp;'
+};
+const SUBHA_TEX_FUNCS_ = {
+  sin:1, cos:1, tan:1, cot:1, sec:1, csc:1, arcsin:1, arccos:1, arctan:1,
+  sinh:1, cosh:1, tanh:1, log:1, ln:1, exp:1, det:1, max:1, min:1, sup:1, inf:1,
+  arg:1, ker:1, dim:1, gcd:1, lcm:1, mod:1, bmod:1, pmod:1, tr:1, rank:1, diag:1
+};
+const SUBHA_TEX_BB_ = { R:'ℝ', Z:'ℤ', N:'ℕ', Q:'ℚ', C:'ℂ', P:'ℙ', E:'𝔼', F:'𝔽' };
+
+function readTexGroup_(src, pos) {
+  let i = pos;
+  while (i < src.length && /\s/.test(src[i])) i++;
+  if (i >= src.length) return { content: '', next: i };
+  if (src[i] === '{') {
+    let depth = 1, start = i + 1;
+    i++;
+    while (i < src.length && depth > 0) {
+      if (src[i] === '\\' && i + 1 < src.length) { i += 2; continue; }
+      if (src[i] === '{') depth++;
+      else if (src[i] === '}') depth--;
+      i++;
+    }
+    return { content: src.slice(start, Math.max(start, i - 1)), next: i };
+  }
+  if (src[i] === '\\') {
+    const m = src.slice(i).match(/^\\([A-Za-z]+|.)/);
+    if (m) return { content: m[0], next: i + m[0].length };
+  }
+  return { content: src[i], next: i + 1 };
+}
+
+function renderTexNodes_(src, depth) {
+  if (!src || (depth || 0) > 12) return '';
+  const d = (depth || 0) + 1;
+  let i = 0, out = '';
+  const n = src.length;
+
+  while (i < n) {
+    const ch = src[i];
+
+    // Escaped / LaTeX command
+    if (ch === '\\') {
+      if (i + 1 >= n) { i++; break; }
+      const nx = src[i + 1];
+      // Two-char punctuation commands: \{ \} \, \; \: \! \  \% \$ \& \_ \\
+      if (!/[A-Za-z]/.test(nx)) {
+        if (nx === ',' || nx === ';' || nx === ':' || nx === ' ') out += '&nbsp;';
+        else if (nx === '!') { /* thin negative space -> ignore */ }
+        else if (nx === '\\') out += '<br>';
+        else if (nx === '{' || nx === '}' || nx === '%' || nx === '$' || nx === '&' || nx === '_' || nx === '#') out += esc(nx);
+        else out += esc(nx);
+        i += 2;
+        continue;
+      }
+
+      let j = i + 1;
+      while (j < n && /[A-Za-z]/.test(src[j])) j++;
+      const cmd = src.slice(i + 1, j);
+      i = j;
+
+      // Skip sizing / style directives cleanly
+      if (cmd === 'left' || cmd === 'right' || cmd === 'big' || cmd === 'Big' || cmd === 'bigg' || cmd === 'Bigg' || cmd === 'displaystyle' || cmd === 'textstyle' || cmd === 'scriptstyle' || cmd === 'limits' || cmd === 'nolimits') {
+        while (i < n && src[i] === ' ') i++;
+        if (i < n && src[i] === '.') { i++; continue; }
+        continue;
+      }
+
+      // Fractions: \frac, \dfrac, \tfrac, \cfrac
+      if (cmd === 'frac' || cmd === 'dfrac' || cmd === 'tfrac' || cmd === 'cfrac') {
+        const g1 = readTexGroup_(src, i);
+        const g2 = readTexGroup_(src, g1.next);
+        i = g2.next;
+        out += '<span class="m-frac"><span class="m-num">' + renderTexNodes_(g1.content, d) + '</span><span class="m-den">' + renderTexNodes_(g2.content, d) + '</span></span>';
+        continue;
+      }
+
+      // Square root: \sqrt[n]{body} or \sqrt{body}
+      if (cmd === 'sqrt') {
+        let idxHtml = '';
+        let k = i;
+        while (k < n && /\s/.test(src[k])) k++;
+        if (src[k] === '[') {
+          const endB = src.indexOf(']', k + 1);
+          if (endB > k) {
+            idxHtml = '<span class="m-rad-idx">' + renderTexNodes_(src.slice(k + 1, endB), d) + '</span>';
+            i = endB + 1;
+          }
+        }
+        const g = readTexGroup_(src, i);
+        i = g.next;
+        out += '<span class="m-sqrt">' + idxHtml + '<span class="m-rad-sym">√</span><span class="m-rad-body">' + renderTexNodes_(g.content, d) + '</span></span>';
+        continue;
+      }
+
+      // Environments: \begin{bmatrix/pmatrix/vmatrix/matrix/cases/aligned}...\end{...}
+      if (cmd === 'begin') {
+        const envG = readTexGroup_(src, i);
+        const env = envG.content.trim();
+        const endTok = '\\end{' + env + '}';
+        const endPos = src.indexOf(endTok, envG.next);
+        if (endPos >= 0) {
+          const inner = src.slice(envG.next, endPos).trim();
+          i = endPos + endTok.length;
+          if (/matrix$/.test(env)) {
+            const rows = inner.split(/\\\\/).map(function(r) { return r.trim(); }).filter(Boolean);
+            let cols = 1;
+            const cells = [];
+            rows.forEach(function(r) {
+              const parts = r.split('&');
+              if (parts.length > cols) cols = parts.length;
+              parts.forEach(function(c) { cells.push('<span>' + renderTexNodes_(c.trim(), d) + '</span>'); });
+            });
+            const cls = env === 'vmatrix' || env === 'Vmatrix' ? 'm-det' : (env === 'pmatrix' ? 'm-pmat' : 'm-mat');
+            out += '<span class="' + cls + '" style="grid-template-columns:repeat(' + cols + ',auto)">' + cells.join('') + '</span>';
+          } else {
+            const lines = inner.split(/\\\\/).map(function(r) { return renderTexNodes_(r.replace(/&/g, ' '), d); });
+            out += lines.join('<br>');
+          }
+          continue;
+        }
+      }
+
+      // Big operators with optional _{low}^{high}: \int, \oint, \sum, \prod, \lim
+      if (cmd === 'int' || cmd === 'oint' || cmd === 'sum' || cmd === 'prod' || cmd === 'lim') {
+        let sub = '', sup = '';
+        for (let pass = 0; pass < 2; pass++) {
+          let k = i;
+          while (k < n && /\s/.test(src[k])) k++;
+          if (src[k] === '_' && !sub) {
+            const g = readTexGroup_(src, k + 1);
+            sub = renderTexNodes_(g.content, d); i = g.next;
+          } else if (src[k] === '^' && !sup) {
+            const g = readTexGroup_(src, k + 1);
+            sup = renderTexNodes_(g.content, d); i = g.next;
+          }
+        }
+        if (cmd === 'int' || cmd === 'oint') {
+          const sym = cmd === 'oint' ? '∮' : '∫';
+          out += (sub || sup)
+            ? '<span class="m-int"><span class="m-int-sym">' + sym + '</span><span class="m-int-lim"><span>' + sup + '</span><span>' + sub + '</span></span></span>'
+            : '<span class="m-int-sym">' + sym + '</span>';
+        } else if (cmd === 'sum' || cmd === 'prod') {
+          const sym = cmd === 'prod' ? '∏' : '∑';
+          out += (sub || sup)
+            ? '<span class="m-sum"><span class="m-sum-top">' + sup + '</span><span class="m-sum-sym">' + sym + '</span><span class="m-sum-bot">' + sub + '</span></span>'
+            : '<span class="m-sum-sym">' + sym + '</span>';
+        } else {
+          out += sub
+            ? '<span class="m-lim"><span class="m-lim-w">lim</span><span class="m-lim-sub">' + sub + '</span></span>'
+            : '<span class="m-rm">lim</span>';
+        }
+        continue;
+      }
+
+      // Reaction arrows: \xrightarrow{lbl} or \xrightarrow[below]{above}
+      if (cmd === 'xrightarrow' || cmd === 'xleftarrow') {
+        let k = i;
+        while (k < n && /\s/.test(src[k])) k++;
+        if (src[k] === '[') { const eb = src.indexOf(']', k + 1); if (eb > k) i = eb + 1; }
+        const g = readTexGroup_(src, i);
+        i = g.next;
+        const arr = cmd === 'xleftarrow' ? '⟵' : '⟶';
+        out += '<span class="m-rxn"><span class="m-rxn-lbl">' + renderTexNodes_(g.content, d) + '</span><span class="m-rxn-arr">' + arr + '</span></span>';
+        continue;
+      }
+
+      // Accents & Vectors: \vec, \overrightarrow, \hat, \bar, \overline, \dot, \ddot
+      if (cmd === 'vec' || cmd === 'overrightarrow') {
+        const g = readTexGroup_(src, i); i = g.next;
+        out += '<span class="m-vec"><span class="m-vec-a">→</span><span>' + renderTexNodes_(g.content, d) + '</span></span>';
+        continue;
+      }
+      if (cmd === 'hat') {
+        const g = readTexGroup_(src, i); i = g.next;
+        out += renderTexNodes_(g.content, d) + '\u0302';
+        continue;
+      }
+      if (cmd === 'bar' || cmd === 'overline') {
+        const g = readTexGroup_(src, i); i = g.next;
+        out += '<span class="m-ovl">' + renderTexNodes_(g.content, d) + '</span>';
+        continue;
+      }
+      if (cmd === 'dot' || cmd === 'ddot') {
+        const g = readTexGroup_(src, i); i = g.next;
+        out += renderTexNodes_(g.content, d) + (cmd === 'ddot' ? '\u0308' : '\u0307');
+        continue;
+      }
+
+      // Text / Roman / Bold / Blackboard / Chemistry commands
+      if (cmd === 'text' || cmd === 'mathrm' || cmd === 'operatorname' || cmd === 'mbox') {
+        const g = readTexGroup_(src, i); i = g.next;
+        out += '<span class="m-rm">' + esc(g.content) + '</span>';
+        continue;
+      }
+      if (cmd === 'textbf' || cmd === 'mathbf' || cmd === 'boldsymbol') {
+        const g = readTexGroup_(src, i); i = g.next;
+        out += '<strong class="m-rm">' + renderTexNodes_(g.content, d) + '</strong>';
+        continue;
+      }
+      if (cmd === 'mathbb') {
+        const g = readTexGroup_(src, i); i = g.next;
+        const k = g.content.trim();
+        out += '<span class="m-rm">' + (SUBHA_TEX_BB_[k] || esc(k)) + '</span>';
+        continue;
+      }
+      if (cmd === 'ce') {
+        const g = readTexGroup_(src, i); i = g.next;
+        const chem = esc(g.content)
+          .replace(/->/g, ' → ')
+          .replace(/<=>/g, ' ⇌ ')
+          .replace(/\^([0-9]*[+\-])/g, '<sup class="m-sup">$1</sup>')
+          .replace(/([A-Za-z\)])(\d+)/g, '$1<sub class="m-sub">$2</sub>');
+        out += '<span class="m-chem">' + chem + '</span>';
+        continue;
+      }
+      if (cmd === 'binom') {
+        const g1 = readTexGroup_(src, i);
+        const g2 = readTexGroup_(src, g1.next);
+        i = g2.next;
+        out += '(<span class="m-frac" style="margin:0 1px"><span class="m-num" style="border-bottom:none">' + renderTexNodes_(g1.content, d) + '</span><span class="m-den">' + renderTexNodes_(g2.content, d) + '</span></span>)';
+        continue;
+      }
+
+      // Known symbols & standard trig/log functions
+      if (SUBHA_TEX_SYMS_[cmd]) { out += SUBHA_TEX_SYMS_[cmd]; continue; }
+      if (SUBHA_TEX_FUNCS_[cmd]) { out += '<span class="m-rm">' + cmd + '</span>'; continue; }
+      out += '<span class="m-rm">' + esc(cmd) + '</span>';
+      continue;
+    }
+
+    // Superscript ^
+    if (ch === '^') {
+      const g = readTexGroup_(src, i + 1);
+      i = g.next;
+      if (g.content.trim() === '\\circ' || g.content.trim() === 'circ') out += '°';
+      else out += '<sup class="m-sup">' + renderTexNodes_(g.content, d) + '</sup>';
+      continue;
+    }
+
+    // Subscript _
+    if (ch === '_') {
+      const g = readTexGroup_(src, i + 1);
+      i = g.next;
+      out += '<sub class="m-sub">' + renderTexNodes_(g.content, d) + '</sub>';
+      continue;
+    }
+
+    // Standalone grouping braces {...}
+    if (ch === '{') {
+      const g = readTexGroup_(src, i);
+      i = g.next;
+      out += renderTexNodes_(g.content, d);
+      continue;
+    }
+    if (ch === '}') { i++; continue; }
+
+    // Minus sign inside math -> true typographic minus (−)
+    if (ch === '-') { out += '−'; i++; continue; }
+
+    // Letters inside math: single Latin variable gets italic serif; multi-letter word stays upright
+    if (/[A-Za-z]/.test(ch)) {
+      let j = i + 1;
+      while (j < n && /[A-Za-z]/.test(src[j])) j++;
+      const word = src.slice(i, j);
+      i = j;
+      if (word.length === 1) out += '<span class="m-var">' + word + '</span>';
+      else if (word.length <= 3 && !/^(and|for|the|or|if|of|in|at|to|is|as|by|on|no|so|km|cm|mm|kg|gm|mg|Hz|Pa|eV|MeV|GeV|mol|sec|min|hr|sin|cos|tan|log|ln|exp|max|min|det|rad|deg|rms|net|tot|avg|sat|eq|eff|int|ext|max)$/i.test(word)) {
+        // e.g. ma^2, xy, dx -> italicize variable letters cleanly
+        out += '<span class="m-var">' + word + '</span>';
+      } else {
+        out += '<span class="m-rm">' + word + '</span>';
+      }
+      continue;
+    }
+
+    out += esc(ch);
+    i++;
+  }
+  return out;
+}
+
+function renderSubhaLatex_(rawExpr, isDisplay) {
+  const html = renderTexNodes_(String(rawExpr || '').trim(), 0);
+  return isDisplay
+    ? '<div class="m-blk">' + html + '</div>'
+    : '<span class="m-eq">' + html + '</span>';
+}
+
+function stripLatexForSpeech_(raw) {
+  let s = String(raw || '');
+  // Convert display & inline math blocks into clean spoken phrases
+  s = s.replace(/\\(?:d|t|c)?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '$1 over $2');
+  s = s.replace(/\\(?:d|t|c)?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, '$1 over $2');
+  s = s.replace(/\\sqrt(?:\[[^\]]*\])?\s*\{([^{}]+)\}/g, 'square root of $1');
+  s = s.replace(/\^\s*\{?\s*2\s*\}?/g, ' squared');
+  s = s.replace(/\^\s*\{?\s*3\s*\}?/g, ' cubed');
+  s = s.replace(/\^\s*\{([^{}]+)\}/g, ' to the power $1');
+  s = s.replace(/_\s*\{([^{}]+)\}/g, ' $1');
+  s = s.replace(/\\times\b/g, ' times ').replace(/\\cdot\b/g, ' dot ').replace(/\\pm\b/g, ' plus or minus ');
+  s = s.replace(/\\(alpha|beta|gamma|delta|theta|lambda|mu|nu|pi|rho|sigma|tau|phi|psi|omega|Delta|Omega|Sigma|Pi)\b/g, ' $1 ');
+  s = s.replace(/\\(text|mathrm|mathbf|textbf|mathbb|vec|hat|bar|overline|ce)\s*\{([^{}]+)\}/g, '$2');
+  s = s.replace(/\\(left|right|big|Big|displaystyle|quad|qquad|limits)\b/g, ' ');
+  s = s.replace(/\\([A-Za-z]+)/g, ' $1 ');
+  s = s.replace(/\$\$|\$|\\\(|\\\)|\\\[|\\\]|[{}]/g, ' ');
+  return s;
+}
+
+function fmtInlineMd_(str) {
+  let raw = String(str || '');
+  const mToks = [];
+  const putM = function(h) { const id = mToks.length; mToks.push(h); return '\uE002' + id + '\uE003'; };
+
+  // 1. Protect inline display $$...$$ and \[...\]
+  raw = raw.replace(/\$\$([\s\S]+?)\$\$/g, function(_, ex) { return putM(renderSubhaLatex_(ex, true)); });
+  raw = raw.replace(/\\\[([\s\S]+?)\\\]/g, function(_, ex) { return putM(renderSubhaLatex_(ex, true)); });
+  // 2. Protect inline \(...\)
+  raw = raw.replace(/\\\(([\s\S]+?)\\\)/g, function(_, ex) { return putM(renderSubhaLatex_(ex, false)); });
+  // 3. Protect inline $...$ (guard against currency like "$50 and $100" by requiring no leading space after opening $ and no trailing space before closing $, unless it has LaTeX commands/symbols)
+  raw = raw.replace(/(^|[^\\])\$([^\$\n]+?)\$/g, function(m, pre, ex) {
+    if (/^\s|\s$/.test(ex)) return m;
+    // Avoid matching currency spans like "$50 to $100" (digits + English words + no math operators)
+    if (/^\d[\d,\.]*\s+[a-z]{2,}/i.test(ex.trim()) && !/[\\^_=+\-*/<>]/.test(ex)) return m;
+    return pre + putM(renderSubhaLatex_(ex, false));
+  });
+  // 4. Also catch bare LaTeX commands outside $...$ (e.g. \frac{3}{2} or \sqrt{2} if model omitted $)
+  raw = raw.replace(/(\\(?:d|t|c)?frac\{[^{}]+\}\{[^{}]+\}|\\sqrt\{[^{}]+\})/g, function(m) {
+    return putM(renderSubhaLatex_(m, false));
+  });
+
+  let s = esc(raw);
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^\*])\*([^\*\n]+?)\*(?!\*)/g, '$1<em>$2</em>');
+  s = s.replace(/`([^`]+)`/g, '<code class="mono" style="color:var(--accent)">$1</code>');
+
+  // 5. Restore protected LaTeX HTML tokens
+  s = s.replace(/\uE002(\d+)\uE003/g, function(_, idx) { return mToks[Number(idx)] || ''; });
+  return s;
+}
+window.__WB_FMT_AI_MD__ = fmtInlineMd_;
+function formatSubhaRichHtml_(text) {
+  const rawLines = String(text || '').split(/\r?\n/);
+  const out = [];
+  let listBuf = [];
+  let tblBuf = [];
+  let mathBuf = null;
+  let mathEndRe = null;
+
+  const flushList = () => {
+    if (!listBuf.length) return;
+    out.push('<ul class="ai-rich-list">' + listBuf.map(li => '<li class="ai-rich-li">' + fmtInlineMd_(li) + '</li>').join('') + '</ul>');
+    listBuf = [];
+  };
+  const flushTable = () => {
+    if (!tblBuf.length) return;
+    const rows = tblBuf
+      .map(r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim()))
+      .filter(cells => !cells.every(c => /^:?-{2,}:?$/.test(c)));
+    if (rows.length >= 2) {
+      const hdr = '<thead><tr>' + rows[0].map(c => '<th>' + fmtInlineMd_(c) + '</th>').join('') + '</tr></thead>';
+      const body = '<tbody>' + rows.slice(1).map(r => '<tr>' + r.map(c => '<td>' + fmtInlineMd_(c) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+      out.push('<div class="ai-rich-tbl-wrap"><table class="ai-rich-tbl">' + hdr + body + '</table></div>');
+    } else {
+      tblBuf.forEach(r => out.push('<p class="ai-rich-p">' + fmtInlineMd_(r) + '</p>'));
+    }
+    tblBuf = [];
+  };
+
+  rawLines.forEach(raw => {
+    const ln = raw.trim();
+
+    // Multi-line display math block accumulation ($$ ... $$ or \[ ... \])
+    if (mathBuf !== null) {
+      if (mathEndRe.test(ln)) {
+        const tail = ln.replace(mathEndRe, '').trim();
+        if (tail) mathBuf.push(tail);
+        out.push(renderSubhaLatex_(mathBuf.join('\n'), true));
+        mathBuf = null; mathEndRe = null;
+      } else {
+        mathBuf.push(ln);
+      }
+      return;
+    }
+
+    if (!ln) { flushList(); flushTable(); return; }
+
+    // Standalone single-line display equation: $$...$$ or \[...\]
+    if (/^\$\$[\s\S]+\$\$$/.test(ln)) {
+      flushList(); flushTable();
+      out.push(renderSubhaLatex_(ln.slice(2, -2), true));
+      return;
+    }
+    if (/^\\\[[\s\S]+\\\]$/.test(ln)) {
+      flushList(); flushTable();
+      out.push(renderSubhaLatex_(ln.slice(2, -2), true));
+      return;
+    }
+    // Start of multi-line display equation
+    if (ln === '$$' || (ln.indexOf('$$') === 0 && ln.indexOf('$$', 2) < 0)) {
+      flushList(); flushTable();
+      mathBuf = ln.length > 2 ? [ln.slice(2).trim()] : [];
+      mathEndRe = /\$\$$/;
+      return;
+    }
+    if (ln === '\\[' || (ln.indexOf('\\[') === 0 && ln.indexOf('\\]') < 0)) {
+      flushList(); flushTable();
+      mathBuf = ln.length > 2 ? [ln.slice(2).trim()] : [];
+      mathEndRe = /\\\]$/;
+      return;
+    }
+
+    if (/^\|.+\|$/.test(ln)) {
+      flushList();
+      tblBuf.push(ln);
+      return;
+    }
+    flushTable();
+    if (/^#{1,4}\s+/.test(ln)) {
+      flushList();
+      out.push('<div class="ai-rich-h">' + fmtInlineMd_(ln.replace(/^#{1,4}\s+/, '')) + '</div>');
+    } else if (/^(?:•|-|\*|\d+[\.\)])\s+/.test(ln)) {
+      listBuf.push(ln.replace(/^(?:•|-|\*|\d+[\.\)])\s+/, ''));
+    } else if (/^note\s*:/i.test(ln)) {
+      flushList();
+      out.push('<div class="ai-rich-note">' + fmtInlineMd_(ln) + '</div>');
+    } else {
+      flushList();
+      out.push('<p class="ai-rich-p">' + fmtInlineMd_(ln) + '</p>');
+    }
+  });
+  if (mathBuf !== null && mathBuf.length) {
+    out.push(renderSubhaLatex_(mathBuf.join('\n'), true));
+  }
+  flushList();
+  flushTable();
+  return '<div class="ai-rich">' + out.join('') + '</div>';
+}
+
   function renderChatFeedHtml() {
     if (!S.chatMsgs.length) return '<div class="chat-b a">নমস্কার! আমি SUBHA AI। আপনার রোল নম্বর, কাট-অফ, স্কুল চয়েস বা ইন্টারভিউ প্রশ্ন সম্পর্কে যেকোনো কিছু জিজ্ঞাসা করুন — আমি আসল মানুষের কণ্ঠে (Studio Neural Voice) উত্তর শুনিয়ে দেব!</div>';
     return S.chatMsgs.map((m, idx) => {
@@ -4829,7 +5329,8 @@ html[data-theme="light"] .spq-ai-btn,body.light-theme .spq-ai-btn{color:#6d28d9;
       const acts = (m.text && m.text.indexOf('⏳') !== 0 && m.text.indexOf('⚠️') !== 0)
         ? '<div class="chat-b-acts"><button class="btn btn-sm ' + (isSpk ? 'btn-amb' : '') + '" style="min-height:28px;padding:2px 9px;font-size:11px" onclick="APP.speakAiMsg(' + idx + ')">' + (isSpk ? '⏹ Stop Voice' : '🔊 Listen (Human Voice)') + '</button></div>'
         : '';
-      return '<div class="chat-b a">' + esc(m.text) + acts + '</div>';
+      const bodyH = (m.text && (m.text.indexOf('⏳') === 0 || m.text.indexOf('⚠️') === 0)) ? esc(m.text) : formatSubhaRichHtml_(m.text);
+      return '<div class="chat-b a">' + bodyH + acts + '</div>';
     }).join('');
   }
 
@@ -8664,7 +9165,9 @@ window.WB_GATEWAY = (function() {
       return null;
     },
     getPanelRows: function() { return Array.isArray(S.panelRows) ? S.panelRows : []; },
-    askAi: function(prompt) { openAiSheet(prompt); }
+    askAi: function(prompt) { openAiSheet(prompt); },
+    getAiAuth: function() { return { adminPass: S.adminPass || '', aiPass: S.aiPass || '', deviceId: S.devId || 'mob' }; },
+    openProPass: function() { openProPassSheet('buy'); }
   };
 
   window.APP = {
@@ -10450,6 +10953,133 @@ window.SLST_PYQ_HUB = (function() {
   const IDB_KEY = 'master_2025_20p_1181q_21d';
   const LET_EN = ['A', 'B', 'C', 'D'];
   const LET_BN = ['ক', 'খ', 'গ', 'ঘ'];
+  const LS_SIM = 'slst2025_sim_qs_v1';
+  const SIM_CACHE = (function() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_SIM) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (e) { return {}; }
+  })();
+  const SIM_UI = {}; // { [qid]: { open, loading, err, trialExhausted, picks:{}, revealAll } }
+
+  function saveSimCache_() {
+    try {
+      const keys = Object.keys(SIM_CACHE);
+      if (keys.length > 60) {
+        keys.sort(function(a, b) { return (SIM_CACHE[a].ts || 0) - (SIM_CACHE[b].ts || 0); });
+        keys.slice(0, keys.length - 60).forEach(function(k) { delete SIM_CACHE[k]; });
+      }
+      localStorage.setItem(LS_SIM, JSON.stringify(SIM_CACHE));
+    } catch (e) {}
+  }
+
+  function getAiAuth_() {
+    if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.getAiAuth === 'function') {
+      return window.__WB_MOB_PYQ_BRIDGE__.getAiAuth();
+    }
+    return {
+      adminPass: (typeof adminPass !== 'undefined' && adminPass) ? adminPass : '',
+      aiPass: (typeof activeAiPassCode !== 'undefined' && activeAiPassCode) ? activeAiPassCode : '',
+      deviceId: (typeof getOrCreateDeviceId_ === 'function') ? getOrCreateDeviceId_() : 'web'
+    };
+  }
+
+  function fmtSimText_(txt, paperId) {
+    const s = String(txt == null ? '' : txt);
+    if (!s) return '';
+    if (typeof window.__WB_FMT_AI_MD__ === 'function' && /(\$|\\\(|\\\[|\\frac|\\dfrac|\\sqrt|\\int|\\sum|\\lim|\\vec|\\hat|\\ce|\\theta|\\alpha|\\beta|\\pi|\\times|\\cdot)/.test(s)) {
+      return window.__WB_FMT_AI_MD__(s);
+    }
+    return fmtMath_(s, paperId);
+  }
+
+  function renderSimDrawerHtml_(q) {
+    const st = SIM_UI[q.id];
+    if (!st || !st.open) return '';
+    const cached = SIM_CACHE[q.id];
+
+    let inner = '';
+    if (st.loading) {
+      inner = '<div class="spq-sim-load"><span class="spq-sim-spin"></span><div><div>Generating 2 WBSSC-standard bilingual practice questions on this concept…</div><div style="font-size:11px;color:var(--muted,#94a3b8);margin-top:2px">Same formula/trap · Proper textbook equations · Saved offline once ready</div></div></div>';
+    } else if (st.err) {
+      inner = '<div style="padding:8px 10px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);font-size:12px;line-height:1.48">' +
+        '<div style="font-weight:800;color:#fb7185;margin-bottom:6px">' + esc_(st.err) + '</div>' +
+        '<div class="spq-btn-grp">' +
+        (st.trialExhausted
+          ? '<button type="button" class="spq-btn amb active" onclick="SLST_PYQ_HUB.openProPassFromSim()">🔓 Unlock Pro Pass</button>'
+          : '<button type="button" class="spq-btn active" onclick="SLST_PYQ_HUB.fetchSimilarQs(\'' + esc_(q.id) + '\',false)">↻ Retry</button>') +
+        '<button type="button" class="spq-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'similar\')">💬 Open in SUBHA AI Chat</button>' +
+        '</div></div>';
+    } else if (cached && Array.isArray(cached.items) && cached.items.length) {
+      inner = cached.items.map(function(sq, si) {
+        const picked = st.picks ? st.picks[si] : undefined;
+        const showA = Boolean(st.revealAll || picked !== undefined);
+        const same = sq.qEn === sq.qBn;
+        let qStem = '';
+        if (ST.lang === 'en' || same) {
+          qStem = '<div class="spq-q-en" style="font-size:13.4px">' + fmtSimText_(ST.lang === 'bn' ? sq.qBn : sq.qEn, q.paperId) + '</div>';
+        } else if (ST.lang === 'bn') {
+          qStem = '<div class="spq-q-en" style="font-size:13.4px">' + fmtSimText_(sq.qBn, q.paperId) + '</div>';
+        } else {
+          qStem = '<div class="spq-q-en" style="font-size:13.4px">' + fmtSimText_(sq.qEn, q.paperId) + '</div>' +
+            '<div class="spq-q-bn" style="font-size:12.8px;margin-bottom:7px">' + fmtSimText_(sq.qBn, q.paperId) + '</div>';
+        }
+
+        const optsH = [0, 1, 2, 3].map(function(oi) {
+          let cls = 'spq-opt';
+          if (showA) {
+            if (oi === sq.correctIndex) cls += ' is-right';
+            else if (picked === oi && picked !== sq.correctIndex) cls += ' is-wrong';
+          }
+          const oE = (sq.optionsEn && sq.optionsEn[oi]) || '';
+          const oB = (sq.optionsBn && sq.optionsBn[oi]) || oE;
+          const oTxt = ST.lang === 'bn'
+            ? fmtSimText_(oB, q.paperId)
+            : (ST.lang === 'en' || oE === oB
+              ? fmtSimText_(oE, q.paperId)
+              : (fmtSimText_(oE, q.paperId) + ' <span style="opacity:0.74">/ ' + fmtSimText_(oB, q.paperId) + '</span>'));
+          const lt = ST.lang === 'bn' ? LET_BN[oi] : LET_EN[oi];
+          return '<button type="button" class="' + cls + '" style="padding:7.5px 10px;font-size:12.2px" onclick="SLST_PYQ_HUB.pickSimOpt(\'' + esc_(q.id) + '\',' + si + ',' + oi + ')"><span class="spq-let">' + lt + '</span><span>' + oTxt + '</span></button>';
+        }).join('');
+
+        const ansLet = (ST.lang === 'bn' ? LET_BN : LET_EN)[sq.correctIndex] || 'A';
+        const ansVal = ST.lang === 'bn'
+          ? ((sq.optionsBn && sq.optionsBn[sq.correctIndex]) || '')
+          : ((sq.optionsEn && sq.optionsEn[sq.correctIndex]) || '');
+        const expTxt = ST.lang === 'bn'
+          ? fmtSimText_(sq.expBn || sq.expEn, q.paperId)
+          : (ST.lang === 'en' || sq.expEn === sq.expBn
+            ? fmtSimText_(sq.expEn, q.paperId)
+            : (fmtSimText_(sq.expEn, q.paperId) + (sq.expBn ? ('<div style="margin-top:4px;opacity:0.92">' + fmtSimText_(sq.expBn, q.paperId) + '</div>') : '')));
+
+        const solH = showA
+          ? '<div class="spq-exp" style="margin-top:8px;font-size:12px"><strong>✅ Answer: (' + ansLet + ') ' + fmtSimText_(ansVal, q.paperId) + '</strong>' +
+            (expTxt ? '<div style="margin-top:4px">' + expTxt + '</div>' : '') + '</div>'
+          : '';
+
+        return '<div class="spq-sim-item">' +
+          '<span class="spq-sim-badge">✨ Similar Practice #' + (si + 1) + ' · Same Concept as Q' + q.qNo + '</span>' +
+          qStem + '<div class="spq-opts">' + optsH + '</div>' + solH +
+          '</div>';
+      }).join('') +
+      '<div class="spq-sim-foot">' +
+      '<span>⚡ Saved locally on this device · Tap any option above to test yourself</span>' +
+      '<button type="button" class="spq-btn" style="padding:3px 8px;font-size:10.8px" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'similar\')">💬 Discuss in SUBHA AI</button>' +
+      '</div>';
+    }
+
+    return '<div class="spq-sim-drawer">' +
+      '<div class="spq-sim-head">' +
+      '<div class="spq-sim-title"><span>✨ 2 Similar Practice Qs (Below Q' + q.qNo + ')</span>' +
+      (cached && !st.loading ? '<span class="spq-tag spq-tag-pg" style="font-size:9.8px">' + (cached.cached ? '⚡ Shared Cache' : '🤖 SUBHA AI') + '</span>' : '') +
+      '</div>' +
+      '<div class="spq-btn-grp">' +
+      (cached && !st.loading ? '<button type="button" class="spq-btn" style="padding:3.5px 8px;font-size:10.8px" onclick="SLST_PYQ_HUB.toggleSimReveal(\'' + esc_(q.id) + '\')">' + (st.revealAll ? '🙈 Hide Ans' : '👁️ Show Ans') + '</button>' : '') +
+      (!st.loading ? '<button type="button" class="spq-btn vio active" style="padding:3.5px 8px;font-size:10.8px" onclick="SLST_PYQ_HUB.fetchSimilarQs(\'' + esc_(q.id) + '\',true)">↻ Fresh 2 Qs</button>' : '') +
+      '<button type="button" class="spq-btn" style="padding:3.5px 8px;font-size:10.8px" onclick="SLST_PYQ_HUB.closeSimDrawer(\'' + esc_(q.id) + '\')">✕ Hide</button>' +
+      '</div></div>' + inner + '</div>';
+  }
+
 
   // Curated allied practice papers for cross-subject & cross-level reinforcement
   const ALLIED_MAP = {
@@ -11468,8 +12098,10 @@ window.SLST_PYQ_HUB = (function() {
       (q.explanation ? '<div style="margin-top:4px;opacity:0.96"><strong>🔎 Solution &amp; Concept Note:</strong> ' + fmtMath_(q.explanation, q.paperId) + '</div>' : '') +
       '<div class="spq-act-row">' +
       '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'explain\')">🤖 Ask SUBHA AI: Explain in বাংলা</button>' +
-      '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.askSubhaAi(\'' + esc_(q.id) + '\',\'similar\')">✨ 2 Similar Practice Qs</button>' +
-      '</div></div>'
+      '<button type="button" class="spq-ai-btn" onclick="SLST_PYQ_HUB.toggleSimilarQs(\'' + esc_(q.id) + '\')">' +
+      ((SIM_UI[q.id] && SIM_UI[q.id].open) ? '▾ Hide Similar Practice Qs' : (SIM_CACHE[q.id] ? '✨ 2 Similar Practice Qs (Saved)' : '✨ 2 Similar Practice Qs')) +
+      '</button>' +
+      '</div></div>' + renderSimDrawerHtml_(q)
     ) : '';
 
     return '<article class="spq-card">' +
@@ -12124,6 +12756,105 @@ window.SLST_PYQ_HUB = (function() {
       PROG.history = [];
       saveProg_();
       render_();
+    },
+    toggleSimilarQs: function(qid) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      if (!SIM_UI[qid]) SIM_UI[qid] = { open: false, loading: false, err: '', trialExhausted: false, picks: {}, revealAll: false };
+      if (SIM_UI[qid].open && !SIM_UI[qid].loading) {
+        SIM_UI[qid].open = false;
+        render_();
+        return;
+      }
+      SIM_UI[qid].open = true;
+      SIM_UI[qid].err = '';
+      if (SIM_CACHE[qid] && Array.isArray(SIM_CACHE[qid].items) && SIM_CACHE[qid].items.length) {
+        render_();
+        return;
+      }
+      this.fetchSimilarQs(qid, false);
+    },
+    closeSimDrawer: function(qid) {
+      if (SIM_UI[qid]) SIM_UI[qid].open = false;
+      render_();
+    },
+    toggleSimReveal: function(qid) {
+      if (!SIM_UI[qid]) return;
+      SIM_UI[qid].revealAll = !SIM_UI[qid].revealAll;
+      render_();
+    },
+    pickSimOpt: function(qid, simIdx, optIdx) {
+      if (!SIM_UI[qid]) SIM_UI[qid] = { open: true, loading: false, err: '', trialExhausted: false, picks: {}, revealAll: false };
+      if (!SIM_UI[qid].picks) SIM_UI[qid].picks = {};
+      SIM_UI[qid].picks[simIdx] = optIdx;
+      touchStreak_();
+      saveProg_();
+      render_();
+    },
+    openProPassFromSim: function() {
+      if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.openProPass === 'function') {
+        window.__WB_MOB_PYQ_BRIDGE__.openProPass();
+      } else if (typeof openAiPassModal === 'function') {
+        openAiPassModal('buy');
+      } else {
+        notify_('Open Pro Pass from the top bar to unlock unlimited SUBHA AI!');
+      }
+    },
+    fetchSimilarQs: function(qid, forceFresh) {
+      const q = Q_MAP.get(qid);
+      if (!q) return;
+      if (!SIM_UI[qid]) SIM_UI[qid] = { open: true, loading: false, err: '', trialExhausted: false, picks: {}, revealAll: false };
+      SIM_UI[qid].open = true;
+      SIM_UI[qid].loading = true;
+      SIM_UI[qid].err = '';
+      SIM_UI[qid].trialExhausted = false;
+      SIM_UI[qid].picks = {};
+      SIM_UI[qid].revealAll = false;
+      render_();
+
+      const auth = getAiAuth_();
+      const req = {
+        qid: q.id,
+        level: q.level,
+        subject: q.subject,
+        topic: q.topic,
+        question: q.question,
+        correctAnswer: q.correctAnswer,
+        forceFresh: Boolean(forceFresh),
+        adminPass: auth.adminPass,
+        aiPass: auth.aiPass,
+        deviceId: auth.deviceId
+      };
+
+      const done = function(res) {
+        SIM_UI[qid].loading = false;
+        if (res && res.ok && Array.isArray(res.items) && res.items.length) {
+          SIM_CACHE[qid] = { items: res.items, cached: Boolean(res.cached), model: res.model || 'Gemini', ts: Date.now() };
+          saveSimCache_();
+          render_();
+        } else {
+          SIM_UI[qid].err = (res && res.error) ? res.error : 'Could not generate 2 similar questions right now. Please retry.';
+          SIM_UI[qid].trialExhausted = Boolean(res && res.trialExhausted);
+          render_();
+        }
+      };
+      const fail = function(err) {
+        SIM_UI[qid].loading = false;
+        SIM_UI[qid].err = String(err && err.message ? err.message : (err || 'Network error calling SUBHA AI. Please retry.'));
+        render_();
+      };
+
+      try {
+        if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.withSuccessHandler(done).withFailureHandler(fail).generateSlstSimilarQs(req);
+        } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+          window.__WB_MOB_RPC__('generateSlstSimilarQs', [req]).then(done).catch(fail);
+        } else {
+          fail('Live server connection required to generate fresh similar questions. Connect to internet or open in SUBHA AI.');
+        }
+      } catch (syncErr) {
+        fail('Server function generateSlstSimilarQs not deployed yet. Replace Code.gs & deploy New Version.');
+      }
     },
     askSubhaAi: function(qid, intent) {
       const q = Q_MAP.get(qid);
