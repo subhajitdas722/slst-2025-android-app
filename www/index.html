@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.5.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.5.1</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -677,7 +677,7 @@ html[data-theme="light"] .gw-hero{background:radial-gradient(ellipse 80% 70% at 
 .spq-btn.amb.active{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;border-color:transparent}
 .spq-btn.vio.active{background:linear-gradient(135deg,#7c3aed,#6366f1);color:#fff;border-color:transparent}
 .spq-btn.rose.active{background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;border-color:transparent}
-.spq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+.spq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;align-items:end}
 .spq-fld label{display:block;font-size:10.5px;font-weight:800;color:var(--muted,#94a3b8);margin-bottom:3px;text-transform:uppercase;letter-spacing:0.3px}
 .spq-fld select,.spq-fld input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--border,rgba(148,163,184,0.25));background:var(--surface-2,var(--card2,#16223d));color:var(--text,#f1f5f9);font-size:12.5px;font-family:inherit}
 .spq-chip-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border,rgba(148,163,184,0.16))}
@@ -866,7 +866,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.5.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.5.1 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2135,7 +2135,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
         '</div>' +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.5.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.5.1 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2345,7 +2345,7 @@ html[data-theme="light"] .spq-tag-ai,body.light-theme .spq-tag-ai{background:#ed
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.5.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.5.1</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -11827,7 +11827,7 @@ window.SLST_PYQ_HUB = (function() {
       '<div style="font-weight:800;color:#fb7185;margin-bottom:6px">⚠️ ' + esc_(AI_GEN.err) + '</div>' +
       '<div class="spq-btn-grp">' +
       (AI_GEN.trialExhausted ? '<button type="button" class="spq-btn amb active" onclick="SLST_PYQ_HUB.openProPassFromSim()">🔓 Unlock Pro Pass</button>' : '') +
-      (AI_GEN.activePaperId && AI_GEN.genCount < AI_GEN.totalQs ? '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.resumeAiPaperGen()">▶ Resume Remaining Batches</button>' : '') +
+      '<button type="button" class="spq-btn em-solid" onclick="SLST_PYQ_HUB.resumeAiPaperGen()">' + (AI_GEN.activePaperId ? '▶ Resume Remaining Batches' : '↻ Retry Batch 1') + '</button>' +
       '</div></div>'
     ) : '';
 
@@ -11868,7 +11868,7 @@ window.SLST_PYQ_HUB = (function() {
       '<div class="spq-gen-hero">' +
       '<div style="font-size:10.5px;font-weight:900;color:#a78bfa;letter-spacing:0.5px;text-transform:uppercase">🤖 AI FULL QUESTION PAPER BUILDER · PERMANENT GOOGLE SHEETS DATABASE</div>' +
       '<div style="font-size:15.5px;font-weight:900;margin:3px 0">Generate Full WBSSC SLST Papers (Up to 60 Qs + Crisp Picture-Based SVG Diagrams)</div>' +
-      '<div style="font-size:11.8px;color:var(--muted,#94a3b8);line-height:1.45">Supports ALL <strong>33 XI–XII (PG)</strong> &amp; <strong>11 IX–X (GRAD)</strong> subjects (including missing 2025 subjects like Economics, Commerce, Computer Science &amp; Psychology). Generates in fast 15-Q batches with proper LaTeX equations &amp; inline diagrams, and <strong>saves permanently in your database</strong> for every future candidate!</div>' +
+      '<div style="font-size:11.8px;color:var(--muted,#94a3b8);line-height:1.45">Supports ALL <strong>33 XI–XII (PG)</strong> &amp; <strong>11 IX–X (GRAD)</strong> subjects (including missing 2025 subjects like Economics, Commerce, Computer Science &amp; Psychology). Generates in ultra-reliable 10-Q Structured-JSON batches with proper LaTeX equations &amp; inline diagrams, and <strong>saves permanently in your database</strong> for every future candidate!</div>' +
       '</div>' +
       '<div class="spq-grid">' +
       '<div class="spq-fld"><label>Exam Level</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'level\',this.value)">' +
@@ -11877,13 +11877,13 @@ window.SLST_PYQ_HUB = (function() {
       '</select></div>' +
       '<div class="spq-fld"><label>Subject (All 44 Official Subjects)</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'subject\',this.value)">' + subjOpts + '</select></div>' +
       '<div class="spq-fld"><label>Question Paper Length</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'totalQs\',this.value)">' +
-      '<option value="60" ' + (AI_GEN.totalQs === 60 ? 'selected' : '') + '>Full Official Paper — 60 Qs (4×15 Batches · 90m)</option>' +
-      '<option value="30" ' + (AI_GEN.totalQs === 30 ? 'selected' : '') + '>Half Mock Paper — 30 Qs (2×15 Batches · 45m)</option>' +
-      '<option value="15" ' + (AI_GEN.totalQs === 15 ? 'selected' : '') + '>Quick Practice Set — 15 Qs (1 Batch · 22m)</option>' +
+      '<option value="60" ' + (AI_GEN.totalQs === 60 ? 'selected' : '') + '>Full Official Paper — 60 Qs (6×10 Batches · 90m)</option>' +
+      '<option value="30" ' + (AI_GEN.totalQs === 30 ? 'selected' : '') + '>Half Mock Paper — 30 Qs (3×10 Batches · 45m)</option>' +
+      '<option value="10" ' + (AI_GEN.totalQs === 10 ? 'selected' : '') + '>Quick Practice Set — 10 Qs (1 Fast Batch · 15m)</option>' +
       '</select></div>' +
       '<div class="spq-fld"><label>Picture / Diagram Questions</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'diagMode\',this.value)">' +
-      '<option value="auto" ' + (AI_GEN.diagMode === 'auto' ? 'selected' : '') + '>📐 Standard (2 Diagrams / 15 Qs → 8 in Full 60-Q)</option>' +
-      '<option value="high" ' + (AI_GEN.diagMode === 'high' ? 'selected' : '') + '>📐 High Visual (3 Diagrams / 15 Qs → 12 in Full 60-Q)</option>' +
+      '<option value="auto" ' + (AI_GEN.diagMode === 'auto' ? 'selected' : '') + '>📐 Standard (1 Diagram / 10 Qs → 6 in Full 60-Q)</option>' +
+      '<option value="high" ' + (AI_GEN.diagMode === 'high' ? 'selected' : '') + '>📐 High Visual (2 Diagrams / 10 Qs → 12 in Full 60-Q)</option>' +
       '<option value="none" ' + (AI_GEN.diagMode === 'none' ? 'selected' : '') + '>Text &amp; Equations Only (0 Diagrams)</option>' +
       '</select></div>' +
       '<div class="spq-fld"><label>Difficulty Standard</label><select ' + (AI_GEN.running ? 'disabled' : '') + ' onchange="SLST_PYQ_HUB.setAiGen(\'difficulty\',this.value)">' +
@@ -12030,7 +12030,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.5.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.5.1 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -12045,7 +12045,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.5.0 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.5.1 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
@@ -13041,7 +13041,7 @@ window.SLST_PYQ_HUB = (function() {
     startAiPaperGen: function() {
       if (AI_GEN.running) return;
       const total = Number(AI_GEN.totalQs) || 60;
-      AI_GEN.totalBatches = Math.ceil(total / 15);
+      AI_GEN.totalBatches = Math.ceil(total / 10);
       AI_GEN.curBatch = 0;
       AI_GEN.genCount = 0;
       AI_GEN.genDiagCount = 0;
@@ -13062,7 +13062,7 @@ window.SLST_PYQ_HUB = (function() {
       this._runNextAiBatch();
     },
     _runNextAiBatch: function() {
-      if (AI_GEN.stopReq || AI_GEN.curBatch >= AI_GEN.totalBatches) {
+      if (AI_GEN.stopReq || AI_GEN.genCount >= AI_GEN.totalQs || AI_GEN.curBatch >= AI_GEN.totalBatches) {
         AI_GEN.running = false;
         if (AI_GEN.activePaperId && AI_GEN.genCount > 0) {
           AI_GEN.lastBuiltPaperId = AI_GEN.activePaperId;
@@ -13076,8 +13076,8 @@ window.SLST_PYQ_HUB = (function() {
 
       const nextB = AI_GEN.curBatch + 1;
       const rem = AI_GEN.totalQs - AI_GEN.genCount;
-      const bSize = Math.min(15, Math.max(5, rem));
-      const diagPerBatch = AI_GEN.diagMode === 'none' ? 0 : (AI_GEN.diagMode === 'high' ? 3 : 2);
+      const bSize = Math.min(10, Math.max(5, rem));
+      const diagPerBatch = AI_GEN.diagMode === 'none' ? 0 : (AI_GEN.diagMode === 'high' ? 2 : 1);
       const info = getAiSubjInfo_(AI_GEN.level, AI_GEN.subject);
       const auth = getAiAuth_();
 
