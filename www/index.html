@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.6.2</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.8.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -909,6 +909,69 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
 .spq-pod-box{padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(124,58,237,0.14));border:1.4px solid rgba(245,158,11,0.45);margin-bottom:10px}
 .spq-voice-bar{padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(244,63,94,0.18),rgba(124,58,237,0.16));border:1.4px solid rgba(244,63,94,0.45);margin-bottom:9px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
 
+
+/* === v12.7.0 / v13.7.0 EXECUTIVE INTELLIGENCE DASHBOARD (USER COCKPIT + ADMIN OS) === */
+.dash-bento{border-radius:20px;padding:15px 16px;margin-bottom:14px;border:1.5px solid rgba(56,189,248,0.42);
+  background:radial-gradient(ellipse 85% 65% at 10% 0%,rgba(56,189,248,0.16),transparent 62%),
+             radial-gradient(ellipse 75% 65% at 95% 100%,rgba(124,58,237,0.16),transparent 60%),
+             var(--card,var(--surface-solid,#0f172a));
+  box-shadow:0 16px 38px -16px rgba(2,6,23,0.6)}
+html[data-theme="light"] .dash-bento,body.light-theme .dash-bento{
+  background:radial-gradient(ellipse 85% 65% at 10% 0%,rgba(14,165,233,0.1),transparent 62%),
+             radial-gradient(ellipse 75% 65% at 95% 100%,rgba(99,102,241,0.08),transparent 60%),#ffffff}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.dash-ring-wrap{display:flex;align-items:center;gap:12px}
+.dash-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin-bottom:11px}
+.dash-kpi{padding:10px 9px;border-radius:13px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.2));text-align:center}
+.dash-kpi .dv{font-size:18px;font-weight:900;line-height:1.15}
+.dash-kpi .dk{font-size:9.8px;font-weight:800;color:var(--muted,#94a3b8);text-transform:uppercase;margin-top:2px;letter-spacing:0.3px}
+.dash-cols{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+@media(min-width:780px){.dash-cols{grid-template-columns:1.3fr 0.7fr}}
+.dash-box{padding:11px 12px;border-radius:14px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.18))}
+.dash-nba{display:flex;flex-direction:column;gap:7px;margin-top:7px}
+.dash-nba-btn{width:100%;text-align:left;padding:9px 11px;border-radius:11px;border:1.3px solid var(--border,rgba(148,163,184,0.22));background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:inherit;transition:0.15s}
+.dash-nba-btn:hover{border-color:#38bdf8;transform:translateY(-1px)}
+.dash-nba-btn.p-high{border-left:4px solid #f43f5e}
+.dash-nba-btn.p-med{border-left:4px solid #f59e0b}
+.dash-nba-btn.p-go{border-left:4px solid #10b981}
+.dash-cd-rail{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none;margin-top:8px}
+.dash-cd-rail::-webkit-scrollbar{display:none}
+.dash-cd-pill{flex-shrink:0;padding:5.5px 10px;border-radius:999px;font-size:10.8px;font-weight:800;border:1.2px solid var(--border,rgba(148,163,184,0.25));background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);cursor:pointer;white-space:nowrap}
+.dash-cd-pill.is-urg{border-color:rgba(244,63,94,0.65);background:rgba(244,63,94,0.16);color:#fda4af}
+html[data-theme="light"] .dash-cd-pill.is-urg{color:#be123c}
+.dash-dock{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border,rgba(148,163,184,0.22))}
+
+.adm-exec-nav{position:sticky;top:-12px;z-index:35;display:flex;flex-wrap:wrap;gap:6px;padding:9px 10px;margin:-4px 0 12px;border-radius:14px;background:rgba(15,23,42,0.92);backdrop-filter:blur(12px);border:1.3px solid rgba(56,189,248,0.42)}
+html[data-theme="light"] .adm-exec-nav{background:rgba(255,255,255,0.95);border-color:#93c5fd}
+.adm-tab-btn{border:1px solid var(--border,rgba(148,163,184,0.25));background:var(--surface-2,var(--card2,rgba(255,255,255,0.05)));color:var(--text,#f1f5f9);padding:6.5px 11px;border-radius:10px;font-size:11.6px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;transition:0.14s}
+.adm-tab-btn.active{background:linear-gradient(135deg,#0284c7,#6366f1);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(2,132,199,0.35)}
+.adm-tab-badge{padding:1px 6px;border-radius:999px;font-size:9.8px;font-weight:900;background:#e11d48;color:#fff}
+.adm-exec-hide{display:none!important}
+.adm-alert-strip{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.adm-alert-it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 11px;border-radius:11px;font-size:11.8px;font-weight:700;cursor:pointer;border:1.2px solid rgba(245,158,11,0.5);background:rgba(245,158,11,0.14);color:var(--text,#f1f5f9)}
+.adm-alert-it.sev-high{border-color:rgba(244,63,94,0.65);background:rgba(244,63,94,0.16)}
+.adm-ceo-box{padding:13px 14px;border-radius:15px;border:1.5px solid rgba(139,92,246,0.52);background:linear-gradient(135deg,rgba(124,58,237,0.16),rgba(14,165,233,0.12));margin-bottom:12px}
+.adm-mix-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,0.2);margin:8px 0 6px}
+.adm-bi-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+@media(min-width:740px){.adm-bi-grid{grid-template-columns:1fr 1fr}}
+.adm-bar-item{margin-bottom:7px}
+.adm-bar-lbl{display:flex;justify-content:space-between;font-size:11.2px;font-weight:700;margin-bottom:3px}
+.adm-bar-trk{height:7px;border-radius:999px;background:rgba(148,163,184,0.18);overflow:hidden}
+.adm-bar-fl{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#8b5cf6)}
+.adm-fn-step{display:flex;justify-content:space-between;align-items:center;padding:6.5px 9px;border-radius:9px;background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.18));margin-bottom:5px;font-size:11.5px}
+
+
+/* === v12.8.0 / v13.8.0 CROSS-PANEL COMBINATORIAL & AHEAD-OF-ME INTELLIGENCE STUDIO === */
+.cmb-modal{max-width:860px!important}
+.cmb-presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.cmb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-bottom:10px;align-items:end}
+.cmb-scope-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0}
+.cmb-scope-card{padding:10px 11px;border-radius:13px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1.3px solid var(--border,rgba(148,163,184,0.2))}
+.cmb-scope-card.is-hl{border-color:rgba(16,185,129,0.58);background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(56,189,248,0.08))}
+.cmb-scen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:7px;margin:9px 0}
+.cmb-scen{padding:9px 10px;border-radius:12px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.2))}
+.cmb-scen.is-best{border-color:rgba(16,185,129,0.6);background:rgba(16,185,129,0.13)}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -920,7 +983,7 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.6.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.8.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2189,9 +2252,10 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
         '<button class="btn btn-primary btn-sm" style="min-height:42px;padding:0 14px" onclick="WB_GATEWAY.routeSearch(document.getElementById(\'gwMobSearchInp\').value)">Go</button></div>' +
         '<label style="display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:11px;font-weight:700;cursor:pointer"><input type="checkbox" style="width:15px;height:15px;min-height:15px;accent-color:#10b981" ' + (WB_GATEWAY.isRememberOn()?'checked':'') + ' onchange="WB_GATEWAY.toggleRemember(this.checked)"><span>' + (bn ? '📌 আমার পছন্দের বোর্ড মনে রাখুন' : '📌 Remember my chosen board') + '</span></label>' +
         '</div>' +
+        (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.6.2 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.8.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2401,7 +2465,7 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.6.2</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.8.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -2710,7 +2774,7 @@ body.spq-zen-mode .spq-shell{max-width:920px;margin:0 auto;padding:12px!importan
               <span class="pill p-vio" style="font-size:9.8px">🎓 XI–XII OVERLAP</span>
               ${tBadge}
             </div>
-            <button class="btn btn-sm" style="min-height:28px;padding:2px 8px;font-size:11px" onclick="APP.retryIxOv()" title="Force Re-Scan">🔄</button>
+            <div style="display:flex;gap:4px"><button class="btn btn-em btn-sm" style="min-height:28px;padding:2px 8px;font-size:10.5px" onclick="WB_COMBO_OS.open({ixSubject:S.ixSubj||'ix_x_physical_science',autoRun:true})">🔬 Combos</button><button class="btn btn-sm" style="min-height:28px;padding:2px 8px;font-size:11px" onclick="APP.retryIxOv()" title="Force Re-Scan">🔄</button></div>
           </div>
           <div class="strong" style="font-size:13.6px;line-height:1.35">
             <span style="color:var(--vio)">${ov.panelCount.toLocaleString('en-IN')}</span> (${ov.panelPct}%) in <strong>XI–XII Panel</strong> · Ratio <span style="color:var(--em)" class="mono">${ov.oldRatio}×→${ov.newRatio}×</span>
@@ -6528,14 +6592,38 @@ function formatSubhaRichHtml_(text) {
     let body = '';
 
     if (tab === 'stats') {
+      const itM = d.intel || {};
+      const gPct = itM.growthPct || 0;
+      const fnM = itM.funnel || {};
+      const alM = Array.isArray(itM.alerts) ? itM.alerts : [];
+      const alHtml = alM.length
+        ? ('<div class="adm-alert-strip">' + alM.slice(0, 4).map(function(a) {
+            return '<div class="adm-alert-it ' + (a.sev === 'high' ? 'sev-high' : '') + '"><span>' + a.ico + ' ' + esc(a.txt) + '</span></div>';
+          }).join('') + '</div>')
+        : '<div style="padding:7px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.45);font-size:11px;font-weight:800;color:var(--em);margin-bottom:9px">✅ All Clear · Zero pending UPI approvals or AI flags</div>';
+      const ceoMHtml = '<div class="adm-ceo-box" style="padding:10px 11px;margin-bottom:9px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<strong style="font-size:12.2px">✨ AI Executive CEO Briefing</strong>' +
+        '<button class="btn btn-ai btn-sm" style="min-height:32px;padding:4px 9px;font-size:11px" onclick="APP.runMobAdminDigest()">' + (S.adminDigestLoading ? '⏳ Analyzing…' : '✨ Generate Brief') + '</button></div>' +
+        (S.adminDigestText ? ('<div style="margin-top:7px;font-size:11.6px;line-height:1.48">' + (typeof window.__WB_FMT_AI_MD__ === 'function' ? window.__WB_FMT_AI_MD__(S.adminDigestText) : esc(S.adminDigestText)) + '</div>') : '<div class="muted" style="font-size:10.8px;margin-top:4px">Tap to analyze live traffic velocity, conversion funnel &amp; pending queues via Gemini.</div>') +
+        '</div>';
+      const topS = Array.isArray(itM.topSubjects) ? itM.topSubjects.slice(0, 4) : [];
+      const biMHtml = topS.length
+        ? ('<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px"><div class="strong" style="font-size:11.8px;margin-bottom:6px">🔥 Top Subjects &amp; Pro Funnel (' + (fnM.convRate || 0) + '% Conv)</div>' +
+           topS.map(function(s) { return '<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px dashed var(--border)"><span>' + esc(s.name) + '</span><strong style="color:var(--accent)">' + (s.views || 0) + '</strong></div>'; }).join('') +
+           '</div>')
+        : '';
       body =
+        alHtml +
         '<div class="adm-stat-grid">' +
         '<div class="kpi-box"><div class="kpi-l">Total Views</div><div class="kpi-v mono" style="font-size:16px;color:var(--accent)">' + (sum.totalViews || 0).toLocaleString('en-IN') + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">Visitors</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + (sum.totalUnique || 0).toLocaleString('en-IN') + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">7d Velocity</div><div class="kpi-v mono" style="font-size:16px;color:' + (gPct >= 0 ? 'var(--em)' : 'var(--rose)') + '">' + (gPct >= 0 ? '+' : '') + gPct + '%</div></div>' +
         '<div class="kpi-box"><div class="kpi-l">Today</div><div class="kpi-v mono" style="font-size:16px;color:var(--amb)">' + (sum.todayViews || 0).toLocaleString('en-IN') + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">Active Pro</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + (mon.active || 0) + '</div></div>' +
-        '<div class="kpi-box"><div class="kpi-l">Pending UPI</div><div class="kpi-v mono" style="font-size:16px;color:' + (pendList.length ? 'var(--rose)' : 'var(--muted)') + '">' + pendList.length + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Pro Cloud</div><div class="kpi-v mono" style="font-size:16px;color:var(--em)">' + (itM.proAccounts || mon.active || 0) + '</div></div>' +
+        '<div class="kpi-box"><div class="kpi-l">Tracked Acts</div><div class="kpi-v mono" style="font-size:16px;color:var(--vio)">' + (itM.totalEvents || 0) + '</div></div>' +
         '<div class="kpi-box"><div class="kpi-l">Est. Rev</div><div class="kpi-v mono" style="font-size:15px;color:var(--vio)">₹' + (mon.revenueRs || 0).toLocaleString('en-IN') + '</div></div></div>' +
+        '<button class="btn btn-ai btn-sm btn-block" style="margin-bottom:9px" onclick="APP.closeSheet();WB_PRO_OS.openAccountModal(\'admin\')">👑 Open Pro Members, PIN Reset &amp; Activity Policy Monitor →</button>' +
+        ceoMHtml + biMHtml +
         '<div class="card" style="background:var(--card2);padding:11px;margin-bottom:9px">' +
         '<div class="strong" style="font-size:12.6px;margin-bottom:7px">⚡ Quick Server Controls</div>' +
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">' +
@@ -9361,6 +9449,21 @@ window.WB_GATEWAY = (function() {
       toast('API override cleared (using apk-config.js)');
       openApiConfigSheet();
     },
+    runMobAdminDigest() {
+      if (!S.adminPass) return;
+      S.adminDigestLoading = true;
+      renderAdminSheetBody_();
+      rpcCall('adminGenerateExecutiveDigest', [S.adminPass]).then(function(res) {
+        S.adminDigestLoading = false;
+        if (res && res.ok) S.adminDigestText = res.digest;
+        else toast((res && res.error) || 'Could not generate AI Executive Briefing.');
+        renderAdminSheetBody_();
+      }).catch(function(e) {
+        S.adminDigestLoading = false;
+        toast('AI Digest error: ' + (e.message || e));
+        renderAdminSheetBody_();
+      });
+    },
     unlockMobAdmin() {
       const apiEl = $('mobAdmApiUrlInp');
       if (apiEl && apiEl.value && /^https?:\/\//i.test(apiEl.value.trim())) {
@@ -11049,6 +11152,646 @@ window.WB_GATEWAY = (function() {
 // ==================== v12.3.0 / v13.3.0 WBSSC 2ND SLST 2025 SMART RANK-BUILDING PYQ & CBT STUDIO ====================
 
 // ==================== v12.6.0 / v13.6.0 GLOBAL EXAM COMMAND OS · PRO LOGIN & ACTIVITY CLOUD ====================
+
+// ==================== v12.7.0 / v13.7.0 USER EXECUTIVE COMMAND DASHBOARD (WB_DASH_OS) ====================
+
+// ==================== v12.8.0 / v13.8.0 CROSS-PANEL COMBINATORIAL & AHEAD-OF-ME ENGINE (WB_COMBO_OS) ====================
+window.WB_COMBO_OS = (function() {
+  const ST = {
+    ixSubject: 'ix_x_physical_science',
+    query: '',
+    score: '',
+    medium: 'Bengali',
+    category: 'ALL',
+    gender: 'ALL',
+    zone: 'ALL',
+    expType: 'ALL',
+    targetXiSubject: 'Physics',
+    targetXiStatus: 'BOTH',
+    compareMode: 'AHEAD_STRICT',
+    subTab: 'byXiSubject', // 'byXiSubject'|'byCategory'|'byZone'|'byExperience'|'byScoreBand'|'roster'
+    rosterSearch: '',
+    loading: false,
+    err: '',
+    data: null
+  };
+
+  function esc_(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function notify_(msg) { if (typeof window.toast === 'function') window.toast(msg); }
+
+  function rpcCombo_(reqObj) {
+    return new Promise(function(resolve, reject) {
+      try {
+        if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).analyzeCrossPanelCombinations(reqObj);
+        } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+          window.__WB_MOB_RPC__('analyzeCrossPanelCombinations', [reqObj]).then(resolve).catch(reject);
+        } else {
+          reject(new Error('Live server required for cross-sheet combinatorial analysis.'));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function ensureModal_() {
+    if (document.getElementById('wbComboModal')) return;
+    const d = document.createElement('div');
+    d.id = 'wbComboModal';
+    d.className = 'pos-modal-bd';
+    d.onclick = function(ev) { if (ev.target === d) d.classList.remove('open'); };
+    d.innerHTML = '<div class="pos-modal cmb-modal" id="wbComboBody"></div>';
+    document.body.appendChild(d);
+  }
+
+  function autoPrefillFromUser_(opts) {
+    const o = opts || {};
+    if (o.ixSubject) ST.ixSubject = o.ixSubject;
+    if (o.targetXiSubject) ST.targetXiSubject = o.targetXiSubject;
+    if (o.query !== undefined) ST.query = String(o.query || '');
+    else if (!ST.query) {
+      // Auto-detect pinned Roll / Pro Cloud Profile Roll
+      const sess = window.WB_PRO_OS && window.WB_PRO_OS.getSession ? window.WB_PRO_OS.getSession() : null;
+      if (sess && sess.profile && sess.profile.rollNo) ST.query = String(sess.profile.rollNo);
+      else if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.getActiveSubject === 'function') {
+        try {
+          const pin = JSON.parse(localStorage.getItem('slst_app_pinned_v10') || 'null');
+          if (pin && pin.roll) ST.query = String(pin.roll);
+        } catch (e) {}
+      } else {
+        try {
+          const pinW = JSON.parse(localStorage.getItem('slst_pinned_cand_v1') || 'null');
+          if (pinW && pinW.roll) ST.query = String(pinW.roll);
+        } catch (e) {}
+      }
+    }
+  }
+
+  function renderTableHtml_(rows, cols) {
+    if (!rows || !rows.length) return '<div style="padding:14px;text-align:center;font-size:12px;color:var(--muted,#94a3b8)">No matching rows in this combination.</div>';
+    return '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr>' +
+      cols.map(function(c) { return '<th>' + c.h + '</th>'; }).join('') +
+      '</tr></thead><tbody>' +
+      rows.map(function(r) {
+        return '<tr>' + cols.map(function(c) { return '<td>' + c.v(r) + '</td>'; }).join('') + '</tr>';
+      }).join('') +
+      '</tbody></table></div>';
+  }
+
+  function render_() {
+    ensureModal_();
+    const box = document.getElementById('wbComboBody');
+    if (!box) return;
+
+    const ixOpts = [
+      ['ix_x_physical_science', 'IX–X Physical Science'],
+      ['ix_x_mathematics', 'IX–X Mathematics'],
+      ['ix_x_life_science', 'IX–X Life Science'],
+      ['ix_x_bengali', 'IX–X Bengali'],
+      ['ix_x_english', 'IX–X English'],
+      ['ix_x_history', 'IX–X History'],
+      ['ix_x_geography', 'IX–X Geography'],
+      ['ix_x_hindi', 'IX–X Hindi'],
+      ['ix_x_urdu', 'IX–X Urdu'],
+      ['ix_x_nepali', 'IX–X Nepali']
+    ];
+    const xiOpts = [
+      ['Physics', 'XI–XII Physics (PG)'],
+      ['Chemistry', 'XI–XII Chemistry (PG)'],
+      ['Physics, Chemistry', 'Physics + Chemistry (PG)'],
+      ['Mathematics', 'XI–XII Mathematics (PG)'],
+      ['Physics, Mathematics', 'Physics + Math (PG)'],
+      ['Biological Science', 'XI–XII Biological Science (PG)'],
+      ['Computer Science', 'XI–XII Computer Science (PG)'],
+      ['Bengali', 'XI–XII Bengali (PG)'],
+      ['English', 'XI–XII English (PG)'],
+      ['History', 'XI–XII History (PG)'],
+      ['Geography', 'XI–XII Geography (PG)'],
+      ['ALL', 'ALL XI–XII PG Subjects']
+    ];
+
+    const presetsHtml = '<div class="cmb-presets">' +
+      '<button type="button" class="spq-allied-chip" onclick="WB_COMBO_OS.applyPreset(\'ix_x_physical_science\',\'Physics\',\'PANEL\')">⚛️ IX–X Phy Sci → XI–XII Physics Panel</button>' +
+      '<button type="button" class="spq-allied-chip" onclick="WB_COMBO_OS.applyPreset(\'ix_x_physical_science\',\'Physics, Chemistry\',\'BOTH\')">🧪 Phy Sci → Physics + Chem (All)</button>' +
+      '<button type="button" class="spq-allied-chip" onclick="WB_COMBO_OS.applyPreset(\'ix_x_mathematics\',\'Mathematics, Physics\',\'PANEL\')">∑ IX–X Math → XI–XII Math + Physics</button>' +
+      '<button type="button" class="spq-allied-chip" onclick="WB_COMBO_OS.applyPreset(\'ix_x_life_science\',\'Biological Science\',\'PANEL\')">🧬 IX–X Life Sci → XI–XII Bio Panel</button>' +
+      '<button type="button" class="spq-allied-chip" onclick="WB_COMBO_OS.applyPreset(\'ix_x_physical_science\',\'ALL\',\'BOTH\',\'EXPERIENCED\')">🎓 10-Mark Experienced Ahead</button>' +
+      '</div>';
+
+    const formHtml = '<div class="cmb-grid">' +
+      '<div class="spq-fld"><label>IX–X Source Subject</label><select onchange="WB_COMBO_OS.set(\'ixSubject\',this.value)">' +
+      ixOpts.map(function(o) { return '<option value="' + o[0] + '" ' + (ST.ixSubject === o[0] ? 'selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Target XI–XII PG Subject</label><select onchange="WB_COMBO_OS.set(\'targetXiSubject\',this.value)">' +
+      xiOpts.map(function(o) { return '<option value="' + o[0] + '" ' + (ST.targetXiSubject === o[0] ? 'selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Your Roll No. or Name</label><input value="' + esc_(ST.query) + '" placeholder="Roll or Name (or leave blank)" oninput="WB_COMBO_OS.set(\'query\',this.value,true)" onkeydown="if(event.key===\'Enter\')WB_COMBO_OS.run()"></div>' +
+      '<div class="spq-fld"><label>OR Hypothetical Score (/80)</label><input type="number" step="0.5" min="0" max="80" value="' + esc_(ST.score) + '" placeholder="e.g. 58" oninput="WB_COMBO_OS.set(\'score\',this.value,true)"></div>' +
+      '<div class="spq-fld"><label>Category</label><select onchange="WB_COMBO_OS.set(\'category\',this.value)">' +
+      ['ALL', 'GEN', 'OBC', 'SC', 'ST', 'EWS', 'PH', 'SC(PH)'].map(function(c) { return '<option value="' + c + '" ' + (ST.category === c ? 'selected' : '') + '>' + (c === 'ALL' ? 'Auto / All Categories' : c) + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Gender Pool</label><select onchange="WB_COMBO_OS.set(\'gender\',this.value)">' +
+      [['ALL', 'Auto / All'], ['MALE', 'Male (M/F Only)'], ['FEMALE', 'Female (M/F + F)']].map(function(g) { return '<option value="' + g[0] + '" ' + (ST.gender === g[0] ? 'selected' : '') + '>' + g[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Regional Zone</label><select onchange="WB_COMBO_OS.set(\'zone\',this.value)">' +
+      [['ALL', 'All 5 Zones'], ['1', '1 · Eastern (Burdwan)'], ['2', '2 · Northern (Malda)'], ['3', '3 · Southern (Kolkata)'], ['4', '4 · Western (Bankura)'], ['5', '5 · South-Eastern (Barasat)']].map(function(z) { return '<option value="' + z[0] + '" ' + (ST.zone === z[0] ? 'selected' : '') + '>' + z[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Experience Filter</label><select onchange="WB_COMBO_OS.set(\'expType\',this.value)">' +
+      [['ALL', 'All (Exp + Fresher)'], ['EXPERIENCED', '10-Mark Experienced Only'], ['FRESHER', 'Freshers (0 Exp) Only']].map(function(e) { return '<option value="' + e[0] + '" ' + (ST.expType === e[0] ? 'selected' : '') + '>' + e[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>XI–XII Chance Type</label><select onchange="WB_COMBO_OS.set(\'targetXiStatus\',this.value)">' +
+      [['BOTH', 'Final Panel + Waiting'], ['PANEL', 'Confirmed Final Panel Only'], ['WAITING', 'Waiting List Only']].map(function(t) { return '<option value="' + t[0] + '" ' + (ST.targetXiStatus === t[0] ? 'selected' : '') + '>' + t[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="spq-fld"><label>Comparison Scope</label><select onchange="WB_COMBO_OS.set(\'compareMode\',this.value)">' +
+      [['AHEAD_STRICT', 'Strictly Ahead of Me (>)'], ['AHEAD_OR_TIED', 'Ahead or Tied (>=)'], ['ALL_IN_FILTER', 'All Matching in Sheet']].map(function(m) { return '<option value="' + m[0] + '" ' + (ST.compareMode === m[0] ? 'selected' : '') + '>' + m[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '</div>' +
+      '<div class="spq-btn-grp" style="margin-bottom:11px">' +
+      '<button type="button" class="spq-btn em-solid" ' + (ST.loading ? 'disabled' : '') + ' onclick="WB_COMBO_OS.run()">' + (ST.loading ? '⏳ Scanning All Live Sheets…' : '🔬 Compute All Combinations Now') + '</button>' +
+      (ST.data && ST.data.ok ? '<button type="button" class="spq-btn vio active" onclick="WB_COMBO_OS.askSubhaAi()">🤖 Ask SUBHA AI Deep Analysis</button>' : '') +
+      (ST.data && ST.data.matchedAheadList && ST.data.matchedAheadList.length ? '<button type="button" class="spq-btn active" onclick="WB_COMBO_OS.exportCsv()">📥 Export Roster CSV (' + ST.data.matchedAheadList.length + ')</button>' : '') +
+      '</div>';
+
+    let bodyHtml = '';
+    if (ST.loading) {
+      bodyHtml = '<div style="text-align:center;padding:24px;font-weight:800;color:#38bdf8">⏳ Cross-matching live IX–X rows against Phase-1 Merit (14 PG) + Live XI–XII Panel &amp; Waiting Sheets…</div>';
+    } else if (ST.err) {
+      bodyHtml = '<div style="padding:11px 13px;border-radius:12px;background:rgba(244,63,94,0.14);border:1.3px solid rgba(244,63,94,0.45);color:#fb7185;font-size:12.2px;font-weight:700">⚠️ ' + esc_(ST.err) + '</div>';
+    } else if (ST.data && ST.data.ok) {
+      const d = ST.data;
+      const sc = d.scopes || {};
+      const elg = sc.eligiblePool || {};
+      const ovr = sc.overall || {};
+      const exb = sc.exactBlock || {};
+      const zn = sc.sameZone || {};
+      const tgtLbl = (d.filters && d.filters.targetXiSubject && d.filters.targetXiSubject !== 'ALL') ? d.filters.targetXiSubject : 'Any XI–XII PG';
+
+      const anchorHtml = d.anchor
+        ? '<div style="padding:10px 12px;border-radius:13px;background:linear-gradient(135deg,rgba(56,189,248,0.16),rgba(124,58,237,0.14));border:1.4px solid rgba(56,189,248,0.48);margin-bottom:10px">' +
+          '<div style="font-size:13.2px;font-weight:900">🎯 Anchor Candidate: ' + esc_(d.anchor.name) + ' <span style="font-family:monospace;color:#38bdf8">(' + esc_(d.anchor.roll) + ')</span></div>' +
+          '<div style="font-size:11.4px;color:var(--muted,#94a3b8);margin-top:2px">' + esc_(d.ixSubject) + ' · Score: <strong style="color:#10b981">' + d.anchor.score + '/80</strong> (Written ' + d.anchor.wr + ' · Exp ' + d.anchor.exp + ') · ' + esc_(d.anchor.vCat) + ' · ' + esc_(d.anchor.vGen) + ' · ' + esc_(d.anchor.zone) + '</div>' +
+          (d.anchor.selfXiHits && d.anchor.selfXiHits.length
+            ? '<div style="font-size:11.4px;color:#34d399;font-weight:800;margin-top:4px">🎓 You also appear in XI–XII: ' + d.anchor.selfXiHits.map(function(h) { return esc_(h.subj) + ' [' + h.status + ' · ' + h.score + '/100 · ' + esc_(h.rank) + ']'; }).join(' | ') + '</div>'
+            : '') +
+          '</div>'
+        : '<div style="padding:8px 11px;border-radius:11px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);font-size:11.6px;margin-bottom:9px">📊 <strong>Filter Simulation Active:</strong> ' + esc_(d.ixSubject) + (d.filters.refScore !== null ? (' · Score ' + (d.filters.compareMode === 'AHEAD_OR_TIED' ? '≥ ' : '> ') + d.filters.refScore + '/80') : ' · Full Sheet') + ' · Target: <strong>' + esc_(tgtLbl) + '</strong></div>';
+
+      const mkScCard = function(obj, hl) {
+        return '<div class="cmb-scope-card ' + (hl ? 'is-hl' : '') + '">' +
+          '<div style="font-size:10.3px;font-weight:800;color:var(--muted,#94a3b8);text-transform:uppercase">' + esc_(obj.label) + '</div>' +
+          '<div style="font-size:20px;font-weight:900;color:#10b981;margin:3px 0">' + (obj.targetPanel || 0) + ' <span style="font-size:11.5px;color:#38bdf8">Panel</span>' +
+          (obj.targetWait ? (' <span style="font-size:12px;color:#f59e0b">+ ' + obj.targetWait + ' WL</span>') : '') + '</div>' +
+          '<div style="font-size:11px;line-height:1.4">Out of <strong>' + (obj.totalAhead || 0) + '</strong> ahead · Any XI–XII: <strong>' + (obj.anyXiPanel || 0) + 'P / ' + (obj.anyXiWait || 0) + 'W</strong>' +
+          (obj.vacancies ? (' · Vac: <strong>' + obj.vacancies + '</strong>') : '') + '</div></div>';
+      };
+      const scopesHtml = '<div class="cmb-scope-grid">' +
+        mkScCard(elg, true) + mkScCard(ovr, false) + mkScCard(exb, false) + mkScCard(zn, false) +
+        '</div>';
+
+      const scensHtml = '<div style="font-size:11.6px;font-weight:900;color:#38bdf8;margin-top:6px">🚀 Multi-Scenario Rank-Jump Projection (Eligible Competing Pool)</div>' +
+        '<div class="cmb-scen-grid">' + (d.scenarios || []).map(function(s, i) {
+          return '<div class="cmb-scen ' + (i === 2 ? 'is-best' : '') + '">' +
+            '<div style="font-size:10.5px;font-weight:800;color:var(--muted,#94a3b8)">' + esc_(s.name) + '</div>' +
+            '<div style="font-size:16px;font-weight:900;margin:2px 0">Rank #' + s.newRank + (s.vacated ? (' <span style="font-size:11px;color:#10b981">(↑ ' + s.vacated + ')</span>') : '') + '</div>' +
+            '<div style="font-size:10.8px;font-weight:700">' + esc_(s.status) + '</div></div>';
+        }).join('') + '</div>';
+
+      const subTabs = [
+        ['byXiSubject', '🎓 By XI–XII Subject'],
+        ['byCategory', '🏷️ By Category'],
+        ['byZone', '🗺️ By Zone'],
+        ['byExperience', '💼 Exp vs Fresher'],
+        ['byScoreBand', '📊 Score Bands'],
+        ['roster', '📋 Candidate Roster (' + (d.matchedAheadList || []).length + ')']
+      ];
+      const subBar = '<div class="pos-tabs" style="margin-top:10px">' + subTabs.map(function(t) {
+        return '<button type="button" class="spq-btn ' + (ST.subTab === t[0] ? 'active' : '') + '" style="padding:5px 9px;font-size:11.2px" onclick="WB_COMBO_OS.setSubTab(\'' + t[0] + '\')">' + t[1] + '</button>';
+      }).join('') + '</div>';
+
+      const cb = d.combinations || {};
+      let tabPanel = '';
+      if (ST.subTab === 'byXiSubject') {
+        tabPanel = renderTableHtml_(cb.byXiSubject, [
+          { h: 'XI–XII PG Subject', v: function(r) { return '<strong>' + esc_(r.subject) + '</strong>' + (r.isTarget ? ' <span class="spq-tag spq-tag-pg">Target</span>' : ''); } },
+          { h: 'Final Panel', v: function(r) { return '<strong style="color:#10b981">' + r.panel + '</strong>'; } },
+          { h: 'Waiting List', v: function(r) { return '<span style="color:#f59e0b;font-weight:700">' + r.waiting + '</span>'; } },
+          { h: 'Total Matches', v: function(r) { return '<strong>' + r.total + '</strong>'; } }
+        ]);
+      } else if (ST.subTab === 'byCategory') {
+        tabPanel = renderTableHtml_(cb.byCategory, [
+          { h: 'Vacancy Category', v: function(r) { return '<strong>' + esc_(r.label) + '</strong>'; } },
+          { h: 'Total Ahead', v: function(r) { return r.total; } },
+          { h: esc_(tgtLbl) + ' Panel', v: function(r) { return '<strong style="color:#10b981">' + r.targetPanel + '</strong>'; } },
+          { h: esc_(tgtLbl) + ' WL', v: function(r) { return '<span style="color:#f59e0b">' + r.targetWait + '</span>'; } },
+          { h: 'Any XI–XII Panel', v: function(r) { return '<strong>' + r.anyPanel + '</strong>'; } }
+        ]);
+      } else if (ST.subTab === 'byZone') {
+        tabPanel = renderTableHtml_(cb.byZone, [
+          { h: 'Regional SSC Zone', v: function(r) { return '<strong>' + esc_(r.label) + '</strong>'; } },
+          { h: 'Total Ahead', v: function(r) { return r.total; } },
+          { h: esc_(tgtLbl) + ' Panel', v: function(r) { return '<strong style="color:#10b981">' + r.targetPanel + '</strong>'; } },
+          { h: 'Any XI–XII Panel', v: function(r) { return '<strong>' + r.anyPanel + '</strong>'; } },
+          { h: 'Any XI–XII WL', v: function(r) { return r.anyWait; } }
+        ]);
+      } else if (ST.subTab === 'byExperience') {
+        tabPanel = renderTableHtml_(cb.byExperience, [
+          { h: 'Candidate Group', v: function(r) { return '<strong>' + esc_(r.label) + '</strong>'; } },
+          { h: 'Total Ahead', v: function(r) { return r.total; } },
+          { h: esc_(tgtLbl) + ' Panel', v: function(r) { return '<strong style="color:#10b981">' + r.targetPanel + '</strong>'; } },
+          { h: 'Any XI–XII Panel', v: function(r) { return '<strong>' + r.anyPanel + '</strong>'; } },
+          { h: 'Any XI–XII WL', v: function(r) { return r.anyWait; } }
+        ]);
+      } else if (ST.subTab === 'byScoreBand') {
+        tabPanel = renderTableHtml_(cb.byScoreBand, [
+          { h: 'IX–X Score Bracket', v: function(r) { return '<strong>' + esc_(r.label) + '</strong>'; } },
+          { h: 'Total Ahead', v: function(r) { return r.total; } },
+          { h: esc_(tgtLbl) + ' Panel', v: function(r) { return '<strong style="color:#10b981">' + r.targetPanel + '</strong>'; } },
+          { h: 'Any XI–XII Panel', v: function(r) { return '<strong>' + r.anyPanel + '</strong>'; } },
+          { h: 'Any XI–XII WL', v: function(r) { return r.anyWait; } }
+        ]);
+      } else {
+        const rs = String(ST.rosterSearch || '').trim().toLowerCase();
+        const rList = (d.matchedAheadList || []).filter(function(r) {
+          return !rs || (r.name + ' ' + r.roll + ' ' + r.xiSubj + ' ' + r.zone + ' ' + r.vCat).toLowerCase().indexOf(rs) >= 0;
+        });
+        tabPanel = '<input value="' + esc_(ST.rosterSearch) + '" placeholder="Filter roster by name, roll, XI–XII subject, category or zone…" style="width:100%;padding:7px 10px;border-radius:9px;border:1px solid var(--border,rgba(148,163,184,0.28));background:var(--surface-2,var(--card2,#16223d));color:var(--text,#f1f5f9);font-size:12px;margin-bottom:7px" oninput="WB_COMBO_OS.setRosterSearch(this.value)">' +
+          renderTableHtml_(rList.slice(0, 80), [
+            { h: 'Candidate & IX–X Roll', v: function(r) { return '<strong>' + esc_(r.name) + '</strong><div style="font-size:10px;opacity:0.75">' + esc_(r.roll) + ' · ' + esc_(r.vCat) + ' · ' + esc_(r.zone) + '</div>'; } },
+            { h: 'IX–X /80', v: function(r) { return '<strong>' + r.ixScore + '</strong><div style="font-size:10px;opacity:0.75">Exp ' + r.exp + '</div>'; } },
+            { h: 'XI–XII Selection', v: function(r) { return '<strong style="color:' + (r.xiStatus === 'PANEL' ? '#10b981' : '#f59e0b') + '">' + esc_(r.xiSubj) + '</strong><div style="font-size:10px">' + r.xiStatus + ' · ' + r.xiScore + '/100 · ' + esc_(r.xiRank) + '</div>'; } }
+          ]);
+      }
+
+      bodyHtml = anchorHtml + scopesHtml + scensHtml + subBar + tabPanel +
+        '<div style="font-size:10.4px;color:var(--muted,#94a3b8);margin-top:8px">Sources Scanned: ' + esc_((d.scannedSources || []).join(' · ')) + '</div>';
+    } else {
+      bodyHtml = '<div style="padding:16px;border-radius:13px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));font-size:12.2px;color:var(--muted,#94a3b8);line-height:1.5">Enter your <strong>IX–X Roll No. / Name</strong> (or a hypothetical <strong>Score /80 + Category</strong>), choose any <strong>Target XI–XII PG Subject</strong> (like Physics, Chemistry, or ALL), and tap <strong>🔬 Compute All Combinations Now</strong> to see exact counts across every possible combination!</div>';
+    }
+
+    box.innerHTML = '<div class="pos-head">' +
+      '<div><strong style="font-size:15.5px">🔬 Cross-Panel Combinatorial &amp; Ahead-of-Me Intelligence</strong>' +
+      '<div style="font-size:11px;color:var(--muted,#94a3b8)">Exact Deterministic Counts Across IX–X ↔ XI–XII (Physics, Chemistry, Math, Bio &amp; All PG Subjects)</div></div>' +
+      '<button type="button" class="spq-btn" onclick="WB_COMBO_OS.close()">✕ Close</button></div>' +
+      presetsHtml + formHtml + bodyHtml;
+  }
+
+  return {
+    open: function(opts) {
+      autoPrefillFromUser_(opts);
+      ensureModal_();
+      document.getElementById('wbComboModal').classList.add('open');
+      render_();
+      if (opts && opts.autoRun) this.run();
+    },
+    close: function() {
+      const m = document.getElementById('wbComboModal');
+      if (m) m.classList.remove('open');
+    },
+    set: function(k, v, silent) {
+      ST[k] = v;
+      if (!silent) render_();
+    },
+    setSubTab: function(t) { ST.subTab = t; render_(); },
+    setRosterSearch: function(v) { ST.rosterSearch = v; render_(); },
+    applyPreset: function(ixS, xiS, st, expOpt) {
+      ST.ixSubject = ixS;
+      ST.targetXiSubject = xiS;
+      ST.targetXiStatus = st || 'BOTH';
+      ST.expType = expOpt || 'ALL';
+      this.run();
+    },
+    run: function() {
+      ST.loading = true; ST.err = '';
+      render_();
+      const req = {
+        ixSubject: ST.ixSubject,
+        query: String(ST.query || '').trim(),
+        score: String(ST.score || '').trim() !== '' ? Number(ST.score) : undefined,
+        medium: ST.medium,
+        category: ST.category,
+        gender: ST.gender,
+        zone: ST.zone,
+        expType: ST.expType,
+        targetXiSubject: ST.targetXiSubject,
+        targetXiStatus: ST.targetXiStatus,
+        compareMode: ST.compareMode
+      };
+      rpcCombo_(req).then(function(res) {
+        ST.loading = false;
+        if (res && res.ok) {
+          ST.data = res;
+          if (window.WB_PRO_OS && typeof window.WB_PRO_OS.track === 'function') {
+            window.WB_PRO_OS.track('CROSS_PANEL_COMBO', res.ixSubject + ' -> ' + ST.targetXiSubject, ((res.scopes && res.scopes.eligiblePool && res.scopes.eligiblePool.targetPanel) || 0) + ' Panel Ahead', 0, 'Computed combinatorial cross-panel matrix');
+          }
+        } else {
+          ST.err = (res && res.error) || 'Could not compute cross-panel combinations.';
+        }
+        render_();
+      }).catch(function(e) {
+        ST.loading = false;
+        ST.err = String(e && e.message ? e.message : e);
+        render_();
+      });
+    },
+    exportCsv: function() {
+      const list = (ST.data && ST.data.matchedAheadList) || [];
+      if (!list.length) { notify_('No matched candidates to export.'); return; }
+      const q = function(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+      const hdr = ['Name', 'IX_X_Roll', 'IX_X_Score', 'Written', 'Exp', 'Category', 'Gender_Pool', 'Zone', 'XI_XII_Subject', 'XI_XII_Status', 'XI_XII_Score', 'XI_XII_Rank'];
+      const lines = [hdr.join(',')].concat(list.map(function(r) {
+        return [r.name, r.roll, r.ixScore, r.wr, r.exp, r.vCat, r.vGen, r.zone, r.xiSubj, r.xiStatus, r.xiScore, r.xiRank].map(q).join(',');
+      }));
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'WBSSC_CrossPanel_Ahead_' + ST.ixSubject + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+      notify_('📥 Cross-Panel Roster CSV downloaded!');
+    },
+    askSubhaAi: function() {
+      const d = ST.data;
+      if (!d || !d.ok) return;
+      const who = d.anchor ? ('Roll ' + d.anchor.roll + ' (' + d.anchor.name + ', ' + d.anchor.score + '/80)') : ('Score ' + (d.filters.refScore || 'ALL') + '/80, ' + d.filters.category);
+      const prompt = 'Analyze all cross-panel combinations for ' + who + ' in ' + d.ixSubject + ' vs XI-XII ' + d.filters.targetXiSubject + ' (' + d.filters.targetXiStatus + '). Explain my exact rank jump if 80%–100% of XI-XII panelists vacate IX-X, and how many interview marks I should target in English & বাংলা.';
+      this.close();
+      if (window.__WB_MOB_PYQ_BRIDGE__ && typeof window.__WB_MOB_PYQ_BRIDGE__.askAi === 'function') {
+        window.__WB_MOB_PYQ_BRIDGE__.askAi(prompt);
+      } else if (typeof openAiModal === 'function') {
+        openAiModal();
+        const inp = document.getElementById('aiInput');
+        if (inp) inp.value = prompt;
+        if (typeof sendAiMessage === 'function') sendAiMessage();
+      }
+    }
+  };
+})();
+
+
+window.WB_DASH_OS = (function() {
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('wb_dash_collapsed_v1') === '1'; } catch (e) {}
+
+  function esc_(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function readState_() {
+    let prog = { ans: {}, bm: {}, mk: {}, notes: {}, history: [], streak: { count: 0, lastDate: '' }, pacing: { targetDate: '2027-05-15', dailyMins: 45 }, myPaper: 'XI-XII_PHY' };
+    try {
+      const p = JSON.parse(localStorage.getItem('slst2025_pyq_prog_v1') || '{}');
+      if (p && typeof p === 'object') prog = Object.assign(prog, p);
+    } catch (e) {}
+    let cbtSnap = null;
+    try {
+      const cs = JSON.parse(localStorage.getItem('slst2025_cbt_snap_v1') || 'null');
+      if (cs && cs.active && Array.isArray(cs.items) && cs.items.length) cbtSnap = cs;
+    } catch (e) {}
+    let acts = [];
+    try {
+      const a = JSON.parse(localStorage.getItem('wb_pro_activity_local_v1') || '[]');
+      if (Array.isArray(a)) acts = a;
+    } catch (e) {}
+    let aiPapers = 0;
+    try {
+      const ap = JSON.parse(localStorage.getItem('slst2025_ai_papers_v1') || '{}');
+      if (ap && Array.isArray(ap.papers)) aiPapers = ap.papers.length;
+    } catch (e) {}
+    const sess = (window.WB_PRO_OS && typeof window.WB_PRO_OS.getSession === 'function') ? window.WB_PRO_OS.getSession() : null;
+    const mission = (window.WB_PRO_OS && typeof window.WB_PRO_OS.getMission === 'function') ? window.WB_PRO_OS.getMission() : 'slst_prep';
+    return { prog: prog, cbtSnap: cbtSnap, acts: acts, aiPapers: aiPapers, sess: sess, mission: mission };
+  }
+
+  function daysUntil_(iso) {
+    const t = new Date(iso + 'T09:00:00');
+    const now = new Date();
+    return Math.ceil((t.getTime() - now.getTime()) / 86400000);
+  }
+
+  function build7DaySpark_(acts) {
+    const days = [];
+    const counts = {};
+    const now = new Date();
+    for (let d = 6; d >= 0; d--) {
+      const dt = new Date(now.getTime() - d * 86400000);
+      const pad = function(n) { return n < 10 ? '0' + n : '' + n; };
+      const key = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+      const lbl = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getDay()];
+      days.push({ key: key, lbl: lbl });
+      counts[key] = 0;
+    }
+    (acts || []).forEach(function(ev) {
+      const k = String(ev && ev.ts || '').slice(0, 10);
+      if (counts[k] !== undefined) counts[k]++;
+    });
+    const maxV = Math.max(4, days.reduce(function(m, d) { return Math.max(m, counts[d.key]); }, 0));
+    const bars = days.map(function(d, idx) {
+      const v = counts[d.key];
+      const h = Math.max(6, Math.round((v / maxV) * 52));
+      const x = 8 + idx * 36;
+      const y = 62 - h;
+      const col = idx === 6 ? '#38bdf8' : (v > 0 ? '#10b981' : 'rgba(148,163,184,0.32)');
+      return '<rect x="' + x + '" y="' + y + '" width="22" height="' + h + '" rx="5" fill="' + col + '"><title>' + d.key + ': ' + v + ' actions</title></rect>' +
+        '<text x="' + (x + 11) + '" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" opacity="0.72">' + d.lbl + '</text>' +
+        (v > 0 ? '<text x="' + (x + 11) + '" y="' + (y - 3) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="' + col + '">' + v + '</text>' : '');
+    }).join('');
+    return '<svg viewBox="0 0 264 82" style="width:100%;max-width:290px;display:block;margin:6px auto 0">' + bars + '</svg>';
+  }
+
+  function renderHtml(isMobile, isBn) {
+    const st = readState_();
+    const pr = st.prog;
+    const solvedCnt = Object.keys(pr.ans || {}).length;
+    const bmCnt = Object.keys(pr.bm || {}).filter(function(k) { return pr.bm[k]; }).length;
+    const mkCnt = Object.keys(pr.mk || {}).filter(function(k) { return pr.mk[k]; }).length;
+    const noteCnt = Object.keys(pr.notes || {}).filter(function(k) { return pr.notes[k]; }).length;
+    const hist = Array.isArray(pr.history) ? pr.history : [];
+    const bestPct = hist.reduce(function(m, h) { return Math.max(m, Number(h.pct) || 0); }, 0);
+    const streak = (pr.streak && pr.streak.count) || 0;
+    const readinessPct = Math.min(99, Math.max(12, Math.round((bestPct ? bestPct * 0.65 : Math.min(55, solvedCnt * 0.6)) + Math.min(25, streak * 4) + (bmCnt + noteCnt > 0 ? 10 : 4))));
+    const dashOff = (163.36 * (1 - readinessPct / 100)).toFixed(1);
+
+    const userName = (st.sess && st.sess.profile && st.sess.profile.displayName) || '';
+    const greetHead = userName
+      ? ('👑 ' + (isBn ? 'স্বাগতম, ' : 'Command Center · ') + esc_(userName))
+      : ('⚡ ' + (isBn ? 'স্মার্ট এক্সাম কমান্ড ড্যাশবোর্ড' : 'Intelligent Exam Command Dashboard'));
+
+    if (collapsed) {
+      return '<div class="dash-bento" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<strong style="font-size:12.6px">' + greetHead + '</strong>' +
+        '<span class="spq-tag spq-tag-pg">🎯 Readiness ' + readinessPct + '%</span>' +
+        '<span class="spq-tag spq-tag-diag">🔥 ' + streak + 'd Streak</span>' +
+        (mkCnt ? '<span class="spq-tag spq-tag-flag">❌ ' + mkCnt + ' Mistakes</span>' : '') +
+        '</div>' +
+        '<button type="button" class="spq-btn active" style="padding:4.5px 10px;font-size:11px" onclick="WB_DASH_OS.toggleCollapse()">▼ Expand Cockpit</button></div>';
+    }
+
+    const nbas = [];
+    if (st.cbtSnap) {
+      nbas.push({
+        cls: 'p-high', ico: '⏱️',
+        title: isBn ? 'অসমাপ্ত CBT মক টেস্ট চালু করুন' : ('Resume Paused CBT (' + st.cbtSnap.items.length + ' Qs)'),
+        sub: (st.cbtSnap.paperLabel || 'Saved Session') + ' · Pick up right where you stopped',
+        act: 'WB_DASH_OS.launchSlstMode(\'cbt_resume\')'
+      });
+    }
+    if (mkCnt > 0) {
+      nbas.push({
+        cls: 'p-high', ico: '🔥',
+        title: isBn ? (mkCnt + 'টি ভুল প্রশ্ন রিভিশন ড্রিল করুন') : ('Clear ' + mkCnt + ' Mistake(s) — Fastest OMR Score Gain'),
+        sub: 'Auto-removes mistakes the moment you solve them right',
+        act: 'WB_DASH_OS.launchSlstMode(\'mistakes\')'
+      });
+    }
+    const clkDays = daysUntil_('2026-12-26');
+    if (clkDays >= 0 && clkDays <= 10) {
+      nbas.push({
+        cls: 'p-med', ico: '💼',
+        title: 'WBPSC Clerkship in ' + (clkDays === 0 ? 'TODAY!' : (clkDays + ' Day(s)')) + ' — Launch Final −0.25 Sprint',
+        sub: 'Admit cards live · Timed OMR + Typing Lab ready',
+        act: 'WB_GATEWAY.selectBoard(\'wbpsc\')'
+      });
+    }
+    if (!st.sess) {
+      nbas.push({
+        cls: 'p-go', ico: '👑',
+        title: isBn ? 'Pro Cloud লগইন করে প্রগ্রেস ও অ্যাক্টিভিটি সেভ করুন' : 'Sign In to Pro Cloud — Sync Notes, Bookmarks & Activity',
+        sub: 'Keep Website & Android App synced with 4-digit PIN',
+        act: 'WB_PRO_OS.openAccountModal(\'account\')'
+      });
+    }
+    if (nbas.length < 3) {
+      nbas.push({
+        cls: 'p-go', ico: '⚡',
+        title: isBn ? '১০ মিনিটের ডেইলি ক্যাপসুল (১০টি প্রশ্ন)' : 'Launch 10-Min Daily Capsule (10 Smart Questions)',
+        sub: 'Builds your 🔥 streak & updates your 5-Axis Readiness Radar',
+        act: 'WB_DASH_OS.launchSlstMode(\'daily\')'
+      });
+    }
+    if (nbas.length < 3) {
+      nbas.push({
+        cls: 'p-med', ico: '📊',
+        title: isBn ? '২ডি সিলেবাস হিটম্যাপ ও ফরেনসিক্স দেখুন' : 'Inspect 2D Syllabus Heatmap & 5-Axis Readiness Radar',
+        sub: 'Tap any red chapter tile to launch an instant repair drill',
+        act: 'WB_DASH_OS.launchSlstMode(\'forensics\')'
+      });
+    }
+
+    const milestones = [
+      { lbl: '💼 Clerkship', iso: '2026-12-26', act: 'WB_GATEWAY.selectBoard(\'wbpsc\')' },
+      { lbl: '⚖️ HC OMR/Expiry', iso: '2027-01-13', act: 'WB_DASH_OS.openCourt()' },
+      { lbl: '⚖️ HC 10-Mark', iso: '2027-01-15', act: 'WB_DASH_OS.openCourt()' },
+      { lbl: '🏛️ SC OBC Stay', iso: '2027-02-01', act: 'WB_DASH_OS.openCourt()' },
+      { lbl: '🚨 SC Cutoff', iso: '2027-05-31', act: 'WB_DASH_OS.openCourt()' }
+    ];
+    const cdHtml = milestones.map(function(m) {
+      const d = daysUntil_(m.iso);
+      const tag = d < 0 ? 'Done' : (d === 0 ? 'TODAY' : (d + 'd left'));
+      return '<button type="button" class="dash-cd-pill ' + (d >= 0 && d <= 14 ? 'is-urg' : '') + '" onclick="' + m.act + '">' + m.lbl + ' · <strong>' + tag + '</strong></button>';
+    }).join('');
+
+    const radialSvg = '<svg width="62" height="62" viewBox="0 0 64 64" style="flex-shrink:0">' +
+      '<circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6"/>' +
+      '<circle cx="32" cy="32" r="26" fill="none" stroke="url(#wbDashG)" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="' + dashOff + '" transform="rotate(-90 32 32)"/>' +
+      '<defs><linearGradient id="wbDashG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>' +
+      '<text x="32" y="36" text-anchor="middle" font-size="13.5" font-weight="900" fill="currentColor">' + readinessPct + '%</text></svg>';
+
+    return '<div class="dash-bento">' +
+      '<div class="dash-top">' +
+      '<div class="dash-ring-wrap">' + radialSvg +
+      '<div><div style="font-size:15px;font-weight:900;line-height:1.22">' + greetHead + '</div>' +
+      '<div style="font-size:11.3px;color:var(--muted,#94a3b8);margin-top:2px">' +
+      (st.sess ? ('☁️ Cloud Sync Active · Plan: <strong>' + esc_(st.sess.profile.plan) + '</strong>') : 'Local Offline Mode · Sign in with Pro Pass to sync across devices') +
+      '</div></div></div>' +
+      '<div class="spq-btn-grp">' +
+      '<button type="button" class="spq-btn" style="padding:5px 9px;font-size:11px" onclick="WB_PRO_OS.openSpotlight()">⌘ Search</button>' +
+      '<button type="button" class="spq-pro-pill js-pro-acct-btn ' + (st.sess ? 'is-in' : '') + '" onclick="WB_PRO_OS.openAccountModal(\'account\')">' + (st.sess ? '👑 Pro Cloud' : '🔐 Pro Login') + '</button>' +
+      '<button type="button" class="spq-btn" style="padding:5px 8px;font-size:11px" onclick="WB_DASH_OS.toggleCollapse()" title="Minimize Cockpit">▲</button>' +
+      '</div></div>' +
+      '<div class="dash-kpi-grid">' +
+      '<div class="dash-kpi"><div class="dv" style="color:#38bdf8">' + solvedCnt + '</div><div class="dk">PYQs Solved</div></div>' +
+      '<div class="dash-kpi"><div class="dv" style="color:#10b981">' + (bestPct ? (bestPct + '%') : '—') + '</div><div class="dk">Best CBT</div></div>' +
+      '<div class="dash-kpi"><div class="dv" style="color:#f59e0b">🔥 ' + streak + 'd</div><div class="dk">Daily Streak</div></div>' +
+      '<div class="dash-kpi"><div class="dv" style="color:' + (mkCnt ? '#fb7185' : '#34d399') + '">' + mkCnt + '</div><div class="dk">Mistakes</div></div>' +
+      '<div class="dash-kpi"><div class="dv" style="color:#a78bfa">' + (bmCnt + noteCnt) + '</div><div class="dk">Binder Items</div></div>' +
+      '</div>' +
+      '<div class="dash-cols">' +
+      '<div class="dash-box">' +
+      '<div style="font-size:11.6px;font-weight:900;color:#38bdf8;letter-spacing:0.2px">🎯 AI NEXT BEST ACTIONS (PERSONALIZED FOR YOU)</div>' +
+      '<div class="dash-nba">' + nbas.slice(0, 3).map(function(n) {
+        return '<button type="button" class="dash-nba-btn ' + n.cls + '" onclick="' + n.act + '"><div><strong style="font-size:12.2px">' + n.ico + ' ' + esc_(n.title) + '</strong><div style="font-size:10.7px;color:var(--muted,#94a3b8)">' + esc_(n.sub) + '</div></div><span style="color:#38bdf8;font-weight:900">→</span></button>';
+      }).join('') + '</div></div>' +
+      '<div class="dash-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+      '<span style="font-size:11.4px;font-weight:900;color:#10b981">📈 7-DAY MOMENTUM</span>' +
+      '<button type="button" class="spq-btn" style="padding:2.5px 7px;font-size:10.2px" onclick="WB_PRO_OS.openAccountModal(\'activity\')">Log (' + st.acts.length + ')</button></div>' +
+      build7DaySpark_(st.acts) +
+      '<div style="font-size:10.4px;color:var(--muted,#94a3b8);text-align:center;margin-top:3px">Saved AI Papers: <strong>' + st.aiPapers + '</strong> · Offline Ready ✓</div>' +
+      '</div></div>' +
+      '<div style="font-size:10.4px;font-weight:800;color:var(--muted,#94a3b8);text-transform:uppercase">⏳ Live Exam &amp; Court Countdown Radar</div>' +
+      '<div class="dash-cd-rail">' + cdHtml + '</div>' +
+      '<div class="dash-dock">' +
+      '<button type="button" class="spq-btn em-solid" style="padding:6px 10px;font-size:11.4px" onclick="WB_DASH_OS.launchSlstMode(\'daily\')">⚡ 10-Min Daily Capsule</button>' +
+      '<button type="button" class="spq-btn active" style="padding:6px 10px;font-size:11.4px" onclick="WB_DASH_OS.launchSlstMode(\'forensics\')">📊 Forensics Heatmap</button>' +
+      '<button type="button" class="spq-btn amb active" style="padding:6px 10px;font-size:11.4px" onclick="WB_DASH_OS.launchSlstMode(\'binder\')">📚 Binder &amp; Audio</button>' +
+      '<button type="button" class="spq-btn vio active" style="padding:6px 10px;font-size:11.4px" onclick="WB_DASH_OS.launchSlstMode(\'aigen\')">🤖 AI Paper Studio</button>' +
+      '<button type="button" class="spq-btn em-solid" style="padding:6px 10px;font-size:11.4px" onclick="WB_COMBO_OS.open()">🔬 Ahead-of-Me Combo</button>' +
+      '</div></div>';
+  }
+
+  function refreshWebMount_() {
+    const el = document.getElementById('wbExecDashWeb');
+    if (el) el.innerHTML = renderHtml(false, typeof lang !== 'undefined' && lang === 'bn');
+  }
+
+  function launchSlstMode(mode) {
+    if (window.APP && typeof window.APP.openSlstPyqSection === 'function') {
+      window.APP.openSlstPyqSection();
+    } else if (window.WB_GATEWAY && typeof window.WB_GATEWAY.selectBoard === 'function') {
+      window.WB_GATEWAY.selectBoard('wbssc');
+      if (typeof switchTab === 'function') switchTab('slstpyq');
+    }
+    setTimeout(function() {
+      if (!window.SLST_PYQ_HUB) return;
+      if (mode === 'daily') window.SLST_PYQ_HUB.startDailyCapsule();
+      else if (mode === 'mistakes') window.SLST_PYQ_HUB.startMistakeDrill();
+      else if (mode === 'cbt_resume') window.SLST_PYQ_HUB.resumeSavedCbt();
+      else window.SLST_PYQ_HUB.setMode(mode);
+    }, 320);
+  }
+
+  function openCourt() {
+    if (window.APP && typeof window.APP.openCourtSheet === 'function') {
+      window.APP.openCourtSheet();
+    } else {
+      if (window.WB_GATEWAY) window.WB_GATEWAY.selectBoard('wbssc');
+      if (typeof openCourtModal === 'function') openCourtModal();
+    }
+  }
+
+  return {
+    renderHtml: renderHtml,
+    refreshWeb: refreshWebMount_,
+    toggleCollapse: function() {
+      collapsed = !collapsed;
+      try { localStorage.setItem('wb_dash_collapsed_v1', collapsed ? '1' : '0'); } catch (e) {}
+      refreshWebMount_();
+      if (window.APP && typeof window.APP.goHome === 'function' && document.getElementById('homeView') && !document.getElementById('homeView').classList.contains('hidden')) {
+        if (typeof renderHome === 'function') renderHome();
+      }
+    },
+    launchSlstMode: launchSlstMode,
+    openCourt: openCourt
+  };
+})();
+
+
 window.WB_PRO_OS = (function() {
   const LS_PRO_SESS = 'wb_pro_member_session_v1';
   const LS_ACT_BUF  = 'wb_pro_activity_local_v1';
@@ -11702,6 +12445,7 @@ window.WB_PRO_OS = (function() {
       const cmds = [
         { k: 'pro login account cloud sync pin', ico: '👑', title: SESS && SESS.profile ? ('My Pro Account (' + SESS.profile.displayName + ')') : 'Pro Member Login & Cloud Sync', sub: 'Sync bookmarks, mistakes & activity across devices', act: 'WB_PRO_OS.closeSpotlight();WB_PRO_OS.openAccountModal(\'account\')' },
         { k: 'activity log history timeline csv', ico: '📊', title: 'My Live Activity Log & Analytics', sub: 'Inspect every quiz, CBT, AI tool & study session', act: 'WB_PRO_OS.closeSpotlight();WB_PRO_OS.openAccountModal(\'activity\')' },
+        { k: 'ahead of me physics chemistry overlap combination cross panel rank jump ix-x xi-xii', ico: '🔬', title: 'Cross-Panel Ahead-of-Me & All Combinations Studio', sub: 'Check how many ahead in IX-X got XI-XII Physics/Chem/All PG + Rank Jump', act: 'WB_PRO_OS.closeSpotlight();WB_COMBO_OS.open()' },
         { k: 'forensics heatmap radar readiness omr', ico: '🧠', title: 'Open Forensics, 2D Heatmap & 5-Axis Radar', sub: 'Tap red chapters to launch instant repair drills', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.setMode(\'forensics\')' },
         { k: 'binder notes audio podcast revision', ico: '📚', title: 'Open Smart Study Binder & Audio Podcast', sub: 'All saved Qs, notes & Bengali commute briefings', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.setMode(\'binder\')' },
         { k: 'generate paper ai mock predictor svg', ico: '🤖', title: 'AI Full Paper Builder & Next-Exam Predictor', sub: 'Generate 60-Q papers with SVG diagrams saved to DB', act: 'WB_PRO_OS.closeSpotlight();if(window.SLST_PYQ_HUB)SLST_PYQ_HUB.setMode(\'aigen\')' },
@@ -13129,7 +13873,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.6.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.8.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -13144,7 +13888,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.6.2 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.8.0 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
