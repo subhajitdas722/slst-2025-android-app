@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.9.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.10.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1001,6 +1001,32 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
 .ahw-mini-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6.5px 9px;border-radius:10px;background:var(--surface-2,var(--card2,rgba(255,255,255,0.04)));border:1px solid var(--border,rgba(148,163,184,0.18));font-size:11.3px}
 
 
+
+
+/* === v12.10.0 / v13.10.0 UNIFIED 4-WAY CROSS-SELECTION TRACKER (XI–XII ↔ IX–X ↔ GR C ↔ GR D) === */
+.xsel-bar{border-radius:16px;padding:10px 12px;margin:8px 0 10px;border:1.4px solid rgba(139,92,246,0.48);
+  background:linear-gradient(135deg,rgba(124,58,237,0.14),rgba(14,165,233,0.10) 58%,var(--card,var(--surface-solid,#0f172a)))}
+html[data-theme="light"] .xsel-bar,body.light-theme .xsel-bar{
+  background:linear-gradient(135deg,#f5f3ff,#f0f9ff 58%,#ffffff);border-color:#c4b5fd}
+.xsel-pills-inline{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:5px;vertical-align:middle}
+.xsel-row-wrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.xsel-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.xsel-tag.t-xip{background:rgba(168,85,247,0.18);color:#c084fc;border-color:rgba(192,132,252,0.45)}
+.xsel-tag.t-xiw{background:rgba(245,158,11,0.18);color:#fbbf24;border-color:rgba(251,191,36,0.45)}
+.xsel-tag.t-ix{background:rgba(56,189,248,0.16);color:#38bdf8;border-color:rgba(56,189,248,0.45)}
+.xsel-tag.t-grc{background:rgba(16,185,129,0.16);color:#34d399;border-color:rgba(52,211,153,0.48)}
+.xsel-tag.t-grd{background:rgba(249,115,22,0.18);color:#fb923c;border-color:rgba(251,146,60,0.48)}
+html[data-theme="light"] .xsel-tag.t-xip,body.light-theme .xsel-tag.t-xip{background:#f3e8ff;color:#6d28d9}
+html[data-theme="light"] .xsel-tag.t-xiw,body.light-theme .xsel-tag.t-xiw{background:#fef3c7;color:#b45309}
+html[data-theme="light"] .xsel-tag.t-ix,body.light-theme .xsel-tag.t-ix{background:#e0f2fe;color:#0369a1}
+html[data-theme="light"] .xsel-tag.t-grc,body.light-theme .xsel-tag.t-grc{background:#d1fae5;color:#047857}
+html[data-theme="light"] .xsel-tag.t-grd,body.light-theme .xsel-tag.t-grd{background:#ffedd5;color:#c2410c}
+.xsel-cand-box{border-radius:14px;padding:10px 12px;margin:8px 0 10px;border:1.4px solid rgba(139,92,246,0.48);
+  background:linear-gradient(135deg,rgba(124,58,237,0.13),rgba(16,185,129,0.08) 60%,var(--card2,var(--surface-solid,#10192e)))}
+html[data-theme="light"] .xsel-cand-box,body.light-theme .xsel-cand-box{
+  background:linear-gradient(135deg,#f5f3ff,#ecfdf5 60%,#ffffff);border-color:#c4b5fd}
+.xsel-hit-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;background:var(--surface,var(--card,#10192e));border:1px solid var(--border,rgba(148,163,184,0.22));margin-top:6px;font-size:11.4px}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -1012,7 +1038,7 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.9.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.10.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -2284,7 +2310,7 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
         (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.9.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.10.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2494,7 +2520,7 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.9.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.10.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -2670,6 +2696,9 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
     if (S.allMediums.indexOf(S.activeMedium) < 0) S.activeMedium = S.allMediums[0];
     S.ntsNeedsImport = Boolean(res.ntsNeedsImport);
     if (S.section === 'IX–X' && S.activeSubject) ensureIxOverlap_(S.activeSubject.key, false);
+    if ((S.section === 'XI–XII' || S.section === 'IX–X') && S.activeSubject && window.WB_XSEL_OS) {
+      window.WB_XSEL_OS.ensureSubject(S.activeSubject.key, false, function() { applyFilters(); });
+    }
     applyFilters();
   }
 
@@ -2711,6 +2740,9 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
         if (S.ixOvMode === 'hide_panel' && hit && hit.t === 'P') return false;
         if (S.ixOvMode === 'only_panel' && !(hit && hit.t === 'P')) return false;
         if (S.ixOvMode === 'only_wait' && !(hit && hit.t === 'W')) return false;
+      }
+      if ((S.section === 'XI–XII' || S.section === 'IX–X') && S.activeSubject && window.WB_XSEL_OS && window.WB_XSEL_OS.getFilter() !== 'ALL') {
+        if (!window.WB_XSEL_OS.matchesFilter(r.Roll_No, S.activeSubject.key)) return false;
       }
       if (q) {
         if (pgM) return String(r.PDF_Page) === pgM[1];
@@ -2856,7 +2888,10 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
          '<button class="btn btn-em btn-sm" style="min-height:38px" onclick="APP.runMobSecAhead()">🔍 Check</button></div>' +
          '<div id="mobSecAheadMount"></div></div>')
       : '';
-    const searchHtml = ixMarksBarHtml + ixOvCardHtml + mobAheadInlineHtml + `<div class="search-bar">
+    const mobXselBarHtml = ((S.section === 'XI–XII' || S.section === 'IX–X') && S.activeSubject && window.WB_XSEL_OS)
+      ? window.WB_XSEL_OS.renderBarHtml(S.activeSubject.key, S.activeSubject.name, S.section === 'IX–X', 'APP.applyMobFilters()', 'APP.rescanMobXsel()')
+      : '';
+    const searchHtml = ixMarksBarHtml + ixOvCardHtml + mobXselBarHtml + mobAheadInlineHtml + `<div class="search-bar">
       <input id="mobSearchInp" value="${esc(S.query)}" placeholder="Search Name, Roll No, Rank, p:Page…" oninput="APP.onSearch(this.value)">
       <button class="btn ${activeFCount ? 'btn-primary' : ''}" style="flex-shrink:0" onclick="APP.openFilterSheet()">🎛️${activeFCount ? (' ' + activeFCount) : ''}</button>
     </div>`;
@@ -2925,6 +2960,7 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
             <span class="score-chip mono">${r.Total}<span style="font-size:10px;opacity:0.75">/${maxSc}</span></span>
           </div>
           <div class="cc-name">${esc(r.Name)}</div>
+          ${((S.section === 'XI–XII' || S.section === 'IX–X') && S.activeSubject && window.WB_XSEL_OS) ? ('<div class="xsel-row-wrap">' + window.WB_XSEL_OS.renderRowPills(r.Roll_No, S.activeSubject.key, S.section === 'IX–X') + '</div>') : ''}
           ${(function(){ const h = S.section==='IX–X' ? getIxOvHit_(r.Roll_No) : null; if (!h) return ''; const sn = String(h.s||'XI–XII').replace(/\s*\(PG\)/i,''); return h.t==='P' ? ('<div><span class="xi-ov-tag">🎓 XI–XII PANEL · ' + esc(sn) + ' ' + h.sc + '/100</span></div>') : ('<div><span class="xi-ov-tag wl">⏳ XI–XII WL · ' + esc(sn) + '</span></div>'); })()}
           <div class="cc-meta mono">${esc(r.Roll_No)} · 📍 ${esc(r.Zone_Name)} · ${esc(r.Candidate_Category)} · ${esc(r.Vacancy_Category)} (${esc(r.Vacancy_Gender)})${S.section==='IX–X' && r.PDF_Page ? (' · p.' + esc(r.PDF_Page)) : ''}</div>
           ${scoresRow}
@@ -3292,7 +3328,7 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
         const curRk = ahAll + 1, effRk = Math.max(1, curRk - ahP);
         return '<div class="ov-boost-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px"><span class="strong" style="font-size:12.8px;color:var(--em)">🚀 Personal Effective Rank Boost</span><span class="pill p-em mono">+' + ahP + ' Spots</span></div><div style="font-size:11.8px;line-height:1.5"><strong>' + ahP + '</strong> candidates ahead of you in this pool are already in the <strong>XI–XII Final Panel</strong>' + (ahW ? (' (+' + ahW + ' WL)') : '') + '.<br>Pool Rank: <strong class="mono">#' + curRk + '</strong> → Effective: <strong class="mono" style="color:var(--em)">#' + effRk + '</strong> (Pool Panelists: ' + poolP + ')</div></div>';
       })()}
-      ${effSec !== 'NTS' ? '<div id="mobCandAheadWidget"></div>' : ''}
+      ${effSec !== 'NTS' ? '<div id="mobCandXselBox"></div><div id="mobCandAheadWidget"></div>' : ''}
       <div style="margin-bottom:12px">${barsHtml}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <button class="btn btn-primary" onclick="APP.pinCurCand()">📌 Pin as Me</button>
@@ -3301,6 +3337,7 @@ html[data-theme="light"] .ahw-bar-wrap,body.light-theme .ahw-bar-wrap{background
         <button class="btn" onclick="APP.shareCurCandWa()">💬 WhatsApp</button>
       </div>
     `);
+    if (effSec !== 'NTS' && window.WB_XSEL_OS) { window.WB_XSEL_OS.mountCandCard('mobCandXselBox', r, actKey, (S.activeSubject ? S.activeSubject.name : '') || r._subName || effSec, effSec); }
     if (effSec !== 'NTS' && window.WB_AHEAD_WIDGET && totNum !== null) {
       const _allMedM = (S.panelRows || []).filter(x => x.Medium === r.Medium);
       const _ovM = (effSec === 'IX–X') ? getCurIxOv_() : null;
@@ -9498,6 +9535,11 @@ window.WB_GATEWAY = (function() {
       toast('API override cleared (using apk-config.js)');
       openApiConfigSheet();
     },
+    applyMobFilters() { applyFilters(); },
+    rescanMobXsel() {
+      if (!S.activeSubject || !window.WB_XSEL_OS) return;
+      window.WB_XSEL_OS.ensureSubject(S.activeSubject.key, true, function() { applyFilters(); });
+    },
     runMobSecAhead() {
       const inp = $('mobSecAheadInp');
       const q = inp ? inp.value.trim() : '';
@@ -11238,6 +11280,267 @@ window.WB_GATEWAY = (function() {
 
 // ==================== v12.8.0 / v13.8.0 CROSS-PANEL COMBINATORIAL & AHEAD-OF-ME ENGINE (WB_COMBO_OS) ====================
 // ==================== v12.9.0 / v13.9.0 EMBEDDED SMART "WHO IS AHEAD OF ME?" WIDGET (WB_AHEAD_WIDGET) ====================
+
+// ==================== v12.10.0 / v13.10.0 UNIFIED 4-WAY CROSS-SELECTION OS (WB_XSEL_OS) ====================
+window.WB_XSEL_OS = (function() {
+  const CACHE = {};
+  const LOADING = {};
+  let curSubjKey = '';
+  let curFilter = 'ALL';
+  let onDataCb = null;
+
+  function esc_(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+
+  function rpc_(fnName, args) {
+    return new Promise(function(resolve, reject) {
+      try {
+        if (typeof window.google !== 'undefined' && google.script && google.script.run) {
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fnName].apply(google.script.run, args || []);
+        } else if (typeof window.__WB_MOB_RPC__ === 'function') {
+          window.__WB_MOB_RPC__(fnName, args || []).then(resolve).catch(reject);
+        } else {
+          reject(new Error('Live server required for 4-way cross-selection scan.'));
+        }
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function getCached(sk) {
+    const k = String(sk || curSubjKey || '').toLowerCase();
+    if (!k) return null;
+    if (CACHE[k]) return CACHE[k];
+    try {
+      const raw = sessionStorage.getItem('wb_xsel_v1_' + k);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.ok && p._ts && (Date.now() - p._ts) < 3600000) { CACHE[k] = p; return p; }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function ensureSubject(sk, force, cb) {
+    const k = String(sk || '').toLowerCase();
+    if (!k || /group_[cd]_nts/.test(k)) return;
+    if (cb) onDataCb = cb;
+    if (curSubjKey !== k) { curSubjKey = k; curFilter = 'ALL'; }
+    if (!force && getCached(k)) {
+      if (typeof onDataCb === 'function') onDataCb(getCached(k));
+      return;
+    }
+    if (LOADING[k]) return;
+    LOADING[k] = true;
+    if (typeof onDataCb === 'function') onDataCb(null, true);
+    rpc_('getSubjectCrossSelections', [k, Boolean(force)]).then(function(res) {
+      LOADING[k] = false;
+      if (res && res.ok) {
+        res._ts = Date.now();
+        CACHE[k] = res;
+        try { sessionStorage.setItem('wb_xsel_v1_' + k, JSON.stringify(res)); } catch (e) {}
+      }
+      if (typeof onDataCb === 'function') onDataCb(res && res.ok ? res : null, false);
+    }).catch(function() {
+      LOADING[k] = false;
+      if (typeof onDataCb === 'function') onDataCb(null, false);
+    });
+  }
+
+  function getHits(roll, sk) {
+    const d = getCached(sk);
+    if (!d || !d.byRoll || !roll) return [];
+    return d.byRoll[String(roll).trim()] || [];
+  }
+
+  function pillMeta_(h) {
+    if (h.t === 'XI_P') return { cls: 't-xip', ico: '🎓', lbl: 'XI–XII · ' + h.s + (h.sc ? (' ' + h.sc) : ''), title: 'Confirmed in XI–XII Final Panel: ' + h.s + ' (' + h.sc + '/100, ' + h.rk + ')' };
+    if (h.t === 'XI_W') return { cls: 't-xiw', ico: '⏳', lbl: 'XI–XII WL · ' + h.s, title: 'In XI–XII Waiting List: ' + h.s + ' (' + h.sc + '/100)' };
+    if (h.t === 'IX')   return { cls: 't-ix',  ico: '📘', lbl: 'IX–X · ' + h.s + (h.sc ? (' ' + h.sc) : ''), title: 'Selected in IX–X Interview List: ' + h.s + ' (' + h.sc + '/80, ' + h.rk + ')' };
+    if (h.t === 'GR_C') return { cls: 't-grc', ico: '💼', lbl: 'Group C · ' + (h.z || 'Clerk') + (h.sc ? (' ' + h.sc) : ''), title: 'Selected in Group C (Clerk): ' + h.z + ' (' + h.sc + '/75)' };
+    return { cls: 't-grd', ico: '🏫', lbl: 'Group D · ' + (h.z || 'NTS') + (h.sc ? (' ' + h.sc) : ''), title: 'Selected in Group D (NTS): ' + h.z + ' (' + h.sc + '/45)' };
+  }
+
+  function renderRowPills(roll, sk, skipXiOnIx) {
+    const hits = getHits(roll, sk);
+    if (!hits.length) return '';
+    const filtered = skipXiOnIx ? hits.filter(function(h) { return h.t !== 'XI_P' && h.t !== 'XI_W'; }) : hits;
+    if (!filtered.length) return '';
+    return '<span class="xsel-pills-inline">' + filtered.slice(0, 4).map(function(h) {
+      const m = pillMeta_(h);
+      return '<span class="xsel-tag ' + m.cls + '" title="' + esc_(m.title) + '">' + m.ico + ' ' + esc_(m.lbl) + '</span>';
+    }).join('') + '</span>';
+  }
+
+  function matchesFilter(roll, sk) {
+    if (!curFilter || curFilter === 'ALL') return true;
+    const hits = getHits(roll, sk);
+    if (curFilter === 'ANY') return hits.length > 0;
+    if (curFilter === 'MULTI2') return hits.length >= 2;
+    return hits.some(function(h) { return h.t === curFilter; });
+  }
+
+  function renderBarHtml(sk, subjName, isIx, onFilterExpr, onRescanExpr) {
+    const k = String(sk || '').toLowerCase();
+    if (!k || /group_[cd]_nts/.test(k)) return '';
+    const d = getCached(k);
+    if (LOADING[k] && !d) {
+      return '<div class="xsel-bar"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.8px">' +
+        '<span><strong style="color:#c084fc">🌐 Cross-Selection Radar:</strong> ⏳ Scanning ' + esc_(subjName) + ' against ' + (isIx ? 'XI–XII, Other IX–X, Group C &amp; Group D…' : 'IX–X, Other XI–XII, Group C &amp; Group D…') + '</span></div></div>';
+    }
+    if (!d || !d.ok) return '';
+    const c = d.counts || {};
+    const chips = [
+      { id: 'ALL', lbl: 'All (' + (c.totalRows || 0) + ')', cls: '' },
+      { id: 'ANY', lbl: '✨ Multi-Selected (' + (c.anyMulti || 0) + ')', cls: 'vio' }
+    ];
+    if (isIx) {
+      if (c.inXiPanel > 0) chips.push({ id: 'XI_P', lbl: '🎓 XI–XII Panel (' + c.inXiPanel + ')', cls: 'vio' });
+      if (c.inXiWait > 0)  chips.push({ id: 'XI_W', lbl: '⏳ XI–XII WL (' + c.inXiWait + ')', cls: '' });
+      if (c.inIx > 0)      chips.push({ id: 'IX',   lbl: '📘 Other IX–X (' + c.inIx + ')', cls: '' });
+    } else {
+      chips.push({ id: 'IX', lbl: '📘 Also in IX–X (' + (c.inIx || 0) + ')', cls: '' });
+      if (c.inXiPanel > 0) chips.push({ id: 'XI_P', lbl: '🎓 Other XI–XII (' + c.inXiPanel + ')', cls: 'vio' });
+    }
+    chips.push({ id: 'GR_C', lbl: '💼 Group C Clerk (' + (c.inGrC || 0) + ')', cls: 'em' });
+    chips.push({ id: 'GR_D', lbl: '🏫 Group D (' + (c.inGrD || 0) + ')', cls: '' });
+    if (c.multi2Plus > 0) chips.push({ id: 'MULTI2', lbl: '🔥 3+ Selections (' + c.multi2Plus + ')', cls: 'vio' });
+
+    const noteNts = (!d.ntsAvailable || (!d.ntsAvailable.groupC && !d.ntsAvailable.groupD))
+      ? ' · <span style="color:#fbbf24">Import Group C/D sheets in Admin to populate NTS matches</span>' : '';
+
+    return '<div class="xsel-bar">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px">' +
+      '<div><strong style="font-size:12.6px;color:#c084fc">🌐 Where Else Are ' + esc_(subjName) + ' Candidates Selected?</strong>' +
+      '<div style="font-size:10.5px;color:var(--muted,#94a3b8)">Checked: ' + esc_((d.scannedSources || []).slice(0, 5).join(' · ')) + noteNts + '</div></div>' +
+      '<div style="display:flex;gap:5px">' +
+      (c.anyMulti > 0 ? '<button type="button" class="ahw-chip active" onclick="WB_XSEL_OS.openRosterModal(\'' + esc_(k) + '\')">📋 List &amp; CSV (' + c.anyMulti + ')</button>' : '') +
+      '<button type="button" class="ahw-chip" onclick="' + onRescanExpr + '" title="Force Refresh Cross-Selections">🔄</button>' +
+      '</div></div>' +
+      '<div class="ahw-chips" style="margin-bottom:0">' + chips.map(function(ch) {
+        return '<button type="button" class="ahw-chip ' + ch.cls + ' ' + (curFilter === ch.id ? 'active' : '') + '" onclick="WB_XSEL_OS.setFilter(\'' + ch.id + '\');' + onFilterExpr + '">' + ch.lbl + '</button>';
+      }).join('') + '</div></div>';
+  }
+
+  function mountCandCard(mountId, cand, sk, subjName, level) {
+    const el = document.getElementById(mountId);
+    if (!el || !cand) return;
+    const hits = getHits(cand.Roll_No, sk);
+    const renderBody = function(list, isDeepDone, loadingDeep, errDeep) {
+      const itemsHtml = list.length
+        ? list.map(function(h) {
+            const m = pillMeta_(h);
+            const maxSc = h.maxScore || (h.t === 'XI_P' || h.t === 'XI_W' ? 100 : (h.t === 'IX' ? 80 : (h.t === 'GR_C' ? 75 : 45)));
+            const stTxt = h.status || (h.t === 'XI_P' ? 'Final Panel' : (h.t === 'XI_W' ? 'Waiting List' : (h.t === 'IX' ? '1.6× Interview List' : 'Verification Shortlist')));
+            return '<div class="xsel-hit-card"><div><span class="xsel-tag ' + m.cls + '">' + m.ico + ' ' + esc_(h.subject || h.s) + '</span>' +
+              '<div style="font-size:10.5px;color:var(--muted,#94a3b8);margin-top:3px">' + esc_(stTxt) + (h.z || h.region ? (' · ' + esc_(h.z || h.region)) : '') + (h.r || h.roll ? (' · Roll <span class="mono">' + esc_(h.r || h.roll) + '</span>') : '') + '</div></div>' +
+              '<div style="text-align:right;flex-shrink:0"><strong class="mono" style="color:#10b981">' + (h.sc != null ? h.sc : h.score) + '/' + maxSc + '</strong>' +
+              (h.rk || h.rank ? ('<div style="font-size:10px;color:#38bdf8;font-weight:800">' + esc_(h.rk || h.rank) + '</div>') : '') + '</div></div>';
+          }).join('')
+        : '<div style="font-size:11.4px;color:var(--muted,#94a3b8);padding:5px 2px">' +
+          (isDeepDone ? '✅ No other selections found across live XI–XII, IX–X, Group C &amp; Group D sheets (Name + DOB match).' : 'No linked cross-selection detected yet in quick index. Tap <strong>Deep Check All Sheets</strong> to verify across every single live sheet!') +
+          '</div>';
+
+      el.innerHTML = '<div class="xsel-cand-box">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+        '<div><strong style="font-size:12.8px;color:#c084fc">🌐 Also Selected In (IX–X · XI–XII · Group C · Group D)</strong>' +
+        '<div style="font-size:10.3px;color:var(--muted,#94a3b8)">Matched by Name + DOB for ' + esc_(cand.Name) + '</div></div>' +
+        '<button type="button" class="ahw-chip vio active" ' + (loadingDeep ? 'disabled' : '') + ' onclick="WB_XSEL_OS.runDeepCand(\'' + mountId + '\')">' + (loadingDeep ? '⏳ Scanning All 4 Exams…' : (isDeepDone ? '✓ Deep Checked' : '🔍 Deep Check All Sheets')) + '</button></div>' +
+        (errDeep ? '<div style="font-size:11px;color:#fb7185;margin-top:5px">⚠️ ' + esc_(errDeep) + '</div>' : '') +
+        itemsHtml + '</div>';
+    };
+
+    el.__xselCtx = { cand: cand, sk: sk, subjName: subjName, level: level, renderBody: renderBody };
+    renderBody(hits, false, false, '');
+  }
+
+  function runDeepCand(mountId) {
+    const el = document.getElementById(mountId);
+    if (!el || !el.__xselCtx) return;
+    const ctx = el.__xselCtx;
+    ctx.renderBody(getHits(ctx.cand.Roll_No, ctx.sk), false, true, '');
+    rpc_('getCandidateAllSelections', [{ name: ctx.cand.Name || '', dob: ctx.cand.DOB || '', roll: ctx.cand.Roll_No || '', currentSubjectKey: ctx.sk || '' }])
+      .then(function(res) {
+        if (res && res.ok) {
+          const normList = (res.matches || []).map(function(m) {
+            return { t: m.t, s: m.subject, subject: m.subject, sc: m.score, score: m.score, maxScore: m.maxScore, rk: m.rank, rank: m.rank, r: m.roll, roll: m.roll, z: m.region, region: m.region, status: m.status };
+          });
+          ctx.renderBody(normList, true, false, '');
+        } else {
+          ctx.renderBody(getHits(ctx.cand.Roll_No, ctx.sk), false, false, (res && res.error) || 'Deep scan failed.');
+        }
+      })
+      .catch(function(e) {
+        ctx.renderBody(getHits(ctx.cand.Roll_No, ctx.sk), false, false, String(e && e.message ? e.message : e));
+      });
+  }
+
+  function openRosterModal(sk) {
+    const d = getCached(sk);
+    if (!d || !d.sampleMulti) return;
+    let m = document.getElementById('wbXselModal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'wbXselModal';
+      m.className = 'pos-modal-bd';
+      m.onclick = function(ev) { if (ev.target === m) m.classList.remove('open'); };
+      m.innerHTML = '<div class="pos-modal cmb-modal" id="wbXselModalBody"></div>';
+      document.body.appendChild(m);
+    }
+    const list = d.sampleMulti || [];
+    const body = document.getElementById('wbXselModalBody');
+    body.innerHTML = '<div class="pos-head">' +
+      '<div><strong style="font-size:15px">🌐 Multi-Selected Candidates — ' + esc_(d.subjectName) + ' (' + esc_(d.level) + ')</strong>' +
+      '<div style="font-size:11px;color:var(--muted,#94a3b8)">Found ' + (d.counts.anyMulti || 0) + ' candidates also selected in IX–X / XI–XII / Group C / Group D</div></div>' +
+      '<div style="display:flex;gap:6px"><button type="button" class="spq-btn em-solid" onclick="WB_XSEL_OS.exportCsv(\'' + esc_(sk) + '\')">📥 Export CSV</button>' +
+      '<button type="button" class="spq-btn" onclick="document.getElementById(\'wbXselModal\').classList.remove(\'open\')">✕</button></div></div>' +
+      '<div style="overflow-x:auto"><table class="spq-ov-tbl"><thead><tr><th>Candidate &amp; Roll</th><th>Score</th><th>Also Selected In (All Matches)</th></tr></thead><tbody>' +
+      list.slice(0, 120).map(function(r) {
+        return '<tr><td><strong>' + esc_(r.name) + '</strong><div style="font-size:10px;opacity:0.75">' + esc_(r.roll) + ' · ' + esc_(r.cat) + ' · ' + esc_(r.list) + '</div></td>' +
+          '<td class="mono"><strong>' + r.score + '</strong></td>' +
+          '<td><div class="xsel-row-wrap">' + (r.hits || []).map(function(h) {
+            const pm = pillMeta_(h);
+            return '<span class="xsel-tag ' + pm.cls + '">' + pm.ico + ' ' + esc_(pm.lbl) + '</span>';
+          }).join('') + '</div></td></tr>';
+      }).join('') + '</tbody></table></div>';
+    m.classList.add('open');
+  }
+
+  function exportCsv(sk) {
+    const d = getCached(sk);
+    if (!d || !d.sampleMulti || !d.sampleMulti.length) return;
+    const q = function(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+    const lines = ['Name,Roll_No,Category,List,Score,Also_Selected_In'].concat(d.sampleMulti.map(function(r) {
+      const sel = (r.hits || []).map(function(h) { return h.t + ':' + h.s + '(' + h.sc + ')'; }).join(' | ');
+      return [r.name, r.roll, r.cat, r.list, r.score, sel].map(q).join(',');
+    }));
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'WBSSC_CrossSelections_' + sk + '_' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  return {
+    ensureSubject: ensureSubject,
+    getCached: getCached,
+    getHits: getHits,
+    getFilter: function() { return curFilter; },
+    setFilter: function(f) { curFilter = f || 'ALL'; },
+    matchesFilter: matchesFilter,
+    renderRowPills: renderRowPills,
+    renderBarHtml: renderBarHtml,
+    mountCandCard: mountCandCard,
+    runDeepCand: runDeepCand,
+    openRosterModal: openRosterModal,
+    exportCsv: exportCsv
+  };
+})();
+
+
 window.WB_AHEAD_WIDGET = (function() {
   const INST = {}; // mountId -> { target, poolRows, allRows, ovMap, isIx, subjKey, subjName, scope, cat, exp, zoneOnly, xiOnly, showList }
 
@@ -14242,7 +14545,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.9.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.10.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -14257,7 +14560,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.9.0 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.10.0 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
