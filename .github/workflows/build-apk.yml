@@ -27,6 +27,18 @@ jobs:
         run: |
           npm install --legacy-peer-deps
 
+      - name: Verify Web Assets & Push Config
+        run: |
+          ls -la www/
+          if [ ! -f "www/index.html" ]; then
+            echo "ERROR: www/index.html is missing!"
+            exit 1
+          fi
+          if [ -f "www/apk-config.js" ] && grep -q "REPLACE_WITH_YOUR_DEPLOYMENT_ID" www/apk-config.js; then
+            echo "WARNING: www/apk-config.js still contains REPLACE_WITH_YOUR_DEPLOYMENT_ID!"
+          fi
+          node -e "const p=require('./node_modules/onesignal-cordova-plugin/package.json'); console.log('OneSignal Plugin Version:', p.version);" || echo "WARNING: onesignal-cordova-plugin not found in node_modules"
+
       - name: Add Android Platform (if not committed)
         run: |
           if [ ! -d "android" ]; then
@@ -38,16 +50,19 @@ jobs:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
-            echo "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            printf '%s\n' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
             echo "Injected google-services.json from GitHub Secret"
           elif [ -f "google-services.json" ]; then
             cp google-services.json android/app/google-services.json
             echo "Copied google-services.json from repo root"
           else
-            echo "WARNING: google-services.json not found! Add it to enable FCM/OneSignal push."
+            echo "ERROR: google-services.json not found in GOOGLE_SERVICES_JSON secret or repo root!"
+            exit 1
           fi
+          node -e "const g=require('./android/app/google-services.json'); console.log('Firebase package_name(s):', (g.client||[]).map(c=>c.client_info&&c.client_info.android_client_info&&c.client_info.android_client_info.package_name));"
+          grep -E "applicationId" android/app/build.gradle || true
 
-      - name: Sync Web Assets & Plugins to Android
+      - name: Sync Web Assets & Native Push Plugins to Android
         run: |
           npx cap sync android
 
@@ -62,3 +77,4 @@ jobs:
         with:
           name: SLST-2025-Portal-v13.15.2-Push-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
