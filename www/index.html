@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.15.1</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.15.2</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1100,7 +1100,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.15.1 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.15.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <div id="liveHighlightBar" class="hidden" role="region" aria-label="Live Breaking Update"></div>
@@ -2184,7 +2184,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
           try { captureMobileBgLocSilent_(); } catch (eLc) {}
         }, 2500);
         const wait = Math.max(0, 950 - (Date.now() - t0));
-        renderTopHighlightBar_(false); initClosedAppNotifications_(); initNativePushAutoRegister_(); pollLivePulse_(true); startAutoPollLoop_();
+        renderTopHighlightBar_(false); initClosedAppNotifications_(); initNativePushAutoRegister_(); setTimeout(() => initNativePushAutoRegister_(), 1600); setTimeout(() => initNativePushAutoRegister_(), 4200); pollLivePulse_(true); startAutoPollLoop_();
         if (splashDone) { try { if (!S.section) renderHome(); } catch (eRr) {} } else { setTimeout(() => closeSplash(), wait); }
       })
       .catch(() => setTimeout(() => closeSplash(), 600));
@@ -2382,7 +2382,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
         (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.15.1 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.15.2 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2592,7 +2592,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.15.1</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.15.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5837,12 +5837,17 @@ function formatSubhaRichHtml_(text) {
       const cfg = window.__SLST_APK_CONFIG__ || {};
       const sw = (navigator.serviceWorker && navigator.serviceWorker.controller) || (swRegObj_ && (swRegObj_.active || swRegObj_.waiting || swRegObj_.installing));
       if (sw && cfg.apiUrl) {
-        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.15.1', seedSeenIds: seedIds || [] });
+        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.15.2', seedSeenIds: seedIds || [] });
       }
     } catch (e) {}
   }
 
   let nativePushReady_ = false;
+  try {
+    document.addEventListener('deviceready', function() {
+      initNativePushAutoRegister_(S.oneSignalAppId || '');
+    }, false);
+  } catch (eDr) {}
 
   function renderTopHighlightBar_(pulseNew) {
     const bar = $('liveHighlightBar');
@@ -5938,7 +5943,7 @@ function formatSubhaRichHtml_(text) {
                   deviceId: (typeof getDeviceId_ === 'function' ? getDeviceId_() : lsGet_('slst_dev_id', '')),
                   provider: 'FCM',
                   platform: 'ANDROID_APK',
-                  appVersion: cfg.appVersion || '13.15.1'
+                  appVersion: cfg.appVersion || '13.15.2'
                 }]).catch(() => {});
               }
             });
@@ -5970,7 +5975,7 @@ function formatSubhaRichHtml_(text) {
       navigator.serviceWorker.addEventListener('message', function(ev) {
         const m = ev && ev.data ? ev.data : {};
         if (m.type === 'OPEN_ALERTS_CENTER') openNotifCenter();
-        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.15.1')) {
+        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.15.2')) {
           toast('🚀 Updated to v' + m.version + ' — reloading…');
         }
       });
@@ -6136,7 +6141,7 @@ function formatSubhaRichHtml_(text) {
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">' +
       '<strong style="font-size:12.3px;color:var(--em)">📲 Closed-App Background Alerts</strong>' +
       '<span class="pill ' + ((typeof Notification!=='undefined' && Notification.permission==='granted')?'p-em':'p-amb') + '" style="font-size:9.5px">' +
-      (S.nativePushMode ? ('🟢 ' + S.nativePushMode + ' Push ON') : ((typeof Notification!=='undefined' && Notification.permission==='granted') ? ('🟢 Active' + (S.periodicSyncOn?' · Bg Sync':'')) : '⚪ Tap Enable')) + '</span></div>' +
+      (S.nativePushMode ? ('🟢 ' + S.nativePushMode + ' Push ON') : (S.nativeLocalGranted ? '🟢 Android Alerts ON' : ((typeof Notification!=='undefined' && Notification.permission==='granted') ? ('🟢 Active' + (S.periodicSyncOn?' · Bg Sync':'')) : '⚪ Tap Enable'))) + '</span></div>' +
       '<div class="muted" style="font-size:10.9px;line-height:1.45;margin-bottom:7px">Get instant system notifications on your phone even when the app is closed — via PWA Background Sync, Native Alerts &amp; Instant Push.</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
       '<button class="btn btn-em btn-sm" onclick="APP.enableClosedAppAlerts()">🔔 Enable Bg Alerts</button>' +
@@ -6145,7 +6150,13 @@ function formatSubhaRichHtml_(text) {
       (deferredInstallPrompt_ ? '<button class="btn btn-ai btn-sm btn-block" style="margin-top:6px" onclick="APP.promptInstallPwa()">📥 Install App on Home Screen (Best for Bg Push)</button>' : '') +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">' +
       '<button class="btn btn-sm" onclick="APP.scheduleNativeReminders()">⏰ Date Alarms</button>' +
-      '<button class="btn btn-sm" onclick="APP.openCalendarSheet()">📅 Calendar (.ics)</button></div></div>'
+      '<button class="btn btn-sm" onclick="APP.openCalendarSheet()">📅 Calendar (.ics)</button></div>' +
+      '<div class="muted" style="font-size:10px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);line-height:1.45">' +
+      '📡 API: <strong>' + (getActiveApiUrl_() ? 'Connected' : 'Not Set') + '</strong> · ' +
+      'OneSignal SDK: <strong>' + (((window.plugins && window.plugins.OneSignal) || window.OneSignalCordova || window.OneSignal) ? 'Loaded' : 'Missing') + '</strong> · ' +
+      'App ID: <strong>' + ((S.oneSignalAppId || (window.__SLST_APK_CONFIG__ && window.__SLST_APK_CONFIG__.oneSignalAppId)) ? 'Set' : 'Missing') + '</strong> · ' +
+      'FCM: <strong>' + ((window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications) ? 'Loaded' : 'Missing') + '</strong>' +
+      '</div></div>'
     );
   }
 
@@ -6965,7 +6976,7 @@ function formatSubhaRichHtml_(text) {
            '<input id="mobAdmApiUrlInp" value="' + esc(curApi) + '" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:12px;min-height:38px;margin-bottom:6px">' +
            '<button class="btn btn-em btn-sm btn-block" onclick="APP.saveMobApiUrl(\'mobAdmApiUrlInp\', true)">💾 Save &amp; Connect Server URL</button></div>')
         : ('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.4);margin-bottom:10px;font-size:10.8px">' +
-           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.15.1</span>' +
+           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.15.2</span>' +
            '<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:10px" onclick="APP.openApiConfigSheet()">Change URL</button></div>');
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -10140,28 +10151,81 @@ window.WB_GATEWAY = (function() {
     openNotifCenter, openDocVaultSheet, openEmergencyRescue, openCalendarSheet, openPinSetupSheet, openQueueCheckinSheet,
     dismissTopHighlightBar,
     enableClosedAppAlerts() {
-      const finish = (granted) => {
+      const finish = (granted, modeLbl) => {
         if (granted) {
+          S.nativeLocalGranted = true;
+          if (modeLbl && !S.nativePushMode) S.nativePushMode = modeLbl;
           initClosedAppNotifications_();
           scheduleAllNativeReminders_();
           toast('✅ Closed-App Alerts Enabled! You will be notified of new WBSSC & Court updates.');
-          setTimeout(() => openNotifCenter(), 300);
+          setTimeout(() => openNotifCenter(), 350);
         } else {
-          toast('Allow Notifications in browser/phone settings for closed-app alerts!');
+          toast('Allow Notifications in Android Settings → Apps → SLST 2025 Portal → Notifications!');
         }
       };
+      // 1. Re-attempt Native OneSignal + FCM Push Registration first
+      nativePushReady_ = false;
+      initNativePushAutoRegister_(S.oneSignalAppId || '');
       const cap = window.Capacitor && window.Capacitor.Plugins;
+      const osPlug = (window.plugins && window.plugins.OneSignal) || window.OneSignalCordova || window.OneSignal;
+      if (osPlug && osPlug.Notifications && typeof osPlug.Notifications.requestPermission === 'function') {
+        try {
+          osPlug.Notifications.requestPermission(true);
+          if (osPlug.User && osPlug.User.pushSubscription && typeof osPlug.User.pushSubscription.optIn === 'function') {
+            osPlug.User.pushSubscription.optIn();
+          }
+          finish(true, 'OneSignal');
+          return;
+        } catch (eOsP) {}
+      }
+      if (cap && cap.PushNotifications) {
+        cap.PushNotifications.requestPermissions().then(res => {
+          const ok = Boolean(res && res.receive === 'granted');
+          if (ok) {
+            try { cap.PushNotifications.register(); } catch (eR) {}
+            if (cap.LocalNotifications) { try { cap.LocalNotifications.requestPermissions(); } catch (eL) {} }
+            finish(true, 'FCM');
+          } else if (cap.LocalNotifications) {
+            cap.LocalNotifications.requestPermissions().then(p => finish(Boolean(p && p.display === 'granted'), '')).catch(() => finish(false));
+          } else {
+            finish(false);
+          }
+        }).catch(() => finish(false));
+        return;
+      }
       if (cap && cap.LocalNotifications) {
-        cap.LocalNotifications.requestPermissions().then(p => finish(p && p.display === 'granted')).catch(() => finish(false));
+        cap.LocalNotifications.requestPermissions().then(p => finish(Boolean(p && p.display === 'granted'), '')).catch(() => finish(false));
         return;
       }
       if (typeof Notification !== 'undefined') {
-        Notification.requestPermission().then(r => finish(r === 'granted')).catch(() => finish(false));
+        Notification.requestPermission().then(r => finish(r === 'granted', '')).catch(() => finish(false));
       } else {
-        toast('Use the ntfy Instant Push button or Calendar (.ics) on this browser!');
+        toast('Install the latest v13.15.2 Android Push APK to enable system notifications!');
       }
     },
     testClosedAppAlert() {
+      const cap = window.Capacitor && window.Capacitor.Plugins;
+      if (cap && cap.LocalNotifications) {
+        cap.LocalNotifications.requestPermissions().then(p => {
+          if (p && p.display === 'granted') {
+            S.nativeLocalGranted = true;
+            cap.LocalNotifications.schedule({
+              notifications: [{
+                id: Math.floor(Date.now() % 900000) + 100,
+                title: '🔔 WBSSC SLST 2025 — Alerts Active!',
+                body: 'Native Android notifications are working! You will get live WBSSC & Court updates automatically.',
+                schedule: { at: new Date(Date.now() + 900) }
+              }]
+            }).then(() => {
+              toast('🔔 Android notification scheduled — check your top status bar!');
+              setTimeout(() => openNotifCenter(), 300);
+            }).catch(e => toast('LocalNotif error: ' + (e && e.message ? e.message : e)));
+          } else {
+            toast('Please enable Notifications in Android Settings → Apps → SLST 2025 Portal!');
+          }
+        }).catch(() => toast('Permission check failed — check Android App Notification Settings.'));
+        return;
+      }
       if (typeof Notification !== 'undefined' && Notification.permission !== 'granted') {
         Notification.requestPermission().then(r => {
           if (r === 'granted') APP.testClosedAppAlert();
@@ -10171,7 +10235,7 @@ window.WB_GATEWAY = (function() {
       }
       const sw = (navigator.serviceWorker && navigator.serviceWorker.controller) || (swRegObj_ && swRegObj_.active);
       if (sw) {
-        sw.postMessage({ type: 'SHOW_TEST', title: '🔔 WBSSC SLST 2025 — Alerts Active!', body: '21 Dec HC EWS Ruling, Memo 2406 & Round-2 updates will notify you automatically!' });
+        sw.postMessage({ type: 'SHOW_TEST', title: '🔔 WBSSC SLST 2025 — Alerts Active!', body: 'HC EWS Ruling, Memo 2406 & Round-2 updates will notify you automatically!' });
         toast('🔔 System notification sent!');
       } else {
         tryNativeNotify_('🔔 WBSSC SLST 2025 — Alerts Active!', 'Notifications are working! You will get WBSSC & Court updates early.');
@@ -15266,7 +15330,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.15.1 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.15.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -15281,7 +15345,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.15.1 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.15.2 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
