@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.14.2</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.15.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1060,6 +1060,35 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 .syl-sub-chip{flex-shrink:0;padding:4.5px 9px;border-radius:999px;border:1.2px solid var(--border,rgba(148,163,184,0.28));background:var(--surface,var(--card,#10192e));color:var(--text,#f1f5f9);font-size:10.8px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
 .syl-sub-chip.active{background:linear-gradient(135deg,#7c3aed,#0284c7);color:#fff;border-color:transparent}
 
+
+
+/* === v12.15.0 / v13.15.0 TOP LIVE BREAKING-UPDATE HIGHLIGHT BAR === */
+#liveHighlightBar,#wbLiveHighlightBar{
+  position:sticky;top:0;z-index:1150;width:100%;
+  background:linear-gradient(95deg,#be123c 0%,#7c3aed 52%,#0284c7 100%);
+  color:#ffffff;box-shadow:0 6px 20px rgba(2,6,23,0.45);
+  border-bottom:1.5px solid rgba(255,255,255,0.22);
+  padding:calc(6px + env(safe-area-inset-top,0px)) 10px 7px;
+  animation:hlSlideIn 0.28s ease;
+}
+#liveHighlightBar.is-normal,#wbLiveHighlightBar.is-normal{
+  background:linear-gradient(95deg,#0369a1 0%,#4f46e5 55%,#059669 100%);
+}
+#liveHighlightBar.hl-pulse,#wbLiveHighlightBar.hl-pulse{
+  animation:hlFlash 1.1s ease 2;
+}
+@keyframes hlSlideIn{from{transform:translateY(-100%);opacity:0.4}to{transform:translateY(0);opacity:1}}
+@keyframes hlFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.32)}}
+.hl-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hl-click{flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;background:transparent;border:0;color:#fff;padding:0;font-family:inherit}
+.hl-badge{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:rgba(2,6,23,0.34);border:1px solid rgba(255,255,255,0.34);font-size:10px;font-weight:900;letter-spacing:0.35px;text-transform:uppercase;white-space:nowrap}
+.hl-dot{width:7px;height:7px;border-radius:50%;background:#fde047;box-shadow:0 0 0 0 rgba(253,224,71,0.8);animation:hlDotPulse 1.4s infinite}
+@keyframes hlDotPulse{0%{box-shadow:0 0 0 0 rgba(253,224,71,0.85)}70%{box-shadow:0 0 0 7px rgba(253,224,71,0)}100%{box-shadow:0 0 0 0 rgba(253,224,71,0)}}
+.hl-text-wrap{min-width:0;flex:1}
+.hl-title{font-size:12px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hl-meta{font-size:9.8px;color:rgba(255,255,255,0.85);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-close{flex-shrink:0;width:28px;height:28px;min-height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(2,6,23,0.25);color:#fff;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
 </style>
   <script id="mobPreErrTrap">window.__MOB_BOOT_ERR__='';window.addEventListener('error',function(ev){if(!window.__MOB_BOOT_ERR__)window.__MOB_BOOT_ERR__=(ev&&ev.message?ev.message:'Error')+(ev&&ev.lineno?' (L'+ev.lineno+')':'');});</script>
 </head>
@@ -1071,9 +1100,10 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.14.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.15.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
+  <div id="liveHighlightBar" class="hidden" role="region" aria-label="Live Breaking Update"></div>
   <main id="homeView"></main>
 
   <section id="secView" class="hidden">
@@ -2154,7 +2184,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
           try { captureMobileBgLocSilent_(); } catch (eLc) {}
         }, 2500);
         const wait = Math.max(0, 950 - (Date.now() - t0));
-        initClosedAppNotifications_(); pollLivePulse_(true); startAutoPollLoop_();
+        renderTopHighlightBar_(false); initClosedAppNotifications_(); initNativePushAutoRegister_(); pollLivePulse_(true); startAutoPollLoop_();
         if (splashDone) { try { if (!S.section) renderHome(); } catch (eRr) {} } else { setTimeout(() => closeSplash(), wait); }
       })
       .catch(() => setTimeout(() => closeSplash(), 600));
@@ -2352,7 +2382,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
         (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.14.2 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.15.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2562,7 +2592,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.14.2</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.15.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5807,9 +5837,126 @@ function formatSubhaRichHtml_(text) {
       const cfg = window.__SLST_APK_CONFIG__ || {};
       const sw = (navigator.serviceWorker && navigator.serviceWorker.controller) || (swRegObj_ && (swRegObj_.active || swRegObj_.waiting || swRegObj_.installing));
       if (sw && cfg.apiUrl) {
-        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.14.2', seedSeenIds: seedIds || [] });
+        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.15.0', seedSeenIds: seedIds || [] });
       }
     } catch (e) {}
+  }
+
+  let nativePushReady_ = false;
+
+  function renderTopHighlightBar_(pulseNew) {
+    const bar = $('liveHighlightBar');
+    if (!bar) return;
+    const list = (S.broadcasts && S.broadcasts.length) ? S.broadcasts : [{
+      id: 'BC-2112-EWSRULING',
+      title: '⚖️ ২১ ডিসে হাইকোর্ট EWS রায় (১২ আগ ২০২৫ বহাল) · ⏸️ ২২ ডিসে ফিলোসফি স্থগিত · ✅ IX–X চলছে',
+      body: 'WBSSC ওয়েবসাইটে ১৭–২১ ডিসে নতুন নোটিশ নেই (Memo 2406 সর্বশেষ)। নতুন ৫টি ফিজিক্যাল সায়েন্স ইন্টারভিউ রিপোর্ট যুক্ত হয়েছে!',
+      cat: 'COURT',
+      priority: 'URGENT',
+      at: '21 Dec, 09:15 PM'
+    }];
+    const top = list[0];
+    if (!top || !top.title) { bar.classList.add('hidden'); return; }
+    const dismissedId = lsGet_('slst_dismissed_hl_v1', '');
+    if (!pulseNew && dismissedId && dismissedId === top.id) {
+      bar.classList.add('hidden');
+      return;
+    }
+    const isUrg = String(top.priority || '').toUpperCase() === 'URGENT';
+    bar.className = isUrg ? '' : 'is-normal';
+    if (pulseNew) {
+      bar.classList.add('hl-pulse');
+      setTimeout(() => { try { bar.classList.remove('hl-pulse'); } catch (e) {} }, 2500);
+    }
+    bar.innerHTML = '<div class="hl-inner">' +
+      '<button type="button" class="hl-click" onclick="APP.openNotifCenter()">' +
+      '<span class="hl-badge"><span class="hl-dot"></span>' + (isUrg ? 'NEW UPDATE' : 'LIVE NOTICE') + '</span>' +
+      '<div class="hl-text-wrap"><div class="hl-title">' + esc(top.title) + '</div>' +
+      '<div class="hl-meta">' + esc(top.cat || 'LIVE') + (top.at ? (' · ' + esc(top.at)) : '') + ' · ট্যাপ করে বিস্তারিত দেখুন ↗</div></div></button>' +
+      '<button type="button" class="hl-close" title="বন্ধ করুন (নতুন আপডেট এলে আবার দেখাবে)" onclick="APP.dismissTopHighlightBar()">✕</button></div>';
+  }
+
+  function dismissTopHighlightBar() {
+    const top = (S.broadcasts && S.broadcasts[0]) ? S.broadcasts[0] : { id: 'BC-2112-EWSRULING' };
+    if (top && top.id) lsSet_('slst_dismissed_hl_v1', top.id);
+    const bar = $('liveHighlightBar');
+    if (bar) bar.classList.add('hidden');
+  }
+
+  function initNativePushAutoRegister_(serverOsAppId) {
+    if (nativePushReady_) return;
+    const cfg = window.__SLST_APK_CONFIG__ || {};
+    const osAppId = String(serverOsAppId || S.oneSignalAppId || cfg.oneSignalAppId || '').trim();
+
+    // 1. OneSignal Native Android/iOS Push Plugin (Zero-Friction Closed-App Push for ALL Installed Users!)
+    try {
+      const osPlug = (window.plugins && window.plugins.OneSignal) || window.OneSignalCordova || window.OneSignal;
+      if (osPlug && osAppId) {
+        if (typeof osPlug.initialize === 'function') {
+          osPlug.initialize(osAppId);
+          if (osPlug.Notifications && typeof osPlug.Notifications.requestPermission === 'function') {
+            osPlug.Notifications.requestPermission(true);
+          }
+          if (osPlug.Notifications && typeof osPlug.Notifications.addEventListener === 'function') {
+            osPlug.Notifications.addEventListener('click', function() { openNotifCenter(); });
+            osPlug.Notifications.addEventListener('foregroundWillDisplay', function() { pollLivePulse_(true); });
+          }
+          if (osPlug.User && osPlug.User.pushSubscription && typeof osPlug.User.pushSubscription.optIn === 'function') {
+            osPlug.User.pushSubscription.optIn();
+          }
+          nativePushReady_ = true;
+          S.nativePushMode = 'OneSignal';
+        } else if (typeof osPlug.setAppId === 'function') {
+          osPlug.setAppId(osAppId);
+          if (typeof osPlug.promptForPushNotificationsWithUserResponse === 'function') {
+            osPlug.promptForPushNotificationsWithUserResponse(function() {});
+          }
+          if (typeof osPlug.setNotificationOpenedHandler === 'function') {
+            osPlug.setNotificationOpenedHandler(function() { openNotifCenter(); });
+          }
+          nativePushReady_ = true;
+          S.nativePushMode = 'OneSignal';
+        }
+      }
+    } catch (eOs) {}
+
+    // 2. Capacitor Native Firebase FCM (`@capacitor/push-notifications`) Auto-Token Registration
+    try {
+      const cap = window.Capacitor && window.Capacitor.Plugins;
+      if (cap && cap.PushNotifications) {
+        cap.PushNotifications.checkPermissions().then(st => {
+          if (st && st.receive === 'granted') return st;
+          return cap.PushNotifications.requestPermissions();
+        }).then(res => {
+          if (res && res.receive === 'granted') {
+            cap.PushNotifications.addListener('registration', function(tok) {
+              const tVal = tok && tok.value ? String(tok.value) : '';
+              if (tVal && tVal !== lsGet_('slst_fcm_tok_v1', '')) {
+                lsSet_('slst_fcm_tok_v1', tVal);
+                rpc('registerDevicePushToken', [{
+                  token: tVal,
+                  deviceId: (typeof getDeviceId_ === 'function' ? getDeviceId_() : lsGet_('slst_dev_id', '')),
+                  provider: 'FCM',
+                  platform: 'ANDROID_APK',
+                  appVersion: cfg.appVersion || '13.15.0'
+                }]).catch(() => {});
+              }
+            });
+            cap.PushNotifications.addListener('pushNotificationReceived', function(notif) {
+              pollLivePulse_(true);
+              if (notif && notif.title) toast('🔔 ' + notif.title);
+            });
+            cap.PushNotifications.addListener('pushNotificationActionPerformed', function() {
+              openNotifCenter();
+              pollLivePulse_(true);
+            });
+            cap.PushNotifications.register();
+            nativePushReady_ = true;
+            if (!S.nativePushMode) S.nativePushMode = 'FCM';
+          }
+        }).catch(() => {});
+      }
+    } catch (eFcm) {}
   }
 
   async function initClosedAppNotifications_() {
@@ -5823,7 +5970,7 @@ function formatSubhaRichHtml_(text) {
       navigator.serviceWorker.addEventListener('message', function(ev) {
         const m = ev && ev.data ? ev.data : {};
         if (m.type === 'OPEN_ALERTS_CENTER') openNotifCenter();
-        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.14.2')) {
+        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.15.0')) {
           toast('🚀 Updated to v' + m.version + ' — reloading…');
         }
       });
@@ -5865,9 +6012,16 @@ function formatSubhaRichHtml_(text) {
       if (!res || !res.ok) return;
       S.lastPulseTs = Date.now();
       if (typeof res.pushTopic === 'string') S.pushTopic = res.pushTopic;
+      if (typeof res.oneSignalAppId === 'string' && res.oneSignalAppId) {
+        S.oneSignalAppId = res.oneSignalAppId;
+        initNativePushAutoRegister_(res.oneSignalAppId);
+      }
       if (Array.isArray(res.broadcasts)) {
+        const prevTopId = (S.broadcasts && S.broadcasts[0]) ? S.broadcasts[0].id : '';
         S.broadcasts = res.broadcasts;
+        const gotBrandNew = Boolean(prevTopId && res.broadcasts[0] && res.broadcasts[0].id !== prevTopId);
         notifyUnseenBroadcasts_(res.broadcasts);
+        renderTopHighlightBar_(gotBrandNew);
       }
       if (Array.isArray(res.upcomingExams) && res.upcomingExams.length) S.upcomingExams = res.upcomingExams;
       if (res.queue) S.queuePulse = res.queue;
@@ -5982,7 +6136,7 @@ function formatSubhaRichHtml_(text) {
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px">' +
       '<strong style="font-size:12.3px;color:var(--em)">📲 Closed-App Background Alerts</strong>' +
       '<span class="pill ' + ((typeof Notification!=='undefined' && Notification.permission==='granted')?'p-em':'p-amb') + '" style="font-size:9.5px">' +
-      ((typeof Notification!=='undefined' && Notification.permission==='granted') ? ('🟢 Active' + (S.periodicSyncOn?' · Bg Sync':'')) : '⚪ Tap Enable') + '</span></div>' +
+      (S.nativePushMode ? ('🟢 ' + S.nativePushMode + ' Push ON') : ((typeof Notification!=='undefined' && Notification.permission==='granted') ? ('🟢 Active' + (S.periodicSyncOn?' · Bg Sync':'')) : '⚪ Tap Enable')) + '</span></div>' +
       '<div class="muted" style="font-size:10.9px;line-height:1.45;margin-bottom:7px">Get instant system notifications on your phone even when the app is closed — via PWA Background Sync, Native Alerts &amp; Instant Push.</div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
       '<button class="btn btn-em btn-sm" onclick="APP.enableClosedAppAlerts()">🔔 Enable Bg Alerts</button>' +
@@ -6811,7 +6965,7 @@ function formatSubhaRichHtml_(text) {
            '<input id="mobAdmApiUrlInp" value="' + esc(curApi) + '" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:12px;min-height:38px;margin-bottom:6px">' +
            '<button class="btn btn-em btn-sm btn-block" onclick="APP.saveMobApiUrl(\'mobAdmApiUrlInp\', true)">💾 Save &amp; Connect Server URL</button></div>')
         : ('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.4);margin-bottom:10px;font-size:10.8px">' +
-           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.14.2</span>' +
+           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.15.0</span>' +
            '<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:10px" onclick="APP.openApiConfigSheet()">Change URL</button></div>');
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -9984,6 +10138,7 @@ window.WB_GATEWAY = (function() {
       }).catch(e => toast('⚠️ ' + e.message));
     },
     openNotifCenter, openDocVaultSheet, openEmergencyRescue, openCalendarSheet, openPinSetupSheet, openQueueCheckinSheet,
+    dismissTopHighlightBar,
     enableClosedAppAlerts() {
       const finish = (granted) => {
         if (granted) {
@@ -15111,7 +15266,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.14.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.15.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -15126,7 +15281,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.14.2 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.15.0 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
