@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.14.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.14.2</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1071,7 +1071,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.14.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.14.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <main id="homeView"></main>
@@ -1816,9 +1816,13 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
         reject(new Error('API URL not connected yet — paste your Apps Script /exec URL below or in apk-config.js'));
         return;
       }
+      const isHeavyRpc = /admin|digest|ai|generate|dedup|export|sync/i.test(String(fnName || ''));
+      const timeoutMs = isHeavyRpc ? 70000 : 40000;
+      const maxRetries = isHeavyRpc ? 0 : 1;
       const attempt = (n) => {
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const to = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (e) {} }, 25000) : null;
+        let timedOut = false;
+        const to = ctrl ? setTimeout(() => { timedOut = true; try { ctrl.abort(); } catch (e) {} }, timeoutMs) : null;
         fetch(url, {
           method: 'POST', mode: 'cors', redirect: 'follow',
           signal: ctrl ? ctrl.signal : undefined,
@@ -1830,13 +1834,18 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
           return r.text();
         }).then(txt => {
           let j;
-          try { j = JSON.parse(txt); } catch (e) { throw new Error('Invalid JSON response'); }
+          try { j = JSON.parse(txt); } catch (e) { throw new Error('Server returned non-JSON (re-check Apps Script /exec URL & Access: Anyone)'); }
           if (j && j.ok) resolve(j.result);
           else reject(new Error((j && j.error) || 'RPC error'));
         }).catch(err => {
           if (to) clearTimeout(to);
-          if (n < 1) setTimeout(() => attempt(n + 1), 1100);
-          else reject(err);
+          const rawMsg = (err && err.message) ? String(err.message) : String(err || '');
+          const isAbort = timedOut || (err && err.name === 'AbortError') || /signal is aborted|aborted/i.test(rawMsg);
+          const cleanErr = isAbort
+            ? new Error('Server took too long (>' + Math.round(timeoutMs / 1000) + 's). Please redeploy latest Code.gs or tap Retry!')
+            : err;
+          if (!isAbort && n < maxRetries) setTimeout(() => attempt(n + 1), 1100);
+          else reject(cleanErr);
         });
       };
       attempt(0);
@@ -2343,7 +2352,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
         (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.14.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.14.2 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2553,7 +2562,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.14.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.14.2</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5798,7 +5807,7 @@ function formatSubhaRichHtml_(text) {
       const cfg = window.__SLST_APK_CONFIG__ || {};
       const sw = (navigator.serviceWorker && navigator.serviceWorker.controller) || (swRegObj_ && (swRegObj_.active || swRegObj_.waiting || swRegObj_.installing));
       if (sw && cfg.apiUrl) {
-        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.14.0', seedSeenIds: seedIds || [] });
+        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.14.2', seedSeenIds: seedIds || [] });
       }
     } catch (e) {}
   }
@@ -5814,7 +5823,7 @@ function formatSubhaRichHtml_(text) {
       navigator.serviceWorker.addEventListener('message', function(ev) {
         const m = ev && ev.data ? ev.data : {};
         if (m.type === 'OPEN_ALERTS_CENTER') openNotifCenter();
-        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.14.0')) {
+        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.14.2')) {
           toast('🚀 Updated to v' + m.version + ' — reloading…');
         }
       });
@@ -6724,20 +6733,42 @@ function formatSubhaRichHtml_(text) {
     }
   }
 
+  function fetchMobileAdminLocations_(forceRefresh) {
+    if (!S.adminPass || !S.adminData) return;
+    if (S.adminLocsLoading) return;
+    if (!forceRefresh && S.adminData.deviceLocations && S.adminData.deviceLocations.totalDevices !== undefined) return;
+    S.adminLocsLoading = true;
+    S.adminLocsErr = '';
+    if (S.adminTab === 'locs') renderAdminSheetBody_();
+    rpc('adminGetDeviceLocations', [S.adminPass]).then(res => {
+      S.adminLocsLoading = false;
+      if (S.adminData) S.adminData.deviceLocations = res || {};
+      if (S.adminTab === 'locs') renderAdminSheetBody_();
+    }).catch(err => {
+      S.adminLocsLoading = false;
+      S.adminLocsErr = (err && err.message) ? err.message : String(err || 'Failed to load users');
+      if (S.adminTab === 'locs') renderAdminSheetBody_();
+    });
+  }
+
   function fetchMobileAdminData_(forceTab) {
     if (!S.adminPass) { openAdminSheet(); return; }
     S.adminLoading = true;
     renderAdminSheetBody_();
-    rpc('getAdminDashboardData', [S.adminPass]).then(res => {
+    const onSuccess = (res) => {
       S.adminLoading = false;
+      const prevLocs = (S.adminData && S.adminData.deviceLocations) ? S.adminData.deviceLocations : null;
       S.adminData = res || {};
+      if (!S.adminData.deviceLocations && prevLocs) S.adminData.deviceLocations = prevLocs;
       S.proUnlocked = true;
       if (res && res.mapsEmbedKey) S.mapsEmbedKey = String(res.mapsEmbedKey).trim();
       try { localStorage.setItem('slst_mob_admin_pass', S.adminPass); } catch (e) {}
       if (forceTab) S.adminTab = forceTab;
       renderHome();
       renderAdminSheetBody_();
-    }).catch(err => {
+      if (S.adminTab === 'locs' && !S.adminData.deviceLocations) fetchMobileAdminLocations_(false);
+    };
+    const onFail = (err) => {
       S.adminLoading = false;
       const msg = (err && err.message) ? err.message : String(err || 'Auth failed');
       if (/invalid admin/i.test(msg)) {
@@ -6747,6 +6778,14 @@ function formatSubhaRichHtml_(text) {
       }
       toast('⚠️ ' + msg);
       renderAdminSheetBody_(msg);
+    };
+    rpc('getMobileAdminFastData', [S.adminPass]).then(onSuccess).catch(err => {
+      const m = (err && err.message) ? err.message : String(err || '');
+      if (/unknown or disallowed rpc/i.test(m)) {
+        rpc('getAdminDashboardData', [S.adminPass]).then(onSuccess).catch(onFail);
+      } else {
+        onFail(err);
+      }
     });
   }
 
@@ -6755,6 +6794,9 @@ function formatSubhaRichHtml_(text) {
     if (S.adminPass && !S.adminData && !S.adminLoading) {
       fetchMobileAdminData_(S.adminTab);
       return;
+    }
+    if (S.adminPass && S.adminData && S.adminTab === 'locs' && !S.adminData.deviceLocations && !S.adminLocsLoading) {
+      fetchMobileAdminLocations_(false);
     }
     renderAdminSheetBody_();
   }
@@ -6769,7 +6811,7 @@ function formatSubhaRichHtml_(text) {
            '<input id="mobAdmApiUrlInp" value="' + esc(curApi) + '" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:12px;min-height:38px;margin-bottom:6px">' +
            '<button class="btn btn-em btn-sm btn-block" onclick="APP.saveMobApiUrl(\'mobAdmApiUrlInp\', true)">💾 Save &amp; Connect Server URL</button></div>')
         : ('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.4);margin-bottom:10px;font-size:10.8px">' +
-           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected</span>' +
+           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.14.2</span>' +
            '<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:10px" onclick="APP.openApiConfigSheet()">Change URL</button></div>');
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -6990,6 +7032,12 @@ function formatSubhaRichHtml_(text) {
         '<button class="btn btn-em btn-sm" style="flex:1" onclick="APP.mobAdmSavePushCfg()">💾 Save Push Relay</button>' +
         '<button class="btn btn-primary btn-sm" onclick="APP.mobAdmTestPush()">🔔 Send Test Push</button></div></div>';
     } else if (tab === 'locs') {
+      if (!d.deviceLocations) {
+        if (!S.adminLocsLoading && !S.adminLocsErr) setTimeout(() => fetchMobileAdminLocations_(false), 60);
+        body = S.adminLocsErr
+          ? ('<div class="card" style="text-align:center;padding:18px;border-color:rgba(251,113,133,0.55)"><div class="strong" style="color:var(--rose);margin-bottom:6px">⚠️ ' + esc(S.adminLocsErr) + '</div><button class="btn btn-primary btn-sm" onclick="APP.mobReloadAdminLocs()">🔄 Retry Loading Users</button></div>')
+          : '<div class="card" style="text-align:center;padding:24px"><div class="strong" style="color:var(--accent);margin-bottom:5px">🧠 Loading User Intelligence &amp; Locations…</div><div class="muted" style="font-size:11.4px">Scanning Device Registry &amp; Selection Cross-Match (takes 5–15s on large sheets)…</div></div>';
+      } else {
       const ld = d.deviceLocations || { totalDevices: 0, rawRows: 0, estUniquePeople: 0, withLocation: 0, exactGpsCount: 0, byDistrict: [], bySection: [], bySubject: [], duplicates: {}, recent: [] };
       const dup = ld.duplicates || {};
       const exactCnt = dup.exactExtraRows || 0;
@@ -6998,6 +7046,11 @@ function formatSubhaRichHtml_(text) {
       const hwDupCnt = (dup.sameHardwareCluster || []).length;
       const profDupCnt = dup.userProfilesExactDupes || 0;
       const totalAlerts = exactCnt + rollDupCnt + passDupCnt + hwDupCnt + profDupCnt;
+      const fastBanner = ld.fastMode
+        ? ('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:11px;background:var(--accent-bg);border:1px solid rgba(56,189,248,0.45);margin-bottom:8px;font-size:11px">' +
+           '<span>⚡ <strong>Fast Mode</strong> (unlocked in ~2s). Run deep merit sheet cross-match?</span>' +
+           '<button class="btn btn-primary btn-sm" style="min-height:30px;padding:3px 9px;font-size:10.8px" onclick="APP.mobReloadAdminLocs()">' + (S.adminLocsLoading ? '⏳ Matching…' : '🔍 Deep Merit Match') + '</button></div>')
+        : '';
 
       const secBars = (ld.bySection || []).map(x =>
         '<div style="margin-bottom:5px"><div style="display:flex;justify-content:space-between;font-size:11.2px"><strong>' + esc(x.section) + '</strong><span class="mono" style="color:var(--vio)">' + x.count + ' (' + x.pct + '%)</span></div>' +
@@ -7056,7 +7109,8 @@ function formatSubhaRichHtml_(text) {
           '<div class="muted" style="font-size:9.5px;margin-top:2px">' + esc(r.platform + ' · ' + r.os) + ' · <strong>' + r.visits + '×</strong>' + (r.top15Count ? (' · 📋 Top-15: ' + r.top15Count) : '') + ' · ' + esc(r.lastSeen) + '</div></div>';
       }).join('');
 
-      body =
+      body = fastBanner +
+
         '<div class="adm-stat-grid">' +
         '<div class="kpi-box"><div class="kpi-l">Raw / Unique</div><div class="kpi-v mono" style="font-size:14px;color:var(--accent)">' + (ld.rawRows || ld.totalDevices || 0) + ' / ' + (ld.estUniquePeople || ld.totalDevices || 0) + '</div></div>' +
         '<div class="kpi-box"><div class="kpi-l">Selected / Multi</div><div class="kpi-v mono" style="font-size:14px;color:var(--em)">' + (ld.selectedCount || 0) + ' / ' + (ld.multiSelectedCount || 0) + '</div></div>' +
@@ -7076,6 +7130,7 @@ function formatSubhaRichHtml_(text) {
           '<button class="rpill ' + (qk===id?'active':'') + '" style="min-height:28px;padding:2px 9px;font-size:10.2px" onclick="APP.mobSetAdmLocFilter(\'quick\',\'' + id + '\')">' + l + '</button>'
         ).join('') + '</div>' +
         (rCards || '<div class="muted" style="font-size:11.2px;text-align:center;padding:12px">No matching candidate records.</div>');
+      }
     }
     openSheet(
       '<div class="sheet-head"><div><span class="pill p-em">🛡️ ADMIN UNLOCKED</span><div class="strong" style="font-size:15.5px;margin-top:3px">Owner Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -9733,7 +9788,7 @@ window.WB_GATEWAY = (function() {
       if (!S.adminPass) return;
       S.adminDigestLoading = true;
       renderAdminSheetBody_();
-      rpcCall('adminGenerateExecutiveDigest', [S.adminPass]).then(function(res) {
+      rpc('adminGenerateExecutiveDigest', [S.adminPass]).then(function(res) {
         S.adminDigestLoading = false;
         if (res && res.ok) S.adminDigestText = res.digest;
         else toast((res && res.error) || 'Could not generate AI Executive Briefing.');
@@ -9830,7 +9885,7 @@ window.WB_GATEWAY = (function() {
       const enabled = Boolean($('mobAdmUpiEn') && $('mobAdmUpiEn').checked);
       const counsellingPaywall = Boolean($('mobAdmUpiPw') && $('mobAdmUpiPw').checked);
       toast('Saving UPI QR settings…');
-      rpcCall('adminSaveUpiConfig', [S.adminPass, { vpa: vpa, payeeName: payeeName, qrImgUrl: qrImgUrl, enabled: enabled, counsellingPaywall: counsellingPaywall }])
+      rpc('adminSaveUpiConfig', [S.adminPass, { vpa: vpa, payeeName: payeeName, qrImgUrl: qrImgUrl, enabled: enabled, counsellingPaywall: counsellingPaywall }])
         .then(res => {
           toast((res && res.message) || 'UPI QR settings saved ✅');
           fetchMobileAdminData_('upi');
@@ -9978,13 +10033,14 @@ window.WB_GATEWAY = (function() {
       const oneSignalAppId = ($('mobAdmOsAppId') ? $('mobAdmOsAppId').value : '').trim();
       const oneSignalApiKey = ($('mobAdmOsKey') ? $('mobAdmOsKey').value : '').trim();
       toast('Saving Push Relay…');
-      rpcCall('adminSavePushConfig', [S.adminPass, { ntfyTopic: ntfyTopic, oneSignalAppId: oneSignalAppId, oneSignalApiKey: oneSignalApiKey }])
+      rpc('adminSavePushConfig', [S.adminPass, { ntfyTopic: ntfyTopic, oneSignalAppId: oneSignalAppId, oneSignalApiKey: oneSignalApiKey }])
         .then(res => { toast((res && res.message) || 'Push Relay Saved ✅'); fetchMobileAdminData_('keys'); })
         .catch(e => toast('Push save error: ' + (e.message || e)));
     },
+    mobReloadAdminLocs() { fetchMobileAdminLocations_(true); },
     mobAdmTestPush() {
       toast('Sending live closed-app test push…');
-      rpcCall('adminSendTestPush', [S.adminPass])
+      rpc('adminSendTestPush', [S.adminPass])
         .then(res => toast((res && res.message) || 'Test Push Sent ✅'))
         .catch(e => toast((e && e.message) ? e.message : String(e)));
     },
@@ -15055,7 +15111,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.14.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.14.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -15070,7 +15126,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.14.0 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.14.2 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
