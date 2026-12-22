@@ -1,6 +1,6 @@
 // WBSSC SLST 2025 Super-App Service Worker (v13.14.0)
 // Supports Closed-App Background Periodic Sync, Web Push, Notification Deep-Linking & Auto-Update!
-const SW_VERSION = '13.14.0';
+const SW_VERSION = '13.14.2';
 const STATE_CACHE = 'wbssc-notif-state-v1';
 const CONFIG_KEY = '/__wbssc_sw_config__';
 const SEEN_KEY = '/__wbssc_sw_seen__';
