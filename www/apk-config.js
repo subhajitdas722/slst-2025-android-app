@@ -2,7 +2,7 @@
 // Place this file right next to index.html inside:
 //   subhajitdas722/slst-2025-android-app/www/apk-config.js
 window.__SLST_APK_CONFIG__ = {
-  apiUrl: "https://script.google.com/macros/s/REPLACE_WITH_YOUR_DEPLOYMENT_ID/exec",
+  apiUrl: "https://script.google.com/macros/s/AKfycbwQF2qgeU4jAlhE3t8mz1AWzreiMib5QTlh3v7PBvIBGRK5EVG4n3FB8ZaJyqjgvOrH/exec",
   oneSignalAppId: "9861d9e1-9d42-4ff3-bdd0-c93ca521d3a3", // Optional: Paste your free OneSignal App ID (or set remotely in Mobile Admin -> Keys!)
   appVersion: "13.15.1"
 };
