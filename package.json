@@ -1,18 +1,16 @@
 {
-  "name": "wbssc-slst-2025-portal",
-  "version": "8.9.4",
-  "description": "WBSSC 2nd SLST 2025 Official Counselling, School Map & Mock Interview Android App",
-  "scripts": {
-    "setup:android": "npx cap add android && node scripts/configure-android.js && npx cap sync android",
-    "sync:android": "node scripts/configure-android.js && npx cap sync android",
-    "open:android": "npx cap open android"
-  },
+  "name": "wbssc-slst-2025-superapp",
+  "version": "13.15.2",
+  "description": "WBSSC SLST 2025 & All-WB Govt Exams Super-App with OneSignal (Pinned 5.2.6) + FCM Closed-App Push Notifications",
+  "private": true,
   "dependencies": {
-    "@capacitor/android": "^6.1.2",
-    "@capacitor/app": "^6.0.1",
-    "@capacitor/core": "^6.1.2"
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2",
+    "@capacitor/local-notifications": "6.1.1",
+    "@capacitor/push-notifications": "6.0.2",
+    "onesignal-cordova-plugin": "5.2.6"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.1.2"
+    "@capacitor/cli": "6.1.2"
   }
 }
