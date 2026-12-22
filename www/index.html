@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.15.2</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.15.3</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1100,7 +1100,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.15.2 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.15.3 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <div id="liveHighlightBar" class="hidden" role="region" aria-label="Live Breaking Update"></div>
@@ -2382,7 +2382,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
         (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.15.2 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.15.3 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2592,7 +2592,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.15.2</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.15.3</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -5837,7 +5837,7 @@ function formatSubhaRichHtml_(text) {
       const cfg = window.__SLST_APK_CONFIG__ || {};
       const sw = (navigator.serviceWorker && navigator.serviceWorker.controller) || (swRegObj_ && (swRegObj_.active || swRegObj_.waiting || swRegObj_.installing));
       if (sw && cfg.apiUrl) {
-        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.15.2', seedSeenIds: seedIds || [] });
+        sw.postMessage({ type: 'SET_CONFIG', apiUrl: cfg.apiUrl, appVersion: cfg.appVersion || '13.15.3', seedSeenIds: seedIds || [] });
       }
     } catch (e) {}
   }
@@ -5943,7 +5943,7 @@ function formatSubhaRichHtml_(text) {
                   deviceId: (typeof getDeviceId_ === 'function' ? getDeviceId_() : lsGet_('slst_dev_id', '')),
                   provider: 'FCM',
                   platform: 'ANDROID_APK',
-                  appVersion: cfg.appVersion || '13.15.2'
+                  appVersion: cfg.appVersion || '13.15.3'
                 }]).catch(() => {});
               }
             });
@@ -5975,7 +5975,7 @@ function formatSubhaRichHtml_(text) {
       navigator.serviceWorker.addEventListener('message', function(ev) {
         const m = ev && ev.data ? ev.data : {};
         if (m.type === 'OPEN_ALERTS_CENTER') openNotifCenter();
-        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.15.2')) {
+        else if (m.type === 'SW_ACTIVATED' && m.version && m.version !== ((window.__SLST_APK_CONFIG__ || {}).appVersion || '13.15.3')) {
           toast('🚀 Updated to v' + m.version + ' — reloading…');
         }
       });
@@ -6976,7 +6976,7 @@ function formatSubhaRichHtml_(text) {
            '<input id="mobAdmApiUrlInp" value="' + esc(curApi) + '" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:12px;min-height:38px;margin-bottom:6px">' +
            '<button class="btn btn-em btn-sm btn-block" onclick="APP.saveMobApiUrl(\'mobAdmApiUrlInp\', true)">💾 Save &amp; Connect Server URL</button></div>')
         : ('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.4);margin-bottom:10px;font-size:10.8px">' +
-           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.15.2</span>' +
+           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.15.3</span>' +
            '<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:10px" onclick="APP.openApiConfigSheet()">Change URL</button></div>');
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -7168,6 +7168,35 @@ function formatSubhaRichHtml_(text) {
         ).join('') : '<div class="muted" style="font-size:11.2px;margin-bottom:8px">No ground-check reports yet.</div>';
         return '<div class="strong" style="font-size:12.4px;margin-bottom:6px">🛡️ Ground-Check / No-Vacancy Reports (' + vcl.length + ')</div>' + vcHtml;
       })() + '<div class="strong" style="font-size:12.4px;margin:8px 0 6px">🔴 Taken-School Reports (' + taken.length + ')</div>' + tkHtml;
+    } else if (tab === 'push') {
+      const pc = d.pushConfig || {};
+      const osReady = Boolean(pc.oneSignalAppId && pc.hasOneSignalKey);
+      const bcList = Array.isArray(d.broadcasts) && d.broadcasts.length ? d.broadcasts : (S.broadcasts || []);
+      const bcRows = bcList.slice(0, 6).map(b =>
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-top:1px dashed var(--border);font-size:11px">' +
+        '<div style="min-width:0"><div class="strong">' + esc(b.title) + '</div><div class="muted" style="font-size:9.8px">' + esc(b.at) + '</div></div>' +
+        '<button class="btn btn-sm" style="min-height:26px;padding:2px 8px;color:var(--rose)" onclick="APP.mobAdmDelBcast(\'' + esc(b.id) + '\')">🗑</button></div>'
+      ).join('');
+      body =
+        '<div class="card" style="background:var(--card2);border-color:rgba(16,185,129,0.55);padding:11px;margin-bottom:9px">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px">' +
+        '<span class="strong" style="font-size:12.8px;color:var(--em)">📲 Send OneSignal Push Notification</span>' +
+        '<span class="pill ' + (osReady ? 'p-em' : 'p-amb') + '" style="font-size:9.5px">' + (osReady ? '🟢 OneSignal Ready' : '⚠️ Setup Keys') + '</span></div>' +
+        (!osReady ? '<div style="padding:7px 9px;border-radius:9px;background:var(--amb-bg);font-size:10.8px;margin-bottom:7px">Save your OneSignal App ID &amp; <code>os_v2_app_…</code> REST API Key in the <strong>🗺️ Keys</strong> tab first!</div>' : '') +
+        '<input id="mobAdmPushTitle" placeholder="Notification Headline (e.g. 🚨 WBSSC Notice Out!)" style="margin-bottom:6px">' +
+        '<textarea id="mobAdmPushBody" rows="3" placeholder="Write message shown on users\' phones even when app is closed…" style="margin-bottom:6px"></textarea>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px">' +
+        '<select id="mobAdmPushCat"><option value="GENERAL">📢 GENERAL</option><option value="SCHEDULE">📅 SCHEDULE</option><option value="COURT">⚖️ COURT</option><option value="VACANCY">🏫 VACANCY</option></select>' +
+        '<select id="mobAdmPushPri"><option value="URGENT">🚨 URGENT</option><option value="NORMAL">ℹ️ NORMAL</option></select></div>' +
+        '<button class="btn btn-em btn-block btn-sm" style="margin-bottom:6px" onclick="APP.mobAdmSendPush(true)">📲 Send Push + Post Live Broadcast</button>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
+        '<button class="btn btn-primary btn-sm" onclick="APP.mobAdmSendPush(false)">⚡ Push Only (No Banner)</button>' +
+        '<button class="btn btn-sm" onclick="APP.mobAdmTestPush()">🔔 Test Push</button></div>' +
+        '<div id="mobAdmPushOut" style="font-size:11.4px;font-weight:700;margin-top:8px;min-height:16px">' + (S.lastPushMsg ? esc(S.lastPushMsg) : '') + '</div>' +
+        '</div>' +
+        '<div class="card" style="background:var(--card2);padding:10px;margin-bottom:9px">' +
+        '<div class="strong" style="font-size:12px;margin-bottom:5px">📜 Recent Live Broadcasts</div>' +
+        (bcRows || '<div class="muted" style="font-size:11px">No broadcasts yet.</div>') + '</div>';
     } else if (tab === 'keys') {
       const k = String(S.mapsEmbedKey || d.mapsEmbedKey || '').trim();
       body =
@@ -7299,10 +7328,11 @@ function formatSubhaRichHtml_(text) {
     }
     openSheet(
       '<div class="sheet-head"><div><span class="pill p-em">🛡️ ADMIN UNLOCKED</span><div class="strong" style="font-size:15.5px;margin-top:3px">Owner Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
-      '<div class="seg-bar" style="grid-template-columns:repeat(5,1fr);margin-bottom:10px">' +
+      '<div class="seg-bar" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px">' +
       '<button class="seg-btn ' + (tab==='stats'?'active':'') + '" onclick="APP.openAdminSheet(\'stats\')">📊 Stats</button>' +
-      '<button class="seg-btn ' + (tab==='locs'?'active':'') + '" onclick="APP.openAdminSheet(\'locs\')">🧠 Users</button>' +
+      '<button class="seg-btn ' + (tab==='push'?'active':'') + '" onclick="APP.openAdminSheet(\'push\')">📲 Push</button>' +
       '<button class="seg-btn ' + (tab==='upi'?'active':'') + '" onclick="APP.openAdminSheet(\'upi\')">💳 UPI (' + pendList.length + ')</button>' +
+      '<button class="seg-btn ' + (tab==='locs'?'active':'') + '" onclick="APP.openAdminSheet(\'locs\')">🧠 Users</button>' +
       '<button class="seg-btn ' + (tab==='hall'?'active':'') + '" onclick="APP.openAdminSheet(\'hall\')">🏛️ Hall</button>' +
       '<button class="seg-btn ' + (tab==='keys'?'active':'') + '" onclick="APP.openAdminSheet(\'keys\')">🗺️ Keys</button></div>' +
       body
@@ -10200,7 +10230,7 @@ window.WB_GATEWAY = (function() {
       if (typeof Notification !== 'undefined') {
         Notification.requestPermission().then(r => finish(r === 'granted', '')).catch(() => finish(false));
       } else {
-        toast('Install the latest v13.15.2 Android Push APK to enable system notifications!');
+        toast('Install the latest v13.15.3 Android Push APK to enable system notifications!');
       }
     },
     testClosedAppAlert() {
@@ -10257,11 +10287,47 @@ window.WB_GATEWAY = (function() {
         .catch(e => toast('Push save error: ' + (e.message || e)));
     },
     mobReloadAdminLocs() { fetchMobileAdminLocations_(true); },
+    mobAdmSendPush(alsoBroadcast) {
+      const title = String(($('mobAdmPushTitle') || {}).value || '').trim();
+      const body = String(($('mobAdmPushBody') || {}).value || '').trim();
+      const cat = String(($('mobAdmPushCat') || {}).value || 'GENERAL');
+      const priority = String(($('mobAdmPushPri') || {}).value || 'URGENT');
+      if (!title || !body) { toast('Enter both Headline and Message!'); return; }
+      const outEl = $('mobAdmPushOut');
+      if (outEl) { outEl.style.color = 'var(--accent)'; outEl.textContent = '⏳ Sending push via OneSignal…'; }
+      rpc('adminSendCustomPush', [S.adminPass, { title: title, body: body, cat: cat, priority: priority, alsoBroadcast: Boolean(alsoBroadcast), oneSignalOnly: true }])
+        .then(res => {
+          const m = (res && res.message) || '📲 Push Sent!';
+          S.lastPushMsg = m;
+          if (res && Array.isArray(res.broadcasts)) { S.broadcasts = res.broadcasts; if (S.adminData) S.adminData.broadcasts = res.broadcasts; }
+          updateBellDots_();
+          toast(m);
+          renderAdminSheetBody_();
+        })
+        .catch(e => {
+          const m = '❌ ' + ((e && e.message) ? e.message : String(e));
+          S.lastPushMsg = m;
+          if (outEl) { outEl.style.color = 'var(--rose)'; outEl.textContent = m; }
+          toast(m);
+        });
+    },
     mobAdmTestPush() {
+      const outEl = $('mobAdmPushOut');
+      if (outEl) { outEl.style.color = 'var(--accent)'; outEl.textContent = '⏳ Sending test push…'; }
       toast('Sending live closed-app test push…');
       rpc('adminSendTestPush', [S.adminPass])
-        .then(res => toast((res && res.message) || 'Test Push Sent ✅'))
-        .catch(e => toast((e && e.message) ? e.message : String(e)));
+        .then(res => {
+          const m = (res && res.message) || 'Test Push Sent ✅';
+          S.lastPushMsg = m;
+          if (outEl) { outEl.style.color = 'var(--em)'; outEl.textContent = m; }
+          toast(m);
+        })
+        .catch(e => {
+          const m = '❌ ' + ((e && e.message) ? e.message : String(e));
+          S.lastPushMsg = m;
+          if (outEl) { outEl.style.color = 'var(--rose)'; outEl.textContent = m; }
+          toast(m);
+        });
     },
     syncPulseNow() { pollLivePulse_(false); setTimeout(() => { if ($('sheetContent') && $('sheetContent').innerHTML.indexOf('LIVE ALERTS CENTER') >= 0) openNotifCenter(); }, 800); },
     markAllNotifsRead() {
@@ -10420,10 +10486,10 @@ window.WB_GATEWAY = (function() {
       const cat = String(($('mobAdmBcCat') || {}).value || 'GENERAL');
       const priority = String(($('mobAdmBcPri') || {}).value || 'URGENT');
       if (!title) { toast('Enter broadcast headline'); return; }
-      rpc('adminPublishBroadcast', [S.adminPass, { title, body, cat, priority }]).then(r => {
-        if (r && Array.isArray(r.broadcasts)) S.broadcasts = r.broadcasts;
+      rpc('adminPublishBroadcast', [S.adminPass, { title, body, cat, priority, oneSignalOnly: true }]).then(r => {
+        if (r && Array.isArray(r.broadcasts)) { S.broadcasts = r.broadcasts; if (S.adminData) S.adminData.broadcasts = r.broadcasts; }
         updateBellDots_();
-        toast('📢 Broadcast live for all users!');
+        toast((r && r.message) || '📢 Broadcast + OneSignal Push Sent!');
         renderAdminSheetBody_();
       }).catch(e => toast('⚠️ ' + e.message));
     },
@@ -15330,7 +15396,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.15.2 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.15.3 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -15345,7 +15411,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.15.2 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.15.3 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
