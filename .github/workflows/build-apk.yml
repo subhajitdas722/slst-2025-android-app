@@ -1,135 +1,64 @@
-name: Build Android APK
+name: Build SLST 2025 Android APK (With Closed-App Push)
 
 on:
   push:
-    branches: ["main"]
-    paths:
-      - "www/**"
-      - "scripts/**"
-      - "capacitor.config.json"
-      - "package.json"
-      - ".github/workflows/build-apk.yml"
+    branches: [ main ]
   workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: "build-apk"
-  cancel-in-progress: true
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '20'
 
-      - name: Setup Java (JDK 21)
-        uses: actions/setup-java@v5
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
-          distribution: "temurin"
-          java-version: "21"
+          distribution: 'temurin'
+          java-version: '17'
 
-      - name: Cache Gradle packages
-        uses: actions/cache@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('package.json', 'package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
-
-      - name: Configure Google Maven Central mirror (fix HTTP 429)
+      - name: Install Capacitor + OneSignal + Push Plugins
         run: |
-          mkdir -p ~/.gradle/init.d
-          cat << 'EOF' > ~/.gradle/init.d/maven-mirror.gradle
-          def MIRROR_URL = "https://maven-central.storage-download.googleapis.com/maven2/"
-          def CENTRAL_HOSTS = ["repo.maven.apache.org", "repo1.maven.org"]
+          npm install --legacy-peer-deps
 
-          def rewriteList = { repos ->
-            def matched = false
-            new ArrayList(repos).each { repo ->
-              if (repo instanceof MavenArtifactRepository && repo.name != "MavenCentralFallback" && repo.url != null) {
-                def host = repo.url.host?.toLowerCase()
-                if (host in CENTRAL_HOSTS) {
-                  repo.setUrl(MIRROR_URL)
-                  matched = true
-                }
-              }
-            }
-            if (matched && repos.findByName("MavenCentralFallback") == null) {
-              repos.maven {
-                name = "MavenCentralFallback"
-                url = uri("https://repo.maven.apache.org/maven2/")
-              }
-            }
-          }
-
-          gradle.settingsEvaluated { settings ->
-            rewriteList(settings.pluginManagement.repositories)
-            rewriteList(settings.dependencyResolutionManagement.repositories)
-          }
-
-          gradle.allprojects {
-            buildscript {
-              repositories.all { repo ->
-                if (repo instanceof MavenArtifactRepository && repo.name != "MavenCentralFallback" && repo.url != null) {
-                  if (repo.url.host?.toLowerCase() in CENTRAL_HOSTS) {
-                    repo.setUrl(MIRROR_URL)
-                  }
-                }
-              }
-            }
-            repositories.all { repo ->
-              if (repo instanceof MavenArtifactRepository && repo.name != "MavenCentralFallback" && repo.url != null) {
-                if (repo.url.host?.toLowerCase() in CENTRAL_HOSTS) {
-                  repo.setUrl(MIRROR_URL)
-                }
-              }
-            }
-            afterEvaluate {
-              if (repositories.any { it instanceof MavenArtifactRepository && it.url?.toString()?.startsWith(MIRROR_URL) } &&
-                  repositories.findByName("MavenCentralFallback") == null) {
-                repositories.maven {
-                  name = "MavenCentralFallback"
-                  url = uri("https://repo.maven.apache.org/maven2/")
-                }
-              }
-            }
-          }
-          EOF
-
-      - name: Install npm dependencies
-        run: npm install
-
-      - name: Generate & sync Capacitor Android project
+      - name: Add Android Platform (if not committed)
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+
+      - name: Inject Firebase google-services.json (from Secret or repo root)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "Injected google-services.json from GitHub Secret"
+          elif [ -f "google-services.json" ]; then
+            cp google-services.json android/app/google-services.json
+            echo "Copied google-services.json from repo root"
+          else
+            echo "WARNING: google-services.json not found! Add it to enable FCM/OneSignal push."
+          fi
+
+      - name: Sync Web Assets & Plugins to Android
+        run: |
           npx cap sync android
 
       - name: Build Debug APK
-        working-directory: android
         run: |
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug
 
-      - name: Rename APK
-        run: |
-          mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/WBSSC-SLST-2025.apk
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v7
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: WBSSC-SLST-2025-APK
-          path: release-apk/WBSSC-SLST-2025.apk
-          retention-days: 30
+          name: SLST-2025-Portal-v13.15.2-Push-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
