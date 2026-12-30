@@ -109,7 +109,16 @@ jobs:
               exit 1
             fi
             printf '%s' "$ANDROID_KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > android/app/slst-release-key.jks
-            keytool -list -keystore android/app/slst-release-key.jks -storepass "$ANDROID_KEYSTORE_PASS" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+            KS_BYTES=$(wc -c < android/app/slst-release-key.jks)
+            KS_MAGIC=$(od -An -tx1 -N4 android/app/slst-release-key.jks | tr -d ' \n')
+            echo "Decoded keystore: ${KS_BYTES} bytes (header hex: ${KS_MAGIC} — expect 3082 for PKCS12 or feedfeed for JKS)"
+            if ! KEYTOOL_OUT=$(keytool -list -keystore android/app/slst-release-key.jks -storepass "$ANDROID_KEYSTORE_PASS" -alias "$ANDROID_KEY_ALIAS" 2>&1); then
+              echo "::error::keytool verification failed!"
+              echo "$KEYTOOL_OUT"
+              echo "--- Checking keystore without -alias to distinguish password vs alias mismatch ---"
+              keytool -list -keystore android/app/slst-release-key.jks -storepass "$ANDROID_KEYSTORE_PASS" 2>&1 || true
+              exit 1
+            fi
             echo "Verified permanent keystore alias: $ANDROID_KEY_ALIAS"
 
             node -e '
