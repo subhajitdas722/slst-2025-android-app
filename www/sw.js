@@ -1,16 +1,36 @@
 // WBSSC SLST 2025 Super-App Service Worker (v13.14.0)
 // Supports Closed-App Background Periodic Sync, Web Push, Notification Deep-Linking & Auto-Update!
-const SW_VERSION = '13.36.0';
+const SW_VERSION = '13.37.0';
 const STATE_CACHE = 'wbssc-notif-state-v1';
+const SHELL_CACHE = 'wbssc-app-shell-v13.37.0';
+const RUNTIME_CACHE = 'wbssc-static-runtime-v1';
+const SHELL_URLS = ['./', './index.html', './apk-config.js', './manifest.json', './icon-192.png'];
 const CONFIG_KEY = '/__wbssc_sw_config__';
 const SEEN_KEY = '/__wbssc_sw_seen__';
 
 self.addEventListener('install', function(event) {
-  self.skipWaiting();
+  event.waitUntil((async function() {
+    try {
+      const cache = await caches.open(SHELL_CACHE);
+      await Promise.all(SHELL_URLS.map(function(u) {
+        return fetch(u, { cache: 'reload' }).then(function(resp) {
+          if (resp && resp.ok) return cache.put(u, resp);
+        }).catch(function() {});
+      }));
+    } catch (e) {}
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', function(event) {
   event.waitUntil((async function() {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(function(k) {
+        if (k.indexOf('wbssc-app-shell-') === 0 && k !== SHELL_CACHE) return caches.delete(k);
+        return Promise.resolve();
+      }));
+    } catch (e) {}
     await self.clients.claim();
     try {
       const list = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
@@ -19,6 +39,59 @@ self.addEventListener('activate', function(event) {
       });
     } catch (e) {}
   })());
+});
+
+self.addEventListener('fetch', function(event) {
+  const req = event.request;
+  if (!req || req.method !== 'GET') return;
+  let urlObj;
+  try { urlObj = new URL(req.url); } catch (e) { return; }
+
+  // Never intercept live Google Apps Script RPC/feed endpoints or map tile servers
+  if (/script\.google\.com|script\.googleusercontent\.com|tile\.openstreetmap|arcgisonline|ntfy\.sh|onesignal\.com/i.test(urlObj.hostname)) {
+    return;
+  }
+
+  // Same-origin App Shell: Network-First with fast Offline Cache fallback
+  if (urlObj.origin === self.location.origin) {
+    event.respondWith((async function() {
+      const cache = await caches.open(SHELL_CACHE);
+      try {
+        const netResp = await fetch(req);
+        if (netResp && netResp.ok) {
+          cache.put(req, netResp.clone()).catch(function() {});
+        }
+        return netResp;
+      } catch (e) {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        if (req.mode === 'navigate') {
+          const fallback = (await cache.match('./index.html')) || (await cache.match('./'));
+          if (fallback) return fallback;
+        }
+        return new Response('Offline — open the app once online to cache app shell.', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+      }
+    })());
+    return;
+  }
+
+  // Static CDN fonts & Leaflet library: Cache-First with background fill
+  if (/fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net/i.test(urlObj.hostname)) {
+    event.respondWith((async function() {
+      const cache = await caches.open(RUNTIME_CACHE);
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      try {
+        const netResp = await fetch(req);
+        if (netResp && (netResp.ok || netResp.type === 'opaque')) {
+          cache.put(req, netResp.clone()).catch(function() {});
+        }
+        return netResp;
+      } catch (e) {
+        return new Response('', { status: 504 });
+      }
+    })());
+  }
 });
 
 async function readJsonState_(key) {
