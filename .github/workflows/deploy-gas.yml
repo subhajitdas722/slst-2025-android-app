@@ -1,0 +1,129 @@
+name: Auto-Deploy Website to Google Apps Script (Layer 2A — Clasp)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Website/**'
+  workflow_dispatch:
+
+jobs:
+  verify-and-deploy-gas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Pre-Deploy Safety Gate (Verify Code.gs, Index.html & 14 Gzip Blocks)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            const zlib = require("zlib");
+
+            for (const f of ["Website/Code.gs", "Website/Index.html", "Website/P1Data.html"]) {
+              if (!fs.existsSync(f)) throw new Error("Missing required file: " + f);
+            }
+
+            // 1. Validate Code.gs syntax (parse only, no execution)
+            const codeGs = fs.readFileSync("Website/Code.gs", "utf8");
+            new vm.Script(codeGs, { filename: "Code.gs" });
+            console.log("OK: Website/Code.gs syntax verified (" + codeGs.length + " chars)");
+
+            // 2. Validate all 14 Gzip blocks in P1Data.html + CORE_JS syntax
+            const p1 = fs.readFileSync("Website/P1Data.html", "utf8");
+            const re = /===([A-Z0-9_]+)_START===\s*([\s\S]*?)\s*===\1_END===/g;
+            let m, count = 0;
+            while ((m = re.exec(p1)) !== null) {
+              const name = m[1];
+              const b64 = m[2].replace(/\s+/g, "");
+              const raw = zlib.gunzipSync(Buffer.from(b64, "base64")).toString("utf8");
+              if (!raw.length) throw new Error("Empty gzip block: " + name);
+              if (name === "CORE_JS") {
+                new vm.Script(raw, { filename: "CORE_JS" });
+                console.log("OK: CORE_JS syntax verified (" + raw.length + " chars)");
+              }
+              count++;
+            }
+            if (count < 14) throw new Error("Expected 14 gzip blocks in P1Data.html, found " + count);
+            console.log("OK: All " + count + " Gzip blocks in P1Data.html verified");
+
+            // 3. Validate inline scripts in Index.html
+            const idx = fs.readFileSync("Website/Index.html", "utf8");
+            const sre = /<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi;
+            let sm, sc = 0;
+            while ((sm = sre.exec(idx)) !== null) {
+              const body = sm[1].trim();
+              if (body) {
+                new vm.Script(body, { filename: "Index.html#script" + (++sc) });
+              }
+            }
+            console.log("OK: Website/Index.html (" + sc + " inline scripts) verified");
+          '
+
+      - name: Check Clasp Secrets
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          GAS_SCRIPT_ID: ${{ secrets.GAS_SCRIPT_ID }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ] || [ -z "$GAS_SCRIPT_ID" ]; then
+            echo "::warning::CLASPRC_JSON or GAS_SCRIPT_ID secret is not set yet. Skipping automatic Apps Script push. Follow AUTONOMOUS_AGENT_SETUP_GUIDE.txt to activate Layer 2A."
+            echo "CAN_DEPLOY=false" >> "$GITHUB_ENV"
+          else
+            echo "CAN_DEPLOY=true" >> "$GITHUB_ENV"
+          fi
+
+      - name: Install @google/clasp & Configure Credentials
+        if: env.CAN_DEPLOY == 'true'
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          GAS_SCRIPT_ID: ${{ secrets.GAS_SCRIPT_ID }}
+        run: |
+          npm install -g @google/clasp@latest
+          clasp --version
+          printf '%s\n' "$CLASPRC_JSON" > ~/.clasprc.json
+          chmod 600 ~/.clasprc.json
+
+          if [ ! -f "Website/appsscript.json" ]; then
+            node -e '
+              const fs = require("fs");
+              fs.writeFileSync("Website/appsscript.json", JSON.stringify({
+                timeZone: "Asia/Kolkata",
+                dependencies: {},
+                exceptionLogging: "STACKDRIVER",
+                runtimeVersion: "V8",
+                webapp: { executeAs: "USER_DEPLOYING", access: "ANYONE_ANONYMOUS" }
+              }, null, 2));
+              console.log("Created default Website/appsscript.json");
+            '
+          fi
+
+          node -e '
+            const fs = require("fs");
+            const cfg = {
+              scriptId: process.env.GAS_SCRIPT_ID.trim(),
+              rootDir: "./Website"
+            };
+            fs.writeFileSync(".clasp.json", JSON.stringify(cfg, null, 2));
+            console.log("Generated .clasp.json for rootDir=./Website");
+          '
+
+      - name: Push Files & Redeploy Live /exec Web App In Place
+        if: env.CAN_DEPLOY == 'true'
+        env:
+          GAS_DEPLOYMENT_ID: ${{ secrets.GAS_DEPLOYMENT_ID }}
+        run: |
+          clasp push --force
+          DESC="Auto-Deploy ${GITHUB_SHA::7} ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          if [ -n "$GAS_DEPLOYMENT_ID" ]; then
+            echo "Updating live Web App deployment in place: $GAS_DEPLOYMENT_ID"
+            clasp deploy --deploymentId "$GAS_DEPLOYMENT_ID" --description "$DESC"
+          else
+            echo "::warning::GAS_DEPLOYMENT_ID secret not set — pushed to @HEAD only! Run clasp deployments below and save your active AKfycb... ID as GAS_DEPLOYMENT_ID secret:"
+            clasp deployments
+          fi

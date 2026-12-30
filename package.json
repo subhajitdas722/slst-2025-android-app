@@ -1,7 +1,7 @@
 {
   "name": "wbssc-slst-2025-superapp",
-  "version": "13.15.2",
-  "description": "WBSSC SLST 2025 & All-WB Govt Exams Super-App with OneSignal (Pinned 5.2.6) + FCM Closed-App Push Notifications",
+  "version": "2.21.0",
+  "description": "WBSSC SLST 2025 & 21-Exam Super-App (Build 13.38.0) — Layer 1 24/7 Autonomous WBSSC Notice + Gemini + Push Agent & Layer 2 Zero-Touch Clasp + Signed APK Auto-Release Pipeline + Offline-First Engine + 43-Subj 2016 Archive",
   "private": true,
   "dependencies": {
     "@capacitor/android": "6.1.2",
