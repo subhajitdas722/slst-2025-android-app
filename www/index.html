@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>WB Govt Exams & WBSSC Super-App v13.35.0</title>
+  <title>WB Govt Exams & WBSSC Super-App v13.36.0</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1090,7 +1090,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 .hl-close{flex-shrink:0;width:28px;height:28px;min-height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(2,6,23,0.25);color:#fff;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
 
-/* === v13.35.0 BOLD & HIGHLIGHTED v2.0 APK UPDATE BANNER (MOBILE APP) === */
+/* === v13.36.0 BOLD & HIGHLIGHTED v2.0 APK UPDATE BANNER (MOBILE APP) === */
 #mobApkV2Banner{
   display:block!important;position:relative;z-index:1140;width:100%;
   background:linear-gradient(100deg,#991b1b 0%,#dc2626 52%,#ea580c 100%)!important;
@@ -1149,7 +1149,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
     <div class="sp-sub">WBSSC SLST · WBCS · ক্লার্কশিপ · পুলিশ · টেট · SET<br>অল-ডব্লিউবি সরকারি পরীক্ষা, ২০ ল্যাব ও মেরিট সুপার-অ্যাপ</div>
     <div class="sp-track"><div class="sp-fill" id="spFill"></div></div>
     <div class="sp-msg" id="spMsg">⚡ WBSSC লাইভ সার্ভারের সাথে যুক্ত হচ্ছে…</div>
-    <div class="sp-ver">v13.35.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
+    <div class="sp-ver">v13.36.0 👑 Multi-Board Separated Gateway · WBSSC · WBPSC · Police · TET/SET · Central</div>
   </div>
 
   <div id="liveHighlightBar" class="hidden" role="region" aria-label="Live Breaking Update"></div>
@@ -1166,7 +1166,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
   </div>
   <script id="mobApkVersionGate">(function(){
     var BUILT_APK_VER = '2.0';
-    var BUILT_APP_VER = '13.35.0';
+    var BUILT_APP_VER = '13.36.0';
     var DEFAULT_LATEST_APK = '2.0';
     var DEFAULT_APK_URL = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.0/SLST.2025.V2.0.apk';
     function cmpVer(a, b){
@@ -2532,7 +2532,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
         (window.WB_DASH_OS ? WB_DASH_OS.renderHtml(true, bn) : '') +
         WB_GATEWAY.renderGatewayCardsHtml(true, bn) +
         '<div class="card" style="padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px">' +
-        '<span class="muted">WB Govt Super-App v13.35.0 · 6 Isolated Boards</span>' +
+        '<span class="muted">WB Govt Super-App v13.36.0 · 6 Isolated Boards</span>' +
         '<button class="btn btn-sm" style="min-height:28px;padding:2px 9px;font-size:10.5px" onclick="APP.openAiSheet()">🤖 SUBHA AI</button></div>';
       return;
     }
@@ -2742,7 +2742,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
       <div class="card" style="padding:10px 13px;display:flex;justify-content:space-between;align-items:center;gap:8px">
         <div>
           <div class="strong" style="font-size:12.2px">Subhajit Das · PGT Physics</div>
-          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.35.0</div>
+          <div class="muted" style="font-size:10.4px">Barasat, WB · WB Govt Super-App v13.36.0</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="btn btn-sm" onclick="APP.openAlertSheet()">🔔 Alerts</button>
@@ -3552,7 +3552,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
         const curRk = ahAll + 1, effRk = Math.max(1, curRk - ahP);
         return '<div class="ov-boost-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px"><span class="strong" style="font-size:12.8px;color:var(--em)">🚀 Personal Effective Rank Boost</span><span class="pill p-em mono">+' + ahP + ' Spots</span></div><div style="font-size:11.8px;line-height:1.5"><strong>' + ahP + '</strong> candidates ahead of you in this pool are already in the <strong>XI–XII Final Panel</strong>' + (ahW ? (' (+' + ahW + ' WL)') : '') + '.<br>Pool Rank: <strong class="mono">#' + curRk + '</strong> → Effective: <strong class="mono" style="color:var(--em)">#' + effRk + '</strong> (Pool Panelists: ' + poolP + ')</div></div>';
       })()}
-      ${effSec !== 'NTS' ? '<div id="mobCandXselBox"></div><div id="mobCandAheadWidget"></div>' : ''}
+      ${effSec !== 'NTS' ? '<div id="mobCand2016Box"></div><div id="mobCandXselBox"></div><div id="mobCandAheadWidget"></div>' : ''}
       <div style="margin-bottom:12px">${barsHtml}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <button class="btn btn-primary" onclick="APP.pinCurCand()">📌 Pin as Me</button>
@@ -3562,6 +3562,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
       </div>
     `);
     if (effSec !== 'NTS' && window.WB_XSEL_OS) { window.WB_XSEL_OS.mountCandCard('mobCandXselBox', r, actKey, (S.activeSubject ? S.activeSubject.name : '') || r._subName || effSec, effSec); }
+    if (effSec !== 'NTS' && window.WB_ARCHIVE2016) { window.WB_ARCHIVE2016.renderCandBadge('mobCand2016Box', r, actKey); }
     if (effSec !== 'NTS' && window.WB_AHEAD_WIDGET && totNum !== null) {
       const _allMedM = (S.panelRows || []).filter(x => x.Medium === r.Medium);
       const _ovM = (effSec === 'IX–X') ? getCurIxOv_() : null;
@@ -5149,6 +5150,7 @@ html[data-theme="sunlight"] #mobApkV2Banner{
         <button class="util-tile" style="grid-column:1/-1;border-color:rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(14,165,233,0.16),var(--card))" onclick="APP.openUpcomingExamsSheet()"><span class="util-ico">🚀</span><div><div class="strong" style="font-size:13px;color:var(--accent)">Upcoming WB &amp; Teaching Exams (${(S.upcomingExams || []).length})</div><div class="muted" style="font-size:10.6px">WBPSC Clerkship (Admit Out) · UGC-NET · WB SET · Primary TET · HM</div></div></button>
         <button class="util-tile" style="grid-column:1/-1;border-color:rgba(251,113,133,0.55);background:linear-gradient(135deg,rgba(225,29,72,0.16),var(--card))" onclick="APP.openCourtSheet('cases')"><span class="util-ico">⚖️</span><div><div class="strong" style="font-size:13px;color:var(--rose)">SLST 2025 Court Cases &amp; Hearing Tracker</div><div class="muted" style="font-size:10.6px">📜 WBSSC Memo 2406 (XI–XII Abeyance · ✅ IX–X Interviews ON) · 9 Cases</div></div></button>
         <button class="util-btn" style="border-color:rgba(16,185,129,0.52);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card))" onclick="APP.openSepPanelSheet()"><span class="util-ico">⚖️</span><div><div class="strong" style="font-size:13px;color:var(--em)">XI–XII 3-Way Roster Compare</div><div class="muted" style="font-size:10.6px">Old 17% vs Rev 7% vs 2009 Split (12,445)</div></div></button>
+        <button class="util-btn" style="border-color:rgba(245,158,11,0.55);background:linear-gradient(135deg,rgba(245,158,11,0.16),var(--card))" onclick="APP.openArchive2016Sheet()"><span class="util-ico">🏛️</span><div><div class="strong" style="font-size:13px;color:var(--amb)">1st SLST 2016 Full Archive</div><div class="muted" style="font-size:10.6px">43 Live Subjects · /100 Scores &amp; 2025 Match</div></div></button>
         ${S.adminPass ? '<button class="util-tile" style="grid-column:1/-1;border-color:rgba(52,211,153,0.58);background:linear-gradient(135deg,rgba(16,185,129,0.16),var(--card))" onclick="APP.openAdminSheet()"><span class="util-ico">🛡️</span><div><div class="strong" style="font-size:13px;color:var(--em)">Owner Admin Dashboard (Unlocked)</div><div class="muted" style="font-size:10.6px">Live Traffic, UPI Approvals, Pass Codes, Hall Mod &amp; Maps Keys</div></div></button>' : ''}
       </div>
 
@@ -7140,7 +7142,7 @@ function formatSubhaRichHtml_(text) {
            '<input id="mobAdmApiUrlInp" value="' + esc(curApi) + '" placeholder="https://script.google.com/macros/s/…/exec" style="font-size:12px;min-height:38px;margin-bottom:6px">' +
            '<button class="btn btn-em btn-sm btn-block" onclick="APP.saveMobApiUrl(\'mobAdmApiUrlInp\', true)">💾 Save &amp; Connect Server URL</button></div>')
         : ('<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--em-bg);border:1px solid rgba(52,211,153,0.4);margin-bottom:10px;font-size:10.8px">' +
-           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.35.0</span>' +
+           '<span style="color:var(--em);font-weight:700">🟢 Server API Connected · v13.36.0</span>' +
            '<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:10px" onclick="APP.openApiConfigSheet()">Change URL</button></div>');
       openSheet(
         '<div class="sheet-head"><div><span class="pill p-vio">🛡️ OWNER ACCESS</span><div class="strong" style="font-size:16px;margin-top:4px">Mobile Admin Dashboard</div></div><button class="btn btn-sm" onclick="APP.closeSheet()">✕</button></div>' +
@@ -7211,10 +7213,11 @@ function formatSubhaRichHtml_(text) {
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">' +
         '<button class="btn btn-primary btn-sm" onclick="APP.refreshMobAdmin()">🔄 Refresh Stats</button>' +
         '<button class="btn btn-sm" onclick="APP.mobAdminClearCache()">🧹 Clear Cache</button>' +
+        '<button class="btn btn-sm" style="border-color:rgba(245,158,11,0.5);color:var(--amb)" onclick="APP.mobAdminHealth2016()">🩺 44-Subj 2016 Health</button>' +
         '<button class="btn btn-sm" onclick="APP.mobAdminWarmOv()">🎓 Warm Overlap</button>' +
         '<button class="btn btn-em btn-sm" onclick="APP.mobAdminSeedOex()">📚 Seed Other-Exams Sheets</button>' +
         '<button class="btn btn-sm" style="color:var(--rose)" onclick="APP.lockMobAdmin()">🔒 Lock Admin</button></div>' +
-        '<div id="mobAdmActionOut" class="muted" style="font-size:11.2px;margin-top:7px">Synced: ' + esc(d.generatedAt || 'Now') + ' · Pro Mode Auto-Unlocked 👑</div></div>';
+        '<div id="mobAdmActionOut" class="muted" style="font-size:11.2px;margin-top:7px">Synced: ' + esc(d.generatedAt || 'Now') + ' · Pro Mode Auto-Unlocked 👑</div><div id="mobAdm2016HealthBox" style="margin-top:8px"></div></div>';
     } else if (tab === 'upi') {
       const upiCfg = (d.aiConfig && d.aiConfig.upi) ? d.aiConfig.upi : {};
       const upiQ = String(S.admPassQ || '').trim().toLowerCase();
@@ -7538,6 +7541,16 @@ function formatSubhaRichHtml_(text) {
     if (window.WB_SEPPANEL_SIM) window.WB_SEPPANEL_SIM.mount('sepPanelMobRoot', modeOpt || 'vacmatrix');
   }
 
+  function openArchive2016Sheet(subjKeyOpt) {
+    openSheet(
+      '<div class="sheet-head"><div class="sheet-title">🏛️ 1st SLST 2016 Full Archive (43 Subj)</div>' +
+      '<button class="sheet-close" onclick="APP.closeSheet()">✕</button></div>' +
+      '<div id="archive2016MobRoot"></div>'
+    );
+    const k = subjKeyOpt || (S.activeSubject && S.activeSubject.key && S.section !== 'NTS' ? S.activeSubject.key : 'physics_pg');
+    if (window.WB_ARCHIVE2016) window.WB_ARCHIVE2016.mount('archive2016MobRoot', k);
+  }
+
   function openCourtSheet(tabOpt) {
     if (tabOpt) S.courtSheetTab = tabOpt;
     const tab = S.courtSheetTab || 'cases';
@@ -7751,7 +7764,7 @@ function formatSubhaRichHtml_(text) {
 
 
 // ==================== v11.2.0 / v12.2.0 UNIFIED ALL-WB PREP STUDIO ENGINE ====================
-// ==================== v12.35.0 / v13.35.0 UNIVERSAL IN-APP PRINT & PDF VIEWER (WITH BACK BUTTON + ANDROID HARDWARE BACK!) ====================
+// ==================== v12.36.0 / v13.36.0 UNIVERSAL IN-APP PRINT & PDF VIEWER (WITH BACK BUTTON + ANDROID HARDWARE BACK!) ====================
 window.WB_PRINT_VIEWER = (function() {
   let _open = false;
   let _lastHtml = '';
@@ -10892,7 +10905,7 @@ window.WB_GATEWAY = (function() {
       if (typeof Notification !== 'undefined') {
         Notification.requestPermission().then(r => finish(r === 'granted', '')).catch(() => finish(false));
       } else {
-        toast('Install the latest v13.35.0 Android Push APK to enable system notifications!');
+        toast('Install the latest v13.36.0 Android Push APK to enable system notifications!');
       }
     },
     testClosedAppAlert() {
@@ -11494,6 +11507,42 @@ window.WB_GATEWAY = (function() {
       }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
     },
     openSepPanelSheet,
+    openArchive2016Sheet,
+    mobAdminHealth2016() {
+      const box = $('mobAdm2016HealthBox');
+      const o = $('mobAdmActionOut');
+      if (o) o.textContent = '⏳ Auditing all 44 subjects & 2016 Archive tabs…';
+      if (box) box.innerHTML = '<div class="muted" style="font-size:11.5px;padding:6px 0">⏳ Scanning Subject_Registry…</div>';
+      rpc('adminGetRegistry2016Health', [S.adminPass]).then(r => {
+        if (!r || !r.ok) { if (o) o.textContent = '⚠️ Audit failed'; return; }
+        const sm = r.summary || {};
+        if (o) o.textContent = '✅ 2016-Backed: ' + (sm.with2016Count || 0) + ' / ' + (sm.liveCount || 0) + ' LIVE (' + Number(sm.total2016Unique || 0).toLocaleString('en-IN') + ' finalists)';
+        if (box) {
+          box.innerHTML = '<div style="max-height:240px;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:6px">' +
+            (r.items || []).map(it =>
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px solid rgba(148,163,184,0.12);font-size:11.2px">' +
+                '<div><strong>' + esc(it.name) + '</strong> <span class="muted">[' + esc(it.level) + ']</span><div class="muted" style="font-size:10px">' +
+                  (it.has2016 ? ('✅ 2016: ' + it.u2016 + 'u / ' + it.e2016 + 'e') : '— No 2016') +
+                  ' · 2025: ' + (it.u2025 || 0) + '</div></div>' +
+                '<button class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:10.5px" onclick="APP.mobAdminClearSubjCache(\'' + esc(it.key) + '\',this)">🧹 Clear</button>' +
+              '</div>'
+            ).join('') + '</div>';
+        }
+      }).catch(e => { if (o) o.textContent = '⚠️ ' + e.message; });
+    },
+    mobAdminClearSubjCache(key, btn) {
+      if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+      rpc('adminClearSubjectCache', [S.adminPass, key]).then(r => {
+        if (window.WB_ARCHIVE2016) window.WB_ARCHIVE2016.dropCache(key);
+        if (btn) { btn.disabled = false; btn.textContent = '✅'; setTimeout(() => { btn.textContent = '🧹 Clear'; }, 1500); }
+        toast('✅ ' + ((r && r.message) || ('Cleared ' + key)));
+      }).catch(e => {
+        if (btn) { btn.disabled = false; btn.textContent = '🧹 Clear'; }
+        toast('⚠️ ' + e.message);
+      });
+    },
+    getRpcFn() { return rpc; },
+    getMobState() { return S; },
     openCourtSheet,
     setCourtFilter(f) { S.courtFilter = f || 'all'; openCourtSheet('cases'); },
     toggleCourtTl() { S.courtTlNewest = !S.courtTlNewest; openCourtSheet('timeline'); },
@@ -12823,7 +12872,7 @@ window.WB_SYLLABUS_OS = (function() {
   };
 })();
 
-// ==================== v12.35.0 / v13.35.0 TRILINGUAL (EN + বাংলা + हिन्दी) BOOK-STYLE TOPIC PDF ENGINE ====================
+// ==================== v12.36.0 / v13.36.0 TRILINGUAL (EN + বাংলা + हिन्दी) BOOK-STYLE TOPIC PDF ENGINE ====================
 window.WB_TOPIC_BOOKS = (function() {
   const CHAPTERS = {
     'si_t1': {
@@ -13343,7 +13392,7 @@ window.WB_TOPIC_BOOKS = (function() {
       '<h1>' + esc_(ch.titleEn) + '</h1>' +
       (showBn_() ? ('<div class="bn">' + esc_(ch.titleBn) + '</div>') : '') +
       (showHi_() ? ('<div class="hi">' + esc_(ch.titleHi) + '</div>') : '') +
-      '<div class="meta">' + esc_(ch.examName) + ' · WB Govt Exams Super-Portal Official Trilingual Textbook (v12.35.0)</div></div>' +
+      '<div class="meta">' + esc_(ch.examName) + ' · WB Govt Exams Super-Portal Official Trilingual Textbook (v12.36.0)</div></div>' +
       '<div class="box">' +
         (showEn_() ? ('<div><strong>Overview:</strong> ' + esc_(ch.introEn) + '</div>') : '') +
         (showBn_() ? ('<div style="margin-top:5px;color:#0c4a6e"><strong>বাংলা সারাংশ:</strong> ' + esc_(ch.introBn) + '</div>') : '') +
@@ -13642,7 +13691,7 @@ window.WB_TOPIC_BOOKS = (function() {
       };
       const fail = function(err) {
         st.loading = false;
-        st.err = String(err && err.message ? err.message : (err || 'Network error calling SUBHA AI. Please ensure Code.gs v12.35.0 is deployed.'));
+        st.err = String(err && err.message ? err.message : (err || 'Network error calling SUBHA AI. Please ensure Code.gs v12.36.0 is deployed.'));
         renderAiModal_();
       };
       try {
@@ -13654,13 +13703,13 @@ window.WB_TOPIC_BOOKS = (function() {
           fail('Live server API connection required to generate fresh SUBHA AI questions.');
         }
       } catch (e) {
-        fail('Please deploy updated Code.gs (v12.35.0) as a New Version to enable generateExamSimilarQs.');
+        fail('Please deploy updated Code.gs (v12.36.0) as a New Version to enable generateExamSimilarQs.');
       }
     }
   };
 })();
 
-// ==================== v12.35.0 / v13.35.0 SMART PREP POWER-SUITE (WB_PREP_OS) ====================
+// ==================== v12.36.0 / v13.36.0 SMART PREP POWER-SUITE (WB_PREP_OS) ====================
 window.WB_PREP_OS = (function() {
   const LS_SM2    = 'wb_prep_sm2_v1';
   const LS_SPRINT = 'wb_prep_sprint_cal_v1';
@@ -14192,7 +14241,7 @@ window.WB_PREP_OS = (function() {
       ];
       const vDone = (function(){ try { return JSON.parse(localStorage.getItem('wb_doc_vault_v1') || '{}'); } catch(e){ return {}; } })();
 
-// ==================== v12.35.0 / v13.35.0 বাংলা অডিও পাঠশালা (BENGALI AUDIO PODCAST STUDIO) + WB SURVIVAL VAULT ====================
+// ==================== v12.36.0 / v13.36.0 বাংলা অডিও পাঠশালা (BENGALI AUDIO PODCAST STUDIO) + WB SURVIVAL VAULT ====================
 window.WB_AUDIO_STUDIO = (function() {
   const EPISODES = [
     {
@@ -17845,7 +17894,7 @@ window.SLST_PYQ_HUB = (function() {
     loadTimer = setTimeout(function() {
       if (!DB && loading) {
         loading = false;
-        loadErr = 'Server took too long to respond. Make sure v12.35.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
+        loadErr = 'Server took too long to respond. Make sure v12.36.0 Code.gs + P1Data.html are saved & deployed as a New Version, then tap Retry.';
         render_();
       }
     }, 18000);
@@ -17860,7 +17909,7 @@ window.SLST_PYQ_HUB = (function() {
     const done = function(res) {
       clearLoadWatchdog_();
       if (!res || !res.ok) {
-        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.35.0 Code.gs + P1Data.html & deploy New Version.');
+        fail((res && res.error) ? res.error : 'SLST_PYQ_2025 block missing. Save v12.36.0 Code.gs + P1Data.html & deploy New Version.');
         return;
       }
       if (res.gz && typeof DecompressionStream !== 'undefined') {
@@ -19705,7 +19754,7 @@ window.SLST_PYQ_HUB = (function() {
 
 
 
-// ==================== v12.35.0 / v13.35.0 UNIVERSAL 9:16 POSTER + WHATSAPP IMAGE+TEXT STUDIO ====================
+// ==================== v12.36.0 / v13.36.0 UNIVERSAL 9:16 POSTER + WHATSAPP IMAGE+TEXT STUDIO ====================
 window.WB_POSTER_STUDIO = (function() {
   let _blob = null;
   let _blobUrl = '';
@@ -19883,7 +19932,7 @@ window.WB_POSTER_STUDIO = (function() {
       ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 42px monospace';
       ctx.fillText('tinyurl.com/slst2025phy', W / 2, 1778);
       ctx.fillStyle = '#cbd5e1'; ctx.font = '23px sans-serif';
-      ctx.fillText('Analytical What-If Projection · WBSSC SLST 2025 Super-Portal (v12.35.0)', W / 2, 1818);
+      ctx.fillText('Analytical What-If Projection · WBSSC SLST 2025 Super-Portal (v12.36.0)', W / 2, 1818);
       ctx.textAlign = 'left';
     } else {
       // 16:9 Landscape Card (1080x680)
@@ -19936,7 +19985,7 @@ window.WB_POSTER_STUDIO = (function() {
       ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 20px monospace';
       ctx.fillText('Check Your Overall & Category Rank: https://tinyurl.com/slst2025phy', 46, 588);
       ctx.fillStyle = '#94a3b8'; ctx.font = '14px sans-serif';
-      ctx.fillText('Analytical What-If Projection (Not Official WBSSC Notice) · Super-Portal v12.35.0 / App v13.35.0', 46, 624);
+      ctx.fillText('Analytical What-If Projection (Not Official WBSSC Notice) · Super-Portal v12.36.0 / App v13.36.0', 46, 624);
     }
     return cv;
   }
@@ -20179,7 +20228,7 @@ window.WB_POSTER_STUDIO = (function() {
   };
 })();
 
-// ==================== v12.35.0 / v13.35.0 AHEAD-OF-ME CANDIDATE LIST, FUTURISTIC 4-ERA CARD HUD & BENGALI VOICE NOTE ====================
+// ==================== v12.36.0 / v13.36.0 AHEAD-OF-ME CANDIDATE LIST, FUTURISTIC 4-ERA CARD HUD & BENGALI VOICE NOTE ====================
 window.WB_SEPPANEL_SIM = (function() {
   const RAW = [["Accountancy","Bengali",151,13,164,0,0,164,0,0,11,127,83,15,11,4,3,66,35,0,0,0,51.75,40.25,40.0],["Accountancy","Hindi",11,0,11,0,0,11,0,0,1,10,10,1,1,1,1,4,3,1,0,0,74.0,73.25,63.5],["Accountancy","Urdu",3,0,3,0,0,3,0,0,0,1,1,0,0,0,0,1,0,0,0,0,70.25,null,null],["Agriculture","Bengali",1,0,1,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Agronomy","Bengali",40,0,40,13,13,27,0,0,2,28,18,0,3,0,3,16,9,0,0,0,62.25,null,50.75],["Anthropology","Bengali",6,6,12,3,3,9,0,1,1,10,10,2,0,2,0,4,2,2,0,0,90.25,80.0,null],["Arabic","Bengali",26,5,31,18,18,13,2,3,1,30,30,3,2,3,2,11,7,2,4,1,84.0,79.75,79.75],["Bengali","Bengali",336,52,388,164,164,224,17,6,16,385,385,39,28,39,28,160,82,23,39,14,91.0,88.75,88.25],["Bengali","Hindi",1,0,1,164,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Bengali","Urdu",1,0,1,164,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Biological Science","Bengali",791,87,878,467,433,445,43,36,31,877,865,88,60,88,60,366,186,53,89,35,83.67,77.67,78.0],["Biological Science","Hindi",14,3,17,467,14,3,3,1,0,14,14,2,1,2,1,6,3,2,0,0,83.38,76.33,80.88],["Biological Science","Urdu",9,2,11,467,6,5,2,0,0,6,6,1,1,1,1,4,0,0,0,0,76.0,71.5,57.25],["Biological Science","Nepali",1,0,1,467,1,0,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Biological Science","English",5,4,9,467,9,0,1,0,0,8,8,0,0,0,0,3,2,2,1,0,82.25,null,null],["Chemistry","Bengali",976,162,1138,615,584,554,47,58,39,1121,1073,115,79,115,79,473,239,69,116,30,86.5,80.5,81.0],["Chemistry","Hindi",25,2,27,615,14,13,0,2,1,26,24,2,2,2,2,10,7,2,3,0,78.25,72.75,70.0],["Chemistry","Urdu",7,4,11,615,6,5,0,0,0,4,4,1,0,1,0,3,0,0,0,0,85.0,72.67,null],["Chemistry","English",5,2,7,615,7,0,0,0,0,7,7,1,0,1,0,2,2,1,1,0,85.0,80.25,null],["Commerce","Bengali",534,39,573,138,126,447,19,9,31,493,340,58,39,28,17,240,120,32,4,0,58.5,31.5,32.5],["Commerce","Hindi",27,4,31,138,8,23,0,2,2,26,26,3,2,3,2,11,7,3,0,0,72.0,61.0,68.0],["Commerce","Urdu",11,5,16,138,3,13,0,1,1,8,8,1,1,1,1,6,0,0,0,0,74.75,73.5,64.25],["Commerce","English",1,0,1,138,1,0,1,0,0,1,1,0,1,0,1,0,0,0,0,0,null,null,64.5],["Commerce","Telugu",1,0,1,138,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Computer Application","Bengali",185,67,252,118,118,134,9,8,9,243,220,25,19,25,19,103,53,11,26,6,71.75,57.0,65.5],["Computer Application","Hindi",2,1,3,118,0,3,0,0,0,3,3,0,0,0,0,1,2,0,0,0,63.0,null,null],["Computer Application","Urdu",1,1,2,118,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Computer Science","Bengali",155,40,195,136,134,61,16,8,4,184,176,19,15,19,15,77,43,9,17,4,79.13,70.75,72.0],["Computer Science","Hindi",4,1,5,136,1,4,0,0,0,2,2,0,0,0,0,1,1,0,0,0,74.75,null,null],["Computer Science","Urdu",2,0,2,136,1,1,0,0,0,1,1,0,0,0,0,1,0,0,0,0,77.5,null,null],["Economics","Bengali",385,67,452,116,101,351,10,9,25,438,322,46,30,36,30,189,95,27,46,5,76.25,52.0,66.75],["Economics","Hindi",36,3,39,116,13,26,0,3,2,32,32,3,3,3,3,15,9,2,0,0,79.5,58.0,69.0],["Economics","Urdu",12,0,12,116,2,10,0,0,1,5,5,1,0,1,0,4,0,0,0,0,79.75,76.75,null],["Economics","Nepali",3,0,3,116,0,3,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Education","Bengali",941,155,1096,573,552,544,62,58,38,1086,1086,111,77,111,77,459,226,66,111,36,73.75,69.25,69.25],["Education","Hindi",21,6,27,573,16,11,1,1,1,23,23,3,2,3,2,10,7,1,0,0,72.38,60.25,63.5],["Education","Urdu",12,8,20,573,5,15,0,0,1,10,10,2,1,2,1,7,0,0,0,0,70.75,65.25,64.25],["Education","English",1,0,1,573,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Education","Oriya",1,0,1,573,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["English","Bengali",482,72,554,249,233,321,25,21,22,548,548,56,39,56,39,227,119,33,56,18,94.0,91.75,93.0],["English","Hindi",20,4,24,249,10,14,2,1,1,21,21,2,2,2,2,8,6,2,0,1,93.0,90.25,92.0],["English","Urdu",8,5,13,249,6,7,1,0,0,6,6,1,0,1,0,5,0,0,0,0,95.5,93.0,null],["English","Nepali",3,0,3,249,0,3,0,0,0,2,2,0,0,0,0,1,1,0,0,0,92.0,null,null],["Environment Studies","Bengali",36,3,39,13,13,26,0,0,2,39,39,3,3,3,3,15,9,2,5,2,86.0,81.25,81.75],["Environment Studies","Hindi",1,0,1,13,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Environment Studies","Urdu",1,1,2,13,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Environment Studies","Nepali",1,0,1,13,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Geography","Bengali",370,62,432,217,209,223,30,21,16,429,429,43,32,43,32,178,92,26,44,14,88.5,85.75,85.0],["Geography","Hindi",11,6,17,217,7,10,0,1,1,15,15,2,1,2,1,6,4,2,0,0,85.0,78.0,79.33],["Geography","Urdu",9,2,11,217,0,11,0,0,1,6,6,1,1,1,1,4,0,0,0,0,85.0,84.25,67.75],["Geography","Nepali",3,0,3,217,1,2,0,0,0,2,2,0,0,0,0,1,1,0,0,0,86.33,null,null],["Hindi","Bengali",6,0,6,18,3,3,0,0,0,3,3,0,0,0,0,2,1,0,0,0,78.75,null,null],["Hindi","Hindi",21,6,27,18,15,12,4,0,1,27,27,3,2,3,2,9,7,2,3,1,91.0,84.5,89.0],["History","Bengali",430,91,521,261,235,286,28,21,20,516,516,52,38,52,38,216,111,31,52,16,94.0,91.25,92.0],["History","Hindi",27,5,32,261,17,15,3,3,1,28,28,3,2,3,2,12,7,3,0,1,90.0,84.5,88.5],["History","Urdu",11,4,15,261,9,6,0,0,0,7,7,1,1,1,1,5,0,0,0,0,89.33,88.0,77.33],["History","Nepali",3,0,3,261,0,3,0,0,0,2,2,0,0,0,0,1,1,0,0,0,79.5,null,null],["History","Oriya",1,0,1,261,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Home Management & Home Nursing","Bengali",44,31,75,40,40,35,0,10,2,72,61,8,6,6,6,29,15,5,8,1,85.75,52.25,75.5],["Home Management & Home Nursing","Hindi",1,1,2,40,0,2,0,0,0,2,2,0,0,0,0,0,2,0,0,0,null,null,null],["Home Management & Home Nursing","Urdu",1,1,2,40,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Home Science","Bengali",1,0,1,2,1,0,1,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Mathematics","Bengali",615,121,736,477,441,295,43,47,21,728,724,73,50,73,50,308,157,44,74,22,90.0,86.17,87.0],["Mathematics","Hindi",19,3,22,477,14,8,2,1,1,19,18,2,2,2,2,7,6,0,2,0,77.5,70.0,74.25],["Mathematics","Urdu",9,3,12,477,5,7,0,0,0,6,6,1,1,1,1,4,0,0,0,0,82.0,77.25,58.5],["Mathematics","Nepali",3,0,3,477,0,3,0,0,0,1,1,0,0,0,0,1,0,0,0,0,75.25,null,null],["Mathematics","English",6,3,9,477,9,0,0,1,0,9,9,1,0,1,0,3,2,1,2,0,83.0,81.5,null],["Music","Bengali",12,20,32,12,12,20,0,0,1,32,31,3,3,3,3,11,8,2,3,2,85.25,75.0,80.25],["Nepali","Nepali",1,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Nutrition","Bengali",219,47,266,164,164,102,9,13,7,263,259,27,19,27,19,108,57,16,27,9,88.75,77.5,80.75],["Nutrition","Hindi",0,2,2,164,0,2,0,0,0,1,1,0,0,0,0,1,0,0,0,0,null,null,null],["Nutrition","Urdu",1,1,2,164,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Persian","Urdu",1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Philosophy","Bengali",956,160,1116,488,481,635,56,48,44,1106,1056,111,78,111,78,470,234,63,114,36,78.5,72.75,72.25],["Philosophy","Hindi",30,4,34,488,7,27,0,0,2,17,16,0,3,0,2,12,0,2,0,0,48.5,null,35.25],["Philosophy","Urdu",4,3,7,488,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Philosophy","Nepali",1,0,1,488,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Physical Education","Bengali",15,1,16,0,0,16,0,0,1,14,11,2,1,2,1,5,5,0,1,0,68.0,70.25,69.13],["Physics","Bengali",669,146,815,452,420,395,51,26,28,807,777,82,55,82,55,336,173,50,84,27,75.75,69.0,70.0],["Physics","Hindi",20,5,25,452,12,13,3,0,1,18,16,2,2,2,2,8,6,0,0,0,71.0,52.0,59.75],["Physics","Urdu",9,3,12,452,6,6,0,0,0,5,5,1,1,1,1,3,0,0,0,0,57.75,57.25,59.0],["Physics","Nepali",1,0,1,452,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Physics","English",4,4,8,452,8,0,1,1,0,6,6,0,0,0,0,2,2,2,0,0,84.75,null,null],["Political Science","Bengali",1108,203,1311,496,485,826,55,43,58,1298,1213,133,90,133,90,552,272,79,133,39,86.0,82.0,82.0],["Political Science","Hindi",35,8,43,496,10,33,0,1,2,36,36,4,3,4,3,17,9,3,0,0,82.33,73.5,77.0],["Political Science","Urdu",8,6,14,496,1,13,0,0,1,7,7,2,0,2,0,5,0,0,0,0,81.63,81.5,null],["Political Science","Nepali",3,0,3,496,0,3,0,0,0,2,2,0,0,0,0,1,1,0,0,0,84.0,null,null],["Political Science","English",1,0,1,496,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Political Science","Oriya",1,0,1,496,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Psychology","Bengali",6,14,20,5,5,15,0,1,1,15,14,3,1,2,1,7,4,0,0,0,81.25,81.0,null],["Psychology","Hindi",0,1,1,5,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Sanskrit","Bengali",428,70,498,295,294,204,17,30,14,494,494,50,36,50,36,205,107,30,50,16,89.25,81.0,80.75],["Sanskrit","Hindi",1,1,2,295,1,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Santhali","Bengali",40,1,41,2,0,41,0,0,3,39,39,4,3,4,3,16,10,2,4,0,76.0,54.25,54.5],["Santhali","Santhali",2,0,2,2,2,0,0,0,0,2,2,0,0,0,0,1,1,0,0,0,77.75,null,null],["Sociology","Bengali",59,18,77,43,43,34,3,6,2,74,70,8,6,8,6,29,17,5,6,3,85.75,79.75,81.0],["Sociology","Hindi",2,1,3,43,0,3,0,0,0,3,3,0,0,0,0,1,2,0,0,0,79.75,null,null],["Sociology","Nepali",1,0,1,43,0,1,0,0,0,1,1,0,0,0,0,0,1,0,0,0,null,null,null],["Statistics","Bengali",18,0,18,4,4,14,0,1,1,14,14,2,1,2,1,6,5,0,0,0,75.5,53.25,68.5],["Statistics","Urdu",2,0,2,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null],["Urdu","Bengali",2,1,3,12,0,3,0,0,0,1,1,0,0,0,0,1,0,0,0,0,92.25,null,null],["Urdu","Urdu",11,3,14,12,12,2,2,0,0,10,8,1,1,1,1,5,3,0,0,0,93.25,92.75,91.25],["Visual Arts","Bengali",0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,null,null,null]];
   const EXACT16 = [[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,2,0,0,0,2,2,0,2],[11,2,0,0,0,0,13,13,0,13],[0,2,0,0,1,0,3,1,2,3],[12,1,0,2,3,0,18,17,1,18],[69,48,17,17,6,7,164,150,14,164],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[212,97,30,43,36,15,433,390,43,432],[6,4,0,3,1,0,14,11,3,14],[4,0,0,2,0,0,6,6,0,6],[1,0,0,0,0,0,1,1,0,1],[1,7,2,2,0,1,13,8,5,12],[329,117,28,47,58,5,584,500,84,560],[10,2,0,0,2,0,14,13,1,13],[6,0,0,0,0,0,6,4,2,6],[11,0,0,0,0,0,11,8,3,11],[56,25,15,19,9,2,126,122,4,113],[4,2,0,0,2,0,8,7,1,8],[2,0,0,0,1,0,3,3,0,3],[0,0,0,1,0,0,1,1,0,1],[0,0,0,0,0,0,0,0,0,0],[69,26,6,9,8,0,118,90,28,118],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[83,19,8,16,8,0,134,113,21,130],[1,0,0,0,0,0,1,1,0,1],[1,0,0,0,0,0,1,1,0,1],[49,20,13,10,9,0,101,89,12,90],[8,1,1,0,3,0,13,13,0,13],[2,0,0,0,0,0,2,2,0,2],[0,0,0,0,0,0,0,0,0,0],[223,151,40,62,58,18,552,469,83,548],[6,6,2,1,1,0,16,15,1,10],[5,0,0,0,0,0,5,5,0,5],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[115,50,14,25,21,8,233,218,15,233],[5,2,0,2,1,0,10,7,3,10],[5,0,0,1,0,0,6,3,3,6],[0,0,0,0,0,0,0,0,0,0],[13,0,0,0,0,0,13,11,2,13],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[96,45,9,30,21,8,209,183,26,209],[4,1,1,0,1,0,7,5,2,7],[0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,1,1,0,1],[2,1,0,0,0,0,3,3,0,3],[8,3,0,4,0,0,15,12,3,15],[80,74,21,28,21,11,235,197,38,235],[8,3,0,3,3,0,17,13,4,17],[9,0,0,0,0,0,9,6,3,9],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[13,15,2,0,10,0,40,24,16,40],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,2,0,0,2,2,0,1],[190,112,30,43,47,19,441,376,65,436],[9,2,0,2,1,0,14,12,2,14],[5,0,0,0,0,0,5,5,0,5],[0,0,0,0,0,0,0,0,0,0],[11,5,0,0,1,0,17,13,4,15],[5,5,2,0,0,0,12,7,5,12],[0,0,0,0,0,0,0,0,0,0],[85,38,14,9,13,5,164,143,21,150],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,1,1,0,1],[171,153,44,56,48,9,481,422,59,479],[7,0,0,0,0,0,7,6,1,7],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[228,84,18,51,26,13,420,361,59,395],[6,3,0,3,0,0,12,8,4,11],[6,0,0,0,0,0,6,5,1,3],[1,0,0,0,0,0,1,1,0,1],[9,1,0,2,1,0,13,9,4,12],[177,152,41,55,43,17,485,408,77,480],[3,6,0,0,1,0,10,8,2,10],[1,0,0,0,0,0,1,0,1,1],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[2,2,0,0,1,0,5,0,5,5],[0,0,0,0,0,0,0,0,0,0],[109,100,20,17,30,18,294,257,37,285],[1,0,0,0,0,0,1,1,0,1],[0,0,0,0,0,0,0,0,0,0],[2,0,0,0,0,0,2,2,0,2],[17,12,5,3,6,0,43,33,10,43],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[1,2,0,0,1,0,4,4,0,4],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[10,0,0,2,0,0,12,12,0,12],[0,0,0,0,0,0,0,0,0,0]];
@@ -20296,7 +20345,7 @@ window.WB_SEPPANEL_SIM = (function() {
     })();
   }
 
-  // ==================== v12.35.0 REAL HUMAN / STUDIO 24kHz HD BENGALI VOICE ENGINE + ADMIN MIC RECORDER ====================
+  // ==================== v12.36.0 REAL HUMAN / STUDIO 24kHz HD BENGALI VOICE ENGINE + ADMIN MIC RECORDER ====================
   const VO = {
     playing: false,
     paused: false,
@@ -21934,6 +21983,189 @@ window.WB_SEPPANEL_SIM = (function() {
     evaluateCandidate: evaluateCandidate,
     renderCandCardBox: renderCandCardBox,
     exportCsv: exportCsv
+  };
+})();
+
+
+// ==================== v13.36.0 MOBILE FULL 2016 ARCHIVE & CANDIDATE BADGE ENGINE ====================
+window.WB_ARCHIVE2016 = (function() {
+  const CACHE = {};
+  const INFLIGHT = {};
+  const ST = { mountId: 'archive2016MobRoot', subjKey: 'physics_pg', q: '', med: 'ALL', cat: 'ALL', match25: 'ALL', limit: 60 };
+
+  function escM(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function normS(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim(); }
+  function normD(s) { const d = String(s || '').replace(/[^0-9]/g, ''); return d.length >= 6 ? d : String(s || '').trim().toUpperCase(); }
+  function isM25(x) {
+    const st = String(x.s25 || '').toLowerCase();
+    return Boolean(x.r25) || (st && st.indexOf('not') === -1 && st !== 'no' && st !== 'none' && st !== '—' && st !== '-');
+  }
+  function callRpc(fn, args) {
+    const f = (window.APP && typeof window.APP.getRpcFn === 'function') ? window.APP.getRpcFn() : null;
+    if (!f) return Promise.reject(new Error('RPC bridge unavailable'));
+    return f(fn, args);
+  }
+  function fetch2016(key, force) {
+    const k = String(key || 'physics_pg').trim().toLowerCase();
+    if (!force && CACHE[k]) return Promise.resolve(CACHE[k]);
+    if (!force && INFLIGHT[k]) return INFLIGHT[k];
+    INFLIGHT[k] = callRpc('get2016SubjectData', [k]).then(function(res) {
+      delete INFLIGHT[k];
+      if (res && res.ok) CACHE[k] = res;
+      return res || { ok: false, error: 'Empty response' };
+    }).catch(function(err) {
+      delete INFLIGHT[k];
+      throw err;
+    });
+    return INFLIGHT[k];
+  }
+  function findMatch(data, rec) {
+    if (!data || !data.has2016 || !Array.isArray(data.unique) || !rec) return null;
+    const r25 = String(rec.Roll_No || '').trim();
+    if (r25) {
+      for (let i = 0; i < data.unique.length; i++) {
+        if (String(data.unique[i].r25 || '').trim() === r25) return data.unique[i];
+      }
+    }
+    const nm = normS(rec.Name || '');
+    const db = normD(rec.DOB || '');
+    if (nm && db) {
+      for (let i = 0; i < data.unique.length; i++) {
+        if (normS(data.unique[i].n) === nm && normD(data.unique[i].d) === db) return data.unique[i];
+      }
+    }
+    return null;
+  }
+  function paintBadge(el, data, rec) {
+    const hit = findMatch(data, rec);
+    if (!hit) { el.innerHTML = ''; return; }
+    el.innerHTML =
+      '<div style="margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(245,158,11,0.52);background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(14,165,233,0.10))">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">' +
+          '<div style="font-weight:800;font-size:12px;color:#fbbf24">🏛️ 1st SLST 2016 Finalist · #' + escM(hit.rk) + '</div>' +
+          '<span style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(245,158,11,0.22);color:#fde68a">' + Number(hit.t || 0).toFixed(2) + ' / 100</span>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:11px">' +
+          '<span>2016 Roll: <strong class="mono">' + escM(hit.r || '—') + '</strong></span>' +
+          '<span>Subj: <strong>' + Number(hit.sm || 0).toFixed(2) + '</strong></span>' +
+          '<span>Acad: <strong>' + Number(hit.am || 0).toFixed(2) + '</strong></span>' +
+          '<span>PT: <strong>' + Number(hit.pm || 0).toFixed(2) + '</strong></span>' +
+        '</div>' +
+        (hit.vc ? ('<div class="muted" style="font-size:10.5px;margin-top:4px">📌 ' + escM(hit.vc) + (hit.vr ? (' · Ranks: ' + escM(hit.vr)) : '') + '</div>') : '') +
+      '</div>';
+  }
+  function renderCandBadge(containerId, rec, subjKey) {
+    const el = document.getElementById(containerId);
+    if (!el || !rec || !subjKey) return;
+    const k = String(subjKey).toLowerCase();
+    if (CACHE[k]) { paintBadge(el, CACHE[k], rec); return; }
+    fetch2016(k, false).then(function(data) {
+      const target = document.getElementById(containerId);
+      if (target) paintBadge(target, data, rec);
+    }).catch(function() {});
+  }
+  function getSubjects() {
+    const st = (window.APP && typeof window.APP.getMobState === 'function') ? window.APP.getMobState() : null;
+    const reg = (st && Array.isArray(st.registry)) ? st.registry : [];
+    const list = reg.filter(function(s) { return String(s.level || '').toUpperCase() !== 'NTS'; });
+    if (list.length) return list;
+    return [{ key: 'physics_pg', name: 'Physics (PG)', level: 'XI-XII' }];
+  }
+  function render() {
+    const root = document.getElementById(ST.mountId);
+    if (!root) return;
+    const key = ST.subjKey || 'physics_pg';
+    const opts = getSubjects().map(function(s) {
+      return '<option value="' + escM(s.key) + '"' + (s.key === key ? ' selected' : '') + '>' + escM((s.icon || '📘') + ' ' + s.name + ' [' + (s.level || '') + ']') + '</option>';
+    }).join('');
+    const data = CACHE[key];
+    if (!data) {
+      root.innerHTML = '<div style="margin-bottom:10px"><select class="inp" style="width:100%" onchange="WB_ARCHIVE2016.setSubject(this.value)">' + opts + '</select></div>' +
+        '<div class="muted" style="text-align:center;padding:24px">⏳ Loading 2016 Final Panel Archive…</div>';
+      fetch2016(key, false).then(function() { render(); }).catch(function(err) {
+        if (root) root.innerHTML = '<div style="color:var(--rose);padding:14px">⚠️ ' + escM(err && err.message ? err.message : err) + ' <button class="btn btn-sm" onclick="WB_ARCHIVE2016.reload()">Retry</button></div>';
+      });
+      return;
+    }
+    if (!data.has2016) {
+      root.innerHTML = '<div style="margin-bottom:10px"><select class="inp" style="width:100%" onchange="WB_ARCHIVE2016.setSubject(this.value)">' + opts + '</select></div>' +
+        '<div style="padding:18px;text-align:center;border:1px dashed rgba(245,158,11,0.45);border-radius:12px"><div style="font-size:24px">📭</div><div class="strong" style="color:#fbbf24;margin-top:4px">No 2016 Panel Data for ' + escM(data.subjectName) + '</div><div class="muted" style="font-size:11.5px;margin-top:4px">' + escM(data.note || '') + '</div></div>';
+      return;
+    }
+    const st = data.stats || {};
+    const q = ST.q.trim().toLowerCase();
+    let rows = (data.unique || []).filter(function(x) {
+      if (ST.med !== 'ALL' && x.m !== ST.med) return false;
+      if (ST.cat !== 'ALL' && x.c !== ST.cat) return false;
+      if (ST.match25 === 'YES' && !isM25(x)) return false;
+      if (ST.match25 === 'NO' && isM25(x)) return false;
+      if (q) {
+        return String(x.r || '').toLowerCase().indexOf(q) !== -1 ||
+               String(x.n || '').toLowerCase().indexOf(q) !== -1 ||
+               String(x.r25 || '').toLowerCase().indexOf(q) !== -1;
+      }
+      return true;
+    });
+    const shown = rows.slice(0, ST.limit);
+    const medOpts = ['ALL'].concat(data.mediums || []).map(function(m) {
+      return '<option value="' + escM(m) + '"' + (ST.med === m ? ' selected' : '') + '>' + (m === 'ALL' ? 'All Med' : escM(m)) + '</option>';
+    }).join('');
+    const catOpts = ['ALL'].concat(data.categories || []).map(function(c) {
+      return '<option value="' + escM(c) + '"' + (ST.cat === c ? ' selected' : '') + '>' + (c === 'ALL' ? 'All Cat' : escM(c)) + '</option>';
+    }).join('');
+
+    root.innerHTML =
+      '<div style="display:flex;gap:6px;margin-bottom:8px">' +
+        '<select class="inp" style="flex:1" onchange="WB_ARCHIVE2016.setSubject(this.value)">' + opts + '</select>' +
+        '<button class="btn btn-sm" onclick="WB_ARCHIVE2016.reload()">🔄</button>' +
+      '</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px">' +
+        '<div style="padding:9px;border-radius:10px;background:var(--card);border:1px solid var(--border)"><div class="muted" style="font-size:10px">2016 FINALISTS</div><div class="strong" style="font-size:16px;color:#fbbf24">' + Number(st.uniqueCount || 0).toLocaleString('en-IN') + '</div><div class="muted" style="font-size:10px">Entries: ' + Number(st.entryCount || 0).toLocaleString('en-IN') + '</div></div>' +
+        '<div style="padding:9px;border-radius:10px;background:var(--card);border:1px solid var(--border)"><div class="muted" style="font-size:10px">RETAINED IN 2025</div><div class="strong" style="font-size:16px;color:var(--em)">' + Number(st.matched2025 || 0).toLocaleString('en-IN') + ' (' + (st.retentionPct || 0) + '%)</div><div class="muted" style="font-size:10px">Range: ' + Number(st.minTotal || 0).toFixed(1) + '–' + Number(st.maxTotal || 0).toFixed(1) + '</div></div>' +
+      '</div>' +
+      '<input class="inp" style="width:100%;margin-bottom:7px" type="text" placeholder="🔍 Search 2016 Roll, 2025 Roll or Name…" value="' + escM(ST.q) + '" oninput="WB_ARCHIVE2016.setFilter(\'q\',this.value)">' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">' +
+        '<select class="inp" onchange="WB_ARCHIVE2016.setFilter(\'med\',this.value)">' + medOpts + '</select>' +
+        '<select class="inp" onchange="WB_ARCHIVE2016.setFilter(\'cat\',this.value)">' + catOpts + '</select>' +
+        '<select class="inp" onchange="WB_ARCHIVE2016.setFilter(\'match25\',this.value)">' +
+          '<option value="ALL"' + (ST.match25 === 'ALL' ? ' selected' : '') + '>All 2025</option>' +
+          '<option value="YES"' + (ST.match25 === 'YES' ? ' selected' : '') + '>✅ In 2025</option>' +
+          '<option value="NO"' + (ST.match25 === 'NO' ? ' selected' : '') + '>— Not 2025</option>' +
+        '</select>' +
+      '</div>' +
+      '<div class="muted" style="font-size:10.8px;margin-bottom:6px">Showing ' + shown.length + ' of ' + rows.length.toLocaleString('en-IN') + ' finalists</div>' +
+      shown.map(function(x) {
+        const m25 = isM25(x);
+        return '<div style="padding:9px 10px;margin-bottom:7px;border-radius:11px;background:var(--card);border:1px solid var(--border)">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
+            '<div class="strong" style="font-size:12.6px">#' + escM(x.rk) + ' · ' + escM(x.n) + '</div>' +
+            '<span class="mono strong" style="color:#fbbf24;font-size:12.5px">' + Number(x.t || 0).toFixed(2) + '</span>' +
+          '</div>' +
+          '<div class="muted" style="font-size:10.8px;margin-top:3px">2016 Roll: <span class="mono">' + escM(x.r || '—') + '</span> · ' + escM(x.m || '') + ' · ' + escM(x.c || '') + (x.d ? (' · ' + escM(x.d)) : '') + '</div>' +
+          '<div style="font-size:10.8px;margin-top:4px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px">' +
+            '<span>Subj ' + Number(x.sm || 0).toFixed(1) + ' · Acad ' + Number(x.am || 0).toFixed(1) + ' · PT ' + Number(x.pm || 0).toFixed(1) + '</span>' +
+            '<span style="color:' + (m25 ? 'var(--em)' : 'var(--muted)') + ';font-weight:700">' + (m25 ? ('✅ ' + escM(x.s25 || 'In 2025') + (x.r25 ? (' · ' + escM(x.r25)) : '')) : ('— ' + escM(x.s25 || 'Not in 2025'))) + '</span>' +
+          '</div>' +
+        '</div>';
+      }).join('') +
+      (rows.length > ST.limit ? '<button class="btn" style="width:100%;margin-top:6px" onclick="WB_ARCHIVE2016.more()">Load More (' + (rows.length - ST.limit) + ' remaining)</button>' : '');
+  }
+
+  return {
+    mount: function(id, subjOpt) {
+      if (id) ST.mountId = id;
+      if (subjOpt) ST.subjKey = String(subjOpt).toLowerCase();
+      ST.limit = 60;
+      render();
+    },
+    setSubject: function(k) { ST.subjKey = String(k || '').toLowerCase(); ST.med = 'ALL'; ST.cat = 'ALL'; ST.limit = 60; render(); },
+    setFilter: function(k, v) { ST[k] = v; ST.limit = 60; render(); },
+    more: function() { ST.limit += 60; render(); },
+    reload: function() { delete CACHE[ST.subjKey]; render(); },
+    dropCache: function(k) { delete CACHE[String(k || '').toLowerCase()]; },
+    renderCandBadge: renderCandBadge
   };
 })();
 
