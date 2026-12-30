@@ -1,4 +1,4 @@
-name: Build SLST 2025 Android APK (With Closed-App Push)
+name: Build SLST 2025 Android APK (In-Place Signed Updates + Closed-App Push)
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
         run: |
           npm install --legacy-peer-deps
 
-      - name: Verify Web Assets & Push Config
+      - name: Verify Web Assets, Push Config & Auto-Detect Version
         run: |
           ls -la www/
           if [ ! -f "www/index.html" ]; then
@@ -38,6 +38,24 @@ jobs:
             echo "WARNING: www/apk-config.js still contains REPLACE_WITH_YOUR_DEPLOYMENT_ID!"
           fi
           node -e "const p=require('./node_modules/onesignal-cordova-plugin/package.json'); console.log('OneSignal Plugin Version:', p.version);" || echo "WARNING: onesignal-cordova-plugin not found in node_modules"
+
+          APP_VER=$(node -e '
+            const fs = require("fs");
+            let v = "";
+            try {
+              const cfg = fs.readFileSync("www/apk-config.js", "utf8");
+              const m = cfg.match(/appVersion\s*:\s*["\u0027]([^"\u0027]+)["\u0027]/);
+              if (m) v = m[1];
+            } catch (e) {}
+            if (!v) {
+              try { v = require("./package.json").version || "13.37.0"; } catch (e) { v = "13.37.0"; }
+            }
+            process.stdout.write(v.trim());
+          ')
+          VER_CODE=$((200 + GITHUB_RUN_NUMBER))
+          echo "APP_VERSION=${APP_VER}" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=${VER_CODE}" >> "$GITHUB_ENV"
+          echo "Detected App Version: ${APP_VER} | Monotonic versionCode: ${VER_CODE}"
 
       - name: Add Android Platform (if not committed)
         run: |
@@ -66,15 +84,101 @@ jobs:
         run: |
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Configure Monotonic Version & Permanent Keystore Signing
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
         run: |
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/build.gradle";
+            let g = fs.readFileSync(p, "utf8");
+            const vc = process.env.VERSION_CODE;
+            const vn = process.env.APP_VERSION;
+            g = g.replace(/versionCode\s+\d+/, "versionCode " + vc);
+            g = g.replace(/versionName\s+"[^"]*"/, "versionName \"" + vn + "\"");
+            fs.writeFileSync(p, g, "utf8");
+            console.log("Updated build.gradle -> versionCode=" + vc + ", versionName=" + vn);
+          '
+
+          if [ -n "$ANDROID_KEYSTORE_B64" ]; then
+            if [ -z "$ANDROID_KEYSTORE_PASS" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASS" ]; then
+              echo "ERROR: ANDROID_KEYSTORE_B64 is set, but ANDROID_KEYSTORE_PASS, ANDROID_KEY_ALIAS, or ANDROID_KEY_PASS secret is missing!"
+              exit 1
+            fi
+            printf '%s' "$ANDROID_KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > android/app/slst-release-key.jks
+            KS_BYTES=$(wc -c < android/app/slst-release-key.jks)
+            KS_MAGIC=$(od -An -tx1 -N4 android/app/slst-release-key.jks | tr -d ' \n')
+            echo "Decoded keystore: ${KS_BYTES} bytes (header hex: ${KS_MAGIC} — expect 3082 for PKCS12 or feedfeed for JKS)"
+            if ! KEYTOOL_OUT=$(keytool -list -keystore android/app/slst-release-key.jks -storepass "$ANDROID_KEYSTORE_PASS" -alias "$ANDROID_KEY_ALIAS" 2>&1); then
+              echo "::error::keytool verification failed!"
+              echo "$KEYTOOL_OUT"
+              echo "--- Checking keystore without -alias to distinguish password vs alias mismatch ---"
+              keytool -list -keystore android/app/slst-release-key.jks -storepass "$ANDROID_KEYSTORE_PASS" 2>&1 || true
+              exit 1
+            fi
+            echo "Verified permanent keystore alias: $ANDROID_KEY_ALIAS"
+
+            node -e '
+              const fs = require("fs");
+              const p = "android/app/build.gradle";
+              let g = fs.readFileSync(p, "utf8");
+              if (!g.includes("slstRelease")) {
+                const block = [
+                  "",
+                  "// Auto-injected by GitHub Actions for seamless in-place APK updates",
+                  "android {",
+                  "    signingConfigs {",
+                  "        slstRelease {",
+                  "            storeFile file(\"slst-release-key.jks\")",
+                  "            storePassword System.getenv(\"ANDROID_KEYSTORE_PASS\")",
+                  "            keyAlias System.getenv(\"ANDROID_KEY_ALIAS\")",
+                  "            keyPassword System.getenv(\"ANDROID_KEY_PASS\")",
+                  "        }",
+                  "    }",
+                  "    buildTypes {",
+                  "        release {",
+                  "            signingConfig signingConfigs.slstRelease",
+                  "            minifyEnabled false",
+                  "        }",
+                  "    }",
+                  "}",
+                  ""
+                ].join("\n");
+                fs.writeFileSync(p, g + block, "utf8");
+                console.log("Injected slstRelease signingConfig into android/app/build.gradle");
+              }
+            '
+            echo "BUILD_KIND=Signed-Release" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_B64 secret not set. Falling back to ephemeral Debug APK (future updates will require uninstalling until keystore secrets are added)."
+            echo "BUILD_KIND=Debug-Fallback" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Android APK
+        env:
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          mkdir -p dist-apk
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ "$BUILD_KIND" = "Signed-Release" ]; then
+            ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk "../dist-apk/SLST-2025-Portal-v${APP_VERSION}-vc${VERSION_CODE}-Signed.apk"
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "../dist-apk/SLST-2025-Portal-v${APP_VERSION}-vc${VERSION_CODE}-Debug.apk"
+          fi
+          cd ..
+          ls -lh dist-apk/
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SLST-2025-Portal-v2.0-Build-13.37.0-Push-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: SLST-2025-Portal-Build-${{ env.APP_VERSION }}-${{ env.BUILD_KIND }}-APK
+          path: dist-apk/*.apk
           if-no-files-found: error
