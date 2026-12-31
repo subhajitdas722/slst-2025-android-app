@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.39.1',
+      webVersion: '12.40.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -6123,8 +6123,8 @@ function generateSlstSimilarQs(payload) {
 // ==================== v12.16.0 EXAM-SPECIFIC AI SIMILAR QUESTION SETTER (ALL 12 EXAMS) ====================
 const EXAM_AI_BLUEPRINTS_ = {
   'EX-SCHOOL-SI': {
-    name: 'WBPSC Sub-Inspector of Schools (School SI · WBSES)',
-    pattern: 'Screening Test: 100 MCQs / 100 Marks (90 min) — Part I: Education (50 Qs, B.Ed. Examination standard) + Part II: General Studies & WBBSE Madhyamik Arithmetic (50 Qs).',
+    name: 'WBPSC Sub-Inspector of Schools (Advt. 09/2026 · 296 Posts · WBSES)',
+    pattern: 'Part-I Written (90M, 2 hrs): Group A 70 MCQs (−0.25 neg) = Education (B.Ed.) 40M + Class-X Arithmetic 20M + GA & Current Affairs 10M; Group B 20M Conventional = Bengali/Nepali (10M) + English (10M) Paragraph/Letter/Précis; Part-II Personality Test 10M.',
     samples: [
       'Q: Who propounded Idealism in education? Ans: Plato (2018 PYQ)',
       'Q: "Education is the manifestation of perfection already in man" — Ans: Swami Vivekananda (2018 PYQ)',
@@ -11489,7 +11489,7 @@ function getOrCreateAppBroadcastsSheet_() {
 function readAppBroadcasts_() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('APP_BCAST_V13');
+    const hit = sc.get('APP_BCAST_V14');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const list = [];
@@ -11515,7 +11515,7 @@ function readAppBroadcasts_() {
   } catch (e) {}
   try {
     const s = JSON.stringify(list);
-    if (s.length < 60000) sc.put('APP_BCAST_V13', s, 120);
+    if (s.length < 60000) sc.put('APP_BCAST_V14', s, 120);
   } catch (e) {}
   try {
     if (!list.some(function(x) { return x.id === 'BC-1712-SCORDER'; })) {
@@ -11688,6 +11688,16 @@ function readAppBroadcasts_() {
     }
     }
     }
+    if (!list.some(function(x) { return x.id === 'BC-3112-SCHOOLSI09'; })) {
+      list.unshift({
+        id: 'BC-3112-SCHOOLSI09',
+        title: '🎓 WBPSC School SI (Advt. 09/2026) OUT — 296 Posts · Pay Level 14 · ₹0 Fee (Apply 08–28 Jan 2027)!',
+        body: '🚨 অফিসিয়াল বিজ্ঞপ্তি প্রকাশিত (৩১ ডিসে ২০২৬): মোট ২৯৬ পদ (UR 150, SC 63, ST 18, OBC-NCL 22, EWS 29, PwBD 14) · বেতন Level 14 (₹39,900–₹1,02,800) · আবেদন ফি সম্পূর্ণ বিনামূল্যে (₹0) · বয়স ≤৪১ বছর (০১.০১.২০২৬) · নতুন সিলেবাস: ৯০ নম্বর লিখিত (৭০ MCQ: Education 40 + Arith 20 + GA 10 + ২০ বর্ণনামূলক বাংলা/ইংরেজি) + ১০ ইন্টারভিউ। Apply: https://psc.wb.gov.in/',
+        cat: 'EXAM',
+        priority: 'URGENT',
+        at: '31 Dec, 08:00 PM'
+      });
+    }
     if (!list.some(function(x) { return x.id === 'BC-3112-APKV21'; })) {
       list.unshift({
         id: 'BC-3112-APKV21',
@@ -11846,7 +11856,7 @@ function adminSavePushConfig(passcode, cfgIn) {
   if (osId) props.setProperty('PUSH_ONESIGNAL_APP_ID', osId); else props.deleteProperty('PUSH_ONESIGNAL_APP_ID');
   if (osKey) props.setProperty('PUSH_ONESIGNAL_API_KEY', osKey); else if (c.clearOneSignalKey) props.deleteProperty('PUSH_ONESIGNAL_API_KEY');
   if (wh) props.setProperty('PUSH_WEBHOOK_URL', wh); else props.deleteProperty('PUSH_WEBHOOK_URL');
-  try { CacheService.getScriptCache().remove('APP_BCAST_V13'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
 
   return {
     ok: true,
@@ -11929,7 +11939,7 @@ function adminPublishBroadcast(passcode, req) {
   const ts = Utilities.formatDate(new Date(), tz, 'dd MMM, hh:mm a');
   const id = 'BC-' + Utilities.formatDate(new Date(), tz, 'MMddHHmmss');
   sh.appendRow([id, title, body, cat, priority, ts, 'YES']);
-  try { CacheService.getScriptCache().remove('APP_BCAST_V13'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
   const pushRes = relayPushNotification_(title, body, cat, priority, { oneSignalOnly: Boolean(r.oneSignalOnly) });
   const pTag = (pushRes && pushRes.sent && pushRes.sent.length) ? (' + Push sent via ' + pushRes.sent.join(', ')) : '';
   const eTag = (pushRes && pushRes.errors && pushRes.errors.length) ? (' ⚠️ ' + pushRes.errors.join('; ')) : '';
@@ -11975,7 +11985,7 @@ function adminDeleteBroadcast(passcode, idRaw) {
       }
     }
   }
-  try { CacheService.getScriptCache().remove('APP_BCAST_V13'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
   return { ok: true, broadcasts: readAppBroadcasts_(), message: 'Broadcast removed.' };
 }
 
@@ -12074,7 +12084,7 @@ function submitP1QueueTick(payload) {
 }
 
 
-const UPCOMING_EXAMS_DEFAULT_SEEDS_ = [{"id": "EX-WBPRB-WARDER", "title": "WB Police Warder & Female Warder (130 Posts · Exam 21 Feb 2027)", "org": "West Bengal Police Recruitment Board (WBPRB)", "cat": "POLICE", "status": "ADMIT_OUT", "keyDate": "CONFIRMED: 21 Feb 2027 (12–1 PM) · Admit Early Feb", "isoDate": "2027-02-21", "highlights": "🚓 Official Notice OUT (23 Dec 2026): 90-Mark Written OMR (60 min, −0.25 neg — GA 25, English 25, Math 20, Reas 10, Computer 10) + 10M Interview @ prb.wb.gov.in!", "url": "https://prb.wb.gov.in/"}, {"id": "EX-WBPRB-2027", "title": "WBPRB Police Mega Recruitment 2027 (Short Notice 2026/33 · 21 Dec)", "org": "West Bengal Police Recruitment Board (WBPRB)", "cat": "POLICE", "status": "LIVE_NOW", "keyDate": "Short Notice OUT 21 Dec · Keep OBC (18.05.2026) & DigiLocker Ready!", "isoDate": "2027-03-15", "highlights": "🚨 Advance Notice WBPRB/NOTICE-2026/33 (21 Dec 2026) for 2027 Police vacancies (10th/Grad): Keep Madhyamik Admit, WB OBC (18.05.2026), EWS, Domicile & DigiLocker ready NOW!", "url": "https://prb.wb.gov.in/"}, {"id": "EX-WBPSC-LDA", "title": "WBPSC Livestock Development Assistant (270 Posts · Level-6)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "LIVE_NOW", "keyDate": "Last Date 27 Dec (3 PM) · Edit Window 31 Dec – 6 Jan 2027", "isoDate": "2027-04-01", "highlights": "🐄 270 Posts (Pay Level 6: ₹22,700–₹58,500) · Application Correction Window runs 31 Dec 2026 to 6 Jan 2027 (3 PM) @ psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-WBPSC-STENO", "title": "WBPSC English Stenographer (266) & Sub-Surveyor (1,145 Posts)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "EXPECTED", "keyDate": "1,411 Combined Posts · 2027 Exam Dates Awaited", "isoDate": "2027-03-25", "highlights": "⌨️ English Stenographer (Pay Level 9: ₹28,900–₹74,500 · 30 WPM Typing) + Sub-Surveyor (1,145 posts) — 2027 exam schedule awaited @ psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-PSC-CLK", "title": "WBPSC Clerkship Part-I (Advt. 12/2024) + 2023 Result", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "CLERICAL", "status": "RESULT_SOON", "keyDate": "Concluded 26–27 Dec 2026 · Provisional Key Next", "isoDate": "2026-12-26", "highlights": "🔥 Part-I Exam LIVE TODAY & TOMORROW (26 Dec 11AM & 2:30PM; 27 Dec 11AM · 26 WB centres · 100 MCQs, 90 min, −0.25 neg) · Also Advt. 13/2023 Combined Result OUT (9 Dec: 59,147 qualified for 20 WPM Eng / 10 WPM Ben Typing Test)!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-SSC-CGL", "title": "SSC CGL 2026–27 (Combined Graduate Level · Group B & C)", "org": "Staff Selection Commission (SSC)", "cat": "CENTRAL", "status": "EXPECTED", "keyDate": "2027 Notice Apr–Jun 2027 · Tier-1 ~Sep 2027", "isoDate": "2027-09-15", "highlights": "10,000–15,000 expected central posts (ASO, IT/GST Inspector, Auditor) · Tier-1 (Sectional Timing, −0.50) + Tier-2 Merit (390M) @ ssc.gov.in.", "url": "https://ssc.gov.in/"}, {"id": "EX-WBMSC-SLST", "title": "WB Madrasah Service Commission (8th SLST HM & 2nd NTS Clerk/Lib)", "org": "West Bengal Madrasah Service Commission (WBMSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Short Notice Out · Detailed Schedule Awaited", "isoDate": "2027-04-20", "highlights": "Recruitment for Headmaster/Superintendent, Clerk (12th+Typing) & Librarian (B.Lib.Sc.) in Govt-aided Madrasahs across WB @ wbmsc.com.", "url": "https://www.wbmsc.com/"}, {"id": "EX-CTET", "title": "CTET 2026–27 (Central Teacher Eligibility Test · Paper I & II)", "org": "Central Board of Secondary Education (CBSE)", "cat": "TEACHING", "status": "LIVE_NOW", "keyDate": "22nd Edition Active · Zero Negative · Lifetime Validity", "isoDate": "2027-02-15", "highlights": "150 MCQs / 150 min (Zero Negative; 90 GEN / 82 Reserved) — Lifetime eligibility for KVS, NVS, EMRS & Central Schools @ ctet.nic.in.", "url": "https://ctet.nic.in/"}, {"id": "EX-WBPSC-AAS", "title": "WBPSC Audit & Accounts Service (Advt. 18/2023 · Notice 2 Dec)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "LIVE_NOW", "keyDate": "20 Gazetted Posts (Level-16) · ZERO Fee · Prelims ~Feb 2027", "isoDate": "2027-02-22", "highlights": "💎 Pay Level-16 (₹56,100–₹1,44,300) · ZERO Exam Fee (G.O. 26/11/2026) · B.Com / CA / CMA / MBA-Finance up to 41 yrs · Check corrigendum on psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-RRB-NTPC", "title": "Railway RRB NTPC UG (CEN 07/2026 · 1,688 Posts · Kolkata 329!)", "org": "Railway Recruitment Board (RRB)", "cat": "CENTRAL", "status": "ADMIT_OUT", "keyDate": "Admit Card LIVE NOW (27 Dec) · CBT-1 Jan 2–11!", "isoDate": "2027-01-02", "highlights": "🔥 RRB Kolkata has HIGHEST 329 vacancies! CBT-1 LIVE on 2, 4, 5, 6, 7, 8, 9 & 11 Jan 2027 (100 Q / 90m / −1/3 neg) · No typing test for ACCT/JCCT per CEN 07/2026!", "url": "https://rrb.indianrailways.gov.in/"}, {"id": "EX-PSC-MISC", "title": "WBPSC Miscellaneous Services (Advt. 11/2023)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "RESULT_SOON", "keyDate": "2,834 Shortlisted · OBC Edit Closed 22 Dec · PT Next", "isoDate": "2027-01-20", "highlights": "Final Written Result out (2,834 shortlisted for Personality Test; UR cut-off 237/450). OBC State NCL sub-category edit window (Notice 466/PSC(I)) closed on 22 Dec 2026 — Personality Test call letters & schedule next at psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-WBP-SI", "title": "WBP SI 2024 Final Result & KP Constable Interviews", "org": "West Bengal Police Recruitment Board (WBPRB)", "cat": "POLICE", "status": "RESULT_OUT", "keyDate": "WBP SI Final OUT (15 Dec) · KP Constable Interviews ON", "isoDate": "2026-12-15", "highlights": "✅ WBP SI 2024 Final Merit List OUT (15 Dec, Notice 2026/32): 1,131 selected (812 UB + 319 AB; Topper 184/230; UR Male UB cut-off 141.80) · KP Constable 2024 interviews running from mid-Dec (upload docs before e-Call Letter at prb.wb.gov.in)!", "url": "https://prb.wb.gov.in/"}, {"id": "EX-UGCNET", "title": "UGC-NET December 2026 (JRF & Assistant Professor)", "org": "National Testing Agency (NTA)", "cat": "NET_SET", "status": "RESULT_SOON", "keyDate": "Concluded 21 Dec · Key Expected Late Dec / Jan", "isoDate": "2027-01-05", "highlights": "CBT concluded 14–21 Dec 2026 across 87 subjects · Provisional Answer Key, Response Sheet & ₹200/Q Challenge Window expected late Dec 2026 – early Jan 2027 at ugcnet.nta.nic.in.", "url": "https://ugcnet.nta.nic.in/"}, {"id": "EX-WBSET28", "title": "28th WB SET 2026 Answer Key & Result (+ 29th SET)", "org": "West Bengal College Service Commission (WBCSC)", "cat": "NET_SET", "status": "RESULT_SOON", "keyDate": "Scheduled 13 Dec 2026 · Check wbcsconline.in", "isoDate": "2027-01-15", "highlights": "28th WB SET (300 marks, no negative marking; GEN 40% / Reserved 35% min aggregate; Top 6% qualify for WB Assistant Professor) — track official answer key & updates at wbcsconline.in.", "url": "https://www.wbcsconline.in/"}, {"id": "EX-WBBPE", "title": "WB Primary Teacher Interviews & TET Updates", "org": "West Bengal Board of Primary Education (WBBPE)", "cat": "TEACHING", "status": "LIVE_NOW", "keyDate": "24 Dec Notice Updates · Primary TET Cutoff & Interviews", "isoDate": "2027-01-10", "highlights": "Track latest 24 Dec 2026 WBBPE Primary TET 2022 cutoff/interview updates & Salt Lake APC Bhavan district schedules at wbbpe.wb.gov.in · Also WBPSC Livestock Dev Asst (last date 27 Dec) & Vet Pharmacist (28 Dec) closing now!", "url": "https://wbbpe.wb.gov.in/"}, {"id": "EX-SCHOOL-SI", "title": "WBPSC Sub-Inspector of Schools (School SI · WBSES)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Expected 2027 (OMR + Interview)", "isoDate": "2027-04-15", "highlights": "Prestigious School Inspection Branch post under WB School Education Dept · Eligibility: Hons/PG + B.Ed. · Screening: 50 Education (B.Ed.) + 50 GS & Madhyamik Arithmetic + 100M Personality Test.", "url": "https://psc.wb.gov.in/"}, {"id": "EX-SSC-IMD", "title": "SSC IMD Scientific Assistant (Physics / CS-IT / ECE)", "org": "Staff Selection Commission (SSC) · IMD", "cat": "CENTRAL", "status": "EXPECTED", "keyDate": "2-Paper CBT (Paper-I 200M + Paper-II 300M)", "isoDate": "2027-05-01", "highlights": "Group-B Non-Gazetted Central Govt Scientific Post (Pay Level 6, ₹35,400–₹1,12,400) · Ideal for Physics/CS/Electronics graduates · Paper-II carries −1.0 negative marking.", "url": "https://ssc.gov.in/"}, {"id": "EX-WBSSC-HM", "title": "WBSSC Headmaster / Headmistress & Next SLST Cycle", "org": "West Bengal Central School Service Commission (WBSSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Expected Post-May 2027", "isoDate": "2027-06-01", "highlights": "Anticipated after Supreme Court's 31 May 2027 deadline for completing 2nd SLST 2025 & 1st SLST (NTS) Group C/D (8,477 posts: Prelim Lists out 5 Nov, DV dates awaited).", "url": "https://westbengalssc.com/"}];
+const UPCOMING_EXAMS_DEFAULT_SEEDS_ = [{"id": "EX-WBPRB-WARDER", "title": "WB Police Warder & Female Warder (130 Posts · Exam 21 Feb 2027)", "org": "West Bengal Police Recruitment Board (WBPRB)", "cat": "POLICE", "status": "ADMIT_OUT", "keyDate": "CONFIRMED: 21 Feb 2027 (12–1 PM) · Admit Early Feb", "isoDate": "2027-02-21", "highlights": "🚓 Official Notice OUT (23 Dec 2026): 90-Mark Written OMR (60 min, −0.25 neg — GA 25, English 25, Math 20, Reas 10, Computer 10) + 10M Interview @ prb.wb.gov.in!", "url": "https://prb.wb.gov.in/"}, {"id": "EX-WBPRB-2027", "title": "WBPRB Police Mega Recruitment 2027 (Short Notice 2026/33 · 21 Dec)", "org": "West Bengal Police Recruitment Board (WBPRB)", "cat": "POLICE", "status": "LIVE_NOW", "keyDate": "Short Notice OUT 21 Dec · Keep OBC (18.05.2026) & DigiLocker Ready!", "isoDate": "2027-03-15", "highlights": "🚨 Advance Notice WBPRB/NOTICE-2026/33 (21 Dec 2026) for 2027 Police vacancies (10th/Grad): Keep Madhyamik Admit, WB OBC (18.05.2026), EWS, Domicile & DigiLocker ready NOW!", "url": "https://prb.wb.gov.in/"}, {"id": "EX-WBPSC-LDA", "title": "WBPSC Livestock Development Assistant (270 Posts · Level-6)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "LIVE_NOW", "keyDate": "Last Date 27 Dec (3 PM) · Edit Window 31 Dec – 6 Jan 2027", "isoDate": "2027-04-01", "highlights": "🐄 270 Posts (Pay Level 6: ₹22,700–₹58,500) · Application Correction Window runs 31 Dec 2026 to 6 Jan 2027 (3 PM) @ psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-WBPSC-STENO", "title": "WBPSC English Stenographer (266) & Sub-Surveyor (1,145 Posts)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "EXPECTED", "keyDate": "1,411 Combined Posts · 2027 Exam Dates Awaited", "isoDate": "2027-03-25", "highlights": "⌨️ English Stenographer (Pay Level 9: ₹28,900–₹74,500 · 30 WPM Typing) + Sub-Surveyor (1,145 posts) — 2027 exam schedule awaited @ psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-PSC-CLK", "title": "WBPSC Clerkship Part-I (Advt. 12/2024) + 2023 Result", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "CLERICAL", "status": "RESULT_SOON", "keyDate": "Concluded 26–27 Dec 2026 · Provisional Key Next", "isoDate": "2026-12-26", "highlights": "🔥 Part-I Exam LIVE TODAY & TOMORROW (26 Dec 11AM & 2:30PM; 27 Dec 11AM · 26 WB centres · 100 MCQs, 90 min, −0.25 neg) · Also Advt. 13/2023 Combined Result OUT (9 Dec: 59,147 qualified for 20 WPM Eng / 10 WPM Ben Typing Test)!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-SSC-CGL", "title": "SSC CGL 2026–27 (Combined Graduate Level · Group B & C)", "org": "Staff Selection Commission (SSC)", "cat": "CENTRAL", "status": "EXPECTED", "keyDate": "2027 Notice Apr–Jun 2027 · Tier-1 ~Sep 2027", "isoDate": "2027-09-15", "highlights": "10,000–15,000 expected central posts (ASO, IT/GST Inspector, Auditor) · Tier-1 (Sectional Timing, −0.50) + Tier-2 Merit (390M) @ ssc.gov.in.", "url": "https://ssc.gov.in/"}, {"id": "EX-WBMSC-SLST", "title": "WB Madrasah Service Commission (8th SLST HM & 2nd NTS Clerk/Lib)", "org": "West Bengal Madrasah Service Commission (WBMSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Short Notice Out · Detailed Schedule Awaited", "isoDate": "2027-04-20", "highlights": "Recruitment for Headmaster/Superintendent, Clerk (12th+Typing) & Librarian (B.Lib.Sc.) in Govt-aided Madrasahs across WB @ wbmsc.com.", "url": "https://www.wbmsc.com/"}, {"id": "EX-CTET", "title": "CTET 2026–27 (Central Teacher Eligibility Test · Paper I & II)", "org": "Central Board of Secondary Education (CBSE)", "cat": "TEACHING", "status": "LIVE_NOW", "keyDate": "22nd Edition Active · Zero Negative · Lifetime Validity", "isoDate": "2027-02-15", "highlights": "150 MCQs / 150 min (Zero Negative; 90 GEN / 82 Reserved) — Lifetime eligibility for KVS, NVS, EMRS & Central Schools @ ctet.nic.in.", "url": "https://ctet.nic.in/"}, {"id": "EX-WBPSC-AAS", "title": "WBPSC Audit & Accounts Service (Advt. 18/2023 · Notice 2 Dec)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "LIVE_NOW", "keyDate": "20 Gazetted Posts (Level-16) · ZERO Fee · Prelims ~Feb 2027", "isoDate": "2027-02-22", "highlights": "💎 Pay Level-16 (₹56,100–₹1,44,300) · ZERO Exam Fee (G.O. 26/11/2026) · B.Com / CA / CMA / MBA-Finance up to 41 yrs · Check corrigendum on psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-RRB-NTPC", "title": "Railway RRB NTPC UG (CEN 07/2026 · 1,688 Posts · Kolkata 329!)", "org": "Railway Recruitment Board (RRB)", "cat": "CENTRAL", "status": "ADMIT_OUT", "keyDate": "Admit Card LIVE NOW (27 Dec) · CBT-1 Jan 2–11!", "isoDate": "2027-01-02", "highlights": "🔥 RRB Kolkata has HIGHEST 329 vacancies! CBT-1 LIVE on 2, 4, 5, 6, 7, 8, 9 & 11 Jan 2027 (100 Q / 90m / −1/3 neg) · No typing test for ACCT/JCCT per CEN 07/2026!", "url": "https://rrb.indianrailways.gov.in/"}, {"id": "EX-PSC-MISC", "title": "WBPSC Miscellaneous Services (Advt. 11/2023)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "WBPSC", "status": "RESULT_SOON", "keyDate": "2,834 Shortlisted · OBC Edit Closed 22 Dec · PT Next", "isoDate": "2027-01-20", "highlights": "Final Written Result out (2,834 shortlisted for Personality Test; UR cut-off 237/450). OBC State NCL sub-category edit window (Notice 466/PSC(I)) closed on 22 Dec 2026 — Personality Test call letters & schedule next at psc.wb.gov.in!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-WBP-SI", "title": "WBP SI 2024 Final Result & KP Constable Interviews", "org": "West Bengal Police Recruitment Board (WBPRB)", "cat": "POLICE", "status": "RESULT_OUT", "keyDate": "WBP SI Final OUT (15 Dec) · KP Constable Interviews ON", "isoDate": "2026-12-15", "highlights": "✅ WBP SI 2024 Final Merit List OUT (15 Dec, Notice 2026/32): 1,131 selected (812 UB + 319 AB; Topper 184/230; UR Male UB cut-off 141.80) · KP Constable 2024 interviews running from mid-Dec (upload docs before e-Call Letter at prb.wb.gov.in)!", "url": "https://prb.wb.gov.in/"}, {"id": "EX-UGCNET", "title": "UGC-NET December 2026 (JRF & Assistant Professor)", "org": "National Testing Agency (NTA)", "cat": "NET_SET", "status": "RESULT_SOON", "keyDate": "Concluded 21 Dec · Key Expected Late Dec / Jan", "isoDate": "2027-01-05", "highlights": "CBT concluded 14–21 Dec 2026 across 87 subjects · Provisional Answer Key, Response Sheet & ₹200/Q Challenge Window expected late Dec 2026 – early Jan 2027 at ugcnet.nta.nic.in.", "url": "https://ugcnet.nta.nic.in/"}, {"id": "EX-WBSET28", "title": "28th WB SET 2026 Answer Key & Result (+ 29th SET)", "org": "West Bengal College Service Commission (WBCSC)", "cat": "NET_SET", "status": "RESULT_SOON", "keyDate": "Scheduled 13 Dec 2026 · Check wbcsconline.in", "isoDate": "2027-01-15", "highlights": "28th WB SET (300 marks, no negative marking; GEN 40% / Reserved 35% min aggregate; Top 6% qualify for WB Assistant Professor) — track official answer key & updates at wbcsconline.in.", "url": "https://www.wbcsconline.in/"}, {"id": "EX-WBBPE", "title": "WB Primary Teacher Interviews & TET Updates", "org": "West Bengal Board of Primary Education (WBBPE)", "cat": "TEACHING", "status": "LIVE_NOW", "keyDate": "24 Dec Notice Updates · Primary TET Cutoff & Interviews", "isoDate": "2027-01-10", "highlights": "Track latest 24 Dec 2026 WBBPE Primary TET 2022 cutoff/interview updates & Salt Lake APC Bhavan district schedules at wbbpe.wb.gov.in · Also WBPSC Livestock Dev Asst (last date 27 Dec) & Vet Pharmacist (28 Dec) closing now!", "url": "https://wbbpe.wb.gov.in/"}, {"id": "EX-SCHOOL-SI", "title": "WBPSC Sub-Inspector of Schools (Advt. 09/2026 · 296 Posts · ₹0 Fee)", "org": "West Bengal Public Service Commission (WBPSC)", "cat": "TEACHING", "status": "FORM_LIVE", "keyDate": "Apply 08–28 Jan 2027 (3 PM) · Edit 03–10 Feb", "isoDate": "2027-01-28", "highlights": "🚨 OFFICIAL ADVT. 09/2026 OUT (31 Dec 2026): 296 Posts (UR 150, SC 63, ST 18, OBC-NCL 22, EWS 29, PwBD-UR 11, PwBD-SC 3) · Pay Level 14 (₹39,900–₹1,02,800) · ₹0 Fee (Exempted for ALL!) · Age ≤41 yrs (01.01.2026) · 90M Written (70 MCQ: Ed 40 + Arith 20 + GA 10, −1/4 neg + 20M Bn/En Desc) + 10M Viva!", "url": "https://psc.wb.gov.in/"}, {"id": "EX-SSC-IMD", "title": "SSC IMD Scientific Assistant (Physics / CS-IT / ECE)", "org": "Staff Selection Commission (SSC) · IMD", "cat": "CENTRAL", "status": "EXPECTED", "keyDate": "2-Paper CBT (Paper-I 200M + Paper-II 300M)", "isoDate": "2027-05-01", "highlights": "Group-B Non-Gazetted Central Govt Scientific Post (Pay Level 6, ₹35,400–₹1,12,400) · Ideal for Physics/CS/Electronics graduates · Paper-II carries −1.0 negative marking.", "url": "https://ssc.gov.in/"}, {"id": "EX-WBSSC-HM", "title": "WBSSC Headmaster / Headmistress & Next SLST Cycle", "org": "West Bengal Central School Service Commission (WBSSC)", "cat": "TEACHING", "status": "EXPECTED", "keyDate": "Expected Post-May 2027", "isoDate": "2027-06-01", "highlights": "Anticipated after Supreme Court's 31 May 2027 deadline for completing 2nd SLST 2025 & 1st SLST (NTS) Group C/D (8,477 posts: Prelim Lists out 5 Nov, DV dates awaited).", "url": "https://westbengalssc.com/"}];
 
 function getOrCreateUpcomingExamsSheet_() {
   const ss = getSpreadsheet_();
@@ -12094,7 +12104,7 @@ function getOrCreateUpcomingExamsSheet_() {
 function readUpcomingExams_() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('UPCOMING_EXAMS_V2');
+    const hit = sc.get('UPCOMING_EXAMS_V3');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const list = [];
@@ -12106,6 +12116,13 @@ function readUpcomingExams_() {
         const id = String(vals[i][0] || '').trim();
         const act = String(vals[i][9] || 'YES').trim().toUpperCase();
         if (!id || act === 'NO' || act === 'DELETED') continue;
+        if (id === 'EX-SCHOOL-SI' && String(vals[i][4] || '').trim().toUpperCase() === 'EXPECTED') {
+          const s09 = UPCOMING_EXAMS_DEFAULT_SEEDS_.filter(function(z) { return z.id === 'EX-SCHOOL-SI'; })[0];
+          if (s09) {
+            vals[i] = [s09.id, s09.title, s09.org, s09.cat, s09.status, s09.keyDate, s09.isoDate, s09.highlights, s09.url, 'YES'];
+            try { sh.getRange(i + 2, 1, 1, 10).setValues([vals[i]]); } catch (eUp) {}
+          }
+        }
         list.push({
           id: id,
           title: String(vals[i][1] || ''),
@@ -12131,7 +12148,7 @@ function readUpcomingExams_() {
   } catch (e) {}
   try {
     const s = JSON.stringify(list);
-    if (s.length < 70000) sc.put('UPCOMING_EXAMS_V2', s, 180);
+    if (s.length < 70000) sc.put('UPCOMING_EXAMS_V3', s, 180);
   } catch (e) {}
   return list;
 }
@@ -12172,7 +12189,7 @@ function adminSaveUpcomingExam(passcode, req) {
     sh.insertRowBefore(2);
     sh.getRange(2, 1, 1, 10).setValues([[id, title, org, cat, status, keyDate, isoDate, highlights, url, 'YES']]);
   }
-  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V2'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V3'); } catch (e) {}
   return { ok: true, id: id, exams: readUpcomingExams_(), message: 'Upcoming Exam saved ✅' };
 }
 
@@ -12188,7 +12205,7 @@ function adminDeleteUpcomingExam(passcode, idRaw) {
       }
     }
   }
-  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V2'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V3'); } catch (e) {}
   return { ok: true, exams: readUpcomingExams_(), message: 'Exam removed.' };
 }
 
@@ -12212,7 +12229,7 @@ function readOtherExamsSeedDb_() {
 function invalidateOtherExamsCache_() {
   try {
     const sc = CacheService.getScriptCache();
-    const keys = ['OEX_CATALOG_V1'];
+    const keys = ['OEX_CATALOG_V2'];
     const db = readOtherExamsSeedDb_();
     (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V1_' + e.id); });
     sc.removeAll(keys);
@@ -12290,7 +12307,7 @@ function getOrSeedOexMcqSheet_(ss, forceOverwrite) {
 function getOtherExamsMasterCatalog() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('OEX_CATALOG_V1');
+    const hit = sc.get('OEX_CATALOG_V2');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const exams = [];
@@ -12308,6 +12325,20 @@ function getOtherExamsMasterCatalog() {
         const id = String(r[0] || '').trim();
         const act = String(r[16] || 'YES').trim().toUpperCase();
         if (!id || act === 'NO' || act === 'DELETED') continue;
+        if (id === 'EX-SCHOOL-SI' && String(r[5] || '').trim().toUpperCase() === 'EXPECTED') {
+          const seedDb = readOtherExamsSeedDb_();
+          const sEx = (seedDb && seedDb.exams || []).filter(function(z) { return z.id === 'EX-SCHOOL-SI'; })[0];
+          if (sEx) {
+            const upRow = [
+              sEx.id, sEx.title, sEx.short || sEx.title, sEx.org, sEx.cat, sEx.status,
+              sEx.regDate || '', sEx.admitDate || '', sEx.examDate || '', sEx.resultDate || '',
+              sEx.vacancyPay || '', sEx.eligibility || '', sEx.stages || '', sEx.pattern || '',
+              JSON.stringify(sEx.syllabus || []), sEx.url || '', 'YES'
+            ];
+            for (let c0 = 0; c0 < upRow.length; c0++) r[c0] = upRow[c0];
+            try { shI.getRange(i + 2, 1, 1, 17).setValues([upRow]); } catch (eSi) {}
+          }
+        }
         let syl = [];
         try { syl = JSON.parse(String(r[14] || '[]')); } catch (eS) { syl = []; }
         exams.push({
@@ -12351,7 +12382,7 @@ function getOtherExamsMasterCatalog() {
   const out = { ok: true, source: source, exams: exams, theoryTotal: theoryTotal, mcqTotal: mcqTotal };
   try {
     const s = JSON.stringify(out);
-    if (s.length < 85000) sc.put('OEX_CATALOG_V1', s, 600);
+    if (s.length < 85000) sc.put('OEX_CATALOG_V2', s, 600);
   } catch (e) {}
   return out;
 }
@@ -12465,7 +12496,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.39.0';
+const LATEST_APP_BUILD_ = '13.40.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
@@ -17408,7 +17439,7 @@ function publishBroadcastInternal_(title, body, cat, priority, doPush) {
   const cleanCat = String(cat || 'GENERAL').trim().toUpperCase();
   const cleanPrio = String(priority || 'NORMAL').trim().toUpperCase() === 'URGENT' ? 'URGENT' : 'NORMAL';
   sh.appendRow([id, cleanTitle, cleanBody, cleanCat, cleanPrio, ts, 'YES']);
-  try { CacheService.getScriptCache().remove('APP_BCAST_V13'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
   let pushInfo = 'Push disabled';
   if (doPush) {
     try {
@@ -17733,7 +17764,7 @@ function runAutoExamNewsSlot_(cfg, dryRun, state) {
       }
     }
   }
-  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V2'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V3'); } catch (e) {}
 
   let bcastId = '';
   if (cfg.autoPublish && d.titleEnBn && d.bodyBn) {
