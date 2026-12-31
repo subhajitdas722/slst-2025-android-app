@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.40.0',
+      webVersion: '12.41.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -12229,9 +12229,9 @@ function readOtherExamsSeedDb_() {
 function invalidateOtherExamsCache_() {
   try {
     const sc = CacheService.getScriptCache();
-    const keys = ['OEX_CATALOG_V2'];
+    const keys = ['OEX_CATALOG_V3'];
     const db = readOtherExamsSeedDb_();
-    (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V1_' + e.id); });
+    (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V2_' + e.id); });
     sc.removeAll(keys);
   } catch (e) {}
 }
@@ -12307,7 +12307,7 @@ function getOrSeedOexMcqSheet_(ss, forceOverwrite) {
 function getOtherExamsMasterCatalog() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('OEX_CATALOG_V2');
+    const hit = sc.get('OEX_CATALOG_V3');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const exams = [];
@@ -12325,7 +12325,7 @@ function getOtherExamsMasterCatalog() {
         const id = String(r[0] || '').trim();
         const act = String(r[16] || 'YES').trim().toUpperCase();
         if (!id || act === 'NO' || act === 'DELETED') continue;
-        if (id === 'EX-SCHOOL-SI' && String(r[5] || '').trim().toUpperCase() === 'EXPECTED') {
+        if (id === 'EX-SCHOOL-SI' && (String(r[5] || '').trim().toUpperCase() === 'EXPECTED' || String(r[14] || '').indexOf('si_notif') === -1)) {
           const seedDb = readOtherExamsSeedDb_();
           const sEx = (seedDb && seedDb.exams || []).filter(function(z) { return z.id === 'EX-SCHOOL-SI'; })[0];
           if (sEx) {
@@ -12382,7 +12382,7 @@ function getOtherExamsMasterCatalog() {
   const out = { ok: true, source: source, exams: exams, theoryTotal: theoryTotal, mcqTotal: mcqTotal };
   try {
     const s = JSON.stringify(out);
-    if (s.length < 85000) sc.put('OEX_CATALOG_V2', s, 600);
+    if (s.length < 85000) sc.put('OEX_CATALOG_V3', s, 600);
   } catch (e) {}
   return out;
 }
@@ -12391,7 +12391,7 @@ function getOtherExamDeepPack(examIdRaw) {
   const examId = String(examIdRaw || '').trim();
   if (!examId) return { ok: false, error: 'Missing examId' };
   const sc = CacheService.getScriptCache();
-  const cKey = 'OEX_PACK_V1_' + examId;
+  const cKey = 'OEX_PACK_V2_' + examId;
   try {
     const hit = sc.get(cKey);
     if (hit) return JSON.parse(hit);
@@ -12437,6 +12437,37 @@ function getOtherExamDeepPack(examIdRaw) {
     }
   } catch (eRead) {}
 
+  // v12.41.0 Auto-Sync: ensure existing live Other_Exams_Theory & Other_Exams_Practice_MCQ sheets receive new Advt. 09/2026 School SI chapters & PYQs!
+  if (examId === 'EX-SCHOOL-SI' && source === 'SHEET' && (theory.length || mcqs.length)) {
+    try {
+      const dbSi = readOtherExamsSeedDb_();
+      const ssSi = getSpreadsheet_();
+      const haveTh = {};
+      theory.forEach(function(x) { haveTh[x.id] = true; });
+      const missTh = (dbSi.theory || []).filter(function(t) { return t.ex === 'EX-SCHOOL-SI' && !haveTh[t.id]; });
+      if (missTh.length) {
+        const shT2 = getOrSeedOexTheorySheet_(ssSi, false);
+        const rowsT = missTh.map(function(t) {
+          const objT = { id: t.id, ex: t.ex, topicId: t.topicId, topicName: t.topicName, subtopics: t.subtopics || '', titleEn: t.titleEn || '', titleBn: t.titleBn || '', bodyEn: t.bodyEn || '', bodyBn: t.bodyBn || '', formulas: t.formulas || '', trick: t.trick || '', trap: t.trap || '', mins: Number(t.mins || 6) };
+          if (t.id === 'th_si_notif') theory.unshift(objT); else theory.push(objT);
+          return [t.id, t.ex, t.topicId, t.topicName, t.subtopics || '', t.titleEn || '', t.titleBn || '', t.bodyEn || '', t.bodyBn || '', t.formulas || '', t.trick || '', t.trap || '', Number(t.mins || 6), 'YES'];
+        });
+        shT2.getRange(shT2.getLastRow() + 1, 1, rowsT.length, 14).setValues(rowsT);
+      }
+      const haveQ = {};
+      mcqs.forEach(function(x) { haveQ[x.id] = true; });
+      const missQ = (dbSi.mcqs || []).filter(function(q) { return q.ex === 'EX-SCHOOL-SI' && !haveQ[q.id]; });
+      if (missQ.length) {
+        const shM2 = getOrSeedOexMcqSheet_(ssSi, false);
+        const rowsM = missQ.map(function(q) {
+          const opts = q.opts || ['', '', '', ''];
+          mcqs.push({ id: q.id, ex: q.ex, topicId: q.topicId, topicName: q.topicName, subtopic: q.subtopic || '', diff: q.diff || 'Medium', src: q.src || '', qEn: q.qEn || '', qBn: q.qBn || '', opts: opts, ans: Number(q.ans) || 0, expEn: q.expEn || '', expBn: q.expBn || '' });
+          return [q.id, q.ex, q.topicId, q.topicName, q.subtopic || '', q.diff || 'Medium', q.src || '', q.qEn || '', q.qBn || '', opts[0] || '', opts[1] || '', opts[2] || '', opts[3] || '', Number(q.ans) || 0, q.expEn || '', q.expBn || '', 'YES'];
+        });
+        shM2.getRange(shM2.getLastRow() + 1, 1, rowsM.length, 17).setValues(rowsM);
+      }
+    } catch (eSyncSi) {}
+  }
   if (!theory.length || !mcqs.length) {
     const db = readOtherExamsSeedDb_();
     if (!theory.length) {
@@ -12496,7 +12527,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.40.0';
+const LATEST_APP_BUILD_ = '13.41.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
