@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.39.0',
+      webVersion: '12.39.1',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -16954,10 +16954,9 @@ const AUTO_AGENT_BUDGET_PROP_ = 'AUTO_AGENT_BUDGET_V1';
 const AUTO_AGENT_TRIGGER_FN_ = 'autoWbsscNoticeAgentTrigger';
 
 const MULTI_BOARD_DEFAULT_SOURCES_ = [
-  'https://www.westbengalssc.com/sscorg/wbssc/home/',
   'https://westbengalssc.com/',
-  'https://psc.wb.gov.in/',
-  'https://wbbpe.wb.gov.in/',
+  'https://pscwbapplication.in/',
+  'https://www.wbbpeonline.com/',
   'https://www.wbcsconline.in/',
   'https://prb.wb.gov.in/'
 ];
@@ -16986,13 +16985,25 @@ function readAutoAgentConfig_() {
     const raw = PropertiesService.getScriptProperties().getProperty(AUTO_AGENT_CFG_PROP_);
     if (!raw) return def;
     const p = JSON.parse(raw);
-    const savedUrls = Array.isArray(p.sourceUrls) && p.sourceUrls.length ? p.sourceUrls.slice() : def.sourceUrls.slice();
+    let savedUrls = Array.isArray(p.sourceUrls) && p.sourceUrls.length ? p.sourceUrls.slice() : def.sourceUrls.slice();
     const multiOn = p.enableMultiBoard !== false;
-    if (multiOn && savedUrls.length <= 2) {
+    // v12.39.1 auto-migrate 404 & US-geo-blocked .wb.gov.in URLs to globally reachable official portals
+    const brokenMap = {
+      'https://www.westbengalssc.com/sscorg/wbssc/home/': 'https://westbengalssc.com/',
+      'https://psc.wb.gov.in/': 'https://pscwbapplication.in/',
+      'https://wbbpe.wb.gov.in/': 'https://www.wbbpeonline.com/'
+    };
+    const migrated = [];
+    savedUrls.forEach(function(u) {
+      const clean = brokenMap[String(u || '').trim()] || String(u || '').trim();
+      if (clean && migrated.indexOf(clean) === -1) migrated.push(clean);
+    });
+    if (multiOn) {
       MULTI_BOARD_DEFAULT_SOURCES_.forEach(function(u) {
-        if (savedUrls.indexOf(u) === -1) savedUrls.push(u);
+        if (migrated.indexOf(u) === -1) migrated.push(u);
       });
     }
+    savedUrls = migrated.length ? migrated : def.sourceUrls.slice();
     return {
       enabled: Boolean(p.enabled),
       intervalMin: [15, 30, 60].indexOf(Number(p.intervalMin)) >= 0 ? Number(p.intervalMin) : 30,
@@ -17192,7 +17203,7 @@ function makeNoticeKey_(url, title) {
 function getBoardLabelFromUrl_(url) {
   const u = String(url || '').toLowerCase();
   if (u.indexOf('westbengalssc') !== -1) return 'WBSSC';
-  if (u.indexOf('psc.wb.gov') !== -1) return 'WBPSC';
+  if (u.indexOf('psc.wb.gov') !== -1 || u.indexOf('pscwbapplication') !== -1) return 'WBPSC';
   if (u.indexOf('wbbpe') !== -1) return 'WBBPE';
   if (u.indexOf('wbcsconline') !== -1) return 'WBCSC / WB SET';
   if (u.indexOf('prb.wb.gov') !== -1) return 'WBPRB Police';
@@ -17291,10 +17302,14 @@ function scrapeMultiBoardNotices_(sourceUrls) {
   const errors = [];
   let wbsscFound = false;
 
+  const tScrapeStart = Date.now();
   for (let u = 0; u < urls.length; u++) {
+    if (Date.now() - tScrapeStart > 55000) {
+      errors.push('Scrape time cap reached (55s) — preserving time for AI Theory & Grounded slots');
+      break;
+    }
     const srcUrl = String(urls[u] || '').trim();
     if (!srcUrl) continue;
-    if (wbsscFound && /^https?:\/\/westbengalssc\.com\/?$/i.test(srcUrl)) continue;
     itemsBySource[srcUrl] = [];
     try {
       const resp = UrlFetchApp.fetch(srcUrl, {
@@ -17320,7 +17335,8 @@ function scrapeMultiBoardNotices_(sourceUrls) {
         const text = stripHtmlClean_(m[4] || '');
         if (!absUrl || text.length < 14) continue;
         const isNoticeLink = /\.pdf(\?|$)|notice|notification|memo|panel|interview|counselling|counseling|slst|result|merit|schedule|corrigendum|admit|vacancy|vacancies|clerk|group|nts|recruitment|answer\s*key|question|exam|tet|set|warder|constable|wbcs|advt|announcement/i.test(absUrl + ' ' + text);
-        const isNavNoise = /^(home|about us|contact us|rti|gallery|archive|sitemap|login|skip to|terms|privacy|disclaimer|back to top|read more|view all|click here|download)$/i.test(text);
+        const isNavNoise = /^(home|about(\s+us)?|contact(\s+us)?|rti|gallery|archive|sitemap|login|sign\s*in|skip\s+to|back\s+to\s+top|read\s+more|view\s+all|click\s+here|download|faq|helpdesk|feedback)$/i.test(text)
+          || /(privacy\s*policy|terms\s*(&|and)\s*conditions|product\s*(&|and)\s*services|refund\s*policy|cancellation\s*policy|cookie\s*policy|disclaimer|copyright|all\s+rights\s+reserved|screen\s+reader|accessibility|website\s+policies|hyperlinking\s+policy)/i.test(text + ' ' + absUrl);
         if (!isNoticeLink || isNavNoise) continue;
         const key = makeNoticeKey_(absUrl, text);
         if (seenLocal[key]) continue;
@@ -17959,7 +17975,7 @@ function runAutonomousNoticeAgentCore_(opts) {
   if (noticeRes.message) summaryParts.push('Notices: ' + noticeRes.message);
   if (noticeRes.errors && noticeRes.errors.length) errors.push.apply(errors, noticeRes.errors);
 
-  if (cfg.enableMicroTheory && (Date.now() - t0) < 95000) {
+  if (cfg.enableMicroTheory && (Date.now() - t0) < 180000) {
     try {
       theoryRes = runAutoMicroTheorySlot_(cfg, dryRun);
       if (theoryRes && theoryRes.message) summaryParts.push('Theory: ' + theoryRes.message);
@@ -17974,7 +17990,7 @@ function runAutonomousNoticeAgentCore_(opts) {
   if (cfg.enableInterviewCurator) enabledSlots.push('INTERVIEW');
 
   let ranSlotName = 'NONE';
-  if (enabledSlots.length && (Date.now() - t0) < 115000) {
+  if (enabledSlots.length && (Date.now() - t0) < 220000) {
     const slotIdx = (Number(st.slotCursor) || 0) % enabledSlots.length;
     ranSlotName = enabledSlots[slotIdx];
     try {
