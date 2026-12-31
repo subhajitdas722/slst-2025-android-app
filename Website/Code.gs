@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.38.0',
+      webVersion: '12.39.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -8312,6 +8312,7 @@ function handleApkJsonRpc_(body) {
     'adminGetAutoAgentStatus': adminGetAutoAgentStatus,
     'adminPublishAgentDraft': adminPublishAgentDraft,
     'adminRunAutoAgentNow': adminRunAutoAgentNow,
+    'adminRunAutoAgentSlot': adminRunAutoAgentSlot,
     'adminGetRegistry2016Health': adminGetRegistry2016Health,
     'clearPortalServerCache': clearPortalServerCache,
     'get2016SubjectData': get2016SubjectData,
@@ -12464,7 +12465,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.38.0';
+const LATEST_APP_BUILD_ = '13.39.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
@@ -16935,11 +16936,31 @@ function adminGetRegistry2016Health(passcode) {
 }
 
 
-// ==================== v12.38.0 LAYER 1: 24/7 AUTONOMOUS WBSSC NOTICE + GEMINI + PUSH AGENT ====================
+// ==================== v12.39.0 LAYER 1+: 24/7 SMART MULTI-EXAM AUTONOMOUS SUPER-AGENT ====================
+// Runs inside the single 30-min Apps Script trigger (`autoWbsscNoticeAgentTrigger`) in Smart Auto-Publish Mode:
+//   [1] Multi-Board Official Notice Scraper + Gemini Bilingual Summary + Auto-Publish + OneSignal Push (Every 30m)
+//   [2] Bilingual (EN+BN) Detailed Micro-Theory Generator into `Other_Exams_Theory` (Every 30m, 1 subtopic/run)
+//   [3] Rotating Grounded Intelligence Slot (1 smart grounded module per 30m cycle — protects 6-min & API quotas):
+//       • Slot 0: Multi-Exam Latest News, Exam Dates, Admit Cards & Results (`Upcoming_Exams` + `App_Broadcasts`)
+//       • Slot 1: Official & Unofficial/Memory-Based Question Paper + Solutions Harvester (`Other_Exams_Practice_MCQ`)
+//       • Slot 2: Public Social Media / Web Interview Experience Curator (`Interview_Experiences`, PII-stripped)
+
 const AUTO_AGENT_SHEET_ = 'Auto_Notice_Agent_Log';
+const AUTO_CONTENT_LOG_SHEET_ = 'Auto_Content_Agent_Log';
+const AUTO_SYLLABUS_QUEUE_SHEET_ = 'Auto_Syllabus_Queue';
 const AUTO_AGENT_CFG_PROP_ = 'AUTO_AGENT_CFG_V1';
 const AUTO_AGENT_STATE_PROP_ = 'AUTO_AGENT_STATE_V1';
+const AUTO_AGENT_BUDGET_PROP_ = 'AUTO_AGENT_BUDGET_V1';
 const AUTO_AGENT_TRIGGER_FN_ = 'autoWbsscNoticeAgentTrigger';
+
+const MULTI_BOARD_DEFAULT_SOURCES_ = [
+  'https://www.westbengalssc.com/sscorg/wbssc/home/',
+  'https://westbengalssc.com/',
+  'https://psc.wb.gov.in/',
+  'https://wbbpe.wb.gov.in/',
+  'https://www.wbcsconline.in/',
+  'https://prb.wb.gov.in/'
+];
 
 function getDefaultAutoAgentConfig_() {
   return {
@@ -16948,11 +16969,14 @@ function getDefaultAutoAgentConfig_() {
     autoPublish: true,
     autoPush: true,
     maxPerRun: 3,
-    sourceUrls: [
-      'https://www.westbengalssc.com/sscorg/wbssc/home/',
-      'https://westbengalssc.com/'
-    ],
-    keywords: ''
+    sourceUrls: MULTI_BOARD_DEFAULT_SOURCES_.slice(),
+    keywords: '',
+    enableMultiBoard: true,
+    enableMicroTheory: true,
+    enableExamNews: true,
+    enableQPaperMcq: true,
+    enableInterviewCurator: true,
+    maxDailyAiCalls: 96
   };
 }
 
@@ -16962,14 +16986,27 @@ function readAutoAgentConfig_() {
     const raw = PropertiesService.getScriptProperties().getProperty(AUTO_AGENT_CFG_PROP_);
     if (!raw) return def;
     const p = JSON.parse(raw);
+    const savedUrls = Array.isArray(p.sourceUrls) && p.sourceUrls.length ? p.sourceUrls.slice() : def.sourceUrls.slice();
+    const multiOn = p.enableMultiBoard !== false;
+    if (multiOn && savedUrls.length <= 2) {
+      MULTI_BOARD_DEFAULT_SOURCES_.forEach(function(u) {
+        if (savedUrls.indexOf(u) === -1) savedUrls.push(u);
+      });
+    }
     return {
       enabled: Boolean(p.enabled),
       intervalMin: [15, 30, 60].indexOf(Number(p.intervalMin)) >= 0 ? Number(p.intervalMin) : 30,
       autoPublish: p.autoPublish !== false,
       autoPush: p.autoPush !== false,
       maxPerRun: Math.max(1, Math.min(5, Number(p.maxPerRun) || 3)),
-      sourceUrls: Array.isArray(p.sourceUrls) && p.sourceUrls.length ? p.sourceUrls : def.sourceUrls,
-      keywords: String(p.keywords || '').trim()
+      sourceUrls: savedUrls,
+      keywords: String(p.keywords || '').trim(),
+      enableMultiBoard: multiOn,
+      enableMicroTheory: p.enableMicroTheory !== false,
+      enableExamNews: p.enableExamNews !== false,
+      enableQPaperMcq: p.enableQPaperMcq !== false,
+      enableInterviewCurator: p.enableInterviewCurator !== false,
+      maxDailyAiCalls: Math.max(10, Math.min(300, Number(p.maxDailyAiCalls) || 96))
     };
   } catch (e) {
     return def;
@@ -16994,6 +17031,34 @@ function saveAutoAgentState_(patch) {
   return next;
 }
 
+function getTodayIsoIST_() {
+  const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+  return Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+}
+
+function readDailyAiBudget_() {
+  const today = getTodayIsoIST_();
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty(AUTO_AGENT_BUDGET_PROP_);
+    if (raw) {
+      const b = JSON.parse(raw);
+      if (b && b.date === today) return { date: today, used: Number(b.used) || 0 };
+    }
+  } catch (e) {}
+  return { date: today, used: 0 };
+}
+
+function consumeDailyAiBudget_(maxLimit) {
+  const b = readDailyAiBudget_();
+  const cap = Math.max(10, Number(maxLimit) || 96);
+  if (b.used >= cap) return { ok: false, used: b.used, cap: cap };
+  b.used += 1;
+  try {
+    PropertiesService.getScriptProperties().setProperty(AUTO_AGENT_BUDGET_PROP_, JSON.stringify(b));
+  } catch (e) {}
+  return { ok: true, used: b.used, cap: cap };
+}
+
 function getOrCreateAutoAgentLogSheet_() {
   const ss = getSpreadsheet_();
   let sh = ss.getSheetByName(AUTO_AGENT_SHEET_);
@@ -17008,6 +17073,53 @@ function getOrCreateAutoAgentLogSheet_() {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+function getOrCreateAutoContentLogSheet_() {
+  const ss = getSpreadsheet_();
+  let sh = ss.getSheetByName(AUTO_CONTENT_LOG_SHEET_);
+  if (!sh) {
+    sh = ss.insertSheet(AUTO_CONTENT_LOG_SHEET_);
+    sh.appendRow([
+      'Log_ID', 'Module', 'Content_Key', 'Exam_ID', 'Title',
+      'Badge_Tag', 'Target_Sheet', 'Record_ID', 'Source_URL', 'Status', 'Created_At'
+    ]);
+    sh.getRange(1, 1, 1, 11).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function appendAutoContentLog_(mod, contentKey, examId, title, badgeTag, targetSheet, recordId, sourceUrl, status) {
+  try {
+    const sh = getOrCreateAutoContentLogSheet_();
+    const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+    const nowStr = Utilities.formatDate(new Date(), tz, 'dd MMM yyyy, hh:mm a');
+    const logId = 'CG-' + Utilities.formatDate(new Date(), tz, 'MMddHHmmss') + '-' + Math.floor(Math.random() * 90 + 10);
+    sh.appendRow([
+      logId, String(mod || ''), String(contentKey || ''), String(examId || ''),
+      String(title || '').slice(0, 180), String(badgeTag || ''), String(targetSheet || ''),
+      String(recordId || ''), String(sourceUrl || '').slice(0, 260), String(status || 'PUBLISHED'), nowStr
+    ]);
+    return logId;
+  } catch (e) {
+    return '';
+  }
+}
+
+function readAutoContentSeenKeys_() {
+  const seen = {};
+  try {
+    const sh = getOrCreateAutoContentLogSheet_();
+    if (sh.getLastRow() >= 2) {
+      const vals = sh.getRange(2, 3, sh.getLastRow() - 1, 1).getValues();
+      for (let i = 0; i < vals.length; i++) {
+        const k = String(vals[i][0] || '').trim();
+        if (k) seen[k] = true;
+      }
+    }
+  } catch (e) {}
+  return seen;
 }
 
 function syncAutoAgentTrigger_(enabled, intervalMin) {
@@ -17077,77 +17189,181 @@ function makeNoticeKey_(url, title) {
   }).join('');
 }
 
-function scrapeWbsscNotices_(sourceUrls) {
-  const urls = Array.isArray(sourceUrls) && sourceUrls.length ? sourceUrls : getDefaultAutoAgentConfig_().sourceUrls;
-  const items = [];
+function getBoardLabelFromUrl_(url) {
+  const u = String(url || '').toLowerCase();
+  if (u.indexOf('westbengalssc') !== -1) return 'WBSSC';
+  if (u.indexOf('psc.wb.gov') !== -1) return 'WBPSC';
+  if (u.indexOf('wbbpe') !== -1) return 'WBBPE';
+  if (u.indexOf('wbcsconline') !== -1) return 'WBCSC / WB SET';
+  if (u.indexOf('prb.wb.gov') !== -1) return 'WBPRB Police';
+  if (u.indexOf('ssc.gov') !== -1) return 'SSC';
+  if (u.indexOf('nta.nic') !== -1 || u.indexOf('nta.ac') !== -1) return 'NTA / UGC-NET';
+  if (u.indexOf('wbmsc') !== -1) return 'WBMSC';
+  return 'WB Exam Board';
+}
+
+function parseJsonObjectLenient_(rawText) {
+  const txt = String(rawText || '').trim();
+  if (!txt) return null;
+  const unfenced = txt.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/i, '').trim();
+  try { return JSON.parse(unfenced); } catch (e1) {}
+  const i1 = unfenced.indexOf('{');
+  const i2 = unfenced.lastIndexOf('}');
+  if (i1 !== -1 && i2 > i1) {
+    try { return JSON.parse(unfenced.slice(i1, i2 + 1)); } catch (e2) {}
+  }
+  return null;
+}
+
+// Gemini REST API with Google Search Grounding (`tools: [{ google_search: {} }]`) + real citation extraction
+function callGeminiGroundedJsonRest_(apiKey, primaryModel, systemInstruction, userPrompt, maxTokens) {
+  const cache = CacheService.getScriptCache();
+  const cachedWorking = cache.get('AI_GROUNDED_MODEL');
+  const groundingPool = ALLOWED_GEMINI_MODELS.concat(['gemini-2.5-flash']);
+  const uniquePool = [];
+  if (cachedWorking) uniquePool.push(cachedWorking);
+  if (primaryModel && uniquePool.indexOf(primaryModel) === -1) uniquePool.push(primaryModel);
+  for (let k = 0; k < groundingPool.length; k++) {
+    if (uniquePool.indexOf(groundingPool[k]) === -1) uniquePool.push(groundingPool[k]);
+  }
+
+  let lastErr = 'Gemini Search Grounding call failed.';
+  for (let i = 0; i < uniquePool.length; i++) {
+    const model = uniquePool[i];
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    const payload = {
+      systemInstruction: { parts: [{ text: systemInstruction }] },
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+      tools: [{ google_search: {} }],
+      generationConfig: {
+        temperature: 0.25,
+        maxOutputTokens: Math.max(2048, Number(maxTokens) || 4096)
+      }
+    };
+    try {
+      const resp = UrlFetchApp.fetch(url, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { 'x-goog-api-key': apiKey },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      });
+      const rCode = resp.getResponseCode();
+      const rawText = resp.getContentText() || '';
+      if (rCode >= 200 && rCode < 300) {
+        const j = JSON.parse(rawText);
+        const cand = j && j.candidates && j.candidates[0];
+        const parts = cand && cand.content && cand.content.parts;
+        const out = (parts || []).filter(function(p) { return !p.thought; }).map(function(p) { return p.text || ''; }).join('').trim();
+        const citations = [];
+        try {
+          const gm = cand && cand.groundingMetadata;
+          const chunks = (gm && gm.groundingChunks) || [];
+          for (let c = 0; c < chunks.length; c++) {
+            const w = chunks[c] && chunks[c].web;
+            if (w && w.uri) citations.push({ title: String(w.title || 'Web Source').slice(0, 120), url: String(w.uri).trim() });
+          }
+        } catch (eC) {}
+        if (out && out.length > 10) {
+          const parsed = parseJsonObjectLenient_(out);
+          if (parsed) {
+            try { cache.put('AI_GROUNDED_MODEL', model, 3600); } catch (eM) {}
+            return { ok: true, model: model, data: parsed, rawText: out, citations: citations };
+          }
+        }
+        lastErr = model + ': unparseable or empty grounded JSON';
+      } else {
+        lastErr = model + ': HTTP ' + rCode + ' ' + rawText.slice(0, 120);
+      }
+    } catch (e) {
+      lastErr = model + ': ' + String(e && e.message ? e.message : e).slice(0, 120);
+    }
+  }
+  return { ok: false, error: lastErr, citations: [] };
+}
+
+// ---------- MODULE 1: MULTI-BOARD OFFICIAL NOTICE SCRAPER + AUTO-PUBLISH + PUSH ----------
+function scrapeMultiBoardNotices_(sourceUrls) {
+  const urls = Array.isArray(sourceUrls) && sourceUrls.length ? sourceUrls : MULTI_BOARD_DEFAULT_SOURCES_;
+  const itemsBySource = {};
+  const allItems = [];
   const seenLocal = {};
   const errors = [];
+  let wbsscFound = false;
 
   for (let u = 0; u < urls.length; u++) {
     const srcUrl = String(urls[u] || '').trim();
     if (!srcUrl) continue;
+    if (wbsscFound && /^https?:\/\/westbengalssc\.com\/?$/i.test(srcUrl)) continue;
+    itemsBySource[srcUrl] = [];
     try {
       const resp = UrlFetchApp.fetch(srcUrl, {
         muteHttpExceptions: true,
         followRedirects: true,
         validateHttpsCertificates: false,
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; WBSSC-SLST-Portal-Bot/12.38)'
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
         }
       });
       const code = resp.getResponseCode();
       if (code < 200 || code >= 400) {
-        errors.push(srcUrl + ' -> HTTP ' + code);
+        errors.push(getBoardLabelFromUrl_(srcUrl) + ' -> HTTP ' + code);
         continue;
       }
       const html = resp.getContentText() || '';
       const reA = /<a\b[^>]*href\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a>/gi;
       let m;
+      let perBoardCount = 0;
       while ((m = reA.exec(html)) !== null) {
         const rawHref = m[1] || m[2] || m[3] || '';
         const absUrl = normalizeAbsoluteUrl_(srcUrl, rawHref);
         const text = stripHtmlClean_(m[4] || '');
         if (!absUrl || text.length < 14) continue;
-        const isNoticeLink = /\.pdf(\?|$)|notice|notification|memo|panel|interview|counselling|counseling|slst|result|merit|schedule|corrigendum|admit|vacancy|vacancies|clerk|group|nts|recruitment/i.test(absUrl + ' ' + text);
-        const isNavNoise = /^(home|about us|contact us|rti|gallery|archive|sitemap|login|skip to|terms|privacy|disclaimer|back to top)$/i.test(text);
+        const isNoticeLink = /\.pdf(\?|$)|notice|notification|memo|panel|interview|counselling|counseling|slst|result|merit|schedule|corrigendum|admit|vacancy|vacancies|clerk|group|nts|recruitment|answer\s*key|question|exam|tet|set|warder|constable|wbcs|advt|announcement/i.test(absUrl + ' ' + text);
+        const isNavNoise = /^(home|about us|contact us|rti|gallery|archive|sitemap|login|skip to|terms|privacy|disclaimer|back to top|read more|view all|click here|download)$/i.test(text);
         if (!isNoticeLink || isNavNoise) continue;
         const key = makeNoticeKey_(absUrl, text);
         if (seenLocal[key]) continue;
         seenLocal[key] = true;
-        items.push({
+        const item = {
           key: key,
+          board: getBoardLabelFromUrl_(srcUrl),
           sourceUrl: srcUrl,
           noticeUrl: absUrl,
           rawTitle: text.slice(0, 260)
-        });
-        if (items.length >= 60) break;
+        };
+        itemsBySource[srcUrl].push(item);
+        allItems.push(item);
+        perBoardCount++;
+        if (perBoardCount >= 25) break;
       }
-      if (items.length >= 10) break;
+      if (srcUrl.indexOf('westbengalssc') !== -1 && perBoardCount >= 5) wbsscFound = true;
     } catch (e) {
-      errors.push(srcUrl + ' -> ' + String(e && e.message ? e.message : e).slice(0, 120));
+      errors.push(getBoardLabelFromUrl_(srcUrl) + ' -> ' + String(e && e.message ? e.message : e).slice(0, 100));
     }
   }
-  return { items: items, errors: errors };
+  return { items: allItems, itemsBySource: itemsBySource, errors: errors };
 }
 
-function summarizeWbsscNoticeWithAI_(noticeItem) {
+function summarizeWbsscNoticeWithAI_(noticeItem, cfg) {
+  const board = noticeItem.board || getBoardLabelFromUrl_(noticeItem.sourceUrl);
   const fallback = {
-    title: '📢 WBSSC Official Notice: ' + String(noticeItem.rawTitle || '').slice(0, 88),
+    title: '📢 ' + board + ' Official Notice: ' + String(noticeItem.rawTitle || '').slice(0, 82),
     body: String(noticeItem.rawTitle || '') + ' · Official PDF/Link: ' + String(noticeItem.noticeUrl || ''),
-    cat: /court|hc|sc|stay|order/i.test(noticeItem.rawTitle) ? 'COURT' : (/interview|viva/i.test(noticeItem.rawTitle) ? 'INTERVIEW' : (/counsel|school|allot/i.test(noticeItem.rawTitle) ? 'COUNSELLING' : 'GENERAL')),
-    priority: /urgent|slst|panel|interview|counselling|memo|schedule|result|admit|corrigendum|stay|postpone/i.test(noticeItem.rawTitle) ? 'URGENT' : 'NORMAL',
+    cat: /court|hc|sc|stay|order/i.test(noticeItem.rawTitle) ? 'COURT' : (/interview|viva/i.test(noticeItem.rawTitle) ? 'INTERVIEW' : (/counsel|school|allot/i.test(noticeItem.rawTitle) ? 'COUNSELLING' : (/admit|exam|answer|question|result/i.test(noticeItem.rawTitle) ? 'EXAM' : 'GENERAL'))),
+    priority: /urgent|slst|panel|interview|counselling|memo|schedule|result|admit|corrigendum|answer\s*key|stay|postpone/i.test(noticeItem.rawTitle) ? 'URGENT' : 'NORMAL',
     usedAi: false
   };
 
   try {
     const aiCfg = getAiConfigInternal_();
     if (!aiCfg || !aiCfg.hasKey || !aiCfg.apiKey) return fallback;
-    const sys = 'You are an official WBSSC SLST 2025 portal editor for West Bengal job aspirants. Return strict JSON only with keys: title (string, <=105 chars, Bengali + key English terms, starts with fitting emoji), body (string, <=340 chars, clear Bengali summary + exact action for candidates + include the official link), cat (one of GENERAL, COURT, INTERVIEW, COUNSELLING, EXAM), priority (URGENT or NORMAL). Never invent dates or memo numbers not present in the input.';
-    const usr = 'New notice detected on official WBSSC portal:\nRaw Title: ' + noticeItem.rawTitle + '\nOfficial URL: ' + noticeItem.noticeUrl + '\nSource Page: ' + noticeItem.sourceUrl;
+    if (!consumeDailyAiBudget_(cfg ? cfg.maxDailyAiCalls : 96).ok) return fallback;
+    const sys = 'You are an official West Bengal Govt Exams & WBSSC SLST 2025 portal editor. Return strict JSON only with keys: title (string, <=105 chars, Bengali + key English terms + Board name, starts with fitting emoji), body (string, <=340 chars, clear Bengali summary + exact action for candidates + include the official link), cat (one of GENERAL, COURT, INTERVIEW, COUNSELLING, EXAM), priority (URGENT or NORMAL). Never invent dates or memo numbers not present in the input.';
+    const usr = 'New notice detected on official ' + board + ' portal:\nRaw Title: ' + noticeItem.rawTitle + '\nOfficial URL: ' + noticeItem.noticeUrl + '\nSource Page: ' + noticeItem.sourceUrl;
     const res = callGeminiJsonRest_(aiCfg.apiKey, aiCfg.model || 'gemini-2.5-flash', sys, usr, 1024, null);
     if (res && res.ok && res.text) {
-      const cleaned = String(res.text).replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-      const parsed = JSON.parse(cleaned);
+      const parsed = parseJsonObjectLenient_(res.text);
       if (parsed && parsed.title && parsed.body) {
         let bodyTxt = String(parsed.body).trim();
         if (noticeItem.noticeUrl && bodyTxt.indexOf(noticeItem.noticeUrl) === -1) {
@@ -17191,74 +17407,69 @@ function publishBroadcastInternal_(title, body, cat, priority, doPush) {
   return { broadcastId: id, pushInfo: pushInfo };
 }
 
-function runAutonomousNoticeAgentCore_(opts) {
-  const o = opts || {};
-  const dryRun = Boolean(o.dryRun);
-  const cfg = readAutoAgentConfig_();
+function runMultiBoardNoticeScanCore_(cfg, dryRun) {
   const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
   const nowStr = Utilities.formatDate(new Date(), tz, 'dd MMM yyyy, hh:mm a');
-
-  const scraped = scrapeWbsscNotices_(cfg.sourceUrls);
+  const srcList = cfg.enableMultiBoard ? cfg.sourceUrls : cfg.sourceUrls.slice(0, 2);
+  const scraped = scrapeMultiBoardNotices_(srcList);
   if (!scraped.items.length) {
-    const errMsg = scraped.errors.length ? scraped.errors.join(' | ') : 'No notice links detected on source page.';
-    if (!dryRun) saveAutoAgentState_({ lastRunAt: nowStr, lastResult: 'FETCH_WARN', lastError: errMsg, lastScanned: 0, lastNew: 0 });
+    const errMsg = scraped.errors.length ? scraped.errors.join(' | ') : 'No notice links detected on official boards.';
     return { ok: true, dryRun: dryRun, scanned: 0, newCount: 0, publishedCount: 0, seededCount: 0, errors: scraped.errors, message: 'No notice links fetched: ' + errMsg, items: [] };
   }
 
   const sh = getOrCreateAutoAgentLogSheet_();
   const existingRows = sh.getLastRow() >= 2 ? sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues() : [];
   const seenKeys = {};
+  const seenSources = {};
   for (let i = 0; i < existingRows.length; i++) {
     const k = String(existingRows[i][1] || '').trim();
+    const s = String(existingRows[i][2] || '').trim();
     if (k) seenKeys[k] = true;
+    if (s) seenSources[s] = true;
   }
 
-  const isFirstSeed = existingRows.length === 0;
+  let seededCount = 0;
+  const seedBatch = [];
+  const freshCandidates = [];
   const kwList = cfg.keywords ? cfg.keywords.split(',').map(function(x) { return x.trim().toLowerCase(); }).filter(Boolean) : [];
-  const fresh = scraped.items.filter(function(it) {
-    if (seenKeys[it.key]) return false;
-    if (kwList.length && !isFirstSeed) {
-      const hay = (it.rawTitle + ' ' + it.noticeUrl).toLowerCase();
-      return kwList.some(function(kw) { return hay.indexOf(kw) !== -1; });
+
+  Object.keys(scraped.itemsBySource).forEach(function(srcUrl) {
+    const bItems = scraped.itemsBySource[srcUrl] || [];
+    if (!bItems.length) return;
+    const isBoardFirstSeed = !seenSources[srcUrl];
+    for (let j = 0; j < bItems.length; j++) {
+      const it = bItems[j];
+      if (seenKeys[it.key]) continue;
+      if (isBoardFirstSeed) {
+        seededCount++;
+        seedBatch.push([
+          'AG-SEED-' + getBoardLabelFromUrl_(srcUrl).replace(/[^A-Z0-9]/gi, '').slice(0, 6) + '-' + seededCount,
+          it.key, it.sourceUrl, it.noticeUrl, it.rawTitle,
+          '', '', 'BASELINE', 'NORMAL', 'SEEDED_BASELINE', '', 'Initial board baseline (no push)', nowStr
+        ]);
+      } else {
+        if (kwList.length) {
+          const hay = (it.rawTitle + ' ' + it.noticeUrl + ' ' + it.board).toLowerCase();
+          if (!kwList.some(function(kw) { return hay.indexOf(kw) !== -1; })) continue;
+        }
+        freshCandidates.push(it);
+      }
     }
-    return true;
   });
 
-  // First-run baseline seeding safeguard: never spam historical notices as push notifications!
-  if (isFirstSeed) {
-    if (!dryRun && fresh.length) {
-      const seedRows = fresh.map(function(it, idx) {
-        return [
-          'AG-SEED-' + (idx + 1), it.key, it.sourceUrl, it.noticeUrl, it.rawTitle,
-          '', '', 'BASELINE', 'NORMAL', 'SEEDED_BASELINE', '', 'Initial baseline (no push)', nowStr
-        ];
-      });
-      sh.getRange(2, 1, seedRows.length, 13).setValues(seedRows);
-      saveAutoAgentState_({ lastRunAt: nowStr, lastResult: 'SEEDED_BASELINE', lastError: '', lastScanned: scraped.items.length, lastNew: 0, seededCount: seedRows.length });
-    }
-    return {
-      ok: true,
-      dryRun: dryRun,
-      firstSeed: true,
-      scanned: scraped.items.length,
-      newCount: 0,
-      seededCount: fresh.length,
-      publishedCount: 0,
-      errors: scraped.errors,
-      message: (dryRun ? '[Dry-Run] ' : '') + 'Indexed ' + fresh.length + ' existing notices as baseline (no spam push sent). Any NEW notice posted from now on will auto-publish + push!',
-      items: fresh.slice(0, 8)
-    };
+  if (!dryRun && seedBatch.length) {
+    sh.getRange(sh.getLastRow() + 1, 1, seedBatch.length, 13).setValues(seedBatch);
   }
 
-  const toProcess = fresh.slice(0, cfg.maxPerRun);
+  const toProcess = freshCandidates.slice(0, cfg.maxPerRun);
   const processed = [];
   let publishedCount = 0;
 
   for (let i = 0; i < toProcess.length; i++) {
     const it = toProcess[i];
-    const ai = summarizeWbsscNoticeWithAI_(it);
+    const ai = summarizeWbsscNoticeWithAI_(it, cfg);
     const logId = 'AG-' + Utilities.formatDate(new Date(), tz, 'MMddHHmmss') + '-' + (i + 1);
-    let status = cfg.autoPublish ? 'PUBLISHED' : 'DRAFT';
+    const status = cfg.autoPublish ? 'PUBLISHED' : 'DRAFT';
     let bcastId = '';
     let pushInfo = dryRun ? 'Dry-run only' : (cfg.autoPublish ? (cfg.autoPush ? 'Pending' : 'Auto-publish (push OFF)') : 'Saved as Draft');
 
@@ -17276,46 +17487,535 @@ function runAutonomousNoticeAgentCore_(opts) {
       ]);
     }
     processed.push({
-      logId: logId,
-      rawTitle: it.rawTitle,
-      noticeUrl: it.noticeUrl,
-      aiTitle: ai.title,
-      aiBody: ai.body,
-      cat: ai.cat,
-      priority: ai.priority,
-      status: dryRun ? 'DRY_RUN_PREVIEW' : status,
-      broadcastId: bcastId,
-      pushInfo: pushInfo,
-      usedAi: ai.usedAi
+      logId: logId, board: it.board, rawTitle: it.rawTitle, noticeUrl: it.noticeUrl,
+      aiTitle: ai.title, aiBody: ai.body, cat: ai.cat, priority: ai.priority,
+      status: dryRun ? 'DRY_RUN_PREVIEW' : status, broadcastId: bcastId, pushInfo: pushInfo
     });
+  }
+
+  let msg = '';
+  if (toProcess.length) {
+    msg = (dryRun ? '[Dry-Run] Found ' : 'Published ') + toProcess.length + ' new official notice(s)' + (publishedCount ? ' + Push ✅' : '');
+  } else if (seededCount) {
+    msg = (dryRun ? '[Dry-Run] ' : '') + 'Scanned ' + scraped.items.length + ' links · Seeded ' + seededCount + ' new-board baseline links (0 spam push) ✅';
+  } else {
+    msg = 'Scanned ' + scraped.items.length + ' official links across ' + srcList.length + ' boards — no brand-new notices yet ✅';
+  }
+
+  return {
+    ok: true, dryRun: dryRun, scanned: scraped.items.length, newCount: toProcess.length,
+    publishedCount: publishedCount, seededCount: seededCount, errors: scraped.errors,
+    message: msg, items: processed
+  };
+}
+
+// ---------- MODULE 2: EVERY 30-MIN BILINGUAL (EN + BN) MICRO-THEORY GENERATOR ----------
+function getOrSeedAutoSyllabusQueueSheet_() {
+  const ss = getSpreadsheet_();
+  let sh = ss.getSheetByName(AUTO_SYLLABUS_QUEUE_SHEET_);
+  const hdr = ['Queue_ID', 'Exam_ID', 'Exam_Name', 'Topic_ID', 'Topic_Name', 'Subtopic', 'Round', 'Status', 'Theory_ID', 'Updated_At'];
+  if (!sh) {
+    sh = ss.insertSheet(AUTO_SYLLABUS_QUEUE_SHEET_);
+    sh.appendRow(hdr);
+    sh.getRange(1, 1, 1, hdr.length).setFontWeight('bold');
+    sh.setFrozenRows(1);
+  }
+  if (sh.getLastRow() < 2) {
+    const db = readOtherExamsSeedDb_();
+    const exams = (db && Array.isArray(db.exams)) ? db.exams : [];
+    const perExamBuckets = [];
+    for (let e = 0; e < exams.length; e++) {
+      const ex = exams[e];
+      const bucket = [];
+      const syl = Array.isArray(ex.syllabus) ? ex.syllabus : [];
+      for (let t = 0; t < syl.length; t++) {
+        const tp = syl[t];
+        const subs = Array.isArray(tp.subtopics) ? tp.subtopics : (Array.isArray(tp.subs) ? tp.subs : [tp.name]);
+        for (let s = 0; s < subs.length; s++) {
+          const st = String(subs[s] || '').trim();
+          if (st) {
+            bucket.push({
+              examId: String(ex.id || ''),
+              examName: String(ex.short || ex.shortName || ex.title || ex.id).slice(0, 70),
+              topicId: String(tp.id || ('t_' + t)),
+              topicName: String(tp.name || 'General').slice(0, 90),
+              subtopic: st.slice(0, 140)
+            });
+          }
+        }
+      }
+      if (bucket.length) perExamBuckets.push(bucket);
+    }
+    const rows = [];
+    let maxLen = 0;
+    perExamBuckets.forEach(function(b) { if (b.length > maxLen) maxLen = b.length; });
+    let seq = 1;
+    for (let idx = 0; idx < maxLen; idx++) {
+      for (let b = 0; b < perExamBuckets.length; b++) {
+        if (idx < perExamBuckets[b].length) {
+          const it = perExamBuckets[b][idx];
+          rows.push(['SQ-' + String(seq++).padStart(4, '0'), it.examId, it.examName, it.topicId, it.topicName, it.subtopic, 1, 'PENDING', '', '']);
+        }
+      }
+    }
+    if (rows.length) {
+      sh.getRange(2, 1, rows.length, hdr.length).setValues(rows);
+    }
+  }
+  return sh;
+}
+
+function runAutoMicroTheorySlot_(cfg, dryRun) {
+  const aiCfg = getAiConfigInternal_();
+  if (!aiCfg || !aiCfg.hasKey || !aiCfg.apiKey) {
+    return { ok: false, skipped: true, message: 'Gemini API key not configured for Micro-Theory.' };
+  }
+  const shQ = getOrSeedAutoSyllabusQueueSheet_();
+  const lr = shQ.getLastRow();
+  if (lr < 2) return { ok: false, message: 'Syllabus queue is empty.' };
+  const vals = shQ.getRange(2, 1, lr - 1, 10).getValues();
+  let pickRowIdx = -1;
+  let pick = null;
+  for (let i = 0; i < vals.length; i++) {
+    if (String(vals[i][7] || '').trim().toUpperCase() === 'PENDING') {
+      pickRowIdx = i + 2;
+      pick = vals[i];
+      break;
+    }
+  }
+  if (!pick) {
+    const nextRound = (Number(vals[0][6]) || 1) + 1;
+    if (!dryRun) {
+      const resetCols = vals.map(function() { return [nextRound, 'PENDING']; });
+      shQ.getRange(2, 7, vals.length, 2).setValues(resetCols);
+    }
+    pickRowIdx = 2;
+    pick = vals[0].slice();
+    pick[6] = nextRound;
+  }
+
+  const examId = String(pick[1] || '');
+  const examName = String(pick[2] || examId);
+  const topicId = String(pick[3] || '');
+  const topicName = String(pick[4] || '');
+  const subtopic = String(pick[5] || '');
+  const roundNum = Number(pick[6]) || 1;
+
+  if (dryRun) {
+    return { ok: true, dryRun: true, message: '[Dry-Run] Next 30-min EN+BN Micro-Theory: [' + examId + '] ' + subtopic + ' (Round ' + roundNum + ')' };
+  }
+
+  const bud = consumeDailyAiBudget_(cfg.maxDailyAiCalls);
+  if (!bud.ok) {
+    return { ok: false, skipped: true, message: 'Daily AI budget reached (' + bud.used + '/' + bud.cap + ') — Micro-Theory paused until midnight IST.' };
+  }
+
+  const sys = 'You are an expert West Bengal competitive exam faculty (WBSSC SLST, WBPSC, WBBPE, UGC-NET, WB SET, SSC, WBPRB). Generate a crisp, high-yield, exam-focused BILINGUAL (English + natural Bengali) micro-theory study note for ONE specific sub-topic. Return STRICT JSON ONLY with keys: titleEn (<=110 chars), titleBn (<=120 chars), bodyEn (detailed bullet-structured conceptual note with key facts, dates/laws & 1 worked example, 260-380 words), bodyBn (complete matching Bengali explanation with key English technical terms in brackets, 260-380 words), formulas (4-6 crisp high-yield formulas/dates/facts separated by newlines), tricks (2-3 fast 10-second exam shortcuts), traps (2-3 common negative-marking traps), readMin (integer 3-5). Never include markdown fences outside JSON.';
+  const usr = 'Exam: ' + examName + ' (' + examId + ')\nTopic: ' + topicName + '\nFocused Micro Sub-Topic: ' + subtopic + (roundNum > 1 ? ('\nEdition: Deep-Dive Advanced Revision & Exception Cases (Part ' + roundNum + ')') : '\nEdition: Core Concepts + High-Yield Exam Revision');
+
+  const res = callGeminiJsonRest_(aiCfg.apiKey, aiCfg.model || 'gemini-2.5-flash', sys, usr, 4096, null);
+  if (!res || !res.ok || !res.text) {
+    return { ok: false, message: 'Gemini Micro-Theory failed: ' + (res && res.error ? res.error : 'Empty response') };
+  }
+  const obj = parseJsonObjectLenient_(res.text);
+  if (!obj || !obj.bodyEn || !obj.bodyBn) {
+    return { ok: false, message: 'Gemini returned incomplete Micro-Theory JSON.' };
+  }
+
+  const ss = getSpreadsheet_();
+  const shT = getOrSeedOexTheorySheet_(ss, false);
+  const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+  const nowStr = Utilities.formatDate(new Date(), tz, 'dd MMM yyyy, hh:mm a');
+  const thId = 'th_auto_' + Utilities.formatDate(new Date(), tz, 'MMddHHmmss');
+
+  shT.appendRow([
+    thId, examId, topicId, topicName, subtopic,
+    String(obj.titleEn || subtopic).trim().slice(0, 140),
+    String(obj.titleBn || subtopic).trim().slice(0, 150),
+    String(obj.bodyEn || '').trim(),
+    String(obj.bodyBn || '').trim(),
+    String(obj.formulas || '').trim(),
+    String(obj.tricks || '').trim(),
+    String(obj.traps || '').trim(),
+    Math.max(2, Math.min(10, Number(obj.readMin) || 4)),
+    'YES'
+  ]);
+  shQ.getRange(pickRowIdx, 8, 1, 3).setValues([['DONE', thId, nowStr]]);
+  invalidateOtherExamsCache_();
+
+  appendAutoContentLog_(
+    'MICRO_THEORY', makeNoticeKey_(examId + '|' + subtopic + '|R' + roundNum, thId),
+    examId, String(obj.titleEn || subtopic), 'EN+BN Micro-Theory (R' + roundNum + ')',
+    OEX_THEORY_SHEET_, thId, '', 'PUBLISHED'
+  );
+
+  return {
+    ok: true, theoryId: thId, examId: examId, subtopic: subtopic,
+    titleEn: obj.titleEn, titleBn: obj.titleBn,
+    message: 'Published EN+BN Micro-Theory [' + examId + ']: ' + String(obj.titleEn || subtopic).slice(0, 80) + ' ✅'
+  };
+}
+
+// ---------- MODULE 3: GROUNDED MULTI-EXAM NEWS, DATES, ADMIT & RESULT UPDATER ----------
+function runAutoExamNewsSlot_(cfg, dryRun, state) {
+  const aiCfg = getAiConfigInternal_();
+  if (!aiCfg || !aiCfg.hasKey || !aiCfg.apiKey) {
+    return { ok: false, skipped: true, message: 'Gemini API key missing for Exam News.' };
+  }
+  const exams = readUpcomingExams_();
+  if (!exams.length) return { ok: false, message: 'No attached upcoming exams found.' };
+
+  const idx = (Number(state && state.newsCursor) || 0) % exams.length;
+  const ex = exams[idx];
+
+  if (dryRun) {
+    return { ok: true, dryRun: true, message: '[Dry-Run] Grounded News Check queued for: ' + ex.title + ' (' + ex.id + ')' };
+  }
+
+  const bud = consumeDailyAiBudget_(cfg.maxDailyAiCalls);
+  if (!bud.ok) {
+    return { ok: false, skipped: true, message: 'Daily AI budget reached (' + bud.used + '/' + bud.cap + ').' };
+  }
+
+  const today = getTodayIsoIST_();
+  const sys = 'You are a strict, fact-checked West Bengal & Central Govt exam news verifier (current date: ' + today + '). Use Google Search to check ONLY verifiable recent official updates (exam date announced, admit card released, answer key/question paper out, result published, form deadline extended) for the requested exam. Return STRICT JSON ONLY: { "hasVerifiedUpdate": boolean, "isMajorAlert": boolean, "status": "EXPECTED|FORM_LIVE|ADMIT_OUT|EXAM_LIVE|RESULT_SOON|RESULT_OUT", "keyDate": string (<=55 chars), "isoDate": "YYYY-MM-DD or empty", "highlights": string (<=320 chars, concise factual update with date), "titleEnBn": string (<=110 chars, Bengali+English alert headline starting with emoji), "bodyBn": string (<=350 chars, crisp Bengali update + official URL), "sourceUrl": string }. Set hasVerifiedUpdate=false if nothing concrete/new happened in the last 30 days or if only unverified rumors exist.';
+  const usr = 'Check latest verified official news & date announcements as of ' + today + ' for:\nExam: ' + ex.title + '\nOrganization: ' + ex.org + '\nCurrent Portal Status: ' + ex.status + ' | Current Key Date: ' + ex.keyDate + '\nOfficial Website: ' + ex.url;
+
+  const res = callGeminiGroundedJsonRest_(aiCfg.apiKey, aiCfg.model || 'gemini-2.5-flash', sys, usr, 2048);
+  saveAutoAgentState_({ newsCursor: (idx + 1) % exams.length });
+
+  if (!res || !res.ok || !res.data) {
+    return { ok: false, message: 'Grounded Exam News scan failed (' + ex.id + '): ' + (res && res.error ? res.error : 'No response') };
+  }
+
+  const d = res.data;
+  const citeUrl = (res.citations && res.citations.length ? res.citations[0].url : '') || String(d.sourceUrl || ex.url || '').trim();
+  if (!d.hasVerifiedUpdate || !d.highlights) {
+    return { ok: true, updated: false, examId: ex.id, message: 'Checked ' + ex.id + ' via Google Search — no new official date/notice change ✅' };
+  }
+
+  const contentKey = makeNoticeKey_(ex.id + '|' + String(d.status || '') + '|' + String(d.keyDate || ''), String(d.highlights || '').slice(0, 90));
+  const seen = readAutoContentSeenKeys_();
+  if (seen[contentKey]) {
+    return { ok: true, updated: false, examId: ex.id, message: 'Checked ' + ex.id + ' — latest update already synced (deduplicated) ✅' };
+  }
+
+  const sh = getOrCreateUpcomingExamsSheet_();
+  const lr = sh.getLastRow();
+  let updatedRow = false;
+  if (lr >= 2) {
+    const ids = sh.getRange(2, 1, lr - 1, 1).getValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (String(ids[i][0] || '').trim() === ex.id) {
+        const cleanStatus = ['EXPECTED', 'FORM_LIVE', 'ADMIT_OUT', 'EXAM_LIVE', 'RESULT_SOON', 'RESULT_OUT'].indexOf(String(d.status || '').toUpperCase()) >= 0 ? String(d.status).toUpperCase() : ex.status;
+        const newKeyDate = String(d.keyDate || ex.keyDate).trim().slice(0, 60);
+        const newIso = /^\d{4}-\d{2}-\d{2}$/.test(String(d.isoDate || '').trim()) ? String(d.isoDate).trim() : ex.isoDate;
+        const newHl = ('[Auto-Verified ' + today + '] ' + String(d.highlights || '').trim()).slice(0, 360);
+        sh.getRange(i + 2, 5, 1, 5).setValues([[cleanStatus, newKeyDate, newIso, newHl, ex.url || citeUrl]]);
+        updatedRow = true;
+        break;
+      }
+    }
+  }
+  try { CacheService.getScriptCache().remove('UPCOMING_EXAMS_V2'); } catch (e) {}
+
+  let bcastId = '';
+  if (cfg.autoPublish && d.titleEnBn && d.bodyBn) {
+    const bodyFinal = (String(d.bodyBn).trim() + (citeUrl ? (' · Source: ' + citeUrl) : '')).slice(0, 418);
+    const shouldPush = Boolean(cfg.autoPush && d.isMajorAlert && (res.citations && res.citations.length > 0));
+    const pub = publishBroadcastInternal_(d.titleEnBn, bodyFinal, 'EXAM', d.isMajorAlert ? 'URGENT' : 'NORMAL', shouldPush);
+    bcastId = pub.broadcastId;
+  }
+
+  appendAutoContentLog_(
+    'EXAM_NEWS', contentKey, ex.id, String(d.titleEnBn || ex.title),
+    d.isMajorAlert ? 'Verified Major Update' : 'Verified Exam News',
+    'Upcoming_Exams', bcastId || ex.id, citeUrl, updatedRow ? 'PUBLISHED' : 'LOGGED'
+  );
+
+  return {
+    ok: true, updated: true, examId: ex.id, broadcastId: bcastId,
+    message: 'Synced Verified Exam News [' + ex.id + ']: ' + String(d.keyDate || d.titleEnBn || '').slice(0, 80) + ' ✅'
+  };
+}
+
+// ---------- MODULE 4: OFFICIAL & UNOFFICIAL QUESTION PAPER + SOLUTIONS HARVESTER ----------
+function runAutoQPaperMcqSlot_(cfg, dryRun, state) {
+  const aiCfg = getAiConfigInternal_();
+  if (!aiCfg || !aiCfg.hasKey || !aiCfg.apiKey) {
+    return { ok: false, skipped: true, message: 'Gemini API key missing for Q-Paper Harvester.' };
+  }
+  const db = readOtherExamsSeedDb_();
+  const exams = (db && Array.isArray(db.exams)) ? db.exams : [];
+  if (!exams.length) return { ok: false, message: 'No exams in Other_Exams_DB.' };
+
+  const curCursor = Number(state && state.qpaperCursor) || 0;
+  const idx = curCursor % exams.length;
+  const ex = exams[idx];
+  const syl = Array.isArray(ex.syllabus) && ex.syllabus.length ? ex.syllabus : [{ id: 'general', name: 'General Paper' }];
+  const topicIdx = Math.floor(curCursor / exams.length) % syl.length;
+  const topic = syl[topicIdx];
+
+  if (dryRun) {
+    return { ok: true, dryRun: true, message: '[Dry-Run] Q-Paper / Solutions Harvester queued for: [' + ex.id + '] ' + topic.name };
+  }
+
+  const bud = consumeDailyAiBudget_(cfg.maxDailyAiCalls);
+  if (!bud.ok) {
+    return { ok: false, skipped: true, message: 'Daily AI budget reached (' + bud.used + '/' + bud.cap + ').' };
+  }
+
+  const today = getTodayIsoIST_();
+  const sys = 'You are an expert competitive exam question-paper analyst (date: ' + today + '). Use Google Search to check if an official question paper/answer key OR unofficial/memory-based question paper is publicly available for this exam & topic. Return STRICT JSON ONLY: { "sourceType": "OFFICIAL_KEY" | "UNOFFICIAL_MEMORY" | "PYQ_EXPECTED", "paperLabel": string (e.g. "Official Key · Dec 2026" or "Unofficial Memory-Based · 2026" or "Expected PYQ Pattern · 2026–27"), "sourceUrl": string, "questions": [ { "subtopic": string, "diff": "Easy"|"Medium"|"Hard", "qEn": string, "qBn": string, "opts": [string,string,string,string], "ansIdx": 0|1|2|3, "expEn": string, "expBn": string } ] }. Provide exactly 5 high-accuracy, self-contained bilingual MCQs with step-by-step verified solutions in both English and Bengali. Never fabricate fake official paper claims — label honestly as OFFICIAL_KEY only if verified from an official paper/key, UNOFFICIAL_MEMORY if from public memory-based sources, or PYQ_EXPECTED otherwise.';
+  const usr = 'Exam: ' + ex.title + ' (' + ex.id + ')\nTopic: ' + topic.name + ' (topicId: ' + topic.id + ')\nSubtopics: ' + (Array.isArray(topic.subtopics) ? topic.subtopics.join(', ') : '') + '\nHarvest 5 verified bilingual questions & complete solutions.';
+
+  const res = callGeminiGroundedJsonRest_(aiCfg.apiKey, aiCfg.model || 'gemini-2.5-flash', sys, usr, 4096);
+  saveAutoAgentState_({ qpaperCursor: curCursor + 1 });
+
+  if (!res || !res.ok || !res.data || !Array.isArray(res.data.questions)) {
+    return { ok: false, message: 'Q-Paper Harvester failed (' + ex.id + '): ' + (res && res.error ? res.error : 'Invalid JSON') };
+  }
+
+  const d = res.data;
+  const citeUrl = (res.citations && res.citations.length ? res.citations[0].url : '') || String(d.sourceUrl || '').trim();
+  const sType = String(d.sourceType || 'PYQ_EXPECTED').toUpperCase();
+  const badgePrefix = sType === 'OFFICIAL_KEY' ? 'Official Key' : (sType === 'UNOFFICIAL_MEMORY' ? 'Unofficial / Memory-Based' : 'AI PYQ-Pattern');
+  const sourceTag = String(d.paperLabel || badgePrefix).trim().slice(0, 65);
+
+  const ss = getSpreadsheet_();
+  const shM = getOrSeedOexMcqSheet_(ss, false);
+  const existingQ = {};
+  if (shM.getLastRow() >= 2) {
+    const qVals = shM.getRange(2, 8, shM.getLastRow() - 1, 1).getValues();
+    for (let i = 0; i < qVals.length; i++) {
+      const k = String(qVals[i][0] || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 90);
+      if (k) existingQ[k] = true;
+    }
+  }
+
+  const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+  const tsId = Utilities.formatDate(new Date(), tz, 'MMddHHmmss');
+  const newRows = [];
+  for (let i = 0; i < d.questions.length; i++) {
+    const q = d.questions[i];
+    if (!q || !q.qEn || !Array.isArray(q.opts) || q.opts.length < 4) continue;
+    const normKey = String(q.qEn).trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 90);
+    if (existingQ[normKey]) continue;
+    existingQ[normKey] = true;
+    const ansIdx = Math.max(0, Math.min(3, parseInt(q.ansIdx, 10) || 0));
+    const qId = 'M_AG_' + tsId + '_' + (i + 1);
+    newRows.push([
+      qId, ex.id, topic.id, topic.name, String(q.subtopic || topic.name).slice(0, 90),
+      (['Easy', 'Medium', 'Hard'].indexOf(q.diff) >= 0 ? q.diff : 'Medium'),
+      sourceTag,
+      String(q.qEn).trim(),
+      String(q.qBn || q.qEn).trim(),
+      String(q.opts[0]).trim(), String(q.opts[1]).trim(), String(q.opts[2]).trim(), String(q.opts[3]).trim(),
+      ansIdx,
+      String(q.expEn || '').trim(),
+      String(q.expBn || q.expEn || '').trim(),
+      'YES'
+    ]);
+  }
+
+  if (newRows.length) {
+    shM.getRange(shM.getLastRow() + 1, 1, newRows.length, 17).setValues(newRows);
+    invalidateOtherExamsCache_();
+    appendAutoContentLog_(
+      'QPAPER_MCQ', makeNoticeKey_(ex.id + '|' + topic.id + '|' + tsId, sourceTag),
+      ex.id, '+' + newRows.length + ' Solved MCQs · ' + topic.name,
+      badgePrefix, OEX_MCQ_SHEET_, newRows[0][0], citeUrl, 'PUBLISHED'
+    );
+  }
+
+  return {
+    ok: true, added: newRows.length, examId: ex.id, sourceTag: sourceTag,
+    message: 'Added ' + newRows.length + ' solved EN+BN MCQs [' + ex.id + ' · ' + sourceTag + '] ✅'
+  };
+}
+
+// ---------- MODULE 5: PUBLIC SOCIAL MEDIA / WEB INTERVIEW EXPERIENCE CURATOR ----------
+function runAutoInterviewCuratorSlot_(cfg, dryRun, state) {
+  const aiCfg = getAiConfigInternal_();
+  if (!aiCfg || !aiCfg.hasKey || !aiCfg.apiKey) {
+    return { ok: false, skipped: true, message: 'Gemini API key missing for Interview Curator.' };
+  }
+  const searchTargets = [
+    { level: 'IX-X', query: 'WBSSC SLST 2025 IX-X interview experience questions asked demo class YouTube blog 2026' },
+    { level: 'XI-XII', query: 'WBSSC 2nd SLST 2025 XI-XII interview experience questions asked demo topic Physics Bengali English History Geography Life Science' },
+    { level: 'NTS / WBPSC', query: 'WBSSC Group C Clerk OR WBPSC interview experience questions asked board review West Bengal 2026' },
+    { level: 'Primary TET', query: 'WBBPE West Bengal Primary Teacher interview experience demo class questions asked YouTube 2026' }
+  ];
+  const idx = (Number(state && state.intCursor) || 0) % searchTargets.length;
+  const target = searchTargets[idx];
+
+  if (dryRun) {
+    return { ok: true, dryRun: true, message: '[Dry-Run] Public Interview Curator queued for: ' + target.level };
+  }
+
+  const bud = consumeDailyAiBudget_(cfg.maxDailyAiCalls);
+  if (!bud.ok) {
+    return { ok: false, skipped: true, message: 'Daily AI budget reached (' + bud.used + '/' + bud.cap + ').' };
+  }
+
+  const today = getTodayIsoIST_();
+  const sys = 'You are an ethical West Bengal interview experience researcher (date: ' + today + '). Use Google Search to find ONE genuine, publicly shared candidate interview experience from YouTube videos, public blogs, news portals, or public web forums matching the query. NEVER include candidate personal names, roll numbers, phone numbers, or private details. Summarize in crisp Bengali + English study format. Return STRICT JSON ONLY: { "found": boolean, "date": "YYYY-MM-DD", "level": "IX-X"|"XI-XII"|"NTS"|"PRIMARY", "subject": string, "zone": string, "boardInfo": string, "demoTopic": string, "ownDemoAllowed": "Yes"|"No"|"Mixed", "demoDuration": string, "totalDuration": string, "verificationNotes": string, "questionsAsked": string (numbered Bengali+English Q list, >=3 real questions), "boardBehavior": string, "sourceTitle": string, "sourceUrl": string }. Set found=false if no real public candidate interview account with concrete questions is found.';
+  const usr = 'Find 1 real public interview experience (with actual questions asked and demo topic) for: ' + target.query;
+
+  const res = callGeminiGroundedJsonRest_(aiCfg.apiKey, aiCfg.model || 'gemini-2.5-flash', sys, usr, 2048);
+  saveAutoAgentState_({ intCursor: (idx + 1) % searchTargets.length });
+
+  if (!res || !res.ok || !res.data) {
+    return { ok: false, message: 'Public Interview search failed (' + target.level + '): ' + (res && res.error ? res.error : 'No response') };
+  }
+  const d = res.data;
+  const citeUrl = (res.citations && res.citations.length ? res.citations[0].url : '') || String(d.sourceUrl || '').trim();
+  const citeTitle = (res.citations && res.citations.length ? res.citations[0].title : '') || String(d.sourceTitle || 'Public Web / YouTube Report').trim();
+
+  if (!d.found || !d.questionsAsked || String(d.questionsAsked).length < 25) {
+    return { ok: true, added: 0, message: 'Scanned public web/YouTube for ' + target.level + ' interviews — no new unique report found this cycle ✅' };
+  }
+
+  const contentKey = makeNoticeKey_(citeUrl || (String(d.subject || '') + '|' + String(d.demoTopic || '')), String(d.questionsAsked || '').slice(0, 100));
+  const seen = readAutoContentSeenKeys_();
+  if (seen[contentKey]) {
+    return { ok: true, added: 0, message: 'Public interview report already curated (deduplicated) ✅' };
+  }
+
+  const ss = getSpreadsheet_();
+  initializeInterviewExperiencesSheet_(ss);
+  const sh = ss.getSheetByName(INTERVIEW_EXP_SHEET);
+  if (citeUrl && sh.getLastRow() >= 2) {
+    const urls = sh.getRange(2, 15, sh.getLastRow() - 1, 1).getValues();
+    for (let i = 0; i < urls.length; i++) {
+      if (String(urls[i][0] || '').trim() === citeUrl) {
+        return { ok: true, added: 0, message: 'Interview source URL already exists in sheet (skipped duplicate) ✅' };
+      }
+    }
+  }
+
+  const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+  const expId = 'WEB-' + Utilities.formatDate(new Date(), tz, 'MMddHHmmss');
+  const cleanDate = /^\d{4}-\d{2}-\d{2}$/.test(String(d.date || '').trim()) ? String(d.date).trim() : today;
+  const row = [
+    expId, cleanDate, String(d.level || target.level).slice(0, 24),
+    String(d.subject || 'General').slice(0, 60),
+    String(d.zone || 'West Bengal (Public Report)').slice(0, 70),
+    String(d.boardInfo || 'Public Candidate Report').slice(0, 140),
+    String(d.demoTopic || 'General Subject Demo').slice(0, 140),
+    String(d.ownDemoAllowed || 'Yes').slice(0, 20),
+    String(d.demoDuration || '3–5 min').slice(0, 50),
+    String(d.totalDuration || '10–15 min').slice(0, 50),
+    String(d.verificationNotes || 'Compiled from public candidate interview sharing (no personal data stored).').slice(0, 320),
+    String(d.questionsAsked || '').trim().slice(0, 1200),
+    String(d.boardBehavior || 'Cordial / Professional').slice(0, 180),
+    '[Web-Compiled] ' + citeTitle.slice(0, 110),
+    citeUrl.slice(0, 280),
+    'LIVE'
+  ];
+  sh.appendRow(row);
+  bumpAuxCacheEpoch_();
+
+  appendAutoContentLog_(
+    'INTERVIEW_EXP', contentKey, String(d.level || target.level),
+    String(d.subject || 'SLST') + ' · ' + String(d.demoTopic || '').slice(0, 80),
+    'Web-Compiled (Public)', INTERVIEW_EXP_SHEET, expId, citeUrl, 'PUBLISHED'
+  );
+
+  return {
+    ok: true, added: 1, expId: expId, subject: d.subject,
+    message: 'Auto-Published Public Interview Exp [' + expId + ' · ' + String(d.subject || target.level) + '] ✅'
+  };
+}
+
+// ---------- MASTER SMART 30-MINUTE ORCHESTRATOR ----------
+function runAutonomousNoticeAgentCore_(opts) {
+  const o = opts || {};
+  const dryRun = Boolean(o.dryRun);
+  const onlySlot = String(o.onlySlot || '').trim().toUpperCase();
+  const cfg = readAutoAgentConfig_();
+  const st = readAutoAgentState_();
+  const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+  const nowStr = Utilities.formatDate(new Date(), tz, 'dd MMM yyyy, hh:mm a');
+  const t0 = Date.now();
+  const summaryParts = [];
+  const errors = [];
+  let noticeRes = { scanned: 0, newCount: 0, publishedCount: 0, seededCount: 0, items: [], errors: [] };
+  let theoryRes = null;
+  let slotRes = null;
+
+  if (onlySlot) {
+    if (onlySlot === 'NOTICES') {
+      noticeRes = runMultiBoardNoticeScanCore_(cfg, dryRun);
+      return Object.assign({}, noticeRes, { slot: 'NOTICES' });
+    }
+    if (onlySlot === 'THEORY') return Object.assign(runAutoMicroTheorySlot_(cfg, dryRun), { slot: 'THEORY' });
+    if (onlySlot === 'NEWS') return Object.assign(runAutoExamNewsSlot_(cfg, dryRun, st), { slot: 'NEWS' });
+    if (onlySlot === 'QPAPER') return Object.assign(runAutoQPaperMcqSlot_(cfg, dryRun, st), { slot: 'QPAPER' });
+    if (onlySlot === 'INTERVIEW') return Object.assign(runAutoInterviewCuratorSlot_(cfg, dryRun, st), { slot: 'INTERVIEW' });
+  }
+
+  noticeRes = runMultiBoardNoticeScanCore_(cfg, dryRun);
+  if (noticeRes.message) summaryParts.push('Notices: ' + noticeRes.message);
+  if (noticeRes.errors && noticeRes.errors.length) errors.push.apply(errors, noticeRes.errors);
+
+  if (cfg.enableMicroTheory && (Date.now() - t0) < 95000) {
+    try {
+      theoryRes = runAutoMicroTheorySlot_(cfg, dryRun);
+      if (theoryRes && theoryRes.message) summaryParts.push('Theory: ' + theoryRes.message);
+    } catch (eT) {
+      errors.push('Theory err: ' + String(eT && eT.message ? eT.message : eT).slice(0, 100));
+    }
+  }
+
+  const enabledSlots = [];
+  if (cfg.enableExamNews) enabledSlots.push('NEWS');
+  if (cfg.enableQPaperMcq) enabledSlots.push('QPAPER');
+  if (cfg.enableInterviewCurator) enabledSlots.push('INTERVIEW');
+
+  let ranSlotName = 'NONE';
+  if (enabledSlots.length && (Date.now() - t0) < 115000) {
+    const slotIdx = (Number(st.slotCursor) || 0) % enabledSlots.length;
+    ranSlotName = enabledSlots[slotIdx];
+    try {
+      if (ranSlotName === 'NEWS') slotRes = runAutoExamNewsSlot_(cfg, dryRun, st);
+      else if (ranSlotName === 'QPAPER') slotRes = runAutoQPaperMcqSlot_(cfg, dryRun, st);
+      else if (ranSlotName === 'INTERVIEW') slotRes = runAutoInterviewCuratorSlot_(cfg, dryRun, st);
+      if (slotRes && slotRes.message) summaryParts.push(ranSlotName + ': ' + slotRes.message);
+    } catch (eS) {
+      errors.push(ranSlotName + ' err: ' + String(eS && eS.message ? eS.message : eS).slice(0, 100));
+    }
+    if (!dryRun) {
+      saveAutoAgentState_({ slotCursor: (Number(st.slotCursor) || 0) + 1, lastSlot: ranSlotName });
+    }
   }
 
   if (!dryRun) {
     saveAutoAgentState_({
       lastRunAt: nowStr,
-      lastResult: toProcess.length ? ('PROCESSED_' + toProcess.length) : 'NO_NEW_NOTICES',
-      lastError: scraped.errors.join(' | '),
-      lastScanned: scraped.items.length,
-      lastNew: toProcess.length
+      lastResult: (noticeRes.newCount ? ('NOTICES_' + noticeRes.newCount) : 'OK') + '+' + ranSlotName,
+      lastError: errors.slice(0, 3).join(' | '),
+      lastScanned: noticeRes.scanned,
+      lastNew: noticeRes.newCount
     });
   }
 
   return {
     ok: true,
     dryRun: dryRun,
-    scanned: scraped.items.length,
-    newCount: toProcess.length,
-    publishedCount: publishedCount,
-    seededCount: 0,
-    errors: scraped.errors,
-    message: toProcess.length
-      ? ((dryRun ? '[Dry-Run] Found ' : 'Processed ') + toProcess.length + ' new WBSSC notice(s)' + (publishedCount ? (' · Auto-Published & Pushed ' + publishedCount + ' ✅') : ''))
-      : ('Scanned ' + scraped.items.length + ' official links — no brand-new notices yet ✅'),
-    items: processed
+    scanned: noticeRes.scanned,
+    newCount: noticeRes.newCount,
+    publishedCount: noticeRes.publishedCount,
+    seededCount: noticeRes.seededCount,
+    ranSlot: ranSlotName,
+    theory: theoryRes,
+    slotResult: slotRes,
+    errors: errors,
+    message: summaryParts.join(' || '),
+    items: noticeRes.items
   };
 }
 
-// Time-driven Google Apps Script Trigger entry point
 function autoWbsscNoticeAgentTrigger() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
@@ -17330,13 +18030,16 @@ function autoWbsscNoticeAgentTrigger() {
   }
 }
 
-// Optional 1-click setup helper runnable directly from Apps Script editor
 function enableAutonomousWbsscAgent() {
-  const cfg = Object.assign(readAutoAgentConfig_(), { enabled: true, autoPublish: true, autoPush: true, intervalMin: 30 });
+  const cfg = Object.assign(readAutoAgentConfig_(), {
+    enabled: true, autoPublish: true, autoPush: true, intervalMin: 30,
+    enableMultiBoard: true, enableMicroTheory: true, enableExamNews: true,
+    enableQPaperMcq: true, enableInterviewCurator: true
+  });
   PropertiesService.getScriptProperties().setProperty(AUTO_AGENT_CFG_PROP_, JSON.stringify(cfg));
   const trig = syncAutoAgentTrigger_(true, cfg.intervalMin);
   const firstRun = runAutonomousNoticeAgentCore_({ dryRun: false });
-  Logger.log('24/7 Autonomous Agent ENABLED (Auto-Publish + Push, every 30 min): ' + JSON.stringify({ trigger: trig, firstRun: firstRun.message }));
+  Logger.log('24/7 Smart Multi-Exam Super-Agent ENABLED: ' + JSON.stringify({ trigger: trig, firstRun: firstRun.message }));
   return { ok: true, config: cfg, trigger: trig, firstRun: firstRun };
 }
 
@@ -17344,12 +18047,14 @@ function adminGetAutoAgentStatus(passcode) {
   verifyAdminPasscode_(passcode);
   const cfg = readAutoAgentConfig_();
   const st = readAutoAgentState_();
+  const budget = readDailyAiBudget_();
   const trigActive = hasActiveAutoAgentTrigger_();
+
   const sh = getOrCreateAutoAgentLogSheet_();
   const totalTracked = Math.max(0, sh.getLastRow() - 1);
   const recent = [];
   if (totalTracked > 0) {
-    const startRow = Math.max(2, sh.getLastRow() - 14);
+    const startRow = Math.max(2, sh.getLastRow() - 11);
     const vals = sh.getRange(startRow, 1, sh.getLastRow() - startRow + 1, 13).getDisplayValues();
     for (let i = vals.length - 1; i >= 0; i--) {
       const r = vals[i];
@@ -17359,13 +18064,48 @@ function adminGetAutoAgentStatus(passcode) {
       });
     }
   }
+
+  const recentContent = [];
+  let contentTotal = 0;
+  try {
+    const shC = getOrCreateAutoContentLogSheet_();
+    contentTotal = Math.max(0, shC.getLastRow() - 1);
+    if (contentTotal > 0) {
+      const sC = Math.max(2, shC.getLastRow() - 11);
+      const vC = shC.getRange(sC, 1, shC.getLastRow() - sC + 1, 11).getDisplayValues();
+      for (let i = vC.length - 1; i >= 0; i--) {
+        const r = vC[i];
+        recentContent.push({
+          logId: r[0], module: r[1], examId: r[3], title: r[4], badge: r[5],
+          targetSheet: r[6], recordId: r[7], sourceUrl: r[8], status: r[9], createdAt: r[10]
+        });
+      }
+    }
+  } catch (eC) {}
+
+  let queueTotal = 0, queueDone = 0;
+  try {
+    const shQ = getOrSeedAutoSyllabusQueueSheet_();
+    queueTotal = Math.max(0, shQ.getLastRow() - 1);
+    if (queueTotal > 0) {
+      const qSt = shQ.getRange(2, 8, queueTotal, 1).getValues();
+      for (let i = 0; i < qSt.length; i++) {
+        if (String(qSt[i][0] || '').trim().toUpperCase() === 'DONE') queueDone++;
+      }
+    }
+  } catch (eQ) {}
+
   return {
     ok: true,
     config: cfg,
     triggerActive: trigActive,
     state: st,
+    budget: { used: budget.used, cap: cfg.maxDailyAiCalls, date: budget.date },
+    queueStats: { done: queueDone, total: queueTotal },
     totalTracked: totalTracked,
-    recent: recent
+    contentTotal: contentTotal,
+    recent: recent,
+    recentContent: recentContent
   };
 }
 
@@ -17380,7 +18120,13 @@ function adminConfigureAutoAgent(passcode, cfgIn) {
     autoPush: c.autoPush !== undefined ? Boolean(c.autoPush) : cur.autoPush,
     maxPerRun: c.maxPerRun !== undefined ? Math.max(1, Math.min(5, Number(c.maxPerRun) || 3)) : cur.maxPerRun,
     sourceUrls: Array.isArray(c.sourceUrls) && c.sourceUrls.length ? c.sourceUrls.map(function(x) { return String(x || '').trim(); }).filter(Boolean) : cur.sourceUrls,
-    keywords: c.keywords !== undefined ? String(c.keywords || '').trim() : cur.keywords
+    keywords: c.keywords !== undefined ? String(c.keywords || '').trim() : cur.keywords,
+    enableMultiBoard: c.enableMultiBoard !== undefined ? Boolean(c.enableMultiBoard) : cur.enableMultiBoard,
+    enableMicroTheory: c.enableMicroTheory !== undefined ? Boolean(c.enableMicroTheory) : cur.enableMicroTheory,
+    enableExamNews: c.enableExamNews !== undefined ? Boolean(c.enableExamNews) : cur.enableExamNews,
+    enableQPaperMcq: c.enableQPaperMcq !== undefined ? Boolean(c.enableQPaperMcq) : cur.enableQPaperMcq,
+    enableInterviewCurator: c.enableInterviewCurator !== undefined ? Boolean(c.enableInterviewCurator) : cur.enableInterviewCurator,
+    maxDailyAiCalls: c.maxDailyAiCalls !== undefined ? Math.max(10, Math.min(300, Number(c.maxDailyAiCalls) || 96)) : cur.maxDailyAiCalls
   };
   PropertiesService.getScriptProperties().setProperty(AUTO_AGENT_CFG_PROP_, JSON.stringify(next));
   const trig = syncAutoAgentTrigger_(next.enabled, next.intervalMin);
@@ -17390,14 +18136,19 @@ function adminConfigureAutoAgent(passcode, cfgIn) {
     trigger: trig,
     triggerActive: hasActiveAutoAgentTrigger_(),
     message: next.enabled
-      ? ('✅ 24/7 Autonomous Agent ACTIVE (every ' + next.intervalMin + ' min · ' + (next.autoPublish ? (next.autoPush ? 'Auto-Publish + Push' : 'Auto-Publish only') : 'Draft Review') + ')')
-      : '⏸️ 24/7 Autonomous Agent PAUSED (trigger removed)'
+      ? ('✅ 24/7 Smart Multi-Exam Super-Agent ACTIVE (every ' + next.intervalMin + ' min · Auto-Publish + Push 🚀)')
+      : '⏸️ 24/7 Autonomous Super-Agent PAUSED (trigger removed)'
   };
 }
 
 function adminRunAutoAgentNow(passcode, dryRun) {
   verifyAdminPasscode_(passcode);
   return runAutonomousNoticeAgentCore_({ dryRun: Boolean(dryRun) });
+}
+
+function adminRunAutoAgentSlot(passcode, slotName, dryRun) {
+  verifyAdminPasscode_(passcode);
+  return runAutonomousNoticeAgentCore_({ onlySlot: String(slotName || '').toUpperCase(), dryRun: Boolean(dryRun) });
 }
 
 function adminPublishAgentDraft(passcode, logId) {
