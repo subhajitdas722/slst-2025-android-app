@@ -1,7 +1,7 @@
 {
   "name": "wbssc-slst-2025-superapp",
-  "version": "2.28.0",
-  "description": "WBSSC SLST 2025 & 21-Exam Super-App (Build 13.45.0 · Happy New Year 2027 Edition) — Daily 90-Mark Full Mock Test (40 Ed + 20 Arith + 10 GA + 20 Desc), 315 Bilingual PYQs & Jan 1–5 50% OFF Pro + 100% FREE School SI!",
+  "version": "2.29.0",
+  "description": "WBSSC SLST 2025 & 21-Exam Super-App (Build 13.46.0 · Coaching-Centre Redesign) — PW/Testbook-Style Separated Batch UI, 9 Animated Smart-Board Courses with Synced 24kHz Real Human Voice, 3D Flip Flashcards, Daily 90M Full Mock & New Year 2027 50% OFF Pro + 100% FREE School SI!",
   "private": true,
   "dependencies": {
     "@capacitor/android": "6.1.2",
