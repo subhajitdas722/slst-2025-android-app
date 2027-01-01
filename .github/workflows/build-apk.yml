@@ -211,5 +211,3 @@ jobs:
             🚀 **Official Permanently Signed Android APK (`v${{ env.APP_VERSION }}`, build `vc${{ env.VERSION_CODE }}`)**
             - ✅ **In-Place Update:** If you already have Signed `v2.1+` installed, tap **Update** directly without uninstalling (keeps Document Vault, App PIN & Saved Offline Subjects intact).
             - 📡 Built with Offline-First Engine, 43-Subject 2016 Archive & Closed-App Push Notifications.
-
-            

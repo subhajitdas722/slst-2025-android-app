@@ -2,22 +2,21 @@
   "appId": "com.subhajit.wbsscslst2025",
   "appName": "SLST 2025 Portal",
   "webDir": "www",
+  "bundledWebRuntime": false,
   "server": {
-    "url": "https://subhajitdas722.github.io/slst-2025-android-app/",
-    "cleartext": false,
-    "allowNavigation": [
-      "subhajitdas722.github.io",
-      "script.google.com",
-      "script.googleusercontent.com",
-      "*.openstreetmap.org",
-      "unpkg.com",
-      "fonts.googleapis.com",
-      "fonts.gstatic.com"
-    ]
+    "androidScheme": "https"
   },
-  "android": {
-    "allowMixedContent": true,
-    "captureInput": true,
-    "webContentsDebuggingEnabled": false
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#0284C7"
+    }
   }
 }
