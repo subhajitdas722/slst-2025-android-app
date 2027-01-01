@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.46.0',
+      webVersion: '12.47.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -12363,9 +12363,9 @@ function readOtherExamsSeedDb_() {
 function invalidateOtherExamsCache_() {
   try {
     const sc = CacheService.getScriptCache();
-    const keys = ['OEX_CATALOG_V7'];
+    const keys = ['OEX_CATALOG_V8'];
     const db = readOtherExamsSeedDb_();
-    (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V6_' + e.id); });
+    (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V7_' + e.id); });
     sc.removeAll(keys);
   } catch (e) {}
 }
@@ -12441,7 +12441,7 @@ function getOrSeedOexMcqSheet_(ss, forceOverwrite) {
 function getOtherExamsMasterCatalog() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('OEX_CATALOG_V7');
+    const hit = sc.get('OEX_CATALOG_V8');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const exams = [];
@@ -12516,7 +12516,7 @@ function getOtherExamsMasterCatalog() {
   const out = { ok: true, source: source, exams: exams, theoryTotal: theoryTotal, mcqTotal: mcqTotal };
   try {
     const s = JSON.stringify(out);
-    if (s.length < 85000) sc.put('OEX_CATALOG_V7', s, 600);
+    if (s.length < 85000) sc.put('OEX_CATALOG_V8', s, 600);
   } catch (e) {}
   return out;
 }
@@ -12525,7 +12525,7 @@ function getOtherExamDeepPack(examIdRaw) {
   const examId = String(examIdRaw || '').trim();
   if (!examId) return { ok: false, error: 'Missing examId' };
   const sc = CacheService.getScriptCache();
-  const cKey = 'OEX_PACK_V6_' + examId;
+  const cKey = 'OEX_PACK_V7_' + examId;
   try {
     const hit = sc.get(cKey);
     if (hit) return JSON.parse(hit);
@@ -12661,7 +12661,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.46.0';
+const LATEST_APP_BUILD_ = '13.47.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {

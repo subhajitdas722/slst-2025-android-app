@@ -2716,7 +2716,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 .hl-close{flex-shrink:0;width:28px;height:28px;min-height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(2,6,23,0.25);color:#fff;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
 
-/* === v12.46.0 BOLD & HIGHLIGHTED v2.0 APK UPDATE BANNER === */
+/* === v12.47.0 BOLD & HIGHLIGHTED v2.0 APK UPDATE BANNER === */
 #apkV2UpdateBanner{
   display:block!important;position:relative;z-index:1140;width:100%;
   background:linear-gradient(95deg,#991b1b 0%,#dc2626 48%,#ea580c 100%)!important;
@@ -2817,7 +2817,7 @@ body.ny2027-theme .hero, body.ny2027-theme .hm-bar {
 }
 
 
-/* ==================== v12.46.0 COACHING-CENTRE REDESIGN & ANIMATED SMART-BOARD CSS ==================== */
+/* ==================== v12.47.0 COACHING-CENTRE REDESIGN & ANIMATED SMART-BOARD CSS ==================== */
 @keyframes caFadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes caPopIn { 0% { opacity: 0; transform: scale(0.88); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes caPulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.55); } 50% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } }
@@ -2946,6 +2946,63 @@ body.ny2027-theme .hero, body.ny2027-theme .hm-bar {
 .svg-grow { transform-origin: left center; animation: caBarGrow 0.9s cubic-bezier(.22,1,.36,1) forwards; }
 .svg-pop { animation: caPopIn 0.6s ease both; }
 
+
+/* ==================== v12.47.0 MASTER SCREEN DECLUTTER & TEST SERIES POLISH ==================== */
+body.gw-mode .hero-subbar,
+body.schoolsi-focus .hero-subbar,
+body.schoolsi-focus #apkV2UpdateBanner,
+body.gw-mode #apkV2UpdateBanner { display: none !important; }
+body.schoolsi-focus .hero { padding: 7px 14px !important; }
+body.schoolsi-focus .brand-sub { display: none !important; }
+body.gw-mode #wbExecDashWeb { margin-bottom: 10px; }
+
+.gw-clean-spot {
+  padding: 16px 18px; border-radius: 18px; margin-bottom: 14px;
+  background: linear-gradient(135deg, rgba(6,78,59,0.42), rgba(15,23,42,0.94), rgba(30,27,75,0.48));
+  border: 1.5px solid rgba(52,211,153,0.58);
+  box-shadow: 0 12px 32px rgba(2,6,23,0.42);
+}
+.gw-clean-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 11px;
+}
+.gw-clean-card {
+  display: flex; align-items: center; gap: 12px; padding: 14px 15px; border-radius: 15px;
+  background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.22);
+  cursor: pointer; text-align: left; color: #f8fafc;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.gw-clean-card:hover { transform: translateY(-2px); border-color: #38bdf8; background: rgba(30,41,59,0.88); }
+.gw-clean-ico {
+  width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center; font-size: 21px;
+}
+.gw-clean-arrow { margin-left: auto; font-size: 16px; color: #64748b; font-weight: 900; }
+
+.ts-subnav {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+  padding: 5px; border-radius: 13px; background: rgba(2,6,23,0.72);
+  border: 1px solid rgba(148,163,184,0.2); margin-bottom: 12px;
+}
+.ts-sub-btn {
+  padding: 8px 6px; border-radius: 9px; border: 1px solid transparent;
+  background: transparent; color: #94a3b8; font-size: 11.4px; font-weight: 800;
+  cursor: pointer; text-align: center; transition: all 0.18s;
+}
+.ts-sub-btn.active {
+  background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(2,132,199,0.24));
+  border-color: rgba(56,189,248,0.6); color: #f8fafc;
+}
+.ts-phase-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.ts-test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 9px; }
+.ts-test-card {
+  padding: 13px; border-radius: 14px; background: rgba(15,23,42,0.85);
+  border: 1px solid rgba(148,163,184,0.22); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+}
+.ts-test-card.is-live { border-color: #34d399; background: linear-gradient(145deg, rgba(6,78,59,0.32), rgba(15,23,42,0.92)); }
+.ts-bar-track { height: 8px; border-radius: 99px; background: rgba(30,41,59,0.95); overflow: hidden; margin-top: 5px; }
+.ts-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+@media (max-width: 560px) { .ts-sub-btn { font-size: 10.2px; padding: 7px 3px; } }
+
 </style>
 </head>
 <body class="smart-clean-mode gw-mode">
@@ -2996,17 +3053,19 @@ body.ny2027-theme .hero, body.ny2027-theme .hm-bar {
 </div>
 </div>
 <div class="hero-actions">
-<button class="btn btn-em btn-sm" style="font-weight:900" onclick="WB_GATEWAY.selectBoard('schoolsi','vt_home')" title="WBPSC School SI Advt. 09/2026 — 296 Posts · 30-Day Virtual Teacher">🎓 School SI 09/2026</button>
-<button class="btn btn-primary btn-sm" id="wbSwitchBoardBtn" onclick="WB_GATEWAY.showGateway()" title="Switch Exam Board (School SI · WBSSC · WBPSC · Police · TET/SET · Central)">⇄ Switch Exam</button>
-<button class="cmdk-btn" id="cmdkTriggerBtn" onclick="openCommandPalette()" title="Quick Jump to Any Subject, Candidate or Tool (Ctrl+K)">
-<span>🔍</span><span class="cmdk-desk-lbl">Quick Jump</span><span class="cmdk-kbd">Ctrl K</span>
+<button class="btn btn-primary btn-sm" id="wbSwitchBoardBtn" onclick="WB_GATEWAY.showGateway()" title="Switch Exam Board">⇄ Exams</button>
+<button class="cmdk-btn" id="cmdkTriggerBtn" onclick="openCommandPalette()" title="Quick Search (Ctrl+K)">
+<span>🔍</span><span class="cmdk-desk-lbl">Search</span><span class="cmdk-kbd">Ctrl K</span>
 </button>
-<button class="btn btn-sm desk-hdr-item" id="langBtn" onclick="toggleLang()">বাংলা</button>
-<button class="btn btn-sm btn-pro-pill desk-hdr-item" id="proPassHdrBtn" onclick="openAiPassModal()" title="Counselling Pro Pass (Direct UPI QR)">🔑 <span id="proPassHdrLbl">Pro Pass</span></button>
-<button class="btn btn-sm desk-hdr-item js-pro-acct-btn" id="proAcctHdrBtn" onclick="WB_PRO_OS.openAccountModal('account')" title="Pro Member Login, Cloud Sync &amp; Activity Tracker">👤 <span class="js-pro-acct-lbl">Pro Login</span></button>
 <div class="hdr-tools-wrap desk-hdr-item">
-<button class="btn btn-sm" id="hdrToolsBtn" onclick="toggleHeaderToolsMenu(event)" title="More Portal Tools">⚙️ Tools ▾</button>
+<button class="btn btn-sm" id="hdrToolsBtn" onclick="toggleHeaderToolsMenu(event)" title="All Menu Options &amp; Tools">☰ More ▾</button>
 <div class="hdr-tools-pop" id="hdrToolsMenu">
+<button class="btn btn-sm" style="color:var(--emerald);font-weight:900" onclick="closeHeaderToolsMenu();WB_GATEWAY.selectBoard('schoolsi','vt_mock')">🎓 School SI 09/2026 (46-Test Series)</button>
+<button class="btn btn-sm" id="langBtn" onclick="closeHeaderToolsMenu();toggleLang()">🌐 Switch Language (বাংলা / EN)</button>
+<button class="btn btn-sm" id="proPassHdrBtn" style="color:var(--amber);font-weight:800" onclick="closeHeaderToolsMenu();openAiPassModal()">🔑 <span id="proPassHdrLbl">Pro Pass (50% OFF NY27)</span></button>
+<button class="btn btn-sm js-pro-acct-btn" id="proAcctHdrBtn" onclick="closeHeaderToolsMenu();WB_PRO_OS.openAccountModal('account')">👤 <span class="js-pro-acct-lbl">Pro Login &amp; Sync</span></button>
+<a class="btn btn-sm" style="text-decoration:none;color:#38bdf8;font-weight:800" href="https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk" target="_blank" rel="noopener noreferrer">📲 Download Android App v2.1</a>
+<div class="hdr-tools-sep"></div>
 <button class="btn btn-sm" style="color:var(--accent);font-weight:800" onclick="closeHeaderToolsMenu();UX_SUITE.open('jump')">⚡ Smart Toolkit &amp; 4-Exam Radar</button>
 <button class="btn btn-sm" style="color:#c084fc;font-weight:800" onclick="closeHeaderToolsMenu();openSmartDecisionLab('salary')">🎯 Smart Career &amp; Merit Simulator</button>
 <button class="btn btn-sm" style="color:var(--amber);font-weight:800" onclick="closeHeaderToolsMenu();openUpcomingExamsModal()">🚀 Upcoming WB &amp; Teaching Exams</button>
@@ -3066,7 +3125,7 @@ body.ny2027-theme .hero, body.ny2027-theme .hm-bar {
 <span class="status-text">You can switch boards anytime from the top <strong>⇄ Switch Exam Board</strong> button.</span>
 </div>
 </div>
-<div id="wbExecDashWeb"></div>
+<details style="margin:8px 0 12px"><summary style="cursor:pointer;font-size:12px;font-weight:800;color:#94a3b8;padding:8px 12px;border-radius:12px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2)">📊 My Study Stats &amp; Activity Dashboard ▾</summary><div id="wbExecDashWeb" style="margin-top:8px"></div></details>
 <div id="wbGatewayCardsWeb"></div>
 </section>
 <section class="smart-brief-bar" id="smartBriefingBar" aria-label="Smart Command Briefing">
@@ -3210,7 +3269,7 @@ body.ny2027-theme .hero, body.ny2027-theme .hm-bar {
 <div>
 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
 <span class="bn-fb-badge">✨ নতুন আপডেট · ডিসেম্বর ২০২৬</span>
-<span class="status-text" style="font-size:11.2px;font-weight:700">v12.46.0 · 👑 অল-ডব্লিউবি মাল্টি-বোর্ড এক্সাম গেটওয়ে (পৃথক WBSSC · WBPSC · পুলিশ · টেট/SET · সেন্ট্রাল)</span>
+<span class="status-text" style="font-size:11.2px;font-weight:700">v12.47.0 · 👑 অল-ডব্লিউবি মাল্টি-বোর্ড এক্সাম গেটওয়ে (পৃথক WBSSC · WBPSC · পুলিশ · টেট/SET · সেন্ট্রাল)</span>
 </div>
 <div class="bn-fb-title">পোর্টালে নতুন কী কী ফিচার যুক্ত হলো? (বাংলা গাইড)</div>
 </div>
