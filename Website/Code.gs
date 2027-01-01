@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.41.0',
+      webVersion: '12.46.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -8331,6 +8331,7 @@ function handleApkJsonRpc_(body) {
     'getIxXXiXiiOverlap': getIxXXiXiiOverlap,
     'getInterviewAudioStream': getInterviewAudioStream,
     'getCardBengaliVoice': getCardBengaliVoice,
+    'getVirtualTeacherAudio': getVirtualTeacherAudio,
     'adminUploadHumanVoiceNote': adminUploadHumanVoiceNote,
     'adminGenerateNewRuleVoice': adminGenerateNewRuleVoice,
     'getIxXDropoutRelief': getIxXDropoutRelief,
@@ -10282,6 +10283,129 @@ function getCardBengaliVoice(rawText, voiceOpt) {
   return { ok: true, cached: false, voiceName: useV, model: synth.model, mimeType: outMime, audioBase64: b64 };
 }
 
+
+// ==================== v12.42.0 REAL 24kHz HUMAN VIRTUAL TEACHER AUDIO ENGINE (BN + EN) ====================
+function synthesizeGeminiTtsLangChunkRaw_(apiKey, voiceName, rawText, langCodeOpt, styleOpt) {
+  let lastErr = 'Studio Voice unavailable';
+  const cleanText = String(rawText || '').trim();
+  const isEn = /^en/i.test(String(langCodeOpt || ''));
+  const langCode = isEn ? 'en-IN' : 'bn-IN';
+  const styleDesc = String(styleOpt || (isEn
+    ? 'warm, clear, articulate Indian English professor teaching a competitive exam class naturally'
+    : 'warm, expressive, natural West Bengal Bengali teacher explaining an exam topic clearly')).trim();
+
+  for (let i = 0; i < GEMINI_TTS_MODELS.length; i++) {
+    const model = GEMINI_TTS_MODELS[i];
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
+    const is38 = /gemini-3\.8/i.test(model);
+    const readPrefix = isEn ? 'Read aloud naturally like a warm Indian educator:\n\n' : 'Read aloud naturally in warm West Bengal Bengali:\n\n';
+
+    const attempts = is38
+      ? [
+          {
+            contents: [{ role: 'user', parts: [{ text: cleanText, speechMetadata: { style: styleDesc } }] }],
+            generationConfig: {
+              temperature: 1.0,
+              responseModalities: ['AUDIO'],
+              speechConfig: { languageCode: langCode, voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName } } }
+            }
+          },
+          {
+            contents: [{ role: 'user', parts: [{ text: cleanText }] }],
+            generationConfig: {
+              temperature: 1.0,
+              responseModalities: ['AUDIO'],
+              speechConfig: { languageCode: langCode, voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName } } }
+            }
+          }
+        ]
+      : [
+          {
+            contents: [{ role: 'user', parts: [{ text: readPrefix + cleanText }] }],
+            generationConfig: {
+              temperature: 1.0,
+              responseModalities: ['AUDIO'],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName } } }
+            }
+          }
+        ];
+
+    for (let aIdx = 0; aIdx < attempts.length; aIdx++) {
+      try {
+        const resp = UrlFetchApp.fetch(url, {
+          method: 'post', contentType: 'application/json',
+          headers: { 'x-goog-api-key': apiKey },
+          payload: JSON.stringify(attempts[aIdx]), muteHttpExceptions: true
+        });
+        const rCode = resp.getResponseCode();
+        const rText = resp.getContentText() || '';
+        if (rCode >= 200 && rCode < 300) {
+          const j = JSON.parse(rText);
+          const parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+          if (Array.isArray(parts)) {
+            for (let p = 0; p < parts.length; p++) {
+              const inl = parts[p] && parts[p].inlineData;
+              if (inl && inl.data) {
+                const mime = String(inl.mimeType || 'audio/L16;rate=24000');
+                const mRate = mime.match(/rate=(\d+)/i);
+                return { ok: true, model: model, data: inl.data, mimeType: mime, sampleRate: mRate ? parseInt(mRate[1], 10) : 24000 };
+              }
+            }
+          }
+          lastErr = model + ': empty audio payload';
+        } else {
+          lastErr = model + ': HTTP ' + rCode;
+        }
+      } catch (e) {
+        lastErr = model + ': ' + String(e && e.message ? e.message : e).slice(0, 100);
+      }
+    }
+  }
+  return { ok: false, error: lastErr };
+}
+
+function getVirtualTeacherAudio(rawText, langOpt, voiceOpt) {
+  const cleanText = String(rawText || '').replace(/[•*#►◆★☆🎯📌⚠️💡🚨✅❌]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 480);
+  if (!cleanText) return { ok: false, reason: 'Empty lecture text' };
+
+  const cfg = getAiConfigInternal_();
+  if (!cfg.hasKey) {
+    return { ok: false, reason: 'Gemini API key not configured — using offline voice fallback.' };
+  }
+  const isEn = /^en/i.test(String(langOpt || ''));
+  const langCode = isEn ? 'en-IN' : 'bn-IN';
+  const reqV = String(voiceOpt || 'Aoede').trim();
+  const useV = ALLOWED_TTS_VOICES.indexOf(reqV) >= 0 ? reqV : 'Aoede';
+
+  const cache = CacheService.getScriptCache();
+  const hBytes = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, 'VT_TTS_V1|' + langCode + '|' + useV + '|' + cleanText);
+  const hKey = 'VTT1_' + hBytes.map(function(b) { return ('0' + (b & 0xFF).toString(16)).slice(-2); }).join('');
+  try {
+    const hit = cache.get(hKey);
+    if (hit) {
+      const parsed = JSON.parse(hit);
+      if (parsed && parsed.audioBase64) {
+        return { ok: true, cached: true, langCode: langCode, voiceName: useV, model: parsed.model || 'gemini-3.8-flash-tts', mimeType: parsed.mimeType || 'audio/wav', audioBase64: parsed.audioBase64 };
+      }
+    }
+  } catch (ce) {}
+
+  const synth = synthesizeGeminiTtsLangChunkRaw_(cfg.apiKey, useV, cleanText, langCode, '');
+  if (!synth.ok) {
+    return { ok: false, reason: 'Studio Voice busy: ' + synth.error };
+  }
+  const rawBytes = Utilities.base64Decode(synth.data);
+  const wavBytes = isAlreadyAudioContainer_(rawBytes, synth.mimeType) ? rawBytes : buildWavBytesFromPcm_(rawBytes, synth.sampleRate || 24000);
+  const outMime = isAlreadyRiffWav_(wavBytes) ? 'audio/wav' : (synth.mimeType || 'audio/wav');
+  const b64 = Utilities.base64Encode(wavBytes);
+  try {
+    if (b64.length < 95000) {
+      cache.put(hKey, JSON.stringify({ model: synth.model, mimeType: outMime, audioBase64: b64 }), 21600);
+    }
+  } catch (pe) {}
+  return { ok: true, cached: false, langCode: langCode, voiceName: useV, model: synth.model, mimeType: outMime, audioBase64: b64 };
+}
+
 function getInterviewAudioStream(chapterIdOpt, voiceOpt) {
   const cfg = getInterviewAudioConfig_();
   const reqCh = String(chapterIdOpt || '').trim();
@@ -11489,7 +11613,7 @@ function getOrCreateAppBroadcastsSheet_() {
 function readAppBroadcasts_() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('APP_BCAST_V14');
+    const hit = sc.get('APP_BCAST_V15');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const list = [];
@@ -11515,7 +11639,7 @@ function readAppBroadcasts_() {
   } catch (e) {}
   try {
     const s = JSON.stringify(list);
-    if (s.length < 60000) sc.put('APP_BCAST_V14', s, 120);
+    if (s.length < 60000) sc.put('APP_BCAST_V15', s, 120);
   } catch (e) {}
   try {
     if (!list.some(function(x) { return x.id === 'BC-1712-SCORDER'; })) {
@@ -11688,6 +11812,16 @@ function readAppBroadcasts_() {
     }
     }
     }
+    if (!list.some(function(x) { return x.id === 'BC-0101-NY2027'; })) {
+      list.unshift({
+        id: 'BC-0101-NY2027',
+        title: '🎆 HAPPY NEW YEAR 2027 GIFT (1–5 Jan): ALL Pro Features 50% OFF + School SI Subscription 100% FREE!',
+        body: '🎉 শুভ নববর্ষ ২০২৭! ১ থেকে ৫ জানুয়ারি ২০২৭ পর্যন্ত আমাদের পোর্টাল ও অ্যাপের সমস্ত প্রিমিয়াম ফিচারে ৫০% ছাড় (50% FREE — ₹25→₹13, ₹49→₹25, ₹99→₹50) এবং WBPSC স্কুল SI (বিজ্ঞপ্তি ০৯/২০২৬)-এর সম্পূর্ণ সাবস্ক্রিপশন (প্রতিদিন ১টি করে ৯০ নম্বরের ফুল মক টেস্ট, ৩০ দিনের ভার্চুয়াল টিচার, ২৪kHz হিউম্যান ভয়েস ও ৩১৫টি PYQ) সম্পূর্ণ বিনামূল্যে (₹0)!',
+        cat: 'GENERAL',
+        priority: 'URGENT',
+        at: '01 Jan, 12:00 AM'
+      });
+    }
     if (!list.some(function(x) { return x.id === 'BC-3112-SCHOOLSI09'; })) {
       list.unshift({
         id: 'BC-3112-SCHOOLSI09',
@@ -11856,7 +11990,7 @@ function adminSavePushConfig(passcode, cfgIn) {
   if (osId) props.setProperty('PUSH_ONESIGNAL_APP_ID', osId); else props.deleteProperty('PUSH_ONESIGNAL_APP_ID');
   if (osKey) props.setProperty('PUSH_ONESIGNAL_API_KEY', osKey); else if (c.clearOneSignalKey) props.deleteProperty('PUSH_ONESIGNAL_API_KEY');
   if (wh) props.setProperty('PUSH_WEBHOOK_URL', wh); else props.deleteProperty('PUSH_WEBHOOK_URL');
-  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V15'); } catch (e) {}
 
   return {
     ok: true,
@@ -11939,7 +12073,7 @@ function adminPublishBroadcast(passcode, req) {
   const ts = Utilities.formatDate(new Date(), tz, 'dd MMM, hh:mm a');
   const id = 'BC-' + Utilities.formatDate(new Date(), tz, 'MMddHHmmss');
   sh.appendRow([id, title, body, cat, priority, ts, 'YES']);
-  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V15'); } catch (e) {}
   const pushRes = relayPushNotification_(title, body, cat, priority, { oneSignalOnly: Boolean(r.oneSignalOnly) });
   const pTag = (pushRes && pushRes.sent && pushRes.sent.length) ? (' + Push sent via ' + pushRes.sent.join(', ')) : '';
   const eTag = (pushRes && pushRes.errors && pushRes.errors.length) ? (' ⚠️ ' + pushRes.errors.join('; ')) : '';
@@ -11985,7 +12119,7 @@ function adminDeleteBroadcast(passcode, idRaw) {
       }
     }
   }
-  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V15'); } catch (e) {}
   return { ok: true, broadcasts: readAppBroadcasts_(), message: 'Broadcast removed.' };
 }
 
@@ -12229,9 +12363,9 @@ function readOtherExamsSeedDb_() {
 function invalidateOtherExamsCache_() {
   try {
     const sc = CacheService.getScriptCache();
-    const keys = ['OEX_CATALOG_V3'];
+    const keys = ['OEX_CATALOG_V7'];
     const db = readOtherExamsSeedDb_();
-    (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V2_' + e.id); });
+    (db.exams || []).forEach(function(e) { keys.push('OEX_PACK_V6_' + e.id); });
     sc.removeAll(keys);
   } catch (e) {}
 }
@@ -12307,7 +12441,7 @@ function getOrSeedOexMcqSheet_(ss, forceOverwrite) {
 function getOtherExamsMasterCatalog() {
   const sc = CacheService.getScriptCache();
   try {
-    const hit = sc.get('OEX_CATALOG_V3');
+    const hit = sc.get('OEX_CATALOG_V7');
     if (hit) return JSON.parse(hit);
   } catch (e) {}
   const exams = [];
@@ -12382,7 +12516,7 @@ function getOtherExamsMasterCatalog() {
   const out = { ok: true, source: source, exams: exams, theoryTotal: theoryTotal, mcqTotal: mcqTotal };
   try {
     const s = JSON.stringify(out);
-    if (s.length < 85000) sc.put('OEX_CATALOG_V3', s, 600);
+    if (s.length < 85000) sc.put('OEX_CATALOG_V7', s, 600);
   } catch (e) {}
   return out;
 }
@@ -12391,7 +12525,7 @@ function getOtherExamDeepPack(examIdRaw) {
   const examId = String(examIdRaw || '').trim();
   if (!examId) return { ok: false, error: 'Missing examId' };
   const sc = CacheService.getScriptCache();
-  const cKey = 'OEX_PACK_V2_' + examId;
+  const cKey = 'OEX_PACK_V6_' + examId;
   try {
     const hit = sc.get(cKey);
     if (hit) return JSON.parse(hit);
@@ -12527,7 +12661,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.41.0';
+const LATEST_APP_BUILD_ = '13.46.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
@@ -17470,7 +17604,7 @@ function publishBroadcastInternal_(title, body, cat, priority, doPush) {
   const cleanCat = String(cat || 'GENERAL').trim().toUpperCase();
   const cleanPrio = String(priority || 'NORMAL').trim().toUpperCase() === 'URGENT' ? 'URGENT' : 'NORMAL';
   sh.appendRow([id, cleanTitle, cleanBody, cleanCat, cleanPrio, ts, 'YES']);
-  try { CacheService.getScriptCache().remove('APP_BCAST_V14'); } catch (e) {}
+  try { CacheService.getScriptCache().remove('APP_BCAST_V15'); } catch (e) {}
   let pushInfo = 'Push disabled';
   if (doPush) {
     try {

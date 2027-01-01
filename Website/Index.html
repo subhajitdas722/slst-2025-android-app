@@ -2716,7 +2716,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 .hl-close{flex-shrink:0;width:28px;height:28px;min-height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.28);background:rgba(2,6,23,0.25);color:#fff;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
 
-/* === v12.41.0 BOLD & HIGHLIGHTED v2.0 APK UPDATE BANNER === */
+/* === v12.46.0 BOLD & HIGHLIGHTED v2.0 APK UPDATE BANNER === */
 #apkV2UpdateBanner{
   display:block!important;position:relative;z-index:1140;width:100%;
   background:linear-gradient(95deg,#991b1b 0%,#dc2626 48%,#ea580c 100%)!important;
@@ -2776,6 +2776,176 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
   .v2b-dl-btn{flex:1;justify-content:center;font-size:12.4px!important;padding:8px 12px!important}
 }
 
+
+/* ==================== HAPPY NEW YEAR 2027 GOLD & STARLIGHT THEME (1–5 JAN 2027) ==================== */
+body.ny2027-theme { --ny-gold: #fbbf24; --ny-champ: #fef3c7; }
+body.ny2027-theme .hero, body.ny2027-theme .hm-bar {
+  border-bottom: 1.5px solid rgba(251,191,36,0.45) !important;
+  box-shadow: 0 4px 24px rgba(251,191,36,0.12);
+}
+#ny2027PromoBanner {
+  position: relative; z-index: 9990; margin: 8px 10px 6px; padding: 11px 14px; border-radius: 15px;
+  background: linear-gradient(125deg, #1e1b4b 0%, #312e81 28%, #064e3b 68%, #78350f 100%);
+  border: 1.6px solid rgba(251,191,36,0.78);
+  box-shadow: 0 10px 30px rgba(251,191,36,0.22), inset 0 1px 0 rgba(254,243,199,0.28);
+  color: #f8fafc; overflow: hidden;
+}
+#ny2027PromoBanner::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.72;
+  background-image:
+    radial-gradient(2px 2px at 12% 28%, rgba(254,240,138,0.85), transparent),
+    radial-gradient(2px 2px at 34% 72%, rgba(56,189,248,0.8), transparent),
+    radial-gradient(2.5px 2.5px at 58% 22%, rgba(251,191,36,0.9), transparent),
+    radial-gradient(2px 2px at 78% 68%, rgba(52,211,153,0.85), transparent),
+    radial-gradient(2px 2px at 91% 30%, rgba(254,240,138,0.9), transparent);
+}
+.ny27-inner { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ny27-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24, #fde047);
+  color: #0f172a; font-size: 10.5px; font-weight: 900; letter-spacing: .3px;
+  box-shadow: 0 0 14px rgba(251,191,36,0.55);
+}
+.ny27-title { font-size: 14px; font-weight: 900; color: #fef08a; margin-top: 4px; line-height: 1.3; }
+.ny27-sub { font-size: 11.6px; color: #e2e8f0; margin-top: 3px; line-height: 1.45; }
+.ny27-pill-50 { display: inline-block; padding: 1px 7px; border-radius: 6px; background: rgba(245,158,11,0.28); border: 1px solid #fbbf24; color: #fde047; font-weight: 900; }
+.ny27-pill-free { display: inline-block; padding: 1px 7px; border-radius: 6px; background: rgba(16,185,129,0.3); border: 1px solid #34d399; color: #6ee7b7; font-weight: 900; }
+.ny27-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ny27-clock {
+  padding: 4px 10px; border-radius: 9px; background: rgba(15,23,42,0.78);
+  border: 1px solid rgba(251,191,36,0.55); font-family: monospace; font-size: 11.4px; font-weight: 900; color: #fde047;
+}
+
+
+/* ==================== v12.46.0 COACHING-CENTRE REDESIGN & ANIMATED SMART-BOARD CSS ==================== */
+@keyframes caFadeSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes caPopIn { 0% { opacity: 0; transform: scale(0.88); } 70% { transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes caPulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.55); } 50% { box-shadow: 0 0 0 10px rgba(52,211,153,0); } }
+@keyframes caFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+@keyframes caBarGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes caDrawLine { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@keyframes caSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes caWave { 0%, 100% { height: 5px; } 50% { height: 18px; } }
+@keyframes caDashFlow { to { stroke-dashoffset: -36; } }
+
+.ca-shell { max-width: 1060px; margin: 0 auto; font-family: inherit; }
+.ca-topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 15px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(15,23,42,0.96), rgba(30,41,59,0.92));
+  border: 1px solid rgba(148,163,184,0.22); margin-bottom: 10px;
+}
+.ca-nav {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+  padding: 6px; border-radius: 15px; background: rgba(15,23,42,0.88);
+  border: 1px solid rgba(148,163,184,0.22); margin-bottom: 14px;
+  position: sticky; top: 6px; z-index: 40; backdrop-filter: blur(12px);
+}
+.ca-nav-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 8px 4px; border-radius: 11px; border: 1px solid transparent;
+  background: transparent; color: #94a3b8; font-size: 10.8px; font-weight: 800;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.ca-nav-btn .ca-ni { font-size: 17px; line-height: 1; }
+.ca-nav-btn:hover { background: rgba(56,189,248,0.10); color: #e2e8f0; }
+.ca-nav-btn.active {
+  background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(14,165,233,0.22));
+  border-color: rgba(52,211,153,0.65); color: #f8fafc;
+  box-shadow: 0 4px 14px rgba(16,185,129,0.2);
+}
+@media (max-width: 560px) {
+  .ca-nav-btn { font-size: 9.6px; padding: 7px 2px; }
+  .ca-nav-btn .ca-ni { font-size: 15px; }
+}
+
+.ca-card {
+  padding: 15px; border-radius: 16px;
+  background: rgba(15,23,42,0.82); border: 1px solid rgba(148,163,184,0.2);
+  margin-bottom: 12px; animation: caFadeSlideUp 0.35s ease both;
+}
+.ca-subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.ca-subj-card {
+  position: relative; padding: 14px; border-radius: 15px; cursor: pointer;
+  background: linear-gradient(145deg, rgba(15,23,42,0.92), rgba(30,41,59,0.78));
+  border: 1.2px solid rgba(148,163,184,0.24); transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left; color: #f8fafc; overflow: hidden;
+}
+.ca-subj-card:hover { transform: translateY(-3px); border-color: #38bdf8; box-shadow: 0 10px 26px rgba(2,132,199,0.22); }
+.ca-subj-ico {
+  width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 21px; margin-bottom: 9px;
+}
+
+/* Animated Smart-Board Stage (PW / Unacademy Cinema Class Feel) */
+.ca-stage {
+  border-radius: 18px; overflow: hidden;
+  background: radial-gradient(circle at 18% 12%, rgba(14,165,233,0.16), transparent 45%),
+              radial-gradient(circle at 85% 88%, rgba(16,185,129,0.16), transparent 45%),
+              linear-gradient(160deg, #070d19 0%, #0f172a 55%, #0c192c 100%);
+  border: 1.6px solid rgba(56,189,248,0.48);
+  box-shadow: 0 18px 46px rgba(2,6,23,0.58);
+  margin-bottom: 12px;
+}
+.ca-stage-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 11px 14px; background: rgba(2,6,23,0.72); border-bottom: 1px solid rgba(148,163,184,0.18);
+}
+.ca-stage-body { padding: 16px 15px; min-height: 310px; animation: caFadeSlideUp 0.38s ease both; }
+.ca-stage-foot {
+  padding: 11px 14px; background: rgba(2,6,23,0.82); border-top: 1px solid rgba(148,163,184,0.18);
+}
+.ca-teacher-row {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px;
+  background: rgba(16,185,129,0.12); border: 1px solid rgba(52,211,153,0.38); margin-bottom: 12px;
+}
+.ca-avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex: 0 0 auto;
+  background: linear-gradient(135deg, #059669, #0284c7); display: flex; align-items: center; justify-content: center;
+  font-size: 20px; border: 2px solid #6ee7b7;
+}
+.ca-avatar.speaking { animation: caPulseGlow 1.3s infinite; }
+.ca-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; margin-left: 6px; }
+.ca-eq i { display: block; width: 3px; height: 5px; border-radius: 3px; background: #34d399; }
+.ca-eq.on i:nth-child(1) { animation: caWave 0.65s infinite 0.0s; }
+.ca-eq.on i:nth-child(2) { animation: caWave 0.65s infinite 0.15s; }
+.ca-eq.on i:nth-child(3) { animation: caWave 0.65s infinite 0.30s; }
+.ca-eq.on i:nth-child(4) { animation: caWave 0.65s infinite 0.45s; }
+
+.ca-vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9px; }
+.ca-vis-tile {
+  padding: 12px; border-radius: 13px; background: rgba(30,41,59,0.68);
+  border: 1px solid rgba(148,163,184,0.22); animation: caPopIn 0.45s ease both;
+}
+.ca-vis-tile:nth-child(2) { animation-delay: 0.08s; }
+.ca-vis-tile:nth-child(3) { animation-delay: 0.16s; }
+.ca-vis-tile:nth-child(4) { animation-delay: 0.24s; }
+
+.ca-flip-card {
+  padding: 14px; border-radius: 13px; cursor: pointer; min-height: 112px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(135deg, rgba(49,46,129,0.45), rgba(15,23,42,0.88));
+  border: 1.4px solid rgba(129,140,248,0.52); transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.ca-flip-card.flipped {
+  background: linear-gradient(135deg, rgba(6,78,59,0.52), rgba(15,23,42,0.9));
+  border-color: #34d399;
+}
+.ca-flip-card:hover { transform: translateY(-2px); }
+
+.ca-step-dot {
+  flex: 1; height: 6px; border-radius: 99px; background: rgba(148,163,184,0.25); cursor: pointer; transition: background 0.25s;
+}
+.ca-step-dot.done { background: #10b981; }
+.ca-step-dot.cur { background: linear-gradient(90deg, #38bdf8, #fbbf24); }
+
+/* SVG Internal Animations */
+.svg-draw { stroke-dasharray: 600; stroke-dashoffset: 600; animation: caDrawLine 1.4s ease forwards; }
+.svg-flow { stroke-dasharray: 8 6; animation: caDashFlow 1.2s linear infinite; }
+.svg-float { animation: caFloat 2.8s ease-in-out infinite; }
+.svg-grow { transform-origin: left center; animation: caBarGrow 0.9s cubic-bezier(.22,1,.36,1) forwards; }
+.svg-pop { animation: caPopIn 0.6s ease both; }
+
 </style>
 </head>
 <body class="smart-clean-mode gw-mode">
@@ -2820,13 +2990,14 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 <div class="brand-text">
 <h1>
 <span id="appTitleText" data-i18n="appTitle">West Bengal Govt Exams Super-Portal</span>
-<span class="live-pill" id="wbActiveBoardPill"><span class="live-dot"></span>6 SEPARATED BOARDS</span>
+<span class="live-pill" id="wbActiveBoardPill"><span class="live-dot"></span>7 PRIORITY BOARDS</span>
 </h1>
 <div class="brand-sub"><span id="appSubText" data-i18n="appSub">WBSSC Revised Panel &amp; Waiting List · All Mediums · XI–XII</span></div>
 </div>
 </div>
 <div class="hero-actions">
-<button class="btn btn-primary btn-sm" id="wbSwitchBoardBtn" onclick="WB_GATEWAY.showGateway()" title="Switch Exam Board (WBSSC · WBPSC · Police · TET/SET · Central)">⇄ Switch Exam Board</button>
+<button class="btn btn-em btn-sm" style="font-weight:900" onclick="WB_GATEWAY.selectBoard('schoolsi','vt_home')" title="WBPSC School SI Advt. 09/2026 — 296 Posts · 30-Day Virtual Teacher">🎓 School SI 09/2026</button>
+<button class="btn btn-primary btn-sm" id="wbSwitchBoardBtn" onclick="WB_GATEWAY.showGateway()" title="Switch Exam Board (School SI · WBSSC · WBPSC · Police · TET/SET · Central)">⇄ Switch Exam</button>
 <button class="cmdk-btn" id="cmdkTriggerBtn" onclick="openCommandPalette()" title="Quick Jump to Any Subject, Candidate or Tool (Ctrl+K)">
 <span>🔍</span><span class="cmdk-desk-lbl">Quick Jump</span><span class="cmdk-kbd">Ctrl K</span>
 </button>
@@ -2891,7 +3062,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 <button type="button" class="btn btn-primary" onclick="WB_GATEWAY.routeSearch(document.getElementById('gwWebSearchInp').value)">Go →</button>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;font-size:11.4px">
-<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700"><input type="checkbox" id="gwRemChk" onchange="WB_GATEWAY.toggleRemember(this.checked)"><span>📌 Remember my chosen board automatically next time</span></label>
+<label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700"><input type="checkbox" id="gwRemChk" checked onchange="WB_GATEWAY.toggleRemember(this.checked)"><span>📌 Auto-open my chosen exam automatically next time (ON by default)</span></label>
 <span class="status-text">You can switch boards anytime from the top <strong>⇄ Switch Exam Board</strong> button.</span>
 </div>
 </div>
@@ -3039,7 +3210,7 @@ html[data-theme="light"] .syl-head-card,body.light-theme .syl-head-card{backgrou
 <div>
 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
 <span class="bn-fb-badge">✨ নতুন আপডেট · ডিসেম্বর ২০২৬</span>
-<span class="status-text" style="font-size:11.2px;font-weight:700">v12.41.0 · 👑 অল-ডব্লিউবি মাল্টি-বোর্ড এক্সাম গেটওয়ে (পৃথক WBSSC · WBPSC · পুলিশ · টেট/SET · সেন্ট্রাল)</span>
+<span class="status-text" style="font-size:11.2px;font-weight:700">v12.46.0 · 👑 অল-ডব্লিউবি মাল্টি-বোর্ড এক্সাম গেটওয়ে (পৃথক WBSSC · WBPSC · পুলিশ · টেট/SET · সেন্ট্রাল)</span>
 </div>
 <div class="bn-fb-title">পোর্টালে নতুন কী কী ফিচার যুক্ত হলো? (বাংলা গাইড)</div>
 </div>
@@ -6349,7 +6520,7 @@ With a <strong>Counselling Pro Pass (₹25+ UPI QR)</strong>, save your Name, Ro
 <div class="modal-head">
 <div>
 <h2 style="margin:0;font-size:18px">🔑 Counselling &amp; Pro Pass</h2>
-<div class="status-text">Direct UPI QR (₹0 Extra Fee) · Merit Lists, Cut-Offs &amp; Phase-1 Schedules stay 100% Free</div>
+<div class="status-text">🎉 <strong>New Year Offer (1–5 Jan 2027):</strong> All Pro Plans <strong>50% OFF</strong> (₹25→₹13 · ₹49→₹25 · ₹99→₹50) · <strong>WBPSC School SI Subscription is 100% FREE!</strong></div>
 <div class="pro-social-strip" id="passModalSocialStrip">🟢 <span id="passLiveOnline">1</span> candidates online now <span id="passProCntWrap" class="hidden">· ⭐ <strong id="passProCnt">0</strong> teachers already using Pro</span></div>
 </div>
 <button class="btn btn-sm" onclick="closeAiPassModal()">✕</button>
