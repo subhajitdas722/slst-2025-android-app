@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.47.0',
+      webVersion: '12.48.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -216,6 +216,8 @@ function testP1Data() {
     const uxJsLen = readP1RawTextBlock_('UX_SUITE_JS', p1Raw).length;
     const pyqObj = JSON.parse(readP1RawTextBlock_('SLST_PYQ_2025', p1Raw));
     report.push('2b. SLST_PYQ_2025 Block: OK (' + pyqObj.meta.totalPapers + ' Papers, ' + pyqObj.meta.totalQuestions + ' Qs, ' + pyqObj.meta.totalDiagrams + ' Diagrams)');
+    const j21Obj = JSON.parse(readP1RawTextBlock_('JAN21_FULL_INTEL_DB', p1Raw));
+    report.push('2c. JAN21_FULL_INTEL_DB Block: OK (' + Object.keys(j21Obj.R || {}).length + ' DOB-Verified Candidates, ' + Object.keys(j21Obj.S || {}).length + ' PG Subjects)');
     report.push('2. P1Data.html (All 11 Blocks): OK (' + v.rows.length + ' Schools, ' + m.rows.length + ' Merit, ' + (g.G ? g.G.length : 0) + ' Geo, ' + Object.keys(mk.episodes).length + ' Mock Classes, ' + mk.viva.length + ' Viva, CoreJS=' + cLen + 'c, P1Hub=' + hLen + 'c, Prep=' + pLen + 'c, MockJS=' + mkJsLen + 'c, TutJS=' + tutJsLen + 'c, NtsJS=' + ntsJsLen + 'c, UxSuiteJS=' + uxJsLen + 'c)');
   } catch (e) { report.push('2. P1Data.html: FAIL - ' + e.message); }
   try {
@@ -3176,6 +3178,17 @@ const SUBHA_AI_TOOL_DECLARATIONS_ = [
       },
       required: ['ix_subject']
     }
+  },
+  {
+    name: 'analyze_jan21_4list_intelligence',
+    description: 'EXACT 21 JAN 2026 (18,676 DOB-VERIFIED CANDIDATES) 4-LIST INTELLIGENCE ENGINE: Looks up ANY 12-digit Roll Number across ALL 32 PG subjects (9,770 1st Panel + 8,906 1st Waiting List, 0 overlap) OR compares any PG subject Panel vs Waiting List. Returns verified DOB & age, exact DOB tie-breaker cluster & seniority rank, +0.50/+1.00/+2.00 mark rank-jump crowding sensitivity, OMR-only vs Total percentile (Fresher OMR edge), category cutoffs, and 17%->7% OBC displacement exposure (607 statewide displacements, 92.4% OBC-A/B). Always use for questions about 21 Jan 2026 Panel/WL, DOB tie-breaking, score crowding, +1 mark rank jump, or 4-list movement.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        roll_no: { type: 'STRING', description: 'Optional 12-digit WBSSC Roll Number to inspect across all 18,676 DOB-verified 21 Jan 2026 candidates.' },
+        subject: { type: 'STRING', description: 'Optional PG subject name (e.g., "Physics", "Political Science", "English", "Geography") for 1st Panel vs 1st WL benchmarks & cutoffs.' }
+      }
+    }
   }
 ];
 
@@ -3745,6 +3758,21 @@ function executeSubhaAiTool_(toolName, args, state) {
       };
     }
 
+    if (toolName === 'analyze_jan21_4list_intelligence') {
+      const ctx = state.clientCtx || {};
+      let rNo = String(a.roll_no || '').trim().replace(/\D/g, '');
+      const subjIn = String(a.subject || '').trim();
+      if (!rNo && !subjIn) {
+        if (ctx.openModalCandidate && ctx.openModalCandidate.roll) rNo = String(ctx.openModalCandidate.roll);
+        else if (ctx.candidate && ctx.candidate.roll) rNo = String(ctx.candidate.roll);
+        else if (ctx.proCloudProfile && ctx.proCloudProfile.rollNo) rNo = String(ctx.proCloudProfile.rollNo);
+      }
+      if (rNo && rNo.length >= 10) {
+        return getCandidate4ListIntelligence({ rollNo: rNo });
+      }
+      return getJan21SubjectIntelligence({ subject: subjIn || (ctx.subject || '') });
+    }
+
     if (toolName === 'analyze_cross_panel_combinations') {
       const ctx = state.clientCtx || {};
       let q = String(a.query || '').trim();
@@ -4085,7 +4113,7 @@ function askHybridAI(payload) {
   const sysPrompt =
     'You are SUBHA AI (v8.0 Full-Portal Intelligence Agent), created by Subhajit Das (M.Sc. Physics, B.Ed., PGT Physics at The Future Scholars Academy, Barasat; subhajitdas722@gmail.com; +91 8293425307) for the WBSSC 2nd SLST (AT) 2025 Result & Counselling Intelligence Portal (both Class XI-XII Final Panel/WL AND Class IX-X Revised Preliminary Interview List).\n\n' +
     'CORE CAPABILITIES & RULES:\n' +
-    '1. TRUE MULTI-TURN MEMORY: Remember the full conversation history. Understand follow-ups like "his gap", "tell me in Bengali", "what if I score 18?", or "compare him with..." using earlier turns and activeFocusFromEarlierTurns.\n' +
+    '0. VERIFIED 21 JAN 2026 FULL-ARCHIVE INTELLIGENCE (18,676 DOB-VERIFIED PG CANDIDATES): You have direct tool access (`analyze_jan21_4list_intelligence`) to ALL 9,770 unique 21 Jan 1st Panel candidates (32 PG subjects) AND ALL 8,906 unique 21 Jan 1st Waiting List candidates (30 PG subjects; Agronomy, Home Science & Agriculture have 0 WL entries) = 18,676 strictly disjoint candidates (0 overlap). Key verified facts: (a) 607 unique 1st-panel candidates were displaced to 04 Dec Revised WL — 92.4% (561/607) were OBC-A (395, 22.3% rate) & OBC-B (166, 13.0% rate), while ST (0.0%), SC (0.07%), GEN (0.09%), EWS (0.48%) had near-zero churn. (b) Waiting List structurally flips to 65.1% Fresher & 52.4% Female (vs 63.6% In-Service & 35.2% Female in 1st Panel), and WL Freshers actually outscore WL In-Service on OMR (46.78 vs 46.64). (c) 47.8% of 1st Panel and 42.4% of 1st WL candidates sit in exact-component ties resolved by Older DOB! Always call `analyze_jan21_4list_intelligence` when asked about 21 Jan Panel/WL, DOB tie-breaking, +1 mark rank jump, or 4-list comparison.\n1. TRUE MULTI-TURN MEMORY: Remember the full conversation history. Understand follow-ups like "his gap", "tell me in Bengali", "what if I score 18?", or "compare him with..." using earlier turns and activeFocusFromEarlierTurns.\n' +
     '2. AUTO-IDENTITY, AUTO-ZONE & EXACT CANDIDATE CARD ANALYSIS (CRITICAL):\n' +
     '   - COMBINATORIAL AHEAD-OF-ME & CROSS-PANEL QUERIES: Whenever a user asks "how many candidates are ahead of me in IX-X who got a chance in XI-XII Physics/Chemistry/any subject?", "rank jump if XI-XII panelists leave", "how many SC/OBC/GEN/Experienced/Fresher ahead of score X got XI-XII?", or asks for ALL possible combinations across IX-X and XI-XII, ALWAYS call `analyze_cross_panel_combinations`! Present the exact computed numbers cleanly using compact Markdown tables (Overall vs Eligible Pool vs Exact Block vs Same Zone + By XI-XII Subject + By Category + Exp vs Fresher + Rank-Jump Scenarios + top sample names/rolls). Never guess counts!\n' +
     '   - Whenever a user asks "how many candidates are in front of me?", "how many ahead in my zone?", "what is my rank?", or "how many marks should I get in interview to get a chance?":\n' +
@@ -7936,6 +7964,27 @@ function getSmartCandidateBrief(req) {
       out.advisoryBn = '✨ আপনার রোল নম্বর বা পিনকোড সেভ করলে পোর্টাল স্বয়ংক্রিয়ভাবে আপনার সিলেকশন, নিকটবর্তী স্কুল ও ব্যক্তিগত পরামর্শ দেখাবে।';
     }
 
+    try {
+      if (out.rollNo && /^\d{10,14}$/.test(out.rollNo)) {
+        const j21 = getCandidate4ListIntelligence({ rollNo: out.rollNo });
+        if (j21 && j21.ok && j21.foundJan21) {
+          out.jan21Intel = {
+            listType: j21.jan21.listType,
+            subject: j21.jan21.subject,
+            dob: j21.jan21.dob,
+            ageJan2026: j21.jan21.ageJan2026,
+            total: j21.jan21.scores.total,
+            omr: j21.jan21.scores.omr,
+            totalPercentile: j21.intelligence.totalPercentile,
+            omrPercentile: j21.intelligence.omrPercentile,
+            plus1MarkJump: j21.intelligence.rankSensitivity.plus1_0,
+            sameScorePeers: j21.intelligence.tieBreaker.sameScorePeers,
+            dobRankInTie: j21.intelligence.tieBreaker.dobSeniorityRankInTie,
+            courtSensitivity: j21.intelligence.courtStaySensitivity
+          };
+        }
+      }
+    } catch (eJ21) {}
     try { sc.put(cKey, JSON.stringify(out), 600); } catch (eC) {}
   } catch (e) {}
   return out;
@@ -8424,7 +8473,10 @@ function handleApkJsonRpc_(body) {
     'registerDevicePushToken': registerDevicePushToken,
     'analyzeCrossPanelCombinations': analyzeCrossPanelCombinations,
     'getSubjectCrossSelections': getSubjectCrossSelections,
-    'getCandidateAllSelections': getCandidateAllSelections
+    'getCandidateAllSelections': getCandidateAllSelections,
+    'getJan21IntelBundleB64': getJan21IntelBundleB64,
+    'getCandidate4ListIntelligence': getCandidate4ListIntelligence,
+    'getJan21SubjectIntelligence': getJan21SubjectIntelligence
   };
   const fn = ALLOW[fnName];
   if (typeof fn !== 'function') {
@@ -12661,7 +12713,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.47.0';
+const LATEST_APP_BUILD_ = '13.48.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
@@ -18383,4 +18435,173 @@ function adminPublishAgentDraft(passcode, logId) {
     }
   }
   throw new Error('Draft log not found: ' + targetId);
+}
+
+
+// ============================================================================
+// WB SUPERPORTAL v12.48.0 — 18,676 DOB-VERIFIED 4-LIST INTELLIGENCE ENGINE
+// ============================================================================
+var _JAN21_MEM_DB_ = null;
+
+function loadJan21IntelDb_() {
+  if (_JAN21_MEM_DB_) return _JAN21_MEM_DB_;
+  _JAN21_MEM_DB_ = readP1DataBlock_('JAN21_FULL_INTEL_DB');
+  return _JAN21_MEM_DB_;
+}
+
+function getJan21IntelBundleB64() {
+  try {
+    const b64 = readP1RawB64Block_('JAN21_FULL_INTEL_DB');
+    return {
+      ok: true,
+      version: '2027.01.02-18676',
+      gzipBase64: b64
+    };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+}
+
+function upperBoundInt_(arr, target) {
+  let lo = 0, hi = arr.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (arr[mid] <= target) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+function formatDobIntel_(dobInt) {
+  const y = Math.floor(dobInt / 10000);
+  const m = Math.floor((dobInt % 10000) / 100);
+  const d = dobInt % 100;
+  const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const dd = (d < 10 ? '0' : '') + d;
+  const dobStr = dd + '-' + (months[m - 1] || 'JAN') + '-' + y;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const ref = new Date(Date.UTC(2026, 0, 21));
+  const ageYrs = Math.round(((ref - dt) / (365.25 * 86400000)) * 10) / 10;
+  return { dob: dobStr, ageJan2026: ageYrs };
+}
+
+function getCandidate4ListIntelligence(req) {
+  try {
+    const r = req || {};
+    const roll = String(r.rollNo || '').trim().replace(/\D/g, '');
+    if (!roll || roll.length < 10) {
+      return { ok: false, error: 'Please provide a valid 12-digit WBSSC Roll Number.' };
+    }
+    const db = loadJan21IntelDb_();
+    const rec = db.R[roll];
+    if (!rec) {
+      return {
+        ok: true,
+        foundJan21: false,
+        rollNo: roll,
+        note: 'Roll number not present in the 21 Jan 2026 1st Panel (9,770) or 1st Waiting List (8,906).'
+      };
+    }
+    const listType = rec[0] === 0 ? '1ST_PANEL_21JAN' : '1ST_WL_21JAN';
+    const subject  = db.L.S[rec[1]];
+    const medium   = db.L.M[rec[2]];
+    const cat      = db.L.C[rec[3]];
+    const gender   = rec[4] === 1 ? 'FEMALE' : 'MALE';
+    const dobInt   = rec[5];
+    const dobMeta  = formatDobIntel_(dobInt);
+    const edu      = rec[6], exp = rec[7], omr = rec[8];
+    const intv     = rec[9] / 100;
+    const tot100   = rec[10], tot = tot100 / 100;
+    const ovRank   = rec[11], vRank = rec[12];
+    const si       = db.S[subject];
+    const totArr   = rec[0] === 0 ? si.pTot100 : si.wTot100;
+    const omrArr   = rec[0] === 0 ? si.pOmr : si.wOmr;
+
+    const curIdx = upperBoundInt_(totArr, tot100);
+    const totPct = totArr.length ? Math.round((curIdx / totArr.length) * 1000) / 10 : 0;
+    const omrPct = omrArr.length ? Math.round((upperBoundInt_(omrArr, omr) / omrArr.length) * 1000) / 10 : 0;
+    const gain05 = upperBoundInt_(totArr, tot100 + 50) - curIdx;
+    const gain10 = upperBoundInt_(totArr, tot100 + 100) - curIdx;
+    const gain20 = upperBoundInt_(totArr, tot100 + 200) - curIdx;
+
+    let tieCluster = 0, olderInTie = 0, sameCompTie = 0;
+    const allRolls = Object.keys(db.R);
+    for (let k = 0; k < allRolls.length; k++) {
+      const o = db.R[allRolls[k]];
+      if (o[0] === rec[0] && o[1] === rec[1] && o[2] === rec[2] && o[10] === tot100) {
+        tieCluster++;
+        if (o[5] < dobInt) olderInTie++;
+        if (o[6] === edu && o[7] === exp && o[8] === omr) sameCompTie++;
+      }
+    }
+    const cc = (si.catCuts && si.catCuts[cat]) ? si.catCuts[cat] : null;
+    const gapToPanelMin = (cc && cc.pMin !== null) ? Math.round((tot - cc.pMin) * 100) / 100 : null;
+    const courtSensitivity = (cat === 'OBC-A' || cat === 'OBC-B')
+      ? 'HIGH (OBC-A/B accounted for 92.4% of 04 Dec displacements)'
+      : (cat.indexOf('PH') >= 0 ? 'MODERATE (14.2% horizontal PH churn)' : 'LOW (<0.5% historical displacement)');
+
+    return {
+      ok: true,
+      foundJan21: true,
+      rollNo: roll,
+      jan21: {
+        listType: listType, subject: subject, medium: medium, category: cat, gender: gender,
+        dob: dobMeta.dob, ageJan2026: dobMeta.ageJan2026, isInService: exp > 0,
+        scores: { edu: edu, exp: exp, omr: omr, interview: intv, total: tot },
+        overallScoreRank: ovRank, vacancyRank: vRank
+      },
+      intelligence: {
+        poolSize: totArr.length,
+        totalPercentile: totPct,
+        omrPercentile: omrPct,
+        fresherOmrEdgePct: (exp === 0 && omrPct > totPct) ? Math.round((omrPct - totPct) * 10) / 10 : 0,
+        rankSensitivity: { plus0_5: gain05, plus1_0: gain10, plus2_0: gain20 },
+        tieBreaker: { sameScorePeers: tieCluster, exactComponentPeers: sameCompTie, dobSeniorityRankInTie: olderInTie + 1, dobDecided: sameCompTie > 1 },
+        categoryBenchmarks: cc,
+        gapToJan21CatPanelCutoff: gapToPanelMin,
+        courtStaySensitivity: courtSensitivity
+      }
+    };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+}
+
+function getJan21SubjectIntelligence(req) {
+  try {
+    const db = loadJan21IntelDb_();
+    const q = String((req && req.subject) || '').trim().toLowerCase();
+    if (!q) {
+      const list = db.L.S.map(function(s) {
+        const m = db.S[s];
+        return { subject: s, panelUnique: m.pN, wlUnique: m.wN, panelInSvcPct: m.pInSvcPct, wlInSvcPct: m.wInSvcPct, panelGain1M: m.pGain1M, wlGain1M: m.wGain1M };
+      });
+      return { ok: true, statewide: db.status, subjects: list };
+    }
+    let matched = null;
+    for (let i = 0; i < db.L.S.length; i++) {
+      if (db.L.S[i].toLowerCase() === q || db.L.S[i].toLowerCase().indexOf(q) >= 0) {
+        matched = db.L.S[i]; break;
+      }
+    }
+    if (!matched) return { ok: false, error: 'Subject not found in 21 Jan 2026 PG database: ' + q };
+    const m = db.S[matched];
+    return {
+      ok: true,
+      subject: matched,
+      panelUnique: m.pN,
+      wlUnique: m.wN,
+      combinedUnique: m.pN + m.wN,
+      panelInSvcPct: m.pInSvcPct,
+      wlInSvcPct: m.wInSvcPct,
+      panelFemPct: m.pFemPct,
+      wlFemPct: m.wFemPct,
+      panelMedAge: m.pMedAge,
+      wlMedAge: m.wMedAge,
+      medianRankJumpPer1Mark: { panel: m.pGain1M, waitingList: m.wGain1M },
+      categoryCutoffs: m.catCuts
+    };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
 }
