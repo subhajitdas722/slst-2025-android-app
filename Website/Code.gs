@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.49.0',
+      webVersion: '12.50.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -218,6 +218,8 @@ function testP1Data() {
     report.push('2b. SLST_PYQ_2025 Block: OK (' + pyqObj.meta.totalPapers + ' Papers, ' + pyqObj.meta.totalQuestions + ' Qs, ' + pyqObj.meta.totalDiagrams + ' Diagrams)');
     const j21Obj = JSON.parse(readP1RawTextBlock_('JAN21_FULL_INTEL_DB', p1Raw));
     report.push('2c. JAN21_FULL_INTEL_DB Block: OK (' + Object.keys(j21Obj.R || {}).length + ' DOB-Verified Candidates, ' + Object.keys(j21Obj.S || {}).length + ' PG Subjects)');
+    const siDwObj = JSON.parse(readP1RawTextBlock_('SCHOOL_SI_DAYWISE_DB', p1Raw));
+    report.push('2d. SCHOOL_SI_DAYWISE_DB Block: OK (' + (siDwObj.liveDaysCount || 0) + ' Days Live, ' + (siDwObj.totalMcqs || 0) + ' MCQs, ' + (siDwObj.totalFlashcards || 0) + ' Flashcards)');
     report.push('2. P1Data.html (All 11 Blocks): OK (' + v.rows.length + ' Schools, ' + m.rows.length + ' Merit, ' + (g.G ? g.G.length : 0) + ' Geo, ' + Object.keys(mk.episodes).length + ' Mock Classes, ' + mk.viva.length + ' Viva, CoreJS=' + cLen + 'c, P1Hub=' + hLen + 'c, Prep=' + pLen + 'c, MockJS=' + mkJsLen + 'c, TutJS=' + tutJsLen + 'c, NtsJS=' + ntsJsLen + 'c, UxSuiteJS=' + uxJsLen + 'c)');
   } catch (e) { report.push('2. P1Data.html: FAIL - ' + e.message); }
   try {
@@ -8492,7 +8494,8 @@ function handleApkJsonRpc_(body) {
     'getJan21IntelBundleB64': getJan21IntelBundleB64,
     'getCandidate4ListIntelligence': getCandidate4ListIntelligence,
     'getJan21SubjectIntelligence': getJan21SubjectIntelligence,
-    'getTodaysBirthdayStars': getTodaysBirthdayStars
+    'getTodaysBirthdayStars': getTodaysBirthdayStars,
+    'getSchoolSiDaywiseBundleB64': getSchoolSiDaywiseBundleB64
   };
   const fn = ALLOW[fnName];
   if (typeof fn !== 'function') {
@@ -12729,7 +12732,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.49.0';
+const LATEST_APP_BUILD_ = '13.50.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
@@ -18665,6 +18668,20 @@ function getTodaysBirthdayStars(req) {
       totalCount: stars.length,
       subjectFilter: r.subject || 'ALL',
       stars: stars.slice(0, 60)
+    };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+}
+
+
+function getSchoolSiDaywiseBundleB64() {
+  try {
+    const b64 = readP1RawB64Block_('SCHOOL_SI_DAYWISE_DB');
+    return {
+      ok: true,
+      version: '2027.01.02-SI-DAYWISE-D1-D6',
+      gzipBase64: b64
     };
   } catch (e) {
     return { ok: false, error: String(e && e.message ? e.message : e) };
