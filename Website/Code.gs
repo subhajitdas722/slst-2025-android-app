@@ -120,7 +120,7 @@ function doGet(e) {
     const pCfg = getPushConfigInternal_();
     const payload = {
       ok: true,
-      webVersion: '12.48.0',
+      webVersion: '12.49.0',
       appVersion: LATEST_APP_BUILD_,
       latestApkVersion: LATEST_APK_VERSION_,
       latestApkUrl: LATEST_APK_URL_,
@@ -3180,6 +3180,17 @@ const SUBHA_AI_TOOL_DECLARATIONS_ = [
     }
   },
   {
+    name: 'get_todays_birthday_stars',
+    description: 'Returns the exact list of DOB-verified WBSSC 2nd SLST 2025 PG candidates celebrating their birthday TODAY (or any specified DD-MMM date / day_offset) across all 32 subjects (18,676 named archive), with optional subject filter. Use whenever a user asks whose birthday is today or who shares a birthday.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        subject: { type: 'STRING', description: 'Optional PG subject filter (e.g. "Physics", "English", "Bengali").' },
+        day_offset: { type: 'INTEGER', description: '0 for today (default), 1 for tomorrow, -1 for yesterday.' }
+      }
+    }
+  },
+  {
     name: 'analyze_jan21_4list_intelligence',
     description: 'EXACT 21 JAN 2026 (18,676 DOB-VERIFIED CANDIDATES) 4-LIST INTELLIGENCE ENGINE: Looks up ANY 12-digit Roll Number across ALL 32 PG subjects (9,770 1st Panel + 8,906 1st Waiting List, 0 overlap) OR compares any PG subject Panel vs Waiting List. Returns verified DOB & age, exact DOB tie-breaker cluster & seniority rank, +0.50/+1.00/+2.00 mark rank-jump crowding sensitivity, OMR-only vs Total percentile (Fresher OMR edge), category cutoffs, and 17%->7% OBC displacement exposure (607 statewide displacements, 92.4% OBC-A/B). Always use for questions about 21 Jan 2026 Panel/WL, DOB tie-breaking, score crowding, +1 mark rank jump, or 4-list movement.',
     parameters: {
@@ -3756,6 +3767,10 @@ function executeSubhaAiTool_(toolName, args, state) {
           feedbackTotal: fb.total, avgRating: fb.avgRating
         }
       };
+    }
+
+    if (toolName === 'get_todays_birthday_stars') {
+      return getTodaysBirthdayStars({ subject: a.subject || '', dayOffset: a.day_offset || 0 });
     }
 
     if (toolName === 'analyze_jan21_4list_intelligence') {
@@ -8476,7 +8491,8 @@ function handleApkJsonRpc_(body) {
     'getCandidateAllSelections': getCandidateAllSelections,
     'getJan21IntelBundleB64': getJan21IntelBundleB64,
     'getCandidate4ListIntelligence': getCandidate4ListIntelligence,
-    'getJan21SubjectIntelligence': getJan21SubjectIntelligence
+    'getJan21SubjectIntelligence': getJan21SubjectIntelligence,
+    'getTodaysBirthdayStars': getTodaysBirthdayStars
   };
   const fn = ALLOW[fnName];
   if (typeof fn !== 'function') {
@@ -12713,7 +12729,7 @@ function adminSaveOtherExamPracticeMcq(passcode, req) {
 }
 
 const LATEST_APK_VERSION_ = '2.1';
-const LATEST_APP_BUILD_ = '13.48.0';
+const LATEST_APP_BUILD_ = '13.49.0';
 const LATEST_APK_URL_ = 'https://github.com/subhajitdas722/slst-2025-android-app/releases/download/v2.1/SLST-2025-Portal-v13.37.0-vc325-Signed.apk';
 
 function compareSemverStr_(aRaw, bRaw) {
@@ -18454,7 +18470,7 @@ function getJan21IntelBundleB64() {
     const b64 = readP1RawB64Block_('JAN21_FULL_INTEL_DB');
     return {
       ok: true,
-      version: '2027.01.02-18676',
+      version: '2027.01.02-18676-NAMED',
       gzipBase64: b64
     };
   } catch (e) {
@@ -18600,6 +18616,55 @@ function getJan21SubjectIntelligence(req) {
       wlMedAge: m.wMedAge,
       medianRankJumpPer1Mark: { panel: m.pGain1M, waitingList: m.wGain1M },
       categoryCutoffs: m.catCuts
+    };
+  } catch (e) {
+    return { ok: false, error: String(e && e.message ? e.message : e) };
+  }
+}
+
+
+function getTodaysBirthdayStars(req) {
+  try {
+    const r = req || {};
+    const db = loadJan21IntelDb_();
+    const tz = Session.getScriptTimeZone() || 'Asia/Kolkata';
+    const d = new Date();
+    d.setDate(d.getDate() + (parseInt(r.dayOffset, 10) || 0));
+    const m = parseInt(Utilities.formatDate(d, tz, 'M'), 10);
+    const day = parseInt(Utilities.formatDate(d, tz, 'd'), 10);
+    const yr = parseInt(Utilities.formatDate(d, tz, 'yyyy'), 10);
+    const targetMmdd = m * 100 + day;
+    const subjF = String(r.subject || '').trim().toLowerCase();
+    const stars = [];
+    const rolls = Object.keys(db.R);
+    for (let i = 0; i < rolls.length; i++) {
+      const rn = rolls[i];
+      const rec = db.R[rn];
+      if ((rec[5] % 10000) !== targetMmdd) continue;
+      const sName = db.L.S[rec[1]];
+      if (subjF && sName.toLowerCase().indexOf(subjF) < 0) continue;
+      const dobMeta = formatDobIntel_(rec[5]);
+      stars.push({
+        rollNo: rn,
+        name: rec[13] || ('Roll ' + rn),
+        subject: sName,
+        medium: db.L.M[rec[2]],
+        category: db.L.C[rec[3]],
+        listType: rec[0] === 0 ? '1ST_PANEL_21JAN' : '1ST_WL_21JAN',
+        dob: dobMeta.dob,
+        turningAge: yr - Math.floor(rec[5] / 10000),
+        total: rec[10] / 100,
+        overallRank: rec[11],
+        vacancyRank: rec[12]
+      });
+    }
+    stars.sort(function(a, b) { return b.total - a.total; });
+    return {
+      ok: true,
+      date: Utilities.formatDate(d, tz, 'dd MMM yyyy'),
+      totalCount: stars.length,
+      subjectFilter: r.subject || 'ALL',
+      stars: stars.slice(0, 60)
     };
   } catch (e) {
     return { ok: false, error: String(e && e.message ? e.message : e) };
